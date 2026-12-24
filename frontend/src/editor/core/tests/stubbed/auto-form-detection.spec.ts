@@ -4,10 +4,7 @@ import {
   mockAppApis,
   seedCookieConsent,
 } from "@editor/tests/helpers/api-stubs";
-import {
-  SETTINGS_SURFACE,
-  revealPickerTool,
-} from "@editor/tests/helpers/ui-helpers";
+import { revealPickerTool } from "@editor/tests/helpers/ui-helpers";
 
 /**
  * Stubbed coverage for the tool tile (shown even when the endpoint is disabled, so the tool stays
@@ -70,57 +67,5 @@ test.describe("Auto Form Detection tool", () => {
     const tile = await revealPickerTool(page, "autoFormDetection");
     await tile.first().click();
     await expect(page).toHaveURL(/auto-form-detection/i);
-  });
-
-  test("admin sees the AI Form Detection box inside the System section", async ({
-    page,
-  }) => {
-    await seedCookieConsent(page);
-    await bypassOnboarding(page);
-    // Seed JWT so the auth-gated dashboard chrome renders for the admin user.
-    await page.addInitScript(() => {
-      localStorage.setItem(
-        "stirling_jwt",
-        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.signature",
-      );
-    });
-    await stubModelStatus(page);
-    await mockAppApis(page, {
-      enableLogin: true,
-      isAdmin: true,
-      user: {
-        id: 1,
-        username: "admin",
-        email: "admin@example.com",
-        roles: ["ROLE_ADMIN"],
-      },
-    });
-    await page.route("**/api/v1/proprietary/ui-data/account", (route) =>
-      route.fulfill({
-        json: { username: "admin", email: "admin@example.com", isAdmin: true },
-      }),
-    );
-    await page.goto("/editor");
-
-    const configBtn = page.locator('[data-testid="config-button"]').first();
-    if (!(await configBtn.isVisible({ timeout: 5_000 }).catch(() => false))) {
-      test.skip(true, "Config button not rendered for admin on this build");
-      return;
-    }
-    await configBtn.click();
-    await page.getByRole("menuitem", { name: "Settings", exact: true }).click();
-    const settings = page.locator(SETTINGS_SURFACE);
-    await expect(settings).toBeVisible({ timeout: 5_000 });
-
-    // AI Form Detection is a card on the System settings page, not a nav entry
-    // of its own - navigate there first.
-    await settings
-      .locator('[data-tour="admin-adminGeneral-nav"]')
-      .first()
-      .click();
-
-    await expect(settings.getByText(/AI Form Detection/i).first()).toBeVisible({
-      timeout: 5_000,
-    });
   });
 });

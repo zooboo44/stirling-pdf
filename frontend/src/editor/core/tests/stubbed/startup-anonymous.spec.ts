@@ -2,11 +2,11 @@ import { test, expect } from "@editor/tests/helpers/stub-test-base";
 
 test.use({
   autoGoto: false,
-  stubOptions: { enableLogin: false, user: null },
+  stubOptions: { enableLogin: false },
 });
 
 test.describe("login-disabled startup", () => {
-  for (const path of ["/editor", "/share"]) {
+  for (const path of ["/editor", "/files"]) {
     for (const enableAnalytics of [false, true]) {
       test(`loads ${path} without repeated config requests (analytics=${enableAnalytics})`, async ({
         page,
@@ -15,7 +15,7 @@ test.describe("login-disabled startup", () => {
         await context.clearCookies();
         let configRequests = 0;
         let accountRequests = 0;
-        await page.route("**/api/v1/proprietary/ui-data/account", (route) => {
+        await page.route("**/api/v1/accounts/**", (route) => {
           accountRequests++;
           return route.fulfill({ json: {} });
         });
@@ -26,7 +26,6 @@ test.describe("login-disabled startup", () => {
           await route.fulfill({
             json: {
               enableLogin: false,
-              isAdmin: false,
               enableAnalytics,
               enablePosthog: false,
               enableScarf: false,

@@ -27,29 +27,6 @@ test.describe("Settings page", () => {
     });
   });
 
-  test("Account section shows the user and management buttons", async ({
-    page,
-  }) => {
-    await openSettings(page);
-
-    const accountNav = page.getByText(/^Account( Settings)?$/i).first();
-    if (!(await accountNav.isVisible({ timeout: 3_000 }).catch(() => false))) {
-      test.skip(true, "Account section not visible on this build");
-      return;
-    }
-    await accountNav.click();
-
-    await expect(page.getByText(/admin/).first()).toBeVisible({
-      timeout: 5_000,
-    });
-    await expect(page.getByText(/update password/i).first()).toBeVisible();
-    await expect(page.getByText(/change username/i).first()).toBeVisible();
-    await expect(page.getByText(/log out/i).first()).toBeVisible();
-    await expect(
-      page.getByText(/two-factor authentication/i).first(),
-    ).toBeVisible();
-  });
-
   test("Close button dismisses dialog and restores main UI", async ({
     page,
   }) => {
@@ -236,35 +213,5 @@ test.describe("Settings page", () => {
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 5_000 })
       .toBe(originPath);
-  });
-
-  test("config sub-sections (System / Features / Endpoints / API Keys) are reachable when present", async ({
-    page,
-  }) => {
-    const dialog = await openSettings(page);
-    const sections = [
-      /^System Settings$/i,
-      /^Features$/i,
-      /^Endpoints$/i,
-      /^API Keys$/i,
-    ];
-    let visited = 0;
-    for (const label of sections) {
-      const nav = dialog.locator(".modal-nav-item").filter({ hasText: label });
-      const usable =
-        (await nav.isVisible({ timeout: 1_500 }).catch(() => false)) &&
-        (await nav.isEnabled());
-      if (usable) {
-        await nav.click();
-        await page.waitForTimeout(200);
-        const body = await dialog.textContent();
-        expect(body, `body rendered after clicking ${label}`).toBeTruthy();
-        visited++;
-      }
-    }
-    test.info().annotations.push({
-      type: "config-sections",
-      description: `Visited ${visited}/${sections.length} sections on this build`,
-    });
   });
 });

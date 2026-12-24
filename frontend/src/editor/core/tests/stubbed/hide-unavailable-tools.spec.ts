@@ -8,9 +8,7 @@ import type { Page } from "@playwright/test";
 
 test.use({
   autoGoto: false,
-  seedJwt: true,
   stubOptions: {
-    enableLogin: true,
     endpointsAvailability: {
       "add-watermark": { enabled: false },
       automate: { enabled: false },
@@ -22,8 +20,7 @@ async function openEditor(page: Page, hideUnavailableTools: boolean) {
   await page.route("**/api/v1/config/app-config", (route) =>
     route.fulfill({
       json: {
-        enableLogin: true,
-        isAdmin: false,
+        enableLogin: false,
         languages: ["en-US"],
         defaultLocale: "en-US",
         defaultHideUnavailableTools: hideUnavailableTools,

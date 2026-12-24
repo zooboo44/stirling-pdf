@@ -1,6 +1,5 @@
 import { test, expect } from "@editor/tests/helpers/stub-test-base";
 import {
-  SETTINGS_SURFACE,
   revealPickerTool,
   uploadFiles,
 } from "@editor/tests/helpers/ui-helpers";
@@ -270,133 +269,6 @@ for (const theme of THEMES) {
   });
 }
 
-const adminUse = {
-  stubOptions: {
-    enableLogin: true,
-    isAdmin: true,
-    user: {
-      id: 1,
-      username: "admin",
-      email: "admin@example.com",
-      roles: ["ROLE_ADMIN"],
-    },
-  },
-  seedJwt: true,
-  autoGoto: false as const,
-};
-
-async function openFormDetectionSettings(page: Page) {
-  await page.route("**/api/v1/proprietary/ui-data/account", (r: Route) =>
-    r.fulfill({
-      json: { username: "admin", email: "admin@example.com", isAdmin: true },
-    }),
-  );
-  await page.goto("/editor", { waitUntil: "domcontentloaded" });
-  const configBtn = page.locator('[data-testid="config-button"]').first();
-  await expect(configBtn).toBeVisible({ timeout: 15_000 });
-  await configBtn.click();
-  await page.getByRole("menuitem", { name: "Settings", exact: true }).click();
-  const settings = page.locator(SETTINGS_SURFACE);
-  await expect(settings).toBeVisible({ timeout: 5_000 });
-  await settings
-    .locator('[data-tour="admin-adminGeneral-nav"]')
-    .first()
-    .click();
-  await expect(settings.getByText(/AI Form Detection/i).first()).toBeVisible({
-    timeout: 5_000,
-  });
-  return settings;
-}
-
-async function shootCard(
-  page: Page,
-  dialog: ReturnType<Page["locator"]>,
-  name: string,
-) {
-  const card = dialog.locator("section.settings-card:has(#adminFormDetection)");
-  await card.scrollIntoViewIfNeeded();
-  await settle(page);
-  await card.screenshot({ path: shot(name) });
-}
-
-test.describe("admin", () => {
-  test.use(adminUse);
-
-  for (const theme of THEMES) {
-    test(`08_admin_ready_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page);
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `08_admin_ready_${theme}`);
-    });
-
-    test(`09_admin_not_installed_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page, {
-        status: "not_installed",
-        activeModelId: "",
-        installed: [],
-        progress: 0,
-      });
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `09_admin_not_installed_${theme}`);
-    });
-
-    test(`10_admin_downloading_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page, {
-        status: "downloading",
-        activeModelId: "",
-        installed: [],
-        progress: 42,
-        downloadingModelId: "ffdnet-s",
-      });
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `10_admin_downloading_${theme}`);
-    });
-
-    test(`11_admin_failed_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page, {
-        status: "failed",
-        activeModelId: "",
-        installed: [],
-        error: "Model checksum mismatch (expected 93bccf..., got a1b2c3...)",
-      });
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `11_admin_failed_${theme}`);
-    });
-
-    test(`12_admin_two_installed_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page, { installed: ["ffdnet-s", "ffdnet-l"] });
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `12_admin_two_installed_${theme}`);
-    });
-
-    test(`13_admin_airgap_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page);
-      const dialog = await openFormDetectionSettings(page);
-      const toggle = dialog.getByText(/Offline \/ air-gapped install/i).first();
-      await toggle.scrollIntoViewIfNeeded();
-      await toggle.click();
-      await settle(page);
-      const section = dialog.locator(".sui-collapsible").first();
-      await section.scrollIntoViewIfNeeded();
-      await settle(page);
-      await section.screenshot({ path: shot(`13_admin_airgap_${theme}`) });
-    });
-
-    test(`14_admin_server_unavailable_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await stubStatus(page, { serverEngineAvailable: false });
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `14_admin_server_unavailable_${theme}`);
-    });
-  }
-});
-
 test.describe("rtl tool", () => {
   test.use({ stubOptions: { languages: ["en-US", "ar-AR"] } });
 
@@ -416,26 +288,6 @@ test.describe("rtl tool", () => {
       await panel(page).screenshot({
         path: shot(`15_rtl_panel_settings_${theme}`),
       });
-    });
-  }
-});
-
-test.describe("rtl admin", () => {
-  test.use({
-    ...adminUse,
-    stubOptions: {
-      ...adminUse.stubOptions,
-      languages: ["en-US", "ar-AR"],
-    },
-  });
-
-  for (const theme of THEMES) {
-    test(`16_rtl_admin_ready_${theme}`, async ({ page }) => {
-      await applyTheme(page, theme);
-      await enableRtl(page);
-      await stubStatus(page);
-      const dialog = await openFormDetectionSettings(page);
-      await shootCard(page, dialog, `16_rtl_admin_ready_${theme}`);
     });
   }
 });

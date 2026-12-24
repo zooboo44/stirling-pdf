@@ -3,7 +3,6 @@ import { test, expect } from "@editor/tests/helpers/stub-test-base";
 import {
   uploadFiles,
   openSettings,
-  expandSettingsGroups,
   revealPickerTool,
 } from "@editor/tests/helpers/ui-helpers";
 
@@ -11,14 +10,13 @@ import {
  * Tour selector integrity tests.
  *
  * Each test asserts that a `data-tour="…"` element referenced by one of the
- * three guided tours (user, admin, whats-new) is actually present in the DOM
+ * guided tours (tools, whats-new) is actually present in the DOM
  * at the point in the UI where the tour step would fire.  If an element is
  * renamed or removed the test fails immediately, surfacing the breakage before
  * it silently breaks the tour for real users.
  *
  * Selectors under test come from:
  *   - userStepsConfig.ts
- *   - adminStepsConfig.ts
  *   - whatsNewStepsConfig.ts
  */
 
@@ -188,54 +186,4 @@ test.describe("15.6 Tour selectors - config modal", () => {
       page.locator('[data-tour="settings-tours"]').first(),
     ).toBeVisible({ timeout: 10_000 });
   });
-});
-
-// ---------------------------------------------------------------------------
-// 15.7 Tour selectors - admin config modal nav items
-// Requires isAdmin:true in app-config so the proprietary admin sections render.
-// These nav items are EE-only; the test is skipped in core-only builds where
-// the sections are not registered.
-// ---------------------------------------------------------------------------
-test.describe("15.7 Tour selectors - admin modal nav items", () => {
-  // enableLogin:true makes Landing require a session - seed a JWT so the
-  // dashboard renders instead of redirecting to /login.
-  test.use({
-    stubOptions: { enableLogin: true, isAdmin: true },
-    seedJwt: true,
-  });
-
-  const adminNavSections = [
-    "users",
-    "adminGeneral",
-    "adminDatabase",
-    "adminSecurity",
-    "adminAudit",
-    "adminUsage",
-    "about",
-  ] as const;
-
-  for (const section of adminNavSections) {
-    test(`admin-${section}-nav is present`, async ({ page }) => {
-      await openSettings(page);
-      await expandSettingsGroups(page);
-      const navItem = page
-        .locator(`[data-tour="admin-${section}-nav"]`)
-        .first();
-      // Use waitFor attached (not isVisible) because admin nav items live in a
-      // scrollable sidebar and may be below the visible fold even when rendered.
-      const isPresent = await navItem
-        .waitFor({ state: "attached", timeout: 5_000 })
-        .then(() => true)
-        .catch(() => false);
-      if (!isPresent) {
-        test.skip(
-          true,
-          `admin-${section}-nav not rendered - section may be EE-only or not yet ported to this build`,
-        );
-        return;
-      }
-      await navItem.scrollIntoViewIfNeeded();
-      await expect(navItem).toBeVisible();
-    });
-  }
 });

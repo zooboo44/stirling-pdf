@@ -2,30 +2,24 @@ import { expect, type Page } from "@playwright/test";
 import { login, skipOnboarding } from "@editor/tests/helpers/login";
 import type { AppConfig } from "@editor/types/appConfig";
 
-/** Playwright's request client does not inherit the app's localStorage bearer token. */
+/** The CSRF token for a direct call. `page.request` already sends the session cookie. */
 export async function liveApiHeaders(
   page: Page,
 ): Promise<Record<string, string>> {
-  if (page.url() === "about:blank") return {};
-  const token = await page.evaluate(() => localStorage.getItem("stirling_jwt"));
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  const token = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "XSRF-TOKEN",
+  );
+  return token ? { "X-XSRF-TOKEN": token.value } : {};
 }
 
-/** Authenticate when required, while supporting local servers with login disabled. */
+/** Signs in when the server requires it. */
 export async function loadLiveAppConfig(page: Page): Promise<AppConfig> {
   await skipOnboarding(page);
-  let response = await page.request.get("/api/v1/config/app-config");
-  if (
-    response.status() === 401 ||
-    (response.ok() && (await response.json()).enableLogin)
-  ) {
-    await login(page);
-    response = await page.request.get("/api/v1/config/app-config", {
-      headers: await liveApiHeaders(page),
-    });
-  }
+  const response = await page.request.get("/api/v1/config/app-config");
   expect(response.ok(), `App config returned HTTP ${response.status()}`).toBe(
     true,
   );
-  return response.json();
+  const config: AppConfig = await response.json();
+  if (config.enableLogin) await login(page);
+  return config;
 }

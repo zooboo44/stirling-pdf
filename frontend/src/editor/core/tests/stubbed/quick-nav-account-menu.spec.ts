@@ -3,16 +3,9 @@ import { test, expect } from "@editor/tests/helpers/stub-test-base";
 const LONG_NAME = "alexandra.montgomery-fitzwilliam@example-corporation.com";
 
 test.use({
-  seedJwt: true,
   stubOptions: {
     enableLogin: true,
-    user: {
-      id: 3,
-      username: LONG_NAME,
-      email: LONG_NAME,
-      role: "ROLE_USER",
-      roles: ["ROLE_USER"],
-    },
+    account: { username: LONG_NAME, email: LONG_NAME },
   },
 });
 

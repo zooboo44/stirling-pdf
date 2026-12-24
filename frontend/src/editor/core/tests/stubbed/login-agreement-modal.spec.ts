@@ -35,15 +35,9 @@ async function stubDisclaimer(page: Page, opts: DisclaimerStub = {}) {
 async function setUpLoggedIn(page: Page, disclaimer: DisclaimerStub = {}) {
   await seedCookieConsent(page);
   await skipOnboarding(page);
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      "stirling_jwt",
-      "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.signature",
-    );
-  });
   await mockAppApis(page, {
     enableLogin: true,
-    user: { id: 1, username: "admin", email: "admin", roles: ["ROLE_ADMIN"] },
+    account: { role: "ADMIN" },
   });
   await stubDisclaimer(page, disclaimer);
 }

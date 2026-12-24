@@ -34,10 +34,10 @@ export async function skipOnboarding(page: Page): Promise<void> {
   });
 }
 
-/** The live suite's admin: the bootstrap spec sets this password on setup's
- *  account card, replacing the backend's default admin/stirling. */
-export const DEFAULT_TEST_USERNAME = "admin";
-export const DEFAULT_TEST_PASSWORD = "adminadmin";
+/** The live suite's administrator. The server must be started with this account. */
+export const DEFAULT_TEST_USERNAME = process.env.E2E_USERNAME ?? "admin";
+export const DEFAULT_TEST_PASSWORD =
+  process.env.E2E_PASSWORD ?? "adminadminadmin";
 
 export async function login(
   page: Page,
@@ -49,18 +49,11 @@ export async function login(
   await skipOnboarding(page);
   await page.goto("/login", { waitUntil: "domcontentloaded" });
 
-  // Wait for the login form to render (React SPA may take a moment)
-  await page.locator("#email").waitFor({ state: "visible", timeout: 15000 });
-
-  // Fill in credentials (use input IDs — labels are localized and may not match)
-  await page.locator("#email").fill(username);
-  await page.locator("#password").fill(password);
-
-  // Click Sign In (the submit button inside the auth form)
+  await page.locator('input[name="username"]').fill(username);
+  await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();
 
-  // "/" routes by role; a signed-in user lands on the editor or the processor.
-  await page.waitForURL(/\/(editor|processor)/, { timeout: 15000 });
+  await page.locator('[data-testid="config-button"]').first().waitFor();
 }
 
 /**

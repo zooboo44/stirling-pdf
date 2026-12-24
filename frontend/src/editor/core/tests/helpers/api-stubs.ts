@@ -1,4 +1,5 @@
 import type { BrowserContext, Page, Route } from "@playwright/test";
+import type { Account } from "@editor/accounts/api/types";
 
 /**
  * Shared Playwright API stubs for Stirling-PDF E2E tests.
@@ -116,6 +117,20 @@ const DEFAULT_ENDPOINTS_AVAILABILITY = Object.fromEntries(
   ALL_BACKEND_ENDPOINTS.map((k) => [k, { enabled: true }]),
 );
 
+const MEMBER: Account = {
+  id: "id-testuser",
+  username: "testuser",
+  displayName: null,
+  email: "test@example.com",
+  role: "MEMBER",
+  enabled: true,
+  locked: false,
+  mustChangePassword: false,
+  createdAt: null,
+  lastSignInAt: null,
+  hasPassword: true,
+};
+
 export interface MockAppApiOptions {
   /** Override `enableLogin`. Default `false` — app loads in anonymous mode. */
   enableLogin?: boolean;
@@ -123,18 +138,8 @@ export interface MockAppApiOptions {
   isAdmin?: boolean;
   /** Null leaves the server analytics choice unconfigured. */
   enableAnalytics?: boolean | null;
-  /** Override the logged-in user returned by `/auth/me`. */
-  user?: {
-    id?: number;
-    username?: string;
-    email?: string;
-    roles?: string[];
-    /** Spring role string (e.g. "ROLE_ADMIN") — drives `isAdmin` in the auth seam. */
-    role?: string;
-    /** Portal (Processor) access flag — gates the super search's Processor lanes. */
-    portalAccess?: boolean;
-    orgOwner?: boolean;
-  } | null;
+  /** Who is signed in when `enableLogin` is on; null shows the sign-in screen. */
+  account?: Partial<Account> | null;
   /** Languages advertised by `/config/app-config`. */
   languages?: string[];
   /** Default locale. */
@@ -174,12 +179,7 @@ export async function mockAppApis(
     enableLogin = false,
     isAdmin = false,
     enableAnalytics = false,
-    user = {
-      id: 1,
-      username: "testuser",
-      email: "test@example.com",
-      roles: ["ROLE_USER"],
-    },
+    account = {},
     languages = ["en-US"],
     defaultLocale = "en-US",
     endpointsAvailability = {},
@@ -208,16 +208,15 @@ export async function mockAppApis(
     route.fulfill({ json: { enableLogin, languages, defaultLocale } }),
   );
 
-  // Current user — anonymous by default, configurable for authenticated flows
-  await page.route("**/api/v1/auth/me", (route: Route) =>
-    route.fulfill({ json: { user } }),
+  await page.route("**/api/v1/accounts/status", (route: Route) =>
+    route.fulfill({
+      json: { setupRequired: false, passwordSignIn: true, providers: [] },
+    }),
   );
-
-  // The signed-in user's teams. Unstubbed this 401s, and the API client reads a
-  // 401 here as an expired session: refresh, fail, bounce to /login - so any
-  // page that asks (the login-landing setting, the account tab) logs out.
-  await page.route("**/api/v1/team/my", (route: Route) =>
-    route.fulfill({ json: [] }),
+  await page.route("**/api/v1/accounts/me", (route: Route) =>
+    enableLogin && account
+      ? route.fulfill({ json: { ...MEMBER, ...account } })
+      : route.fulfill({ status: 401, json: { code: "not_signed_in" } }),
   );
 
   // Tool availability — every tool enabled unless overridden
@@ -253,67 +252,12 @@ export async function mockAppApis(
     route.fulfill({ json: {} }),
   );
 
-  // Proprietary bucket (login UI, audit, teams, …) — catch-all so the Vite
-  // proxy doesn't log ECONNREFUSED for every call we haven't individually
-  // stubbed. Specs can override with a narrower route registered afterwards.
-  await page.route("**/api/v1/proprietary/ui-data/login", (route: Route) =>
-    route.fulfill({
-      json: { enabled: enableLogin, loginMethod: "form" },
-    }),
-  );
-
-  await page.route("**/api/v1/proprietary/ui-data/account", (route: Route) =>
-    route.fulfill({ json: user }),
-  );
-
-  await page.route("**/api/v1/proprietary/**", (route: Route) =>
-    route.fulfill({ json: {} }),
-  );
-
-  // License info — stubbed so admin settings doesn't log proxy errors
-  await page.route("**/api/v1/admin/license-info", (route: Route) =>
-    route.fulfill({ json: { licenseType: "FREE", valid: true, maxUsers: 5 } }),
-  );
-
-  // Settings sections touched by the settings page
-  await page.route("**/api/v1/admin/settings", (route: Route) =>
-    route.fulfill({ json: {} }),
-  );
-
-  await page.route("**/api/v1/admin/settings/section/**", (route: Route) =>
-    route.fulfill({ json: {} }),
-  );
-
-  // An empty section never gets a dirty-tracking snapshot, so anything that
-  // compares saved-vs-current reads as unchanged. Give aiEngine real values.
-  await page.route(
-    "**/api/v1/admin/settings/section/aiEngine",
-    (route: Route) =>
-      route.fulfill({
-        json: {
-          enabled: false,
-          url: "http://stirling-pdf-engine:5001",
-          rag: { embeddingProvider: "voyageai", embeddingModel: "voyage-3" },
-        },
-      }),
-  );
-
-  // Same trap on the merged Legal and Advanced pages, which each pull in a
-  // card that fetches on mount.
-  await page.route("**/api/v1/admin/login-agreement/**", (route: Route) =>
-    route.fulfill({ json: { content: "", enabled: false } }),
-  );
   await page.route("**/api/v1/ui-data/tessdata-languages", (route: Route) =>
     route.fulfill({ json: { languages: [] } }),
   );
   // The app loads the OCR languages at start, so every route requests them.
   await page.route("**/api/v1/ui-data/ocr-pdf", (route: Route) =>
     route.fulfill({ json: { languages: [] } }),
-  );
-
-  // Info sub-resources
-  await page.route("**/api/v1/info/wau", (route: Route) =>
-    route.fulfill({ json: { count: 0 } }),
   );
 
   // Policies (proprietary): the reconcile fires GET /api/v1/policies on app

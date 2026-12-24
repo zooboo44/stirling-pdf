@@ -32,12 +32,8 @@ import { suppressNativeFilePicker } from "@editor/tests/helpers/ui-helpers";
  * To skip the auto-goto entirely (e.g. inspecting cold mount):
  *   test.use({ autoGoto: false });
  *
- * To override the stub options (enable login, change user, …):
- *   test.use({ stubOptions: { enableLogin: true } });
- *
- * To seed a JWT so the user is treated as logged-in (required when
- * `enableLogin: true`, otherwise Landing redirects to /login):
- *   test.use({ stubOptions: { enableLogin: true }, seedJwt: true });
+ * To override the stub options (sign-in on, as an administrator):
+ *   test.use({ stubOptions: { enableLogin: true, account: { role: "ADMIN" } } });
  *
  * To register a narrower stub for a tool endpoint, just call `page.route(...)`
  * after the fixture runs — Playwright uses last-registered-wins.
@@ -45,15 +41,9 @@ import { suppressNativeFilePicker } from "@editor/tests/helpers/ui-helpers";
 type StubFixtures = {
   stubOptions: MockAppApiOptions;
   autoGoto: false | string;
-  seedJwt: boolean;
   /** The library's view. Set it where a test reads cards or rows by shape. */
   filesViewMode: "grid" | "list" | null;
 };
-
-// Minimal JWT-shaped value — the proprietary auth client only checks for
-// the token's *presence* in localStorage before treating the user as
-// logged-in; the stubbed `/auth/me` route supplies the actual user.
-const STUB_JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdHViLXVzZXIifQ.signature";
 
 export const test = base.extend<StubFixtures>({
   stubOptions: [{}, { option: true }],
@@ -61,7 +51,6 @@ export const test = base.extend<StubFixtures>({
   // and /editor renders the editor in every flavour, so tests land straight on
   // the app instead of racing a redirect on every single test.
   autoGoto: ["/editor", { option: true }],
-  seedJwt: [false, { option: true }],
   filesViewMode: [null, { option: true }],
 
   // Set up with the context, before any hook adds its own context routes, so
@@ -71,23 +60,10 @@ export const test = base.extend<StubFixtures>({
     await use(context);
   },
 
-  page: async (
-    { page, stubOptions, autoGoto, seedJwt, filesViewMode },
-    use,
-  ) => {
+  page: async ({ page, stubOptions, autoGoto, filesViewMode }, use) => {
     suppressNativeFilePicker(page);
     await seedCookieConsent(page);
     await bypassOnboarding(page);
-    if (seedJwt) {
-      await page.addInitScript((token) => {
-        localStorage.setItem("stirling_jwt", token);
-      }, STUB_JWT);
-    }
-    if (filesViewMode) {
-      await page.addInitScript((mode) => {
-        localStorage.setItem("stirling.filesPageViewMode", mode);
-      }, filesViewMode);
-    }
     if (filesViewMode) {
       await page.addInitScript((mode) => {
         localStorage.setItem("stirling.filesPageViewMode", mode);
@@ -96,7 +72,7 @@ export const test = base.extend<StubFixtures>({
     await mockAppApis(page, stubOptions);
     if (autoGoto !== false) {
       // waitUntil: 'domcontentloaded' avoids hanging on third-party CDN
-      // resources (posthog, stripe) the stub doesn't mock — the
+      // resources (posthog) the stub doesn't mock — the
       // default 'load' event waits for ALL subresources, which can time out
       // on slow runners and is rarely what tests actually need.
       await page.goto(autoGoto, { waitUntil: "domcontentloaded" });
