@@ -35,7 +35,7 @@ describe("request forgery token", () => {
     });
     await accountsClient.signIn("ada", "pw");
     await accountsClient.updateProfile({ displayName: "Ada" });
-    await spacesClient.setMember("s1", "a1", "EDITOR");
+    await spacesClient.setMemberRole("s1", "a1", "EDITOR");
     await spacesClient.remove("s1");
     expect(calls.map((call) => call.header(XSRF_HEADER))).toEqual(
       Array(4).fill("token+1"),

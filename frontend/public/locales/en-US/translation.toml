@@ -344,6 +344,16 @@ submit = "Sign in"
 title = "Sign in"
 withProvider = "Continue with {{provider}}"
 
+[accounts.signIn.failure]
+denied = "The sign-in was cancelled, or the provider did not allow it."
+disabled = "Your account here is turned off. Ask an administrator to turn it back on."
+expired = "That sign-in took too long or was already used. Start again."
+name = "The provider did not send a username this server can use. Ask an administrator for help."
+noAccount = "You do not have an account here yet. Ask an administrator to connect one to this provider."
+taken = "An account here already uses your name. If it is yours, ask an administrator to connect it to this provider."
+unavailable = "This server cannot reach the provider right now. Try again in a minute."
+unverified = "The provider has not verified your email address. Verify it there, then try again."
+
 [accounts.spaces]
 addMember = "Add a member"
 added = "Added"

@@ -7,6 +7,7 @@ import { ErrorNote } from "@editor/accounts/components/ErrorNote";
 import { PasswordInput } from "@editor/accounts/components/PasswordInput";
 import { useAction } from "@editor/accounts/components/useAction";
 import { EntryLayout } from "@editor/accounts/entry/EntryLayout";
+import { providerFailure } from "@editor/accounts/entry/providerFailure";
 import { useAccountSession } from "@editor/accounts/session/AccountSessionContext";
 import { backendUrl } from "@editor/accounts/session/backendUrl";
 import {
@@ -48,12 +49,7 @@ export function SignInScreen({ status }: { status: AccountsStatus }) {
         />
       )}
       {providerFailed && (
-        <ErrorNote>
-          {t(
-            "accounts.signIn.providerFailed",
-            "The provider did not sign you in. Try again, or ask an administrator whether your account is set up.",
-          )}
-        </ErrorNote>
+        <ErrorNote>{providerFailure(query.get("error"), t)}</ErrorNote>
       )}
       {status.passwordSignIn && <PasswordForm />}
       {status.passwordSignIn && status.providers.length > 0 && (
