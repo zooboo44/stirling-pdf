@@ -35,8 +35,19 @@ export const spacesClient = {
     await apiClient.delete(spaceUrl(id), INLINE_ERRORS);
   },
 
-  /** Adds the account, or changes its role when it is already a member. */
-  async setMember(
+  async addMember(
+    id: string,
+    username: string,
+    role: SpaceRole,
+  ): Promise<void> {
+    await apiClient.post(
+      `${spaceUrl(id)}/members`,
+      { username, role },
+      INLINE_ERRORS,
+    );
+  },
+
+  async setMemberRole(
     id: string,
     accountId: string,
     role: SpaceRole,

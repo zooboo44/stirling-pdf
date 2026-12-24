@@ -48,17 +48,7 @@ export default function MyAccountPage() {
             {formatTime(account.lastSignInAt) ??
               t("accounts.time.never", "Never")}
           </dd>
-          <dt>{t("accounts.fields.accountId", "Account ID")}</dt>
-          <dd>
-            <code>{account.id}</code>
-          </dd>
         </dl>
-        <p className="accounts-text">
-          {t(
-            "accounts.mine.accountIdHelp",
-            "Give your account ID to someone who wants to add you to a space.",
-          )}
-        </p>
         {/* Remounts with fresh values once a save has been read back. */}
         <ProfileForm
           key={`${account.displayName}|${account.email}`}

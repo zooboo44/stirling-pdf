@@ -210,7 +210,6 @@ unexpected = "That did not work. Try again in a moment."
 unreachable = "The server did not answer. Check your connection and try again."
 
 [accounts.fields]
-accountId = "Account ID"
 displayName = "Display name"
 email = "Email"
 password = "Password"
@@ -245,7 +244,6 @@ title = "API keys"
 untilRevoked = "Until I revoke it"
 
 [accounts.mine]
-accountIdHelp = "Give your account ID to someone who wants to add you to a space."
 changePassword = "Change password"
 displayNameHelp = "Shown to other people here. Leave it empty to use your username."
 lastSignIn = "Last sign-in"
@@ -347,10 +345,10 @@ title = "Sign in"
 withProvider = "Continue with {{provider}}"
 
 [accounts.spaces]
-accountIdHelp = "They can copy it from Settings, under My account."
 addMember = "Add a member"
 added = "Added"
 addedBy = "Added by"
+alreadyMember = "That person is already in this space."
 back = "All spaces"
 create = "Create a space"
 createSubmit = "Create"
@@ -377,8 +375,9 @@ roleOf = "Role of {{name}}"
 rolesHelp = "Viewers can download files. Editors can also add and delete them. Owners can also manage the space and its members."
 size = "Size"
 tooLarge = "That file is larger than this server accepts."
-unknownAccount = "No account has that ID. Check it with the person you are adding."
+unknownAccount = "Nobody here has that username. Check it with the person you are adding."
 upload = "Upload files"
+usernameHelp = "Type the whole username the person signs in with."
 yourRole = "Your role"
 
 [accounts.time]

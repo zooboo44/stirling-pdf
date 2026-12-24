@@ -7,6 +7,7 @@ import SpacesPage from "@editor/accounts/settings/SpacesPage";
 import {
   anAccount,
   installBackend,
+  problem,
   type Routes,
 } from "@editor/accounts/testing/fakeBackend";
 import { renderAs, sessionOf } from "@editor/accounts/testing/render";
@@ -164,21 +165,39 @@ describe("an owner", () => {
     );
   });
 
-  it("adds a member by account ID, since only administrators see the list", async () => {
+  it("adds a member by username, since only administrators see the list", async () => {
     const { made, calls } = await openSpace("OWNER", {
-      "PUT /api/v1/spaces/s1/members/id-cy": {},
+      "POST /api/v1/spaces/s1/members": { status: 201 },
     });
     await userEvent.click(button("accounts.spaces.addMember"));
     await userEvent.type(
-      await screen.findByLabelText("accounts.fields.accountId"),
-      " id-cy ",
+      await screen.findByLabelText("accounts.fields.username"),
+      " cy ",
     );
     await userEvent.click(screen.getByText("accounts.people.addSubmit"));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    expect(made("PUT /api/v1/spaces/s1/members/id-cy")[0].body).toEqual({
+    expect(made("POST /api/v1/spaces/s1/members")[0].body).toEqual({
+      username: "cy",
       role: "VIEWER",
     });
     expect(calls.some((call) => call.url.endsWith("/users"))).toBe(false);
+  });
+
+  it.each([
+    [404, "account_unknown", "accounts.spaces.unknownAccount"],
+    [409, "already_member", "accounts.spaces.alreadyMember"],
+  ])("is told why nobody was added: %s %s", async (status, code, message) => {
+    await openSpace("OWNER", {
+      "POST /api/v1/spaces/s1/members": problem(status, code),
+    });
+    await userEvent.click(button("accounts.spaces.addMember"));
+    await userEvent.type(
+      await screen.findByLabelText("accounts.fields.username"),
+      "cy",
+    );
+    await userEvent.click(screen.getByText("accounts.people.addSubmit"));
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByRole("alert")).toHaveTextContent(message);
   });
 
   it("who is an administrator picks from people not yet in the space", async () => {
@@ -189,6 +208,12 @@ describe("an owner", () => {
           data: [
             anAccount(),
             anAccount({ id: "id-cy", username: "cy", displayName: null }),
+            anAccount({
+              id: "id-dee",
+              username: "dee",
+              displayName: null,
+              enabled: false,
+            }),
           ],
         },
       },
@@ -200,6 +225,7 @@ describe("an owner", () => {
     );
     expect(await screen.findByRole("option", { name: "cy" })).toBeVisible();
     expect(screen.queryByRole("option", { name: /ada/ })).toBeNull();
+    expect(screen.queryByRole("option", { name: "dee" })).toBeNull();
   });
 });
 

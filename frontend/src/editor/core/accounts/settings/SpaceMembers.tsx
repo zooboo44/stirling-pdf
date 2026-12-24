@@ -83,7 +83,7 @@ export function SpaceMembers({
           onChange: (member, role) => {
             if (!isSpaceRole(role) || role === member.role) return;
             change(() =>
-              spacesClient.setMember(space.id, member.accountId, role),
+              spacesClient.setMemberRole(space.id, member.accountId, role),
             );
           },
         })
@@ -156,9 +156,9 @@ function AddMemberDialog({
   const { t } = useTranslation();
   const { account: self } = useAccountSession();
   const isAdmin = self?.role === "ADMIN";
-  const [accountId, setAccountId] = useState("");
+  const [username, setUsername] = useState("");
   const [role, setRole] = useState<SpaceRole>("VIEWER");
-  // Only administrators may list accounts; everyone else types the ID from My account.
+  // Only administrators may list accounts; everyone else types a username.
   const people = useQuery({
     queryKey: qk.accountPeople(),
     queryFn: accountsClient.listAccounts,
@@ -166,18 +166,22 @@ function AddMemberDialog({
   });
   const { busy, error, run } = useAction((failure) =>
     describeError(failure, t, {
-      "404": t(
+      account_unknown: t(
         "accounts.spaces.unknownAccount",
-        "No account has that ID. Check it with the person you are adding.",
+        "Nobody here has that username. Check it with the person you are adding.",
+      ),
+      already_member: t(
+        "accounts.spaces.alreadyMember",
+        "That person is already in this space.",
       ),
     }),
   );
 
   const present = new Set(space.members.map((member) => member.accountId));
   const candidates = (people.data ?? [])
-    .filter((person) => !present.has(person.id))
+    .filter((person) => person.enabled && !present.has(person.id))
     .map((person) => ({
-      value: person.id,
+      value: person.username,
       label: person.displayName
         ? `${person.displayName} (${person.username})`
         : person.username,
@@ -190,10 +194,10 @@ function AddMemberDialog({
       submitLabel={t("accounts.people.addSubmit", "Add")}
       busy={busy}
       error={error}
-      disabled={!accountId.trim()}
+      disabled={!username.trim()}
       onSubmit={async () => {
         const added = await run(async () => {
-          await spacesClient.setMember(space.id, accountId.trim(), role);
+          await spacesClient.addMember(space.id, username.trim(), role);
           await onAdded();
         });
         if (added) onClose();
@@ -204,8 +208,8 @@ function AddMemberDialog({
         <FormField label={t("accounts.people.person", "Person")}>
           <Select
             searchable
-            value={accountId || null}
-            onChange={(value) => setAccountId(value ?? "")}
+            value={username || null}
+            onChange={(value) => setUsername(value ?? "")}
             options={candidates}
             nothingFoundMessage={t(
               "accounts.people.noMatchTitle",
@@ -215,17 +219,17 @@ function AddMemberDialog({
         </FormField>
       ) : (
         <FormField
-          label={t("accounts.fields.accountId", "Account ID")}
+          label={t("accounts.fields.username", "Username")}
           helperText={t(
-            "accounts.spaces.accountIdHelp",
-            "They can copy it from Settings, under My account.",
+            "accounts.spaces.usernameHelp",
+            "Type the whole username the person signs in with.",
           )}
         >
           <Input
             autoComplete="off"
             spellCheck={false}
-            value={accountId}
-            onChange={(event) => setAccountId(event.target.value)}
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
           />
         </FormField>
       )}
