@@ -1,0 +1,8 @@
+behave
+behave-html-formatter
+cryptography>=3.1
+Pillow
+pypdf
+qrcode[pil]
+reportlab
+requests

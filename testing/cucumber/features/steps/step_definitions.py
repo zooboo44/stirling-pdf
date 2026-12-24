@@ -16,9 +16,8 @@ import re
 from PIL import Image, ImageDraw
 
 import parallel_support
-from api_base import BASE_URL
+from api_base import API_HEADERS, BASE_URL
 
-API_HEADERS = {"X-API-KEY": "123456789"}
 
 #########
 # GIVEN #

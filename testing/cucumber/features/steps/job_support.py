@@ -6,8 +6,8 @@ the @when/@then decorators or they would register twice.
 """
 import requests
 
-from api_base import BASE_URL
-API_HEADERS = {"X-API-KEY": "123456789"}
+from api_base import API_HEADERS, BASE_URL
+
 CLEANUP_URL = f"{BASE_URL}/api/v1/general/jobs/cleanup"
 
 

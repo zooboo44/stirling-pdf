@@ -1,22 +1,21 @@
 # Stylelint
 
 Stylesheets are linted by [stylelint](https://stylelint.io) using the single config at
-`frontend/stylelint.config.mjs`. Run it through Task, not a local npm script:
+`frontend/stylelint.config.mjs`. From `frontend/`:
 
 ```bash
-task frontend:lint:css
+npx stylelint "src/**/*.css"
 ```
 
 The config deliberately carries only `no-duplicate-selectors`: `oxfmt` owns formatting and
-`task frontend:lint:colors` owns the theme tokens, so stylelint is left with the rules that
-catch real bugs. `ignoreFiles` excludes `**/dist/**`, `**/src-tauri/**` and the vendored
+`npm run lint` checks the theme tokens, so stylelint is left with the rules that
+catch real bugs. `ignoreFiles` excludes `**/dist/**` and the vendored
 `public/css/cookieconsent.css` (whose first-party customisation file is still linted).
 
 To lint a single file:
 
 ```bash
-cd frontend
-npx stylelint editor/path/to/file.css
+npx stylelint src/editor/core/path/to/file.css
 ```
 
 For full configuration options and rule customization, refer to the official documentation:

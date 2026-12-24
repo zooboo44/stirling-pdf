@@ -28,10 +28,6 @@ configs/
 watchedFolders/
 clientWebUI/
 policy-webhook-spool/
-# Scratch dir used by local fixture-regeneration runs (see
-# app/proprietary/src/test/resources/db-migration-fixtures/README.md).
-# Holds downloaded JARs and disposable workdirs. Never committed.
-.alpha-local/
 !cucumber/
 !cucumber/exampleFiles/
 !cucumber/exampleFiles/example_html.zip
@@ -43,8 +39,6 @@ exampleYmlFiles/stirling/
 /testing/cucumber/.parallel/
 /testing/.failed_tests
 # Runtime artifacts of the multi-node test scripts
-/testing/compose/multinode/.active-topology
-/testing/compose/multinode/regression-report/
 /.test-state/
 /.test-state-*.exit
 SwaggerDoc.json
@@ -188,7 +182,7 @@ app/core/src/main/resources/static/images/google-drive.svg
 build
 app/core/build
 app/common/build
-app/proprietary/build
+app/accounts/build
 common/build
 proprietary/build
 stirling-pdf/build

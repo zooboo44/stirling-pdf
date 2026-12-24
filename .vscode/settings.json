@@ -110,13 +110,10 @@
     "app/core/logs/",
     "app/core/pipeline/",
     "app/core/storage/",
-    "app/proprietary/.gitignore",
-    "app/proprietary/bin/",
-    "app/proprietary/build/",
-    "app/proprietary/storage/",
-    "app/saas/.gitignore",
-    "app/saas/bin/",
-    "app/saas/build/",
+    "app/accounts/.gitignore",
+    "app/accounts/bin/",
+    "app/accounts/build/",
+    "app/accounts/storage/",
     "bin/",
     "build/",
     "buildSrc/",
@@ -126,7 +123,6 @@
     "customFiles/",
     "docker/",
     "docs/",
-    "engine/",
     "exampleYmlFiles/",
     "frontend/",
     "gradle/",
@@ -176,8 +172,7 @@
   "java.project.sourcePaths": [
     "app/core/src/main/java",
     "app/common/src/main/java",
-    "app/proprietary/src/main/java",
-    "app/saas/src/main/java"
+    "app/accounts/src/main/java"
   ],
   "[javascript]": {
     "editor.codeActionsOnSave": {

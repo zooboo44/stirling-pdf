@@ -6,7 +6,7 @@ services:
       context: ../../../
       dockerfile: docker/embedded/Dockerfile.fat
     healthcheck:
-      test: ["CMD-SHELL", "curl -f -H 'X-API-KEY: 123456789' http://localhost:8080${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status | grep -q 'UP'"]
+      test: ["CMD-SHELL", "curl -f http://localhost:8080${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status | grep -q 'UP'"]
       interval: 5s
       timeout: 10s
       retries: 16
@@ -18,7 +18,6 @@ services:
       - ../../../stirling/latest/logs:/logs:rw
       - ../../../stirling/latest/storage:/storage:rw
     environment:
-      DISABLE_ADDITIONAL_FEATURES: "false"
       SECURITY_ENABLELOGIN: "true"
       PUID: 1002
       PGID: 1002
@@ -31,11 +30,6 @@ services:
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"
       SYSTEM_ENABLEMOBILESCANNER: "true"
-      SECURITY_CUSTOMGLOBALAPIKEY: "123456789"
-      STIRLING_BILLING_ACCOUNT_LINK_ENABLED: "false"
-      # Folder management + file-storage features the cucumber
-      # `folders_and_files.feature` suite needs to upload PDFs against.
-      # The folder endpoints and the storage upload endpoint short-circuit
-      # to 403 "Storage is disabled" when this is left at its default false.
-      STORAGE_ENABLED: "true"
+      SECURITY_INITIALLOGIN_USERNAME: "admin"
+      SECURITY_INITIALLOGIN_PASSWORD: "cucumber-test-password"
     restart: on-failure:5

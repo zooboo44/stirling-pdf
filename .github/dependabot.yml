@@ -26,8 +26,6 @@ updates:
       - "/docker/embedded"
       - "/docker/frontend"
       - "/docker/base"
-      - "/docker/engine"
-      - "/engine"
     schedule:
       interval: "weekly"
     cooldown:
@@ -40,9 +38,6 @@ updates:
       eclipse-temurin:
         patterns:
           - "eclipse-temurin"
-      uv:
-        patterns:
-          - "ghcr.io/astral-sh/uv"
       gradle:
         patterns:
           - "gradle"
@@ -57,10 +52,8 @@ updates:
 
   - package-ecosystem: npm
     directories:
-      - /.github/scripts
       - /devTools
       - /frontend
-      - /testing/compose/mcp-client-check
     schedule:
       interval: "weekly"
     cooldown:
@@ -76,9 +69,6 @@ updates:
         patterns:
           - "@mantine/*"
           - "postcss-preset-mantine"
-      tauri-js:
-        patterns:
-          - "@tauri-apps/*"
       react:
         patterns:
           - "react"
@@ -112,20 +102,10 @@ updates:
       lucide:
         patterns:
           - "lucide-static"
-      stripe:
-        patterns:
-          - "@stripe/*"
       posthog:
         patterns:
           - "@posthog/*"
           - "posthog-js"
-      storybook:
-        patterns:
-          - "storybook"
-          - "@storybook/*"
-      supabase:
-        patterns:
-          - "@supabase/*"
       dnd-kit:
         patterns:
           - "@dnd-kit/*"
@@ -139,40 +119,3 @@ updates:
           - "postcss-*"
         exclude-patterns:
           - "postcss-preset-mantine"
-
-  - package-ecosystem: cargo
-    directories:
-      - /frontend/src-tauri
-      - /frontend/src-tauri/thumbnail-handler
-      - /frontend/src-tauri/provisioner
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    rebase-strategy: "auto"
-    groups:
-      tauri:
-        patterns:
-          - "tauri"
-          - "tauri-build"
-          - "tauri-plugin-*"
-      serde:
-        patterns:
-          - "serde"
-          - "serde_*"
-      tracing:
-        patterns:
-          - "tracing"
-          - "tracing-*"
-      tokio:
-        patterns:
-          - "tokio"
-          - "tokio-*"
-
-  - package-ecosystem: "uv"
-    directory: "/engine"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    rebase-strategy: "auto"

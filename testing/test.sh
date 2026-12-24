@@ -94,7 +94,7 @@ capture_build_failure() {
     local gradle_report_dirs=(
         "$PROJECT_ROOT/app/core/build/reports/tests"
         "$PROJECT_ROOT/app/common/build/reports/tests"
-        "$PROJECT_ROOT/app/proprietary/build/reports/tests"
+        "$PROJECT_ROOT/app/accounts/build/reports/tests"
     )
 
     {
@@ -732,7 +732,6 @@ main() {
         # No host Gradle build here: the Dockerfile compiles the backend and
         # frontend in its build stage, .dockerignore keeps host build output
         # out of the context, and the unit tests run in the backend matrix.
-        export DISABLE_ADDITIONAL_FEATURES=true
         echo "Getting expected version from Gradle..."
         EXPECTED_VERSION=$(get_expected_version)
         echo "Expected version: $EXPECTED_VERSION"
@@ -813,7 +812,6 @@ main() {
        should_run_test "Stirling-PDF-Fat-Disable-Endpoints-Version-Check"; then
 
         gha_group "Build: Fat + Security image"
-        export DISABLE_ADDITIONAL_FEATURES=false
         echo "Getting expected version from Gradle (security enabled)..."
         EXPECTED_VERSION=$(get_expected_version)
         echo "Expected version with security enabled: $EXPECTED_VERSION"
@@ -931,7 +929,7 @@ main() {
         export TEST_REPORT_DIR="$REPORT_DIR"
 
         gha_group "Test: Behave regression tests"
-        if uv run --project ../../engine --locked --group cucumber python -m behave \
+        if uv run --with-requirements requirements.txt python -m behave \
             -f behave_html_formatter:HTMLFormatter -o "$CUCUMBER_REPORT" \
             -f pretty \
             --junit --junit-directory "$CUCUMBER_JUNIT_DIR"; then

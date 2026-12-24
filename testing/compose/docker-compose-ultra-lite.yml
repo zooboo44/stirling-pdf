@@ -20,7 +20,6 @@ services:
       - ../../stirling/latest/config:/configs:rw
       - ../../stirling/latest/logs:/logs:rw
     environment:
-      DISABLE_ADDITIONAL_FEATURES: "true"
       SECURITY_ENABLELOGIN: "false"
       ENDPOINTS_GROUPS_TO_REMOVE: "CLI"
       SYSTEM_DEFAULTLOCALE: en-US

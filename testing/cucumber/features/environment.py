@@ -2,58 +2,13 @@ import os
 import subprocess
 import sys
 
-import requests
-
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "steps"))
 import job_support  # noqa: E402
 import parallel_support  # noqa: E402
-from api_base import BASE_URL as _BASE_URL  # noqa: E402
+from api_base import sign_in, sign_out  # noqa: E402
 
 _CONTAINER_NAME = os.environ.get("TEST_CONTAINER_NAME", "")
 _REPORT_DIR = os.environ.get("TEST_REPORT_DIR", "")
-
-# Tags that indicate a scenario requires JWT Bearer auth to be functional.
-# These scenarios are skipped when the server has JWT disabled (V2=false).
-# @login and @register scenarios work in both modes.
-# The "jwt" tag itself is included so that feature-level @jwt tagging is sufficient
-# to mark an entire feature as JWT-dependent.
-_JWT_DEPENDENT_TAGS = frozenset({
-    # jwt_auth.feature scenario tags
-    "me", "refresh", "logout", "role", "token", "mfa", "apikey",
-    # proprietary/enterprise feature tags (all scenarios in these features need JWT)
-    "jwt", "user_mgmt", "admin_settings", "audit", "signature", "team",
-})
-
-# Tags for scenarios that require the policies feature (policies.enabled=true).
-_POLICIES_DEPENDENT_TAGS = frozenset({"policies", "webhook"})
-
-
-def _check_jwt_available():
-    """Probe the server to determine whether JWT Bearer auth is functional.
-
-    Logs in as admin, then attempts to use the returned token on /me.
-    Returns True only when the full JWT round-trip succeeds (V2 enabled).
-    """
-    try:
-        login = requests.post(
-            f"{_BASE_URL}/api/v1/auth/login",
-            json={"username": "admin", "password": "stirling"},
-            timeout=10,
-        )
-        if login.status_code != 200:
-            return False
-        token = login.json().get("session", {}).get("access_token")
-        if not token:
-            return False
-        me = requests.get(
-            f"{_BASE_URL}/api/v1/auth/me",
-            headers={"Authorization": f"Bearer {token}"},
-            timeout=10,
-        )
-        return me.status_code == 200
-    except Exception:
-        return False
-
 
 def _get_docker_log_line_count():
     if not _CONTAINER_NAME:
@@ -93,62 +48,16 @@ def _capture_docker_logs_window(start_line, scenario_name):
         pass
 
 
-def _check_policies_available():
-    """Probe whether webhook sources can be created (proprietary policy feature).
-
-    Creates a throwaway webhook source: a 200 with a minted webhookId means the
-    webhook beans are present (a proprietary build). The probe source is
-    best-effort deleted afterwards.
-    """
-    try:
-        resp = requests.post(
-            f"{_BASE_URL}/api/v1/sources",
-            headers={"X-API-KEY": "123456789", "Content-Type": "application/json"},
-            json={"name": "policies-probe", "type": "webhook", "options": {}, "enabled": True},
-            timeout=10,
-        )
-        if resp.status_code != 200:
-            return False
-        source_id = resp.json().get("id")
-        has_webhook = bool(resp.json().get("options", {}).get("webhookId"))
-        if source_id:
-            try:
-                requests.delete(
-                    f"{_BASE_URL}/api/v1/sources/{source_id}",
-                    headers={"X-API-KEY": "123456789"},
-                    timeout=10,
-                )
-            except Exception:
-                pass
-        return has_webhook
-    except Exception:
-        return False
-
-
 def before_all(context):
     context.endpoint = None
     context.request_data = None
     context.files = {}
     context.response = None
-    context.jwt_available = _check_jwt_available()
-    if not context.jwt_available:
-        print(
-            "\n[JWT] JWT Bearer authentication is not available in this environment "
-            "(server likely running with V2=false). "
-            "Scenarios tagged with JWT-dependent tags will be skipped."
-        )
-    context.policies_available = _check_policies_available()
-    if not context.policies_available:
-        print(
-            "\n[POLICIES] Webhook sources are not available in this environment "
-            "(e.g. a core-only build). Scenarios tagged @policies/@webhook will be skipped."
-        )
+    context.api_key_id = sign_in()
 
 
 def before_scenario(context, scenario):
     """Reset all per-scenario state before each scenario runs."""
-    scenario_tags = set(scenario.effective_tags)
-
     # Concurrency is opted into by a step in the feature, never by configuration.
     context.parallel_repeat = 1
     context.parallel_decoy = False
@@ -157,32 +66,12 @@ def before_scenario(context, scenario):
     context.parallel_request = None
     context.parallel_get = None
 
-    # Skip scenarios that require JWT Bearer auth when it is not functional.
-    if _JWT_DEPENDENT_TAGS & scenario_tags and not context.jwt_available:
-        scenario.skip(
-            "JWT Bearer authentication not available in this environment (V2 disabled). "
-            "Run against a server with V2=true to execute these scenarios."
-        )
-        return
-
-    if _POLICIES_DEPENDENT_TAGS & scenario_tags and not context.policies_available:
-        scenario.skip(
-            "Webhook sources not available in this environment (e.g. a core-only build). "
-            "Run against a proprietary build to execute these scenarios."
-        )
-        return
-
     context.files = {}
     context.multi_files = []
     context.json_parts = {}
     context.request_data = None
-    # JWT auth state
-    context.jwt_token = None
-    context.original_jwt_token = None
     # OR-status helper used by auth step definitions
     context._status_ok = False
-    # Stored value used by enterprise step definitions for dynamic URL composition
-    context.stored_value = None
 
     context._docker_log_line_count = _get_docker_log_line_count()
 
@@ -227,9 +116,6 @@ def after_scenario(context, scenario):
     context.multi_files = []
     context.json_parts = {}
     context.request_data = None
-    # JWT auth state
-    context.jwt_token = None
-    context.original_jwt_token = None
     context._status_ok = False
     context.parallel_request = None
     context.parallel_get = None
@@ -276,4 +162,5 @@ def _cleanup_async_job_files():
 def after_all(context):
     if context.config.userdata.getbool("sweep_async_jobs", True):
         _cleanup_async_job_files()
+    sign_out(context.api_key_id)
     parallel_support.print_summary()

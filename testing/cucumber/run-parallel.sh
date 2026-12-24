@@ -25,39 +25,17 @@ if ! curl -sf --retry 30 --retry-delay 2 --retry-connrefused --retry-all-errors 
     exit 1
 fi
 
-mapfile -t ALL_FEATURES < <(
+mapfile -t FEATURES < <(
     find features -name '*.feature' \
-        -not -path 'features/enterprise/*' \
-        -not -path 'features/multinode/*' | sort
+        | sort
 )
 
-if [ "${#ALL_FEATURES[@]}" -eq 0 ]; then
+if [ "${#FEATURES[@]}" -eq 0 ]; then
     echo "ERROR: no feature files found under $CUCUMBER_DIR/features"
     exit 1
 fi
 
-# user_management.feature changes the admin password mid-scenario, so a concurrent
-# shard logging in then gets a 401. Keep all admin-auth features in one shard.
-AUTH_RE='logged in as admin|I login with username|JWT authentication|stored JWT token'
-declare -a AUTH_FEATURES=() FEATURES=()
-for feature in "${ALL_FEATURES[@]}"; do
-    if grep -qE "$AUTH_RE" "$feature"; then
-        AUTH_FEATURES+=("$feature")
-    else
-        FEATURES+=("$feature")
-    fi
-done
-
-if [ "${#AUTH_FEATURES[@]}" -gt 0 ]; then
-    echo "Pinning ${#AUTH_FEATURES[@]} auth-coupled feature(s) to a single shard:"
-    printf '  %s\n' "${AUTH_FEATURES[@]##*/}"
-    SHARDS=$((SHARDS - 1))
-fi
-
-# The pin above can take SHARDS to 0 or below, which makes the shard loop run zero
-# times: every shardable feature is skipped and the run still reports success.
-[ "$SHARDS" -lt 0 ] && SHARDS=0
-[ "${#FEATURES[@]}" -gt 0 ] && [ "$SHARDS" -lt 1 ] && SHARDS=1
+[ "$SHARDS" -lt 1 ] && SHARDS=1
 
 if [ "$SHARDS" -gt "${#FEATURES[@]}" ]; then
     echo "Only ${#FEATURES[@]} shardable feature files, reducing shards from $SHARDS"
@@ -67,9 +45,7 @@ fi
 rm -rf "$WORK_ROOT"
 mkdir -p "$WORK_ROOT" "$REPORT_DIR"
 
-TOTAL_SHARDS=$SHARDS
-[ "${#AUTH_FEATURES[@]}" -gt 0 ] && TOTAL_SHARDS=$((SHARDS + 1))
-echo "Running ${#ALL_FEATURES[@]} feature files across $TOTAL_SHARDS concurrent shards against $BASE_URL"
+echo "Running ${#FEATURES[@]} feature files across $SHARDS concurrent shards against $BASE_URL"
 
 declare -a PIDS=()
 
@@ -85,7 +61,7 @@ start_shard() {
     local assigned=("$@")
     (
         cd "$SHARD_DIR" || exit 1
-        uv run --project "$CUCUMBER_DIR/../../engine" --locked --group cucumber \
+        uv run --with-requirements "$CUCUMBER_DIR/requirements.txt" \
             python -m behave "${assigned[@]}" \
             --junit --junit-directory "$REPORT_DIR/shard-$shard" \
             --no-capture -f plain "${BEHAVE_EXTRA[@]}" \
@@ -95,8 +71,8 @@ start_shard() {
 }
 
 # Global-state assertions cannot be isolated from other shards; the regular Docker suite still
-# exercises them serially. The end-of-run async job sweep is global too: every shard shares one
-# API key, so a shard that finishes early would delete jobs another shard is still downloading.
+# exercises them serially. The end-of-run async job sweep is global too: every shard signs
+# in as the same administrator, so one that finishes early would delete jobs others still need.
 declare -a BEHAVE_EXTRA=(--tags="~@serial" -D sweep_async_jobs=false "$@")
 
 for ((shard = 0; shard < SHARDS; shard++)); do
@@ -107,16 +83,8 @@ for ((shard = 0; shard < SHARDS; shard++)); do
     start_shard "$shard" "${assigned[@]}"
 done
 
-if [ "${#AUTH_FEATURES[@]}" -gt 0 ]; then
-    assigned=()
-    for feature in "${AUTH_FEATURES[@]}"; do
-        assigned+=("$CUCUMBER_DIR/$feature")
-    done
-    start_shard "$SHARDS" "${assigned[@]}"
-fi
-
 FAILED=0
-for ((shard = 0; shard < TOTAL_SHARDS; shard++)); do
+for ((shard = 0; shard < SHARDS; shard++)); do
     if wait "${PIDS[$shard]}"; then
         echo "shard $shard PASSED"
     else
@@ -132,7 +100,7 @@ grep -h '^\[PARALLEL\] [0-9]*/' "$REPORT_DIR"/shard-*.log 2>/dev/null || true
 
 if [ "$FAILED" -gt 0 ]; then
     echo ""
-    echo "$FAILED of $TOTAL_SHARDS shards failed. Failing scenarios:"
+    echo "$FAILED of $SHARDS shards failed. Failing scenarios:"
     sed -n '/^Failing scenarios:/,/^[0-9]* features/p' "$REPORT_DIR"/shard-*.log 2>/dev/null |
         grep 'feature:' | sort -u
     echo ""
@@ -143,4 +111,4 @@ if [ "$FAILED" -gt 0 ]; then
     exit 1
 fi
 
-echo "All $TOTAL_SHARDS shards passed."
+echo "All $SHARDS shards passed."
