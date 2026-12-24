@@ -18,7 +18,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
-import org.springframework.util.ClassUtils;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -145,9 +144,7 @@ public class AppConfig {
 
     @Bean(name = "activeSecurity")
     public boolean missingActiveSecurity() {
-        return ClassUtils.isPresent(
-                "stirling.software.proprietary.security.configuration.SecurityConfiguration",
-                this.getClass().getClassLoader());
+        return false;
     }
 
     @Bean(name = "directoryFilter")

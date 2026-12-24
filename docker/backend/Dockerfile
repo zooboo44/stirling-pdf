@@ -31,21 +31,18 @@ COPY buildSrc/build.gradle                 buildSrc/
 COPY buildSrc/src/main/                    buildSrc/src/main/
 COPY app/core/build.gradle                  app/core/
 COPY app/common/build.gradle                app/common/
-COPY app/proprietary/build.gradle           app/proprietary/
+COPY app/accounts/build.gradle              app/accounts/
 
 # Use system gradle instead of gradlew to avoid SSL issues downloading gradle distribution on emulated arm64
 RUN gradle dependencies --no-daemon || true
 
 COPY . .
 
-ARG STIRLING_FLAVOR=proprietary
-ENV STIRLING_FLAVOR=${STIRLING_FLAVOR}
 
 # buildWithFrontend=false → backend-only JAR with API landing page.
 # Bundle only the JPDFium native for this image's target arch.
 ARG TARGETARCH
 RUN JPDFIUM_PLATFORM="$([ "$TARGETARCH" = arm64 ] && echo linux-arm64 || echo linux-x64)" && \
-    STIRLING_FLAVOR=${STIRLING_FLAVOR} \
     gradle clean build \
       -PbuildWithFrontend=false \
       -PjpdfiumPlatforms="$JPDFIUM_PLATFORM" \

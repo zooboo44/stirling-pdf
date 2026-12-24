@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react-swc";
 import { compression, defineAlgorithm } from "vite-plugin-compression2";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
-import path, { resolve } from "node:path";
+import path from "node:path";
 import { constants, brotliCompress, gzip } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -310,17 +310,9 @@ function compressStaticCopyPlugin(): PluginOption {
 // origin serves the page (correct for self-hosted Docker). Indexing signals
 // (canonical, JSON-LD, sitemap) need VITE_OG_BASE_URL specifically - see below.
 // Logic lives in scripts/og-prerender.mjs so it can be unit-tested without a full build.
-function prerenderOgPlugin(options: {
-  isSaas: boolean;
-  precompress: boolean;
-  canonicalOrigin: string;
-}): PluginOption {
-  const { isSaas, precompress, canonicalOrigin } = options;
-  // SaaS (stirling.com) prerenders the marketing cards from a dedicated
-  // manifest; every other flavour uses the tool-registry manifest.
-  const manifestFile = isSaas
-    ? "public/og-metadata.saas.json"
-    : "public/og-metadata.json";
+function prerenderOgPlugin(options: { canonicalOrigin: string }): PluginOption {
+  const { canonicalOrigin } = options;
+  const manifestFile = "public/og-metadata.json";
   return {
     name: "prerender-og",
     apply: "build" as const,
@@ -432,36 +424,9 @@ function prerenderOgPlugin(options: {
       };
       await walkHtml(distDir);
       // The HTML, sitemap and robots.txt written above skip the other plugin's
-      // walk, so they are compressed here (desktop is embedded and compressed by
-      // Tauri). The siblings only serve static hosts: Jetty gzips the Spring
+      // walk, so they are compressed here. The siblings only serve static hosts: Jetty gzips the Spring
       // responses in memory, so it never reads them.
-      if (precompress) {
-        await compressFiles(lateFiles, distDir);
-      }
-    },
-  };
-}
-
-/**
- * OG preview cards are ~14 MB of PNGs used only for social metadata on the
- * hosted site. Tauri embeds `dist/` verbatim, so desktop builds must not ship
- * them. Vite copies `public/` before the bundle closes; remove the directory
- * afterwards so every desktop output (including `--outDir dist-desktop`)
- * stays clean.
- */
-function removeDesktopOgImagesPlugin(): PluginOption {
-  let outDir = "dist";
-  return {
-    name: "remove-desktop-og-images",
-    apply: "build",
-    configResolved(config) {
-      outDir = config.build.outDir;
-    },
-    async closeBundle() {
-      await fs.rm(path.resolve(__dirname, outDir, "og_images"), {
-        recursive: true,
-        force: true,
-      });
+      await compressFiles(lateFiles, distDir);
     },
   };
 }
@@ -498,19 +463,7 @@ function subpathBareRedirectPlugin(subpath: string): PluginOption {
   };
 }
 
-// NOTE: cloud/ is a SHARED layer, not a runnable build flavor — it's compiled
-// into the saas and desktop builds. It has no entry here and no vite tsconfig;
-// it is only typechecked standalone via src/editor/cloud/tsconfig.json
-// (task frontend:typecheck:cloud) to prove it carries no saas/desktop-only deps.
-const VALID_MODES = ["core", "proprietary", "saas", "desktop"] as const;
-type BuildMode = (typeof VALID_MODES)[number];
-
-const TSCONFIG_MAP: Record<BuildMode, string> = {
-  core: "./tsconfig.core.vite.json",
-  proprietary: "./tsconfig.proprietary.vite.json",
-  saas: "./tsconfig.saas.vite.json",
-  desktop: "./tsconfig.desktop.vite.json",
-};
+const TSCONFIG_PROJECT = "./tsconfig.core.vite.json";
 
 export default defineConfig(async ({ mode, command }) => {
   // Dev-only browser-tab label (worktree folder basename) surfaced by the
@@ -521,26 +474,6 @@ export default defineConfig(async ({ mode, command }) => {
     command === "serve" ? (process.env.STIRLING_DEV_LABEL ?? "") : "";
   // Relative to this config, not process.cwd(), so .env* load wherever vite is run from.
   const env = loadEnv(mode, import.meta.dirname, "");
-
-  // Effective mode: --mode > STIRLING_FLAVOR > ENABLE_SAAS > DISABLE_ADDITIONAL_FEATURES > proprietary.
-  const explicitMode = (VALID_MODES as readonly string[]).includes(mode)
-    ? (mode as BuildMode)
-    : null;
-  const flavor = (process.env.STIRLING_FLAVOR ?? "").toLowerCase();
-  const flavorMode: BuildMode | null =
-    flavor === "core" || flavor === "proprietary" || flavor === "saas"
-      ? flavor
-      : null;
-  const effectiveMode: BuildMode =
-    explicitMode ??
-    flavorMode ??
-    (process.env.ENABLE_SAAS === "true"
-      ? "saas"
-      : process.env.DISABLE_ADDITIONAL_FEATURES === "true"
-        ? "core"
-        : "proprietary");
-
-  const tsconfigProject = TSCONFIG_MAP[effectiveMode];
 
   // Subpath the app is served under (base becomes "/<runSubpath>/"). Empty = root.
   const runSubpath = (env.RUN_SUBPATH || "").replace(/^\/+|\/+$/g, "");
@@ -590,30 +523,16 @@ export default defineConfig(async ({ mode, command }) => {
   // in CI/E2E) so the live test suite still resolves /api → :8080. /fonts is
   // deliberately absent: the stubbed suite runs backend-free and proxying font
   // requests would turn a static 404 into a connection error.
-  const backendProxyConfig =
-    effectiveMode === "desktop"
-      ? undefined
-      : {
-          "/api": backendProxy,
-          "/oauth2": backendProxy,
-          "/saml2": backendProxy,
-          "/login/oauth2": backendProxy,
-          "/login/saml2": backendProxy,
-          "/swagger-ui": backendProxy,
-          "/v1/api-docs": backendProxy,
-        };
+  const backendProxyConfig = {
+    "/api": backendProxy,
+    "/oauth2": backendProxy,
+    "/login/oauth2": backendProxy,
+    "/swagger-ui": backendProxy,
+    "/v1/api-docs": backendProxy,
+  };
 
   return {
     customLogger: logger,
-    // Per-mode: the default is one shared node_modules/.vite, so two dev servers in
-    // different modes re-optimize over each other and the browser 504s on a stale dep
-    // hash. Anchored to frontend/ because a relative path resolves against the vite
-    // root (frontend/) and would create a second node_modules there.
-    cacheDir: resolve(
-      import.meta.dirname,
-      "node_modules",
-      `.vite-${effectiveMode}`,
-    ),
     resolve: {
       // Linked workspace dependencies must share the renderer's React instance.
       dedupe: ["react", "react-dom"],
@@ -627,28 +546,20 @@ export default defineConfig(async ({ mode, command }) => {
       react(),
       ...(runSubpath ? [subpathBareRedirectPlugin(runSubpath)] : []),
       tsconfigPaths({
-        projects: [tsconfigProject],
+        projects: [TSCONFIG_PROJECT],
       }),
-      // Desktop/mobile output is embedded in the Tauri binary, which brotli-
-      // compresses every asset itself and never negotiates encodings, so the
-      // .br/.gz siblings would only add their full size (tens of MB) to the
-      // bundle. Web flavours keep both encodings for the HTTP server.
-      ...(effectiveMode === "desktop"
-        ? []
-        : [
-            compression({
-              threshold: 1024,
-              exclude: [COMPRESSION_EXCLUDE_REGEX],
-              algorithms: [
-                defineAlgorithm("gzip", { level: 9 }),
-                defineAlgorithm("brotliCompress", {
-                  params: {
-                    [constants.BROTLI_PARAM_QUALITY]: 11,
-                  },
-                }),
-              ],
-            }),
-          ]),
+      compression({
+        threshold: 1024,
+        exclude: [COMPRESSION_EXCLUDE_REGEX],
+        algorithms: [
+          defineAlgorithm("gzip", { level: 9 }),
+          defineAlgorithm("brotliCompress", {
+            params: {
+              [constants.BROTLI_PARAM_QUALITY]: 11,
+            },
+          }),
+        ],
+      }),
       // ANALYZE=true emits dist/stats.json; the visualizer is ESM-only, hence
       // the dynamic import.
       ...(process.env.ANALYZE === "true"
@@ -695,12 +606,8 @@ export default defineConfig(async ({ mode, command }) => {
           },
         ],
       }),
-      ...(effectiveMode === "desktop"
-        ? [removeDesktopOgImagesPlugin()]
-        : [compressStaticCopyPlugin()]),
+      compressStaticCopyPlugin(),
       prerenderOgPlugin({
-        isSaas: effectiveMode === "saas",
-        precompress: effectiveMode !== "desktop",
         canonicalOrigin: env.VITE_OG_BASE_URL || "",
       }),
     ],
@@ -710,7 +617,7 @@ export default defineConfig(async ({ mode, command }) => {
       // The render worker loads the engine's font fallback, which needs the patch too.
       plugins: () => [
         embedpdfEnginesPlugin(),
-        tsconfigPaths({ projects: [tsconfigProject] }),
+        tsconfigPaths({ projects: [TSCONFIG_PROJECT] }),
       ],
       // Worker sub-builds do not inherit the main build's output options, so
       // without this a worker asset referenced from inside a worker is emitted
@@ -844,14 +751,9 @@ export default defineConfig(async ({ mode, command }) => {
     // an absolute base so deep-route asset paths resolve to /assets/...
     // Trailing slash required: it becomes `<base href>`, and browsers resolve
     // relative URLs (manifest.json, favicon) against the base's *directory*.
-    // Desktop always serves dist at the webview root, and its windows reload
-    // nested routes (/processor/..., /settings/...), so it takes the absolute
-    // base too: with "./" those reloads fetch assets and locales from under the
-    // route and render blank.
     base: runSubpath
       ? `/${runSubpath}/`
-      : process.env.VITE_BUILD_FOR_PREVIEW === "1" ||
-          effectiveMode === "desktop"
+      : process.env.VITE_BUILD_FOR_PREVIEW === "1"
         ? "/"
         : "./",
   };

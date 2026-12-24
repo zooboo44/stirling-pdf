@@ -33,7 +33,7 @@ COPY buildSrc/build.gradle                 buildSrc/
 COPY buildSrc/src/main/                    buildSrc/src/main/
 COPY app/core/build.gradle                  app/core/
 COPY app/common/build.gradle                app/common/
-COPY app/proprietary/build.gradle           app/proprietary/
+COPY app/accounts/build.gradle              app/accounts/
 
 # JDK 25+: --add-exports is no longer accepted via JAVA_TOOL_OPTIONS; use JDK_JAVA_OPTIONS instead
 ENV JDK_JAVA_OPTIONS="--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED \
@@ -49,17 +49,13 @@ RUN --mount=type=cache,id=stirling-pdf-gradle-cache,target=/home/gradle/.gradle,
 COPY . .
 
 # Build ultra-lite JAR with embedded frontend (minimal features).
-# Include the processor (admin portal) in the bundled editor; false leaves it out.
-ARG BUILD_PORTAL=true
 # Bundle only the JPDFium native for this image's target arch.
 ARG TARGETARCH
 RUN --mount=type=cache,id=stirling-pdf-npm-cache,target=/root/.npm,sharing=locked \
     --mount=type=cache,id=stirling-pdf-gradle-cache,target=/home/gradle/.gradle,sharing=locked \
     JPDFIUM_PLATFORM="$([ "$TARGETARCH" = arm64 ] && echo linux-arm64 || echo linux-x64)" && \
-    DISABLE_ADDITIONAL_FEATURES=true \
     ./gradlew clean build \
       -PbuildWithFrontend=true \
-      -PbuildWithPortal=${BUILD_PORTAL} \
       -PjpdfiumPlatforms="$JPDFIUM_PLATFORM" \
       -x spotlessApply -x spotlessCheck -x test -x sonarqube \
       --no-daemon

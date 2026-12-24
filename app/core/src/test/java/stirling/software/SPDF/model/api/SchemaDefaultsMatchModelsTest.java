@@ -24,10 +24,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 class SchemaDefaultsMatchModelsTest {
 
     private static final List<String> PACKAGES =
-            List.of(
-                    "stirling.software.SPDF.model",
-                    "stirling.software.common.model",
-                    "stirling.software.proprietary.model");
+            List.of("stirling.software.SPDF.model", "stirling.software.common.model");
 
     @Test
     void everyDocumentedDefaultIsTheFieldsInitialValue() throws Exception {

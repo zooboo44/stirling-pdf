@@ -10,14 +10,6 @@ configurations {
 }
 
 dependencies {
-    if (!gradle.ext.disableAdditional) {
-        implementation project(':proprietary')
-    }
-
-    if (gradle.ext.enableSaas) {
-        implementation project(':saas')
-    }
-
     implementation project(':common')
     implementation 'org.springframework.boot:spring-boot-starter-jetty'
     implementation 'org.eclipse.jetty.compression:jetty-compression-server'
@@ -53,7 +45,7 @@ dependencies {
     implementation "com.stirling:stirling-office-convert-topdf:$officeConvertVersion"
     implementation "com.stirling:stirling-office-convert-pdfa:$officeConvertVersion"
     implementation "com.stirling:stirling-office-convert-optimize:$officeConvertVersion"
-    // JBIG2 for OCR pages replaced as 1-bit; desktop builds drop proprietary, which also uses it.
+    // JBIG2 for OCR pages replaced as 1-bit.
     implementation "com.stirling:stirling-office-convert-lineart:$officeConvertVersion"
 
     implementation 'org.verapdf:validation-model:1.30.2'
@@ -164,29 +156,9 @@ springBoot {
 
 // Frontend build tasks - only enabled with -PbuildWithFrontend=true
 def buildWithFrontend = project.hasProperty('buildWithFrontend') && project.property('buildWithFrontend') == 'true'
-// The processor ships in every editor build by default; -PbuildWithPortal=false leaves it out.
-// An explicit -PbuildWithPortal=true also forces the editor build.
-def buildWithPortal = project.findProperty('buildWithPortal')?.toString() != 'false'
-if (project.findProperty('buildWithPortal')?.toString() == 'true') {
-    buildWithFrontend = true
-}
 // Workspace root holds package.json and node_modules (shared across editor /
 // future portal). Editor-specific paths (src, public, dist, tauri) live one
 // level deeper under frontend/.
-
-// Vite mode: -PfrontendMode > enableSaas > disableAdditional > proprietary.
-def frontendModeOverride = project.findProperty('frontendMode')?.toString()?.toLowerCase()
-def frontendMode
-if (frontendModeOverride) {
-    frontendMode = frontendModeOverride
-} else if (gradle.ext.enableSaas) {
-    frontendMode = 'saas'
-} else if (gradle.ext.disableAdditional) {
-    frontendMode = 'core'
-} else {
-    frontendMode = 'proprietary'
-}
-def frontendBuildTask = "frontend:build:${frontendMode}"
 
 // Workspace root holds package.json and node_modules (shared across editor /
 // future portal). Editor-specific paths (src, public, dist, tauri) live one
@@ -265,13 +237,12 @@ tasks.register('npmBuild', Exec) {
     enabled = buildWithFrontend
     group = 'frontend'
     description = 'Build editor frontend application'
-    workingDir file('../..')
-    commandLine = ['task', frontendBuildTask]
+    dependsOn npmInstall
+    workingDir frontendDir
+    commandLine = Os.isFamily(Os.FAMILY_WINDOWS) ? ['cmd', '/c', 'npm', 'run', 'build'] : ['npm', 'run', 'build']
     inputs.dir(new File(frontendEditorDir, 'src'))
     inputs.dir(new File(frontendEditorDir, 'public'))
     inputs.file(new File(frontendDir, 'package.json'))
-    // Toggling the processor must rebuild the bundle, not reuse the cached dist.
-    inputs.property('includePortal', buildWithPortal)
     outputs.dir(frontendEditorDistDir)
 
     // Show live output
@@ -281,11 +252,10 @@ tasks.register('npmBuild', Exec) {
     // Override VITE_API_BASE_URL to use relative paths for production builds
     // This ensures JARs work regardless of how they're deployed (direct, proxied, etc.)
     environment 'VITE_API_BASE_URL', '/'
-    // Include the admin portal's lazy route/chunk in the editor build when requested.
-    environment 'VITE_INCLUDE_PORTAL', (buildWithPortal ? 'true' : 'false')
+    environment 'VITE_INCLUDE_PORTAL', 'false'
 
     doFirst {
-        println "Building editor frontend application for production (mode=${frontendMode}, VITE_API_BASE_URL=/, portal=${buildWithPortal})"
+        println "Building editor frontend application for production (VITE_API_BASE_URL=/)"
     }
 }
 
@@ -369,7 +339,7 @@ tasks.named('cleanFrontendAssets').configure {
 }
 
 if (buildWithFrontend) {
-    println "Editor frontend build enabled - JAR will include React frontend (mode=${frontendMode})"
+    println "Editor frontend build enabled - JAR will include React frontend"
     processResources.dependsOn copyFrontendAssets
 } else {
     println "Frontend build disabled - JAR will be backend-only with API landing page"
@@ -379,9 +349,3 @@ if (buildWithFrontend) {
 }
 
 bootJar.dependsOn ':common:jar'
-if (!gradle.ext.disableAdditional) {
-    bootJar.dependsOn ':proprietary:jar'
-}
-if (gradle.ext.enableSaas) {
-    bootJar.dependsOn ':saas:jar'
-}

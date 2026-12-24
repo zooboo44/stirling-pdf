@@ -70,26 +70,6 @@ java {
     }
 }
 
-ext.isSecurityDisabled = { ->
-    System.getenv('DOCKER_ENABLE_SECURITY') == 'false' ||
-    System.getenv('DISABLE_ADDITIONAL_FEATURES') == 'true' ||
-    (project.hasProperty('DISABLE_ADDITIONAL_FEATURES') &&
-     System.getProperty('DISABLE_ADDITIONAL_FEATURES') == 'true')
-}
-
-ext.getEnv = { ->
-    def sel = System.getenv('SECURITY_ENABLELOGIN')
-    logger.lifecycle("SECURITY_ENABLELOGIN: ${sel}")
-    def des = System.getenv('DOCKER_ENABLE_SECURITY')
-    logger.lifecycle("DOCKER_ENABLE_SECURITY: ${des}")
-    def flavorValue = System.getenv('STIRLING_FLAVOR')
-    logger.lifecycle("STIRLING_FLAVOR: ${flavorValue}")
-    def saas = System.getenv('ENABLE_SAAS')
-    logger.lifecycle("ENABLE_SAAS: ${saas}")
-    def daf = System.getenv('DISABLE_ADDITIONAL_FEATURES')
-    logger.lifecycle("DISABLE_ADDITIONAL_FEATURES: ${daf}")
-}
-
 ext.mavenUrl = System.getenv("MAVEN_PUBLIC_URL") ?: ""
 ext.username = System.getenv('MAVEN_USER') ?: ""
 ext.password = System.getenv('MAVEN_PASSWORD') ?: ""
@@ -112,12 +92,6 @@ bootJar {
     enabled = false
 }
 
-// :saas is only included for SaaS builds, but a default-flavor clean must still remove artifacts
-// left behind by an earlier SaaS build.
-tasks.named('clean') {
-    delete layout.projectDirectory.dir('app/saas/build')
-}
-
 // Configure main class for the root project
 springBoot {
     mainClass = 'stirling.software.SPDF.SPDFApplication'
@@ -135,7 +109,6 @@ allprojects {
 def appVersionStr = project.version.toString()
 def tauriConfigPath = layout.projectDirectory.file('frontend/src-tauri/tauri.conf.json').asFile.path
 def sim1Path = layout.projectDirectory.file('frontend/src/editor/core/testing/serverExperienceSimulations.ts').asFile.path
-def sim2Path = layout.projectDirectory.file('frontend/src/editor/proprietary/testing/serverExperienceSimulations.ts').asFile.path
 def aurDesktopPkgbuildPath = layout.projectDirectory.file('.github/aur/stirling-pdf-desktop/PKGBUILD').asFile.path
 def aurServerPkgbuildPath = layout.projectDirectory.file('.github/aur/stirling-pdf-server-bin/PKGBUILD').asFile.path
 
@@ -159,7 +132,7 @@ tasks.register('syncAppVersion') {
             }
         }
 
-        [new File(sim1Path), new File(sim2Path)].each { f ->
+        [new File(sim1Path)].each { f ->
             if (f.exists()) {
                 def content = f.getText('UTF-8')
                 def matcher = (content =~ /(appVersion:\s*(['"]))(.*?)(\2)/)
@@ -488,7 +461,6 @@ subprojects {
 
         tasks.named("forkedSpringBootRun") {
             dependsOn(":common:jar")
-            dependsOn(":proprietary:jar")
         }
 
         tasks.register("copySwaggerDoc", Copy) {
@@ -693,10 +665,6 @@ repositories {
 dependencies {
     implementation project(':stirling-pdf')
     implementation project(':common')
-    if (rootProject.ext.isSecurityDisabled()) {
-        implementation project(':proprietary')
-    }
-    rootProject.ext.getEnv()
 }
 
 tasks.named("test") {

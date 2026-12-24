@@ -31,13 +31,7 @@ import stirling.software.common.util.JpdfiumNativePreloader;
 
 @Slf4j
 @EnableScheduling
-@SpringBootApplication(
-        scanBasePackages = {
-            "stirling.software.SPDF",
-            "stirling.software.common",
-            "stirling.software.proprietary",
-            "stirling.software.saas"
-        })
+@SpringBootApplication(scanBasePackages = {"stirling.software.SPDF", "stirling.software.common"})
 public class SPDFApplication {
 
     private static final Pattern PORT_SUFFIX_PATTERN = Pattern.compile(".+:\\d+$");
@@ -206,31 +200,7 @@ public class SPDFApplication {
             }
         }
 
-        // 2. Detect classpath shape and pick the matching profile chain.
-        boolean hasSaas = isClassPresent("stirling.software.saas.security.SupabaseSecurityConfig");
-        boolean hasSecurity =
-                isClassPresent(
-                        "stirling.software.proprietary.security.configuration.SecurityConfiguration");
-
-        if (hasSaas) {
-            log.info("SaaS features in jar");
-            return new String[] {"security", "saas"};
-        }
-        if (hasSecurity) {
-            log.info("Additional features in jar");
-            return new String[] {"security"};
-        }
-        log.info("Without additional features in jar");
         return new String[] {"default"};
-    }
-
-    private static boolean isClassPresent(String className) {
-        try {
-            Class.forName(className, false, SPDFApplication.class.getClassLoader());
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
     }
 
     public static String getStaticBaseUrl() {

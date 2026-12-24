@@ -51,7 +51,7 @@ class SPDFApplicationExtraTest {
         }
 
         @Test
-        @DisplayName("explicit --spring.profiles.active wins over classpath detection")
+        @DisplayName("explicit --spring.profiles.active wins")
         void explicitProfile() throws Exception {
             String[] result = activeProfile(new String[] {"--spring.profiles.active=foo,bar"});
             assertThat(result).containsExactly("foo", "bar");
@@ -65,40 +65,17 @@ class SPDFApplicationExtraTest {
         }
 
         @Test
-        @DisplayName("null args fall through to classpath-based detection")
+        @DisplayName("null args use the default profile")
         void nullArgsFallThrough() throws Exception {
-            // Falls through to classpath detection; exact profile depends on the build flavor.
             String[] result = activeProfile(null);
-            assertThat(result).isNotNull().isNotEmpty();
+            assertThat(result).containsExactly("default");
         }
 
         @Test
-        @DisplayName("no profile arg falls through to classpath-based detection")
+        @DisplayName("no profile arg uses the default profile")
         void noProfileArgFallThrough() throws Exception {
             String[] result = activeProfile(new String[] {"--server.port=9090"});
-            assertThat(result).isNotNull().isNotEmpty();
-        }
-    }
-
-    @Nested
-    @DisplayName("isClassPresent")
-    class IsClassPresent {
-
-        private boolean present(String className) throws Exception {
-            return (boolean)
-                    invokeStatic("isClassPresent", new Class<?>[] {String.class}, className);
-        }
-
-        @Test
-        @DisplayName("returns true for a class on the classpath")
-        void existingClass() throws Exception {
-            assertThat(present("stirling.software.SPDF.SPDFApplication")).isTrue();
-        }
-
-        @Test
-        @DisplayName("returns false for a missing class")
-        void missingClass() throws Exception {
-            assertThat(present("com.example.totally.Missing")).isFalse();
+            assertThat(result).containsExactly("default");
         }
     }
 

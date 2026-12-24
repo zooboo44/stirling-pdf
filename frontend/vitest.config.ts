@@ -105,8 +105,6 @@ export default defineConfig({
       exclude: [
         "node_modules/",
         "src/editor/core/setupTests.ts",
-        "src/editor/proprietary/setupTests.ts",
-        "src/editor/saas/setupTests.ts",
         "**/*.d.ts",
         "src/editor/core/tests/test-fixtures/**",
         "src/**/*.spec.ts",
@@ -121,36 +119,6 @@ export default defineConfig({
         plugins: () => [embedpdfEnginesPlugin()],
         // Transformed rather than externalized, so the engine patches apply.
         server: { deps: { inline: [/@embedpdf\/engines/] } },
-      }),
-      layerProject({
-        name: "processor",
-        roots: ["src/processor/proprietary"],
-        setupFile: "./src/processor/proprietary/setupTests.ts",
-        // Broad project so @editor/@processor resolve in every editor file the
-        // portal tests pull in (core/ui, core, ...).
-        tsconfig: "./tsconfig.processor.vite.json",
-      }),
-      layerProject({
-        name: "proprietary",
-        roots: ["src/editor/proprietary"],
-        setupFile: "./src/editor/core/setupTests.ts",
-        tsconfig: "./tsconfig.proprietary.vite.json",
-      }),
-      layerProject({
-        name: "desktop",
-        roots: ["src/editor/desktop", "src/processor/desktop"],
-        setupFile: "./src/editor/core/setupTests.ts",
-        tsconfig: "./tsconfig.desktop.vite.json",
-      }),
-      layerProject({
-        name: "saas",
-        // src/editor/saas = editor-saas layer; src/processor/saas = the processor's
-        // saas overrides and src/processor/cloud = the hosted edition it shares with
-        // desktop. All build under the saas flavor, so all resolve @processor via the
-        // saas cascade (tsconfig.saas.vite.json).
-        roots: ["src/editor/saas", "src/processor/saas", "src/processor/cloud"],
-        setupFile: "./src/editor/saas/setupTests.ts",
-        tsconfig: "./tsconfig.saas.vite.json",
       }),
       {
         test: {

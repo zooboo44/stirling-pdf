@@ -1,23 +1,6 @@
 /**
- * Ensures `.env.local` (and mode-specific `.env.desktop.local` / `.env.saas.local`)
- * files exist so developers have a place to put overrides (API keys, machine-specific
- * settings) without touching the committed `.env` / `.env.desktop` / `.env.saas` files.
- *
- * Vite automatically layers these `.local` files on top of the committed ones.
- *
- * Usage:
- *   tsx scripts/setup-env.mts              # ensures .env.local
- *   tsx scripts/setup-env.mts --desktop    # also ensures .env.desktop.local
- *   tsx scripts/setup-env.mts --saas       # also ensures .env.saas.local
- *
- * Why .mts (and not .ts)?
- *   This script needs `import.meta.url` to resolve paths relative to itself,
- *   because Task invokes it from the workspace root (frontend/) but the .env
- *   files live one level deeper at frontend/. `import.meta` is only
- *   valid in ESM output; `scripts/tsconfig.json` extends the editor
- *   tsconfig which uses `module: node16`, treating plain .ts as CommonJS
- *   (TS1470 error on `import.meta`). The .mts extension explicitly marks
- *   the file as ESM, which tsx already runs at runtime anyway.
+ * Ensures `.env.local` exists so developers have a place to put overrides
+ * without touching the committed `.env`. Vite layers it on top automatically.
  */
 
 import { existsSync, writeFileSync } from "fs";
@@ -28,9 +11,6 @@ import { fileURLToPath } from "url";
 // Resolve relative to this script regardless of where the build was invoked.
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, "..");
-const args = process.argv.slice(2);
-const isDesktop = args.includes("--desktop");
-const isSaas = args.includes("--saas");
 
 function template(parent: string): string {
   return [
@@ -52,5 +32,3 @@ function ensureLocalFile(localFile: string, parentFile: string): void {
 }
 
 ensureLocalFile(".env.local", ".env");
-if (isDesktop) ensureLocalFile(".env.desktop.local", ".env.desktop");
-if (isSaas) ensureLocalFile(".env.saas.local", ".env.saas");
