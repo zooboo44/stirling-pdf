@@ -20,14 +20,12 @@ class InitialSetupTest {
 
     private ApplicationProperties applicationProperties;
     private ApplicationProperties.AutomaticallyGenerated autoGen;
-    private ApplicationProperties.Legal legal;
     private InitialSetup initialSetup;
 
     @BeforeEach
     void setUp() {
         applicationProperties = new ApplicationProperties();
         autoGen = applicationProperties.getAutomaticallyGenerated();
-        legal = applicationProperties.getLegal();
         initialSetup = new InitialSetup(applicationProperties);
     }
 
@@ -100,45 +98,6 @@ class InitialSetupTest {
                 initialSetup.initSecretKey();
 
                 assertThat(autoGen.getKey()).isEqualTo("secret");
-            }
-        }
-    }
-
-    @Nested
-    @DisplayName("initLegalUrls")
-    class LegalUrls {
-
-        @Test
-        @DisplayName("sets defaults when both URLs are empty")
-        void setsDefaults() throws Exception {
-            legal.setTermsAndConditions(null);
-            legal.setPrivacyPolicy("");
-            try (MockedStatic<GeneralUtils> util = mockStatic(GeneralUtils.class)) {
-                initialSetup.initLegalUrls();
-
-                assertThat(legal.getTermsAndConditions())
-                        .isEqualTo("https://www.stirling.com/terms-conditions");
-                assertThat(legal.getPrivacyPolicy())
-                        .isEqualTo("https://www.stirling.com/privacy-policy");
-                util.verify(
-                        () -> GeneralUtils.saveKeyToSettings(eq("legal.termsAndConditions"), any()),
-                        times(1));
-                util.verify(
-                        () -> GeneralUtils.saveKeyToSettings(eq("legal.privacyPolicy"), any()),
-                        times(1));
-            }
-        }
-
-        @Test
-        @DisplayName("preserves already-configured URLs")
-        void preservesExisting() throws Exception {
-            legal.setTermsAndConditions("https://example.com/t");
-            legal.setPrivacyPolicy("https://example.com/p");
-            try (MockedStatic<GeneralUtils> util = mockStatic(GeneralUtils.class)) {
-                initialSetup.initLegalUrls();
-
-                assertThat(legal.getTermsAndConditions()).isEqualTo("https://example.com/t");
-                util.verify(() -> GeneralUtils.saveKeyToSettings(any(), any()), never());
             }
         }
     }

@@ -66,8 +66,6 @@ class ConfigInitializerMoreTest {
 
             invokeMigrate(existing, template);
 
-            assertThat(template.getValueByExactKeyPath("premium", "enabled")).isEqualTo("true");
-            assertThat(template.getValueByExactKeyPath("premium", "key")).isEqualTo("ABC-123");
             assertThat(
                             template.getValueByExactKeyPath(
                                     "premium",
@@ -102,7 +100,6 @@ class ConfigInitializerMoreTest {
 
             invokeMigrate(existing, template);
 
-            assertThat(template.getValueByExactKeyPath("premium", "enabled")).isEqualTo("false");
             assertThat(
                             template.getValueByExactKeyPath(
                                     "premium", "proFeatures", "customMetadata", "author"))

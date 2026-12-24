@@ -28,14 +28,15 @@ public class ConfigInitializer {
     // Settings whose shipped default changed; a file still holding an old default gets the new one.
     static final Map<List<String>, List<?>> SUPERSEDED_DEFAULTS =
             Map.of(
-                    List.of("mcp", "fileUrlAllowedHosts"),
-                    List.of(List.of("oaiusercontent.com", "openai.com", "chatgpt.com")),
                     List.of("legal", "termsAndConditions"),
                     List.of(
                             "https://www.stirlingpdf.com/terms",
-                            "https://www.stirlingpdf.com/terms-and-conditions"),
+                            "https://www.stirlingpdf.com/terms-and-conditions",
+                            "https://www.stirling.com/terms-conditions"),
                     List.of("legal", "privacyPolicy"),
-                    List.of("https://www.stirlingpdf.com/privacy-policy"));
+                    List.of(
+                            "https://www.stirlingpdf.com/privacy-policy",
+                            "https://www.stirling.com/privacy-policy"));
 
     public void ensureConfigExists() throws IOException, URISyntaxException {
         // 1) If settings file doesn't exist, create from template
@@ -93,8 +94,6 @@ public class ConfigInitializer {
 
             migrateEnterpriseEditionToPremium(settingsFile, settingsTemplateFile);
             migrateProFeaturesKeyCasing(settingsFile, settingsTemplateFile);
-            boolean ssoAutoLoginMigrated =
-                    migrateSsoAutoLoginToSecurity(settingsFile, settingsTemplateFile);
             boolean defaultsUpgraded =
                     upgradeSupersededDefaults(settingsFile, settingsTemplateFile);
             boolean setupCompletedMigrated =
@@ -102,7 +101,6 @@ public class ConfigInitializer {
 
             boolean changesMade =
                     settingsTemplateFile.updateValuesFromYaml(settingsFile, settingsTemplateFile)
-                            || ssoAutoLoginMigrated
                             || defaultsUpgraded
                             || setupCompletedMigrated;
             if (changesMade) {
@@ -126,16 +124,6 @@ public class ConfigInitializer {
 
     // TODO: Remove post migration
     private void migrateEnterpriseEditionToPremium(YamlHelper yaml, YamlHelper template) {
-        if (yaml.getValueByExactKeyPath("enterpriseEdition", "enabled") != null) {
-            template.updateValue(
-                    List.of("premium", "enabled"),
-                    yaml.getValueByExactKeyPath("enterpriseEdition", "enabled"));
-        }
-        if (yaml.getValueByExactKeyPath("enterpriseEdition", "key") != null) {
-            template.updateValue(
-                    List.of("premium", "key"),
-                    yaml.getValueByExactKeyPath("enterpriseEdition", "key"));
-        }
         if (yaml.getValueByExactKeyPath("enterpriseEdition", "CustomMetadata", "autoUpdateMetadata")
                 != null) {
             template.updateValue(
@@ -171,24 +159,6 @@ public class ConfigInitializer {
                         List.of("premium", "proFeatures", "customMetadata", field), value);
             }
         }
-    }
-
-    boolean migrateSsoAutoLoginToSecurity(YamlHelper yaml, YamlHelper template) {
-        if (yaml.getValueByExactKeyPath("security", "ssoAutoLogin") != null) {
-            return false;
-        }
-        for (List<String> path :
-                List.of(
-                        List.of("premium", "proFeatures", "ssoAutoLogin"),
-                        List.of("premium", "proFeatures", "SSOAutoLogin"),
-                        List.of("enterpriseEdition", "ssoAutoLogin"),
-                        List.of("enterpriseEdition", "SSOAutoLogin"))) {
-            Object value = yaml.getValueByExactKeyPath(path.toArray(String[]::new));
-            if (value != null) {
-                return template.updateValue(List.of("security", "ssoAutoLogin"), value);
-            }
-        }
-        return false;
     }
 
     /** Replaces untouched old defaults with the template's; values users chose are kept. */

@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 
 import stirling.software.common.util.GeneralUtils;
@@ -32,7 +31,7 @@ class ConfigInitializerRestartTest {
     }
 
     @Test
-    void storageAndSigningDefaultOnAtFirstBoot(@TempDir Path tmp) throws Exception {
+    void storageIsOnAtFirstBoot(@TempDir Path tmp) throws Exception {
         Path settings = tmp.resolve("settings.yml");
         try (MockedStatic<InstallationPathConfig> paths =
                 mockStatic(InstallationPathConfig.class)) {
@@ -43,9 +42,6 @@ class ConfigInitializerRestartTest {
             new ConfigInitializer().ensureConfigExists();
 
             assertEquals("true", read(settings, "storage", "enabled"));
-            assertEquals("true", read(settings, "storage", "signing", "enabled"));
-            assertEquals("local", read(settings, "storage", "provider"));
-            assertEquals("true", read(settings, "storage", "sharing", "enabled"));
         }
     }
 
@@ -77,15 +73,14 @@ class ConfigInitializerRestartTest {
                 assertEquals(
                         storageEnabled == null ? "true" : storageEnabled,
                         read(settings, "storage", "enabled"));
-                assertEquals(
-                        signingEnabled == null ? "true" : signingEnabled,
-                        read(settings, "storage", "signing", "enabled"));
+                // Settings this fork does not have are dropped.
+                assertNull(new YamlHelper(settings).getValueByExactKeyPath("storage", "signing"));
             }
         }
     }
 
     @Test
-    void ssoAutoLoginAndCustomMetadata_persistAcrossRestart(@TempDir Path tmp) throws Exception {
+    void customMetadata_persistsAcrossRestart(@TempDir Path tmp) throws Exception {
         Path settings = tmp.resolve("settings.yml");
         Path custom = tmp.resolve("custom_settings.yml");
 
@@ -98,30 +93,38 @@ class ConfigInitializerRestartTest {
 
             // First boot: settings.yml created from the bundled template (camelCase, default off).
             init.ensureConfigExists();
-            assertEquals("false", read(settings, "security", "ssoAutoLogin"));
+            assertEquals(
+                    "false",
+                    read(
+                            settings,
+                            "premium",
+                            "proFeatures",
+                            "customMetadata",
+                            "autoUpdateMetadata"));
 
-            // Admin enables SSO auto-login and edits custom metadata via the exact save path the
-            // admin settings controller uses.
-            GeneralUtils.saveKeyToSettings("security.ssoAutoLogin", true);
+            GeneralUtils.saveKeyToSettings(
+                    "premium.proFeatures.customMetadata.autoUpdateMetadata", true);
             GeneralUtils.saveKeyToSettings("premium.proFeatures.customMetadata.author", "acme");
 
             // Container restart: ensureConfigExists merges the saved file with the template again.
             init.ensureConfigExists();
 
-            assertEquals("true", read(settings, "security", "ssoAutoLogin"));
+            assertEquals(
+                    "true",
+                    read(
+                            settings,
+                            "premium",
+                            "proFeatures",
+                            "customMetadata",
+                            "autoUpdateMetadata"));
             assertEquals(
                     "acme", read(settings, "premium", "proFeatures", "customMetadata", "author"));
         }
     }
 
-    /**
-     * The admin UI only submits the fields it changed, so a nested block such as storage.sharing
-     * arrives as a partial map. Persisting it must not drop the siblings, otherwise the next
-     * restart resets them to the template defaults - the bug behind "enabling email sharing turns
-     * Enable Sharing back off after a restart".
-     */
+    /** Saving part of a nested block must not reset the rest of it at the next restart. */
     @Test
-    void partialSharingSave_keepsSiblingsAcrossRestart(@TempDir Path tmp) throws Exception {
+    void partialSave_keepsSiblingsAcrossRestart(@TempDir Path tmp) throws Exception {
         Path settings = tmp.resolve("settings.yml");
         Path custom = tmp.resolve("custom_settings.yml");
 
@@ -132,24 +135,20 @@ class ConfigInitializerRestartTest {
 
             ConfigInitializer init = new ConfigInitializer();
             init.ensureConfigExists();
-
-            // Admin turns on storage and sharing, then restarts.
-            GeneralUtils.saveKeyToSettings("storage.enabled", true);
-            GeneralUtils.saveKeyToSettings("storage.sharing.enabled", true);
+            GeneralUtils.saveKeyToSettings("system.mobileScannerSettings.pageFormat", "letter");
             init.ensureConfigExists();
 
-            // Admin now flips only "Enable Email Sharing", then restarts again. Both the leaf key
-            // the controller writes today and the whole-block map an older client may send have to
-            // leave the siblings alone.
-            GeneralUtils.saveKeyToSettings("storage.sharing.emailEnabled", true);
-            GeneralUtils.saveKeyToSettings("storage.sharing", Map.of("emailEnabled", true));
+            GeneralUtils.saveKeyToSettings("system.mobileScannerSettings.stretchToFit", true);
+            GeneralUtils.saveKeyToSettings(
+                    "system.mobileScannerSettings", Map.of("convertToPdf", false));
             init.ensureConfigExists();
 
-            assertEquals("true", read(settings, "storage", "enabled"));
-            assertEquals("true", read(settings, "storage", "sharing", "enabled"));
-            assertEquals("true", read(settings, "storage", "sharing", "emailEnabled"));
-            assertEquals("true", read(settings, "storage", "sharing", "linkEnabled"));
-            assertEquals("3", read(settings, "storage", "sharing", "linkExpirationDays"));
+            assertEquals("letter", read(settings, "system", "mobileScannerSettings", "pageFormat"));
+            assertEquals("true", read(settings, "system", "mobileScannerSettings", "stretchToFit"));
+            assertEquals(
+                    "false", read(settings, "system", "mobileScannerSettings", "convertToPdf"));
+            assertEquals(
+                    "full", read(settings, "system", "mobileScannerSettings", "imageResolution"));
         }
     }
 
@@ -166,63 +165,30 @@ class ConfigInitializerRestartTest {
 
             ConfigInitializer init = new ConfigInitializer();
 
-            // Seed a full settings.yml as an OLD install would have written it: PascalCase keys
-            // with
-            // SSO auto-login enabled.
+            // Seed a full settings.yml as an old install would have written it.
             init.ensureConfigExists();
             String legacy =
                     Files.readString(settings)
                             .replace("\r\n", "\n")
-                            .replace("  ssoAutoLogin: false\n", "")
-                            .replace("  proFeatures:", "  proFeatures:\n    SSOAutoLogin: true")
+                            .replace("autoUpdateMetadata: false", "autoUpdateMetadata: true")
                             .replace("customMetadata:", "CustomMetadata:");
             Files.writeString(settings, legacy);
 
             // Upgrade restart.
             init.ensureConfigExists();
 
-            // Value carried forward onto the new camelCase key; the legacy PascalCase key is gone.
-            assertEquals("true", read(settings, "security", "ssoAutoLogin"));
+            // Carried forward to the new key; the old one is gone.
+            assertEquals(
+                    "true",
+                    read(
+                            settings,
+                            "premium",
+                            "proFeatures",
+                            "customMetadata",
+                            "autoUpdateMetadata"));
             assertNull(
                     new YamlHelper(settings)
-                            .getValueByExactKeyPath("premium", "proFeatures", "SSOAutoLogin"));
-        }
-    }
-
-    @ParameterizedTest
-    @ValueSource(strings = {"premium", "enterpriseEdition"})
-    void legacyAutoLoginMovesToSecurityAndSurvivesRestarts(String section, @TempDir Path tmp)
-            throws Exception {
-        Path settings = tmp.resolve("settings.yml");
-        Path custom = tmp.resolve("custom_settings.yml");
-        try (MockedStatic<InstallationPathConfig> paths =
-                mockStatic(InstallationPathConfig.class)) {
-            paths.when(InstallationPathConfig::getSettingsPath).thenReturn(settings.toString());
-            paths.when(InstallationPathConfig::getCustomSettingsPath).thenReturn(custom.toString());
-            ConfigInitializer init = new ConfigInitializer();
-            init.ensureConfigExists();
-            String legacy =
-                    Files.readString(settings)
-                            .replace("\r\n", "\n")
-                            .replace("  ssoAutoLogin: false\n", "");
-            legacy =
-                    section.equals("premium")
-                            ? legacy.replace(
-                                    "  proFeatures:", "  proFeatures:\n    ssoAutoLogin: true")
-                            : legacy + "\nenterpriseEdition:\n  SSOAutoLogin: true\n";
-            Files.writeString(settings, legacy);
-
-            init.ensureConfigExists();
-            assertEquals("true", read(settings, "security", "ssoAutoLogin"));
-            YamlHelper migrated = new YamlHelper(settings);
-            assertNull(migrated.getValueByExactKeyPath("premium", "proFeatures", "ssoAutoLogin"));
-            assertNull(migrated.getValueByExactKeyPath("enterpriseEdition", "SSOAutoLogin"));
-            init.ensureConfigExists();
-            assertEquals("true", read(settings, "security", "ssoAutoLogin"));
-            assertEquals(migrated.getAllKeys(), new YamlHelper(settings).getAllKeys());
-            GeneralUtils.saveKeyToSettings("security.ssoAutoLogin", false);
-            init.ensureConfigExists();
-            assertEquals("false", read(settings, "security", "ssoAutoLogin"));
+                            .getValueByExactKeyPath("premium", "proFeatures", "CustomMetadata"));
         }
     }
 }
