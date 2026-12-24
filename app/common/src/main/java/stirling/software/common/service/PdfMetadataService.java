@@ -44,20 +44,14 @@ public class PdfMetadataService {
     private final ApplicationProperties applicationProperties;
     private final String stirlingPDFLabel;
     private final UserServiceInterface userService;
-    private final boolean runningProOrHigher;
-
-    @Autowired(required = false)
-    private LicenseServiceInterface licenseService;
 
     public PdfMetadataService(
             ApplicationProperties applicationProperties,
             @Qualifier("StirlingPDFLabel") String stirlingPDFLabel,
-            @Qualifier("runningProOrHigher") boolean runningProOrHigher,
             @Autowired(required = false) UserServiceInterface userService) {
         this.applicationProperties = applicationProperties;
         this.stirlingPDFLabel = stirlingPDFLabel;
         this.userService = userService;
-        this.runningProOrHigher = runningProOrHigher;
     }
 
     /**
@@ -137,20 +131,15 @@ public class PdfMetadataService {
                 .build();
     }
 
-    private boolean hasPaidPlan() {
-        return licenseService == null ? runningProOrHigher : licenseService.isRunningProOrHigher();
-    }
-
     private void setNewDocumentMetadata(PDDocument pdf, PdfMetadata pdfMetadata) {
 
         String creator = stirlingPDFLabel;
 
         if (applicationProperties
-                        .getPremium()
-                        .getProFeatures()
-                        .getCustomMetadata()
-                        .isAutoUpdateMetadata()
-                && hasPaidPlan()) {
+                .getPremium()
+                .getProFeatures()
+                .getCustomMetadata()
+                .isAutoUpdateMetadata()) {
 
             creator =
                     applicationProperties
@@ -187,11 +176,10 @@ public class PdfMetadataService {
 
         String author = pdfMetadata.getAuthor();
         if (applicationProperties
-                        .getPremium()
-                        .getProFeatures()
-                        .getCustomMetadata()
-                        .isAutoUpdateMetadata()
-                && hasPaidPlan()) {
+                .getPremium()
+                .getProFeatures()
+                .getCustomMetadata()
+                .isAutoUpdateMetadata()) {
             author =
                     applicationProperties
                             .getPremium()

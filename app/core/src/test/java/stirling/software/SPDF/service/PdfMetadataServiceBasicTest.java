@@ -44,11 +44,7 @@ class PdfMetadataServiceBasicTest {
 
         // Set up the service under test
         pdfMetadataService =
-                new PdfMetadataService(
-                        applicationProperties,
-                        STIRLING_PDF_LABEL,
-                        false, // not running Pro or higher
-                        userService);
+                new PdfMetadataService(applicationProperties, STIRLING_PDF_LABEL, userService);
     }
 
     @Test

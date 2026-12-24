@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.Scope;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.ClassPathResource;
@@ -192,7 +191,6 @@ public class AppConfig {
     @Bean(name = "analyticsEnabled")
     @Scope("request")
     public boolean analyticsEnabled() {
-        if (applicationProperties.getPremium().isEnabled()) return true;
         return applicationProperties.getSystem().isAnalyticsEnabled();
     }
 
@@ -229,24 +227,6 @@ public class AppConfig {
     @Bean
     public ApplicationProperties.Datasource datasource() {
         return applicationProperties.getSystem().getDatasource();
-    }
-
-    @Bean(name = "runningProOrHigher")
-    @Profile("default")
-    public boolean runningProOrHigher() {
-        return false;
-    }
-
-    @Bean(name = "runningEE")
-    @Profile("default")
-    public boolean runningEnterprise() {
-        return false;
-    }
-
-    @Bean(name = "license")
-    @Profile("default")
-    public String licenseType() {
-        return "NORMAL";
     }
 
     @Bean(name = "scarfEnabled")

@@ -29,23 +29,13 @@ class EndpointConfigurationGapTest {
 
     private ApplicationProperties applicationProperties;
 
-    /**
-     * Construct an EndpointConfiguration with the given pro flag and current applicationProperties.
-     */
-    private EndpointConfiguration build(boolean runningProOrHigher) {
-        return build(runningProOrHigher, null);
+    private EndpointConfiguration build(PdfaLevelAServiceInterface pdfaLevelAService) {
+        return new EndpointConfiguration(applicationProperties, pdfaLevelAService, null);
     }
 
-    /** The PDF/UA service is only present in proprietary builds, so it is injected separately. */
-    private EndpointConfiguration build(
-            boolean runningProOrHigher, PdfaLevelAServiceInterface pdfaLevelAService) {
-        return new EndpointConfiguration(
-                applicationProperties, runningProOrHigher, pdfaLevelAService, null);
-    }
-
-    /** Default config: not pro, no removals, url-to-pdf disabled (default System flag is false). */
+    /** Default config: no removals, url-to-pdf disabled (default System flag is false). */
     private EndpointConfiguration buildDefault() {
-        return build(false);
+        return build(null);
     }
 
     @BeforeEach
@@ -192,7 +182,7 @@ class EndpointConfigurationGapTest {
         @Test
         @DisplayName("the PDF/UA endpoints are off when the proprietary tagger is absent")
         void disabledWithoutTagger() {
-            EndpointConfiguration config = build(false, null);
+            EndpointConfiguration config = build(null);
             assertFalse(config.isEndpointEnabled("pdf-to-ua"));
             assertFalse(config.isEndpointEnabled("accessibility-report"));
         }
@@ -201,7 +191,7 @@ class EndpointConfigurationGapTest {
         @DisplayName("they are on once the tagger is on the classpath")
         void enabledWithTagger() {
             EndpointConfiguration config =
-                    build(false, (pdfBytes, part, language, title, alsoDeclareUa) -> null);
+                    build((pdfBytes, part, language, title, alsoDeclareUa) -> null);
             assertTrue(config.isEndpointEnabled("pdf-to-ua"));
             assertTrue(config.isEndpointEnabled("accessibility-report"));
         }
@@ -492,7 +482,7 @@ class EndpointConfigurationGapTest {
         @DisplayName("url-to-pdf stays enabled when enableUrlToPDF is true")
         void urlToPdfEnabledWhenFlagSet() {
             applicationProperties.getSystem().setEnableUrlToPDF(true);
-            EndpointConfiguration config = build(false);
+            EndpointConfiguration config = buildDefault();
             assertTrue(config.isEndpointEnabled("url-to-pdf"));
         }
 
@@ -502,7 +492,7 @@ class EndpointConfigurationGapTest {
             applicationProperties
                     .getEndpoints()
                     .setToRemove(List.of(" merge-pdfs ", "split-pages"));
-            EndpointConfiguration config = build(false);
+            EndpointConfiguration config = buildDefault();
             // values are trimmed before disabling
             assertFalse(config.isEndpointEnabled("merge-pdfs"));
             assertFalse(config.isEndpointEnabled("split-pages"));
@@ -512,34 +502,19 @@ class EndpointConfigurationGapTest {
         @DisplayName("endpoints.groupsToRemove disables the listed groups at construction")
         void groupsToRemove() {
             applicationProperties.getEndpoints().setGroupsToRemove(List.of(" PageOps "));
-            EndpointConfiguration config = build(false);
+            EndpointConfiguration config = buildDefault();
             assertTrue(config.getDisabledGroups().contains("PageOps"));
             assertFalse(config.isEndpointEnabled("remove-pages"));
         }
 
         @Test
-        @DisplayName(
-                "form-detection defaults to disabled with DEPENDENCY when the proprietary module is absent")
-        void formDetectionDisabledWithoutProprietaryModule() {
+        @DisplayName("form-detection defaults to disabled with DEPENDENCY, as it has no controller")
+        void formDetectionDisabled() {
             EndpointConfiguration config = buildDefault();
             assertFalse(config.isEndpointEnabled("form-detection"));
             assertEquals(
                     DisableReason.DEPENDENCY,
                     config.getEndpointAvailability("form-detection").getReason());
-        }
-
-        @Test
-        @DisplayName("non-pro build disables the enterprise group")
-        void nonProDisablesEnterprise() {
-            EndpointConfiguration config = build(false);
-            assertFalse(config.isGroupEnabled("enterprise"));
-        }
-
-        @Test
-        @DisplayName("pro build does not disable the enterprise group")
-        void proDoesNotDisableEnterprise() {
-            EndpointConfiguration config = build(true);
-            assertFalse(config.getDisabledGroups().contains("enterprise"));
         }
     }
 
@@ -569,7 +544,7 @@ class EndpointConfigurationGapTest {
         @DisplayName("logDisabledEndpointsSummary runs when nothing is disabled")
         void logSummaryNothingDisabled() {
             applicationProperties.getSystem().setEnableUrlToPDF(true);
-            EndpointConfiguration config = build(true);
+            EndpointConfiguration config = buildDefault();
             config.logDisabledEndpointsSummary();
         }
     }

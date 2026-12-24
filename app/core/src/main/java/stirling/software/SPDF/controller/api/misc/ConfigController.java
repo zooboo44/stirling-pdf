@@ -39,7 +39,6 @@ public class ConfigController {
     private final ServerCertificateServiceInterface serverCertificateService;
     private final UserServiceInterface userService;
     private final ShowAdminInterface showAdmin;
-    private final stirling.software.common.service.LicenseServiceInterface licenseService;
     private final stirling.software.SPDF.config.ExternalAppDepConfig externalAppDepConfig;
 
     public ConfigController(
@@ -52,8 +51,6 @@ public class ConfigController {
                     UserServiceInterface userService,
             @org.springframework.beans.factory.annotation.Autowired(required = false)
                     ShowAdminInterface showAdmin,
-            @org.springframework.beans.factory.annotation.Autowired(required = false)
-                    stirling.software.common.service.LicenseServiceInterface licenseService,
             stirling.software.SPDF.config.ExternalAppDepConfig externalAppDepConfig) {
         this.applicationProperties = applicationProperties;
         this.applicationContext = applicationContext;
@@ -61,41 +58,7 @@ public class ConfigController {
         this.serverCertificateService = serverCertificateService;
         this.userService = userService;
         this.showAdmin = showAdmin;
-        this.licenseService = licenseService;
         this.externalAppDepConfig = externalAppDepConfig;
-    }
-
-    /**
-     * Get current license type dynamically instead of from cached bean. This ensures the frontend
-     * sees updated license status after admin changes the license key.
-     */
-    private String getCurrentLicenseType() {
-        // Use LicenseService for fresh license status if available
-        if (licenseService != null) {
-            return licenseService.getLicenseTypeName();
-        }
-
-        // Fallback to cached bean if service not available
-        if (applicationContext.containsBean("license")) {
-            return applicationContext.getBean("license", String.class);
-        }
-
-        return null;
-    }
-
-    /** Check if running Pro or higher (SERVER or ENTERPRISE license) dynamically. */
-    private Boolean isRunningProOrHigher() {
-        // Use LicenseService for fresh license status if available
-        if (licenseService != null) {
-            return licenseService.isRunningProOrHigher();
-        }
-
-        // Fallback to cached bean
-        if (applicationContext.containsBean("runningProOrHigher")) {
-            return applicationContext.getBean("runningProOrHigher", Boolean.class);
-        }
-
-        return null;
     }
 
     /**
@@ -155,21 +118,6 @@ public class ConfigController {
                 || "0:0:0:0:0:0:0:1".equals(host);
     }
 
-    /** Check if running Enterprise edition dynamically. */
-    private Boolean isRunningEE() {
-        // Use LicenseService for fresh license status if available
-        if (licenseService != null) {
-            return licenseService.isRunningEE();
-        }
-
-        // Fallback to cached bean
-        if (applicationContext.containsBean("runningEE")) {
-            return applicationContext.getBean("runningEE", Boolean.class);
-        }
-
-        return null;
-    }
-
     @GetMapping("/app-config")
     public ResponseEntity<Map<String, Object>> getAppConfig(HttpServletRequest request) {
         Map<String, Object> configData = new HashMap<>();
@@ -187,7 +135,6 @@ public class ConfigController {
             configData.put("contextPath", appConfig.getContextPath());
             configData.put("serverPort", resolveEffectiveServerPort(appConfig));
 
-            String frontendUrl = applicationProperties.getSystem().getFrontendUrl();
             configData.put("frontendUrl", resolveFrontendUrl(request, appConfig));
 
             // Add mobile scanner settings
@@ -212,12 +159,6 @@ public class ConfigController {
             configData.put(
                     "mobileScannerStretchToFit",
                     applicationProperties.getSystem().getMobileScannerSettings().isStretchToFit());
-
-            // Lets the user-facing MCP guide show the right endpoint and auth instructions.
-            ApplicationProperties.Mcp mcp = applicationProperties.getMcp();
-            configData.put("mcpEnabled", mcp.isEnabled());
-            configData.put("mcpAuthMode", mcp.getAuth().getMode());
-            configData.put("mcpResourceId", mcp.getAuth().getResourceId());
 
             // Extract values from ApplicationProperties
             configData.put("appNameNavbar", applicationProperties.getUi().getAppNameNavbar());
@@ -261,9 +202,6 @@ public class ConfigController {
                     applicationProperties.getSecurity().isEnableLogin() && userService != null;
             configData.put("enableLogin", enableLogin);
 
-            configData.put(
-                    "googleDriveAccountConnections",
-                    enableLogin && googleDrive.accountConnectionsReady());
             ApplicationProperties.Premium.ProFeatures.Microsoft microsoft =
                     applicationProperties.getPremium().getProFeatures().getMicrosoft();
             if (microsoft.isEnabled()) {
@@ -278,17 +216,7 @@ public class ConfigController {
                                         "stirling.microsoft.graph-url",
                                         "https://graph.microsoft.com/v1.0"));
                 configData.put("microsoftAllowEditorSaves", microsoft.isAllowEditorSaves());
-                // Absent when off, so the browser never loads or runs any Purview code.
-                // It also needs a connected account, so without those nobody is offered it.
-                if (enableLogin
-                        && microsoft.accountConnectionsReady()
-                        && microsoft.rightsManagementEnabled()) {
-                    configData.put("purviewProtectionEnabled", true);
-                }
             }
-            configData.put(
-                    "microsoftAccountConnections",
-                    enableLogin && microsoft.accountConnectionsReady());
             configData.put(
                     "honorOwnerPasswords",
                     applicationProperties.getSecurity().isHonorOwnerPasswords());
@@ -303,37 +231,12 @@ public class ConfigController {
             boolean enableOAuth =
                     applicationProperties.getSecurity().getOauth2() != null
                             && applicationProperties.getSecurity().getOauth2().getEnabled();
-            boolean enableSaml =
-                    applicationProperties.getSecurity().getSaml2() != null
-                            && applicationProperties.getSecurity().getSaml2().getEnabled();
             configData.put("enableOAuth", enableOAuth);
-            configData.put("enableSaml", enableSaml);
 
-            // Mail settings - check both SMTP enabled AND invites enabled
-            boolean smtpEnabled = applicationProperties.getMail().isEnabled();
-            boolean invitesEnabled = applicationProperties.getMail().isEnableInvites();
-            configData.put("enableEmailInvites", smtpEnabled && invitesEnabled);
-
-            // Storage settings
-            boolean storageEnabled = enableLogin && applicationProperties.getStorage().isEnabled();
-            boolean sharingEnabled =
-                    storageEnabled && applicationProperties.getStorage().getSharing().isEnabled();
-            boolean frontendUrlConfigured = frontendUrl != null && !frontendUrl.trim().isEmpty();
-            boolean shareLinksEnabled =
-                    sharingEnabled
-                            && applicationProperties.getStorage().getSharing().isLinkEnabled()
-                            && frontendUrlConfigured;
-            boolean shareEmailEnabled =
-                    sharingEnabled
-                            && applicationProperties.getStorage().getSharing().isEmailEnabled()
-                            && applicationProperties.getMail().isEnabled();
-            boolean groupSigningEnabled =
-                    storageEnabled && applicationProperties.getStorage().getSigning().isEnabled();
-            configData.put("storageEnabled", storageEnabled);
-            configData.put("storageSharingEnabled", sharingEnabled);
-            configData.put("storageShareLinksEnabled", shareLinksEnabled);
-            configData.put("storageShareEmailEnabled", shareEmailEnabled);
-            configData.put("storageGroupSigningEnabled", groupSigningEnabled);
+            // Shared spaces
+            configData.put(
+                    "storageEnabled",
+                    enableLogin && applicationProperties.getStorage().isEnabled());
 
             // Check if user is admin using UserServiceInterface
             boolean isAdmin = false;
@@ -381,9 +284,6 @@ public class ConfigController {
             configData.put(
                     "enableEasterEggs", applicationProperties.getSystem().isEnableEasterEggs());
             configData.put("enableFeedback", applicationProperties.getSystem().isEnableFeedback());
-
-            // Premium/Enterprise settings
-            configData.put("premiumEnabled", Boolean.TRUE.equals(isRunningProOrHigher()));
 
             // AI Engine settings
             ApplicationProperties.AiEngine aiEngineConfig = applicationProperties.getAiEngine();
@@ -433,33 +333,6 @@ public class ConfigController {
             configData.put(
                     "accessibilityStatement",
                     applicationProperties.getLegal().getAccessibilityStatement());
-
-            // Try to get EEAppConfig values if available
-            // Get these dynamically to reflect current license status (not cached at startup)
-            try {
-                Boolean runningProOrHigher = isRunningProOrHigher();
-                if (runningProOrHigher != null) {
-                    configData.put("runningProOrHigher", runningProOrHigher);
-                }
-
-                Boolean runningEE = isRunningEE();
-                if (runningEE != null) {
-                    configData.put("runningEE", runningEE);
-                }
-
-                String licenseType = getCurrentLicenseType();
-                if (licenseType != null) {
-                    configData.put("license", licenseType);
-                }
-
-                if (applicationContext.containsBean("SSOAutoLogin")) {
-                    configData.put(
-                            "SSOAutoLogin",
-                            applicationContext.getBean("SSOAutoLogin", Boolean.class));
-                }
-            } catch (Exception e) {
-                // EE features not available, continue without them
-            }
 
             // Add version and machine info for update checking
             try {

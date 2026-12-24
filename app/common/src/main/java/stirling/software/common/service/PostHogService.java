@@ -393,21 +393,6 @@ public class PostHogService {
         addIfNotEmpty(
                 properties, "metrics_enabled", applicationProperties.getMetrics().isEnabled());
 
-        // Capture EnterpriseEdition properties
-        addIfNotEmpty(
-                properties,
-                "enterpriseEdition_enabled",
-                applicationProperties.getPremium().isEnabled());
-        if (applicationProperties.getPremium().isEnabled()) {
-            addIfNotEmpty(
-                    properties,
-                    "enterpriseEdition_customMetadata_autoUpdateMetadata",
-                    applicationProperties
-                            .getPremium()
-                            .getProFeatures()
-                            .getCustomMetadata()
-                            .isAutoUpdateMetadata());
-        }
         // Capture AutoPipeline properties
         addIfNotEmpty(
                 properties,

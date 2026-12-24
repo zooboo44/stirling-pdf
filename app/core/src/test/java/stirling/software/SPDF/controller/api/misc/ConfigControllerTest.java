@@ -26,7 +26,6 @@ import stirling.software.common.configuration.AppConfig;
 import stirling.software.common.configuration.interfaces.ShowAdminInterface;
 import stirling.software.common.model.ApplicationProperties;
 import stirling.software.common.model.ApplicationProperties.System;
-import stirling.software.common.service.LicenseServiceInterface;
 import stirling.software.common.service.ServerCertificateServiceInterface;
 import stirling.software.common.service.UserServiceInterface;
 
@@ -39,7 +38,6 @@ class ConfigControllerTest {
     @Mock private ServerCertificateServiceInterface serverCertificateService;
     @Mock private UserServiceInterface userService;
     @Mock private ShowAdminInterface showAdmin;
-    @Mock private LicenseServiceInterface licenseService;
 
     private ConfigController configController;
 
@@ -53,7 +51,6 @@ class ConfigControllerTest {
                         serverCertificateService,
                         userService,
                         showAdmin,
-                        licenseService,
                         mock(stirling.software.SPDF.config.ExternalAppDepConfig.class));
     }
 
@@ -107,7 +104,6 @@ class ConfigControllerTest {
                 serverCertificateService,
                 userService,
                 showAdmin,
-                licenseService,
                 externalAppDepConfig);
     }
 

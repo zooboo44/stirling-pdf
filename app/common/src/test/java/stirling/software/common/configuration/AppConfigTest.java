@@ -147,16 +147,8 @@ class AppConfigTest {
         }
 
         @Test
-        @DisplayName("analyticsEnabled true when premium enabled regardless of system flag")
-        void analyticsEnabledViaPremium() {
-            applicationProperties.getPremium().setEnabled(true);
-            assertThat(appConfig.analyticsEnabled()).isTrue();
-        }
-
-        @Test
-        @DisplayName("analyticsEnabled reflects system flag when premium disabled")
+        @DisplayName("analyticsEnabled reflects the system flag")
         void analyticsEnabledViaSystem() {
-            applicationProperties.getPremium().setEnabled(false);
             applicationProperties.getSystem().setEnableAnalytics(Boolean.TRUE);
             assertThat(appConfig.analyticsEnabled()).isTrue();
             applicationProperties.getSystem().setEnableAnalytics(Boolean.FALSE);
@@ -196,14 +188,6 @@ class AppConfigTest {
     @Nested
     @DisplayName("Profile-default and environment beans")
     class ProfileAndEnvBeans {
-
-        @Test
-        @DisplayName("default-profile license beans return community defaults")
-        void licenseDefaults() {
-            assertThat(appConfig.runningProOrHigher()).isFalse();
-            assertThat(appConfig.runningEnterprise()).isFalse();
-            assertThat(appConfig.licenseType()).isEqualTo("NORMAL");
-        }
 
         @Test
         @DisplayName("activeSecurity follows security.enableLogin")

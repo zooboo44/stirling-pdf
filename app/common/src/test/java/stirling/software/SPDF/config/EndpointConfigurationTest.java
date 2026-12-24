@@ -16,7 +16,7 @@ class EndpointConfigurationTest {
     @Test
     void conversionsStayEnabledWithoutExternalConverters() {
         ApplicationProperties properties = new ApplicationProperties();
-        EndpointConfiguration endpoints = new EndpointConfiguration(properties, false, null, null);
+        EndpointConfiguration endpoints = new EndpointConfiguration(properties, null, null);
         List<String> standardConverters =
                 List.of("LibreOffice", "Unoconvert", "Weasyprint", "Pdftohtml", "Calibre");
         List<String> conversions =
@@ -59,7 +59,7 @@ class EndpointConfigurationTest {
                                 "OpenCV",
                                 "ImageMagick"));
         EndpointConfiguration endpoints =
-                new EndpointConfiguration(properties, false, null, (in, out, t, e) -> {});
+                new EndpointConfiguration(properties, null, (in, out, t, e) -> {});
 
         for (String endpoint :
                 List.of(
@@ -86,7 +86,7 @@ class EndpointConfigurationTest {
     @Test
     void svgToPdfIsRegisteredAsAConvertEndpoint() {
         ApplicationProperties properties = new ApplicationProperties();
-        EndpointConfiguration endpoints = new EndpointConfiguration(properties, false, null, null);
+        EndpointConfiguration endpoints = new EndpointConfiguration(properties, null, null);
 
         assertTrue(endpoints.getAllEndpoints().contains("svg-to-pdf"));
         assertTrue(endpoints.getEndpointsForGroup("Convert").contains("svg-to-pdf"));
@@ -100,7 +100,7 @@ class EndpointConfigurationTest {
     void currentGroupsInConfigAreUnaffected() {
         ApplicationProperties properties = new ApplicationProperties();
         properties.getEndpoints().setGroupsToRemove(List.of("veraPDF"));
-        EndpointConfiguration endpoints = new EndpointConfiguration(properties, false, null, null);
+        EndpointConfiguration endpoints = new EndpointConfiguration(properties, null, null);
 
         assertFalse(endpoints.isEndpointEnabled("verify-pdf"));
         assertTrue(endpoints.isEndpointEnabled("file-to-pdf"));
@@ -110,10 +110,9 @@ class EndpointConfigurationTest {
     void lineArtNeedsTheLineArtService() {
         ApplicationProperties properties = new ApplicationProperties();
 
-        assertFalse(
-                new EndpointConfiguration(properties, false, null, null).isGroupEnabled("LineArt"));
+        assertFalse(new EndpointConfiguration(properties, null, null).isGroupEnabled("LineArt"));
         assertTrue(
-                new EndpointConfiguration(properties, false, null, (in, out, t, e) -> {})
+                new EndpointConfiguration(properties, null, (in, out, t, e) -> {})
                         .isGroupEnabled("LineArt"));
     }
 
@@ -122,7 +121,7 @@ class EndpointConfigurationTest {
         ApplicationProperties properties = new ApplicationProperties();
         properties.getEndpoints().setGroupsToRemove(List.of("LineArt"));
         EndpointConfiguration endpoints =
-                new EndpointConfiguration(properties, false, null, (in, out, t, e) -> {});
+                new EndpointConfiguration(properties, null, (in, out, t, e) -> {});
 
         assertFalse(endpoints.isGroupEnabled("LineArt"));
         assertTrue(endpoints.isEndpointEnabled("compress-pdf"));

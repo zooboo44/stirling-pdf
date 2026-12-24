@@ -396,33 +396,6 @@ class PostHogServiceTest {
         }
 
         @Test
-        @DisplayName("enterprise metadata flag omitted when premium disabled")
-        void premiumDisabledOmitsMetadata() {
-            ApplicationProperties appProps = new ApplicationProperties();
-            // premium.enabled defaults to false.
-            PostHogService service = serviceWith(appProps);
-
-            Map<String, Object> p = service.captureApplicationProperties();
-
-            assertEquals(false, p.get("enterpriseEdition_enabled"));
-            assertFalse(p.containsKey("enterpriseEdition_customMetadata_autoUpdateMetadata"));
-        }
-
-        @Test
-        @DisplayName("enterprise metadata flag included when premium enabled")
-        void premiumEnabledIncludesMetadata() {
-            ApplicationProperties appProps = new ApplicationProperties();
-            appProps.getPremium().setEnabled(true);
-            appProps.getPremium().getProFeatures().getCustomMetadata().setAutoUpdateMetadata(true);
-            PostHogService service = serviceWith(appProps);
-
-            Map<String, Object> p = service.captureApplicationProperties();
-
-            assertEquals(true, p.get("enterpriseEdition_enabled"));
-            assertEquals(true, p.get("enterpriseEdition_customMetadata_autoUpdateMetadata"));
-        }
-
-        @Test
         @DisplayName("ui appNameNavbar omitted when blank, included when set")
         void uiAppNameNavbar() {
             ApplicationProperties blankProps = new ApplicationProperties();

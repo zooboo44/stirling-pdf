@@ -29,39 +29,11 @@ import stirling.software.common.model.PdfMetadata;
 
 class PdfMetadataServiceTest {
 
-    @Test
-    void teamPromotionAndRevocationChangeWrittenMetadataWithoutRestart() throws Exception {
-        ApplicationProperties properties = new ApplicationProperties();
-        CustomMetadata metadata = properties.getPremium().getProFeatures().getCustomMetadata();
-        metadata.setAutoUpdateMetadata(true);
-        metadata.setAuthor("Our organisation");
-        metadata.setCreator("Our editor");
-        PdfMetadataService service = new PdfMetadataService(properties, "Stirling", false, null);
-        LicenseServiceInterface licence = mock(LicenseServiceInterface.class);
-        org.springframework.test.util.ReflectionTestUtils.setField(
-                service, "licenseService", licence);
-        for (boolean paid : new boolean[] {false, true, false}) {
-            when(licence.isRunningProOrHigher()).thenReturn(paid);
-            try (PDDocument pdf = new PDDocument()) {
-                service.setMetadataToPdf(
-                        pdf, PdfMetadata.builder().author("Original").build(), true);
-                assertEquals(
-                        paid ? "Our organisation" : "Original",
-                        pdf.getDocumentInformation().getAuthor());
-                assertEquals(
-                        paid ? "Our editor" : "Stirling",
-                        pdf.getDocumentInformation().getCreator());
-            }
-        }
-    }
-
     private static final String LABEL = "Stirling-PDF v1.0.0";
 
-    /**
-     * Builds a service whose pro-features are disabled (real ApplicationProperties, all defaults).
-     */
-    private PdfMetadataService nonProService(UserServiceInterface userService) {
-        return new PdfMetadataService(new ApplicationProperties(), LABEL, false, userService);
+    /** Builds a service with default settings, which leave metadata rewriting off. */
+    private PdfMetadataService defaultService(UserServiceInterface userService) {
+        return new PdfMetadataService(new ApplicationProperties(), LABEL, userService);
     }
 
     @Nested
@@ -134,7 +106,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("returns all-null fields for a fresh empty document")
         void emptyDocumentYieldsNulls() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             try (PDDocument doc = new PDDocument()) {
                 PdfMetadata md = service.extractMetadataFromPdf(doc);
 
@@ -153,7 +125,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("reads back string and date fields set on the document")
         void readsBackPopulatedFields() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             try (PDDocument doc = new PDDocument()) {
                 PDDocumentInformation info = doc.getDocumentInformation();
                 info.setAuthor("Alice");
@@ -195,7 +167,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("writes producer label, title, subject, keywords and author from metadata")
         void writesCommonMetadata() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             PdfMetadata md =
                     PdfMetadata.builder()
                             .author("Bob")
@@ -226,7 +198,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("existing creation date is left untouched when not newly created")
         void keepsExistingCreationDate() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             ZonedDateTime creation = ZonedDateTime.of(2019, 5, 20, 8, 15, 0, 0, ZoneId.of("UTC"));
             PdfMetadata md = PdfMetadata.builder().title("T").creationDate(creation).build();
 
@@ -243,7 +215,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("sets a fresh creation date when metadata has none")
         void setsCreationDateWhenMissing() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             PdfMetadata md = PdfMetadata.builder().title("T").build();
 
             try (PDDocument doc = new PDDocument()) {
@@ -259,7 +231,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("newlyCreated=true forces a fresh creation date even if metadata has one")
         void newlyCreatedForcesCreationDate() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             ZonedDateTime creation = ZonedDateTime.of(2018, 3, 3, 3, 3, 3, 0, ZoneId.of("UTC"));
             PdfMetadata md = PdfMetadata.builder().title("T").creationDate(creation).build();
 
@@ -278,7 +250,7 @@ class PdfMetadataServiceTest {
         @DisplayName(
                 "setDefaultMetadata round-trips existing document info through the producer label")
         void setDefaultMetadataRewritesProducer() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             try (PDDocument doc = new PDDocument()) {
                 PDDocumentInformation info = doc.getDocumentInformation();
                 info.setTitle("Original Title");
@@ -297,7 +269,7 @@ class PdfMetadataServiceTest {
         @Test
         @DisplayName("null string fields in metadata are written through without error")
         void handlesNullStringFields() throws Exception {
-            PdfMetadataService service = nonProService(null);
+            PdfMetadataService service = defaultService(null);
             PdfMetadata md = PdfMetadata.builder().build();
 
             try (PDDocument doc = new PDDocument()) {
@@ -341,7 +313,7 @@ class PdfMetadataServiceTest {
         void appliesCustomAuthorAndCreator() throws Exception {
             ApplicationProperties props =
                     propsWithCustomMetadata(true, "Custom Author", "Custom Creator");
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, true, null);
+            PdfMetadataService service = new PdfMetadataService(props, LABEL, null);
 
             PdfMetadata md = PdfMetadata.builder().author("Ignored").title("T").build();
 
@@ -365,7 +337,7 @@ class PdfMetadataServiceTest {
             UserServiceInterface userService = mock(UserServiceInterface.class);
             when(userService.getCurrentUsername()).thenReturn("alice");
 
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, true, userService);
+            PdfMetadataService service = new PdfMetadataService(props, LABEL, userService);
             PdfMetadata md = PdfMetadata.builder().title("T").build();
 
             try (PDDocument doc = new PDDocument()) {
@@ -383,7 +355,7 @@ class PdfMetadataServiceTest {
             UserServiceInterface userService = mock(UserServiceInterface.class);
             when(userService.getCurrentUsername()).thenReturn(null);
 
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, true, userService);
+            PdfMetadataService service = new PdfMetadataService(props, LABEL, userService);
             PdfMetadata md = PdfMetadata.builder().title("T").build();
 
             try (PDDocument doc = new PDDocument()) {
@@ -397,7 +369,7 @@ class PdfMetadataServiceTest {
         @DisplayName("custom author applied even without a userService")
         void appliesCustomAuthorWithoutUserService() throws Exception {
             ApplicationProperties props = propsWithCustomMetadata(true, "Static Author", "Creator");
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, true, null);
+            PdfMetadataService service = new PdfMetadataService(props, LABEL, null);
             PdfMetadata md = PdfMetadata.builder().title("T").build();
 
             try (PDDocument doc = new PDDocument()) {
@@ -412,24 +384,7 @@ class PdfMetadataServiceTest {
         void proButAutoUpdateDisabledUsesMetadata() throws Exception {
             ApplicationProperties props =
                     propsWithCustomMetadata(false, "Custom Author", "Custom Creator");
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, true, null);
-            PdfMetadata md = PdfMetadata.builder().author("Metadata Author").title("T").build();
-
-            try (PDDocument doc = new PDDocument()) {
-                service.setMetadataToPdf(doc, md, true);
-
-                PDDocumentInformation info = doc.getDocumentInformation();
-                assertEquals("Metadata Author", info.getAuthor());
-                assertEquals(LABEL, info.getCreator());
-            }
-        }
-
-        @Test
-        @DisplayName("auto-update enabled but not pro keeps metadata author and label creator")
-        void autoUpdateButNotProUsesMetadata() throws Exception {
-            ApplicationProperties props =
-                    propsWithCustomMetadata(true, "Custom Author", "Custom Creator");
-            PdfMetadataService service = new PdfMetadataService(props, LABEL, false, null);
+            PdfMetadataService service = new PdfMetadataService(props, LABEL, null);
             PdfMetadata md = PdfMetadata.builder().author("Metadata Author").title("T").build();
 
             try (PDDocument doc = new PDDocument()) {

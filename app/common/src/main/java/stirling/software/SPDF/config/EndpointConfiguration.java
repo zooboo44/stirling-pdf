@@ -7,15 +7,12 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import stirling.software.common.model.ApplicationProperties;
-import stirling.software.common.service.LicenseServiceInterface;
 import stirling.software.common.service.LineArtConversionService;
 import stirling.software.common.service.PdfaLevelAServiceInterface;
 
@@ -58,19 +55,15 @@ public class EndpointConfiguration {
     private Map<String, DisableReason> endpointDisableReasons = new ConcurrentHashMap<>();
     private Map<String, DisableReason> groupDisableReasons = new ConcurrentHashMap<>();
     private Map<String, Set<String>> endpointAlternatives = new ConcurrentHashMap<>();
-    private final boolean runningProOrHigher;
-    @Autowired @Lazy private LicenseServiceInterface licenseService;
     private final boolean pdfUaAvailable;
     private final boolean lineArtAvailable;
 
     public EndpointConfiguration(
             ApplicationProperties applicationProperties,
-            @Qualifier("runningProOrHigher") boolean runningProOrHigher,
             @Autowired(required = false) PdfaLevelAServiceInterface pdfaLevelAService,
             @Autowired(required = false) LineArtConversionService lineArtService) {
         this.applicationProperties = applicationProperties;
-        this.runningProOrHigher = runningProOrHigher;
-        // The PDF/UA tagger ships in the proprietary module, and so do its endpoints.
+        // This build has no PDF/UA tagger, so its endpoints stay off.
         this.pdfUaAvailable = pdfaLevelAService != null;
         this.lineArtAvailable = lineArtService != null;
         init();
@@ -139,10 +132,6 @@ public class EndpointConfiguration {
         if (endpoint.startsWith("/")) {
             endpoint = endpoint.substring(1);
         }
-        if (endpointGroups.getOrDefault("enterprise", Set.of()).contains(endpoint)
-                && !hasPaidPlan()) {
-            return false;
-        }
 
         // Rule 1: Explicit flag wins - if disabled via disableEndpoint(), stay disabled
         Boolean explicitStatus = endpointStatuses.get(endpoint);
@@ -202,7 +191,6 @@ public class EndpointConfiguration {
     }
 
     public boolean isGroupEnabled(String group) {
-        if ("enterprise".equals(group) && !hasPaidPlan()) return false;
         // Rule 1: If group is explicitly disabled, it stays disabled
         if (disabledGroups.contains(group)) {
             log.debug("isGroupEnabled('{}') -> false (explicitly disabled)", group);
@@ -668,8 +656,7 @@ public class EndpointConfiguration {
             disableEndpoint("accessibility-report");
         }
 
-        // Only FormDetectionModelManager (proprietary) can enable this; default it off so a core
-        // build does not advertise a tool whose controller is not on the classpath.
+        // Off, so the app does not offer a tool that has no controller.
         disableEndpoint("form-detection", DisableReason.DEPENDENCY);
 
         if (!applicationProperties.getSystem().isEnableUrlToPDF()) {
@@ -685,10 +672,6 @@ public class EndpointConfiguration {
         return endpointGroups.values().stream()
                 .flatMap(Set::stream)
                 .collect(java.util.stream.Collectors.toSet());
-    }
-
-    private boolean hasPaidPlan() {
-        return licenseService == null ? runningProOrHigher : licenseService.isRunningProOrHigher();
     }
 
     private boolean isToolGroup(String group) {

@@ -30,7 +30,6 @@ import stirling.software.SPDF.config.ExternalAppDepConfig;
 import stirling.software.common.configuration.AppConfig;
 import stirling.software.common.configuration.interfaces.ShowAdminInterface;
 import stirling.software.common.model.ApplicationProperties;
-import stirling.software.common.service.LicenseServiceInterface;
 import stirling.software.common.service.ServerCertificateServiceInterface;
 import stirling.software.common.service.UserServiceInterface;
 
@@ -49,7 +48,6 @@ class ConfigControllerMoreTest {
     @Mock private ServerCertificateServiceInterface serverCertificateService;
     @Mock private UserServiceInterface userService;
     @Mock private ShowAdminInterface showAdmin;
-    @Mock private LicenseServiceInterface licenseService;
     @Mock private ExternalAppDepConfig externalAppDepConfig;
     @Mock private AppConfig appConfig;
     @Mock private Environment environment;
@@ -75,7 +73,6 @@ class ConfigControllerMoreTest {
                 serverCertificateService,
                 userService,
                 showAdmin,
-                licenseService,
                 externalAppDepConfig);
     }
 
@@ -89,36 +86,20 @@ class ConfigControllerMoreTest {
     class GetAppConfig {
 
         @ParameterizedTest
-        @CsvSource({
-            "false,true,true,false,false",
-            "true,true,true,true,true",
-            "true,false,true,false,false",
-            "true,true,false,true,false"
-        })
-        void storageAndSigningRespectLoginAndOptOuts(
-                boolean login,
-                boolean storage,
-                boolean signing,
-                boolean expectedStorage,
-                boolean expectedSigning) {
+        @CsvSource({"false,true,false", "true,true,true", "true,false,false"})
+        void storageNeedsLoginAndItsOwnSetting(boolean login, boolean storage, boolean expected) {
             applicationProperties.getSecurity().setEnableLogin(login);
             if (!storage) applicationProperties.getStorage().setEnabled(false);
-            if (!signing) applicationProperties.getStorage().getSigning().setEnabled(false);
 
             Map<String, Object> body =
                     bodyOf(newController().getAppConfig(mock(HttpServletRequest.class)));
 
-            assertThat(body).containsEntry("storageEnabled", expectedStorage);
-            assertThat(body).containsEntry("storageGroupSigningEnabled", expectedSigning);
-            assertThat(body).containsEntry("storageSharingEnabled", expectedStorage);
+            assertThat(body).containsEntry("storageEnabled", expected);
         }
 
         @Test
         @DisplayName("returns wired config values with all services present")
         void returnsConfigWithServices() {
-            when(licenseService.isRunningProOrHigher()).thenReturn(true);
-            when(licenseService.isRunningEE()).thenReturn(false);
-            when(licenseService.getLicenseTypeName()).thenReturn("ENTERPRISE");
             when(userService.isCurrentUserAdmin()).thenReturn(true);
             when(userService.isCurrentUserFirstLogin()).thenReturn(false);
             when(serverCertificateService.isEnabled()).thenReturn(true);
@@ -134,17 +115,14 @@ class ConfigControllerMoreTest {
             assertThat(body).containsEntry("serverPort", "8080");
             assertThat(body).containsEntry("enableLogin", true);
             assertThat(body).containsEntry("isAdmin", true);
-            assertThat(body).containsEntry("runningProOrHigher", true);
-            assertThat(body).containsEntry("license", "ENTERPRISE");
             assertThat(body).containsEntry("serverCertificateEnabled", true);
             assertThat(body).containsKey("timestampTsaPresets");
         }
 
         @Test
-        @DisplayName("login disabled when userService is null (proprietary not loaded)")
+        @DisplayName("login disabled when userService is null (accounts module not loaded)")
         void loginDisabledWhenNoUserService() {
             userService = null;
-            licenseService = null;
             serverCertificateService = null;
             applicationProperties.getSecurity().setEnableLogin(true);
 
@@ -154,48 +132,9 @@ class ConfigControllerMoreTest {
             Map<String, Object> body = bodyOf(resp);
             assertThat(body).containsEntry("enableLogin", false);
             assertThat(body).containsEntry("storageEnabled", false);
-            assertThat(body).containsEntry("storageGroupSigningEnabled", false);
             assertThat(body).containsEntry("isAdmin", false);
             assertThat(body).containsEntry("isNewUser", false);
             assertThat(body).containsEntry("serverCertificateEnabled", false);
-        }
-
-        @Test
-        @DisplayName("falls back to context beans when license service is null")
-        void licenseFallsBackToContextBeans() {
-            licenseService = null;
-            when(applicationContext.containsBean("runningProOrHigher")).thenReturn(true);
-            when(applicationContext.getBean("runningProOrHigher", Boolean.class)).thenReturn(true);
-            when(applicationContext.containsBean("runningEE")).thenReturn(true);
-            when(applicationContext.getBean("runningEE", Boolean.class)).thenReturn(true);
-            when(applicationContext.containsBean("license")).thenReturn(true);
-            when(applicationContext.getBean("license", String.class)).thenReturn("SERVER");
-            when(applicationContext.containsBean("SSOAutoLogin")).thenReturn(true);
-            when(applicationContext.getBean("SSOAutoLogin", Boolean.class)).thenReturn(true);
-
-            HttpServletRequest request = mock(HttpServletRequest.class);
-            ResponseEntity<Map<String, Object>> resp = newController().getAppConfig(request);
-
-            Map<String, Object> body = bodyOf(resp);
-            assertThat(body).containsEntry("runningProOrHigher", true);
-            assertThat(body).containsEntry("runningEE", true);
-            assertThat(body).containsEntry("license", "SERVER");
-            assertThat(body).containsEntry("SSOAutoLogin", true);
-        }
-
-        @Test
-        void ssoAutoLoginIsReportedWithoutPaidLicense() {
-            licenseService = null;
-            when(applicationContext.containsBean("runningProOrHigher")).thenReturn(true);
-            when(applicationContext.getBean("runningProOrHigher", Boolean.class)).thenReturn(false);
-            when(applicationContext.containsBean("SSOAutoLogin")).thenReturn(true);
-            when(applicationContext.getBean("SSOAutoLogin", Boolean.class)).thenReturn(true);
-
-            Map<String, Object> body =
-                    bodyOf(newController().getAppConfig(mock(HttpServletRequest.class)));
-
-            assertThat(body).containsEntry("runningProOrHigher", false);
-            assertThat(body).containsEntry("SSOAutoLogin", true);
         }
 
         @Test
@@ -227,8 +166,7 @@ class ConfigControllerMoreTest {
             microsoft.setClientSecret("server-only");
             HttpServletRequest request = mock(HttpServletRequest.class);
             assertThat(bodyOf(newController().getAppConfig(request)))
-                    .doesNotContainKey("microsoftClientId")
-                    .containsEntry("microsoftAccountConnections", false);
+                    .doesNotContainKey("microsoftClientId");
 
             microsoft.setEnabled(true);
             microsoft.setTenant("organizations");
@@ -239,47 +177,6 @@ class ConfigControllerMoreTest {
             assertThat(body).containsEntry("microsoftTenant", "organizations");
             assertThat(body).containsEntry("microsoftAllowEditorSaves", true);
             assertThat(body.values()).doesNotContain("server-only");
-        }
-
-        @Test
-        @DisplayName("mentions Purview protection only when the server has it on")
-        void purviewProtection() {
-            ApplicationProperties.Premium.ProFeatures.Microsoft microsoft =
-                    applicationProperties.getPremium().getProFeatures().getMicrosoft();
-            HttpServletRequest request = mock(HttpServletRequest.class);
-            applicationProperties.getSecurity().setEnableLogin(true);
-            microsoft.setEnabled(true);
-            microsoft.setClientId("app-id");
-            microsoft.setClientSecret("server-only");
-            assertThat(bodyOf(newController().getAppConfig(request)))
-                    .doesNotContainKey("purviewProtectionEnabled");
-
-            microsoft.getRightsManagement().setEnabled(true);
-            assertThat(bodyOf(newController().getAppConfig(request)))
-                    .containsEntry("purviewProtectionEnabled", true);
-
-            microsoft.setEnabled(false);
-            assertThat(bodyOf(newController().getAppConfig(request)))
-                    .doesNotContainKey("purviewProtectionEnabled");
-        }
-
-        @Test
-        @DisplayName("does not offer Purview protection where no account can be connected")
-        void purviewProtectionNeedsAccounts() {
-            ApplicationProperties.Premium.ProFeatures.Microsoft microsoft =
-                    applicationProperties.getPremium().getProFeatures().getMicrosoft();
-            HttpServletRequest request = mock(HttpServletRequest.class);
-            microsoft.setEnabled(true);
-            microsoft.getRightsManagement().setEnabled(true);
-            applicationProperties.getSecurity().setEnableLogin(true);
-            assertThat(bodyOf(newController().getAppConfig(request)))
-                    .doesNotContainKey("purviewProtectionEnabled");
-
-            microsoft.setClientId("app-id");
-            microsoft.setClientSecret("server-only");
-            applicationProperties.getSecurity().setEnableLogin(false);
-            assertThat(bodyOf(newController().getAppConfig(request)))
-                    .doesNotContainKey("purviewProtectionEnabled");
         }
 
         @Test

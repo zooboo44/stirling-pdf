@@ -106,7 +106,7 @@ class ToolIODeclarationCoverageTest {
     @Test
     void everyToolEndpointIsInTheAvailabilityMap() {
         Set<String> reported =
-                new EndpointConfiguration(new ApplicationProperties(), false, null, null)
+                new EndpointConfiguration(new ApplicationProperties(), null, null)
                         .getAllEndpoints();
         List<String> missing =
                 Stream.concat(

@@ -50,11 +50,7 @@ class PdfMetadataServiceTest {
 
         // Set up the service under test
         pdfMetadataService =
-                new PdfMetadataService(
-                        applicationProperties,
-                        STIRLING_PDF_LABEL,
-                        false, // not running Pro or higher
-                        userService);
+                new PdfMetadataService(applicationProperties, STIRLING_PDF_LABEL, userService);
     }
 
     @Test
@@ -157,37 +153,28 @@ class PdfMetadataServiceTest {
     }
 
     @Test
-    void testSetMetadataToPdf_WithProFeatures() {
+    void testSetMetadataToPdf_WithCustomMetadata() {
         // Create a fresh document and information for this test
         PDDocument testDocument = mock(PDDocument.class);
         PDDocumentInformation testInfo = mock(PDDocumentInformation.class);
         when(testDocument.getDocumentInformation()).thenReturn(testInfo);
 
-        // Create a special service instance for Pro version
-        PdfMetadataService proService =
-                new PdfMetadataService(
-                        applicationProperties,
-                        STIRLING_PDF_LABEL,
-                        true, // running Pro version
-                        userService);
-
         PdfMetadata testMetadata =
                 PdfMetadata.builder().author("Original Author").title("Test Title").build();
 
-        // Configure pro features
         CustomMetadata customMetadata =
                 applicationProperties.getPremium().getProFeatures().getCustomMetadata();
         when(customMetadata.isAutoUpdateMetadata()).thenReturn(true);
-        when(customMetadata.getCreator()).thenReturn("Pro Creator");
-        when(customMetadata.getAuthor()).thenReturn("Pro Author username");
+        when(customMetadata.getCreator()).thenReturn("Custom Creator");
+        when(customMetadata.getAuthor()).thenReturn("Custom Author username");
         when(userService.getCurrentUsername()).thenReturn("testUser");
 
-        // Act - create a new document with Pro features
-        proService.setMetadataToPdf(testDocument, testMetadata, true);
+        // Act - create a new document with custom metadata
+        pdfMetadataService.setMetadataToPdf(testDocument, testMetadata, true);
 
         // Assert - verify only once for each call
-        verify(testInfo).setCreator("Pro Creator");
-        verify(testInfo).setAuthor("Pro Author testUser");
+        verify(testInfo).setCreator("Custom Creator");
+        verify(testInfo).setAuthor("Custom Author testUser");
         // We don't verify setProducer here to avoid the "Too many actual invocations" error
     }
 
