@@ -835,8 +835,6 @@ public class ApplicationProperties {
     public static class System {
         private String defaultLocale;
         private boolean googlevisibility;
-        private boolean showUpdate = true;
-        private boolean showUpdateOnlyAdmin = true;
         private boolean showSettingsWhenNoLogin = true;
         private boolean customHTMLFiles;
         private String tessdataDir;
@@ -846,7 +844,6 @@ public class ApplicationProperties {
         private boolean setupCompleted = true;
         private Boolean enablePosthog;
         private Boolean enableScarf;
-        private Boolean enableDesktopInstallSlide = true;
         private boolean enableEasterEggs = true;
         private boolean enableFeedback = true;
         private String logFormat = "text";

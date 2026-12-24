@@ -23,7 +23,6 @@ import stirling.software.SPDF.config.EndpointConfiguration.DisableReason;
 import stirling.software.SPDF.config.EndpointConfiguration.EndpointAvailability;
 import stirling.software.SPDF.config.ExternalAppDepConfig;
 import stirling.software.common.configuration.AppConfig;
-import stirling.software.common.configuration.interfaces.ShowAdminInterface;
 import stirling.software.common.model.ApplicationProperties;
 import stirling.software.common.model.ApplicationProperties.System;
 import stirling.software.common.service.ServerCertificateServiceInterface;
@@ -37,7 +36,6 @@ class ConfigControllerTest {
     @Mock private EndpointConfiguration endpointConfiguration;
     @Mock private ServerCertificateServiceInterface serverCertificateService;
     @Mock private UserServiceInterface userService;
-    @Mock private ShowAdminInterface showAdmin;
 
     private ConfigController configController;
 
@@ -50,7 +48,6 @@ class ConfigControllerTest {
                         endpointConfiguration,
                         serverCertificateService,
                         userService,
-                        showAdmin,
                         mock(stirling.software.SPDF.config.ExternalAppDepConfig.class));
     }
 
@@ -103,7 +100,6 @@ class ConfigControllerTest {
                 endpointConfiguration,
                 serverCertificateService,
                 userService,
-                showAdmin,
                 externalAppDepConfig);
     }
 

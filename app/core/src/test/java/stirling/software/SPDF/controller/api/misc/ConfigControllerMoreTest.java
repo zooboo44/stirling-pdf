@@ -12,8 +12,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -28,7 +26,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import stirling.software.SPDF.config.EndpointConfiguration;
 import stirling.software.SPDF.config.ExternalAppDepConfig;
 import stirling.software.common.configuration.AppConfig;
-import stirling.software.common.configuration.interfaces.ShowAdminInterface;
 import stirling.software.common.model.ApplicationProperties;
 import stirling.software.common.service.ServerCertificateServiceInterface;
 import stirling.software.common.service.UserServiceInterface;
@@ -47,7 +44,6 @@ class ConfigControllerMoreTest {
     @Mock private EndpointConfiguration endpointConfiguration;
     @Mock private ServerCertificateServiceInterface serverCertificateService;
     @Mock private UserServiceInterface userService;
-    @Mock private ShowAdminInterface showAdmin;
     @Mock private ExternalAppDepConfig externalAppDepConfig;
     @Mock private AppConfig appConfig;
     @Mock private Environment environment;
@@ -72,7 +68,6 @@ class ConfigControllerMoreTest {
                 endpointConfiguration,
                 serverCertificateService,
                 userService,
-                showAdmin,
                 externalAppDepConfig);
     }
 
@@ -84,18 +79,6 @@ class ConfigControllerMoreTest {
     @Nested
     @DisplayName("getAppConfig")
     class GetAppConfig {
-
-        @ParameterizedTest
-        @CsvSource({"false,true,false", "true,true,true", "true,false,false"})
-        void storageNeedsLoginAndItsOwnSetting(boolean login, boolean storage, boolean expected) {
-            applicationProperties.getSecurity().setEnableLogin(login);
-            if (!storage) applicationProperties.getStorage().setEnabled(false);
-
-            Map<String, Object> body =
-                    bodyOf(newController().getAppConfig(mock(HttpServletRequest.class)));
-
-            assertThat(body).containsEntry("storageEnabled", expected);
-        }
 
         @Test
         @DisplayName("returns wired config values with all services present")
@@ -131,7 +114,6 @@ class ConfigControllerMoreTest {
 
             Map<String, Object> body = bodyOf(resp);
             assertThat(body).containsEntry("enableLogin", false);
-            assertThat(body).containsEntry("storageEnabled", false);
             assertThat(body).containsEntry("isAdmin", false);
             assertThat(body).containsEntry("isNewUser", false);
             assertThat(body).containsEntry("serverCertificateEnabled", false);

@@ -355,12 +355,6 @@ public class PostHogService {
                 "system_googlevisibility",
                 applicationProperties.getSystem().isGooglevisibility());
         addIfNotEmpty(
-                properties, "system_showUpdate", applicationProperties.getSystem().isShowUpdate());
-        addIfNotEmpty(
-                properties,
-                "system_showUpdateOnlyAdmin",
-                applicationProperties.getSystem().isShowUpdateOnlyAdmin());
-        addIfNotEmpty(
                 properties,
                 "system_customHTMLFiles",
                 applicationProperties.getSystem().isCustomHTMLFiles());

@@ -22,7 +22,6 @@ import stirling.software.SPDF.config.InitialSetup;
 import stirling.software.SPDF.controller.api.security.TimestampController;
 import stirling.software.common.annotations.api.ConfigApi;
 import stirling.software.common.configuration.AppConfig;
-import stirling.software.common.configuration.interfaces.ShowAdminInterface;
 import stirling.software.common.model.ApplicationProperties;
 import stirling.software.common.service.ServerCertificateServiceInterface;
 import stirling.software.common.service.UserServiceInterface;
@@ -38,7 +37,6 @@ public class ConfigController {
     private final EndpointConfiguration endpointConfiguration;
     private final ServerCertificateServiceInterface serverCertificateService;
     private final UserServiceInterface userService;
-    private final ShowAdminInterface showAdmin;
     private final stirling.software.SPDF.config.ExternalAppDepConfig externalAppDepConfig;
 
     public ConfigController(
@@ -50,14 +48,12 @@ public class ConfigController {
             @org.springframework.beans.factory.annotation.Autowired(required = false)
                     UserServiceInterface userService,
             @org.springframework.beans.factory.annotation.Autowired(required = false)
-                    ShowAdminInterface showAdmin,
-            stirling.software.SPDF.config.ExternalAppDepConfig externalAppDepConfig) {
+                    stirling.software.SPDF.config.ExternalAppDepConfig externalAppDepConfig) {
         this.applicationProperties = applicationProperties;
         this.applicationContext = applicationContext;
         this.endpointConfiguration = endpointConfiguration;
         this.serverCertificateService = serverCertificateService;
         this.userService = userService;
-        this.showAdmin = showAdmin;
         this.externalAppDepConfig = externalAppDepConfig;
     }
 
@@ -233,11 +229,6 @@ public class ConfigController {
                             && applicationProperties.getSecurity().getOauth2().getEnabled();
             configData.put("enableOAuth", enableOAuth);
 
-            // Shared spaces
-            configData.put(
-                    "storageEnabled",
-                    enableLogin && applicationProperties.getStorage().isEnabled());
-
             // Check if user is admin using UserServiceInterface
             boolean isAdmin = false;
             if (userService != null) {
@@ -270,17 +261,10 @@ public class ConfigController {
             configData.put(
                     "enableAlphaFunctionality",
                     applicationProperties.getSystem().isEnableAlphaFunctionality());
-            boolean shouldShowUpdate =
-                    applicationProperties.getSystem().isShowUpdate()
-                            && (showAdmin == null || showAdmin.getShowUpdateOnlyAdmins());
-            configData.put("shouldShowUpdate", shouldShowUpdate);
             configData.put(
                     "enableAnalytics", applicationProperties.getSystem().getEnableAnalytics());
             configData.put("enablePosthog", applicationProperties.getSystem().getEnablePosthog());
             configData.put("enableScarf", applicationProperties.getSystem().getEnableScarf());
-            configData.put(
-                    "enableDesktopInstallSlide",
-                    applicationProperties.getSystem().getEnableDesktopInstallSlide());
             configData.put(
                     "enableEasterEggs", applicationProperties.getSystem().isEnableEasterEggs());
             configData.put("enableFeedback", applicationProperties.getSystem().isEnableFeedback());
