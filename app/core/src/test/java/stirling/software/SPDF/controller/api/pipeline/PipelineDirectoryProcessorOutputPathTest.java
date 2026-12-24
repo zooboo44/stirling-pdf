@@ -58,8 +58,9 @@ class PipelineDirectoryProcessorOutputPathTest {
         assertEquals(finished.normalize(), outputFor("{outputFolder}"));
         assertEquals(finished.resolve("sub").normalize(), outputFor("{outputFolder}/sub"));
         assertEquals(
-                Path.of(finished + "/" + jobDir.toString().replace("watchedFolders", ""))
-                        .normalize(),
+                finished.resolve(jobDir.getRoot().relativize(tempDir.toAbsolutePath()))
+                        .resolve("pipeline")
+                        .resolve("job"),
                 outputFor("{outputFolder}/{folderName}"));
     }
 

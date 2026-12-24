@@ -479,7 +479,7 @@ public class PipelineDirectoryProcessor {
                         .matcher(
                                 configured
                                         .replace("{outputFolder}", finishedFoldersDir)
-                                        .replace("{folderName}", dir.toString()))
+                                        .replace("{folderName}", withoutRoot(dir)))
                         .replaceAll("");
         Path resolved;
         try {
@@ -497,6 +497,12 @@ public class PipelineDirectoryProcessor {
             return outputRoot;
         }
         return resolved;
+    }
+
+    /** A drive such as {@code C:\} cannot appear in the middle of a path. */
+    private static String withoutRoot(Path path) {
+        Path root = path.getRoot();
+        return root == null ? path.toString() : root.relativize(path).toString();
     }
 
     private void deleteOriginalFiles(List<File> filesToProcess, Path processingDir)
