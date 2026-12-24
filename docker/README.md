@@ -1,80 +1,33 @@
-# Docker Setup for Stirling-PDF
+# Docker
 
-This directory contains the organized Docker configurations for the split frontend/backend architecture.
-
-## Using Taskfile (Recommended)
-
-All Docker commands can be run from the project root using [Task](https://taskfile.dev/):
+Run these from the repository root. Each builds the image from source.
 
 ```bash
-task docker:build            # Build standard image
-task docker:build:fat        # Build fat image (all features)
-task docker:build:ultra-lite # Build ultra-lite image
-task docker:build:frontend   # Build frontend-only image
-task docker:build:engine     # Build engine image
-task docker:up               # Start standard compose stack
-task docker:up:fat           # Start fat compose stack
-task docker:up:ultra-lite    # Start ultra-lite compose stack
-task docker:down             # Stop all running stacks
-task docker:logs             # Tail compose logs
+docker compose -f docker/compose/docker-compose.yml up --build -d             # standard
+docker compose -f docker/compose/docker-compose.fat.yml up --build -d         # extra fonts, for servers without internet access
+docker compose -f docker/compose/docker-compose.ultra-lite.yml up --build -d  # small, without OCR and Office conversion
 ```
 
-## Directory Structure
+The app is on http://localhost:8080. Sign-in is on by default. The first start writes a setup code
+to the log (`docker logs stirling-pdf`); the page asks for it before it creates the administrator.
 
-```
-docker/
-├── backend/           # Backend Docker files
-│   ├── Dockerfile            # Standard backend
-│   ├── Dockerfile.ultra-lite # Minimal backend
-│   └── Dockerfile.fat        # Full-featured backend
-├── frontend/          # Frontend Docker files
-│   ├── Dockerfile     # React/Vite frontend with nginx
-│   ├── nginx.conf     # Nginx configuration
-│   └── entrypoint.sh  # Dynamic backend URL setup
-└── compose/           # Docker Compose files
-    ├── docker-compose.yml           # Standard setup
-    ├── docker-compose.ultra-lite.yml # Ultra-lite setup
-    └── docker-compose.fat.yml       # Full-featured setup
-```
+## What to keep
 
-## Usage
+| Volume     | Holds                                    |
+| ---------- | ---------------------------------------- |
+| `/configs` | Settings, accounts and the audit log     |
+| `/storage` | Files in shared spaces                   |
+| `/logs`    | Server logs                              |
 
-### Separate Containers (Recommended)
+Back up `/configs` and `/storage` together: one refers to the other.
 
-From the project root directory:
+## Folders
 
-```bash
-# Standard version
-docker-compose -f docker/compose/docker-compose.yml up --build
+- `embedded/`: images that serve the web app and the API from one container
+- `backend/`: the API alone
+- `frontend/`: the web app alone, behind nginx; set `VITE_API_BASE_URL` to the address of the API
+- `base/`: the image with Ghostscript, QPDF and the other programs that the others start from
+- `embedded/compose/`: setups that the tests use
 
-# Ultra-lite version
-docker-compose -f docker/compose/docker-compose.ultra-lite.yml up --build
-
-# Fat version
-docker-compose -f docker/compose/docker-compose.fat.yml up --build
-```
-
-
-## Access Points
-
-- **Frontend**: http://localhost:3000
-- **Backend API (debugging)**: http://localhost:8080 (TODO: Remove in production)
-- **Backend API (via frontend)**: http://localhost:3000/api/*
-
-## Configuration
-
-- **Backend URL**: Set `VITE_API_BASE_URL` environment variable for custom backend locations
-- **Custom Ports**: Modify port mappings in docker-compose files
-- **Memory Limits**: Adjust memory limits per variant (2G ultra-lite, 4G standard, 6G fat)
-
-### [Google Drive Integration](https://developers.google.com/workspace/drive/picker/guides/overview)
-
-- **VITE_GOOGLE_DRIVE_CLIENT_ID**: [OAuth 2.0 Client ID](https://console.cloud.google.com/auth/clients/create)
-- **VITE_GOOGLE_DRIVE_API_KEY**: [Create New API](https://console.cloud.google.com/apis)
-- **VITE_GOOGLE_DRIVE_APP_ID**: This is your [project number](https://console.cloud.google.com/iam-admin/settings) in the GoogleCloud Settings
-
-## Development vs Production
-
-- **Development**: Keep backend port 8080 exposed for debugging
-- **Production**: Remove backend port exposure, use only frontend proxy
-
+Any setting can be given as an environment variable named after its path, for example
+`SECURITY_ENABLELOGIN` for `security.enableLogin`.

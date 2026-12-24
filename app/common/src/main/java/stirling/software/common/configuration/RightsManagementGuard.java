@@ -29,8 +29,8 @@ public class RightsManagementGuard {
                             rights.setEnabled(false);
                             log.warn(
                                     "Microsoft Purview protection is turned on in settings but"
-                                            + " stays off: {}. It needs the x86_64 'fat' Docker"
-                                            + " image.",
+                                            + " stays off: {}. This version does not come with"
+                                            + " Microsoft's helper.",
                                     problem);
                         });
     }
