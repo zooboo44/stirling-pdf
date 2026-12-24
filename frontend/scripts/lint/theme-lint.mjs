@@ -631,7 +631,7 @@ function checkAppCss() {
 // Default-deny with layered exemptions: structural black/white/transparent;
 // safe contexts on the line (var() fallback, canvas/pdf-lib rgb, an explicit
 // `// theme-allow-color` opt-out); and exempt PATHS where colour literals are
-// inherent (rendering/vendor/config/tests/stories).
+// inherent (rendering/vendor/config/tests).
 const CODE_EXEMPT_PATH = [
   /Thumbnail|Overlay|DrawingCanvas|PageEditor|MobileScannerPage/,
   // PDF rendering/drawing surfaces that legitimately carry colour literals —

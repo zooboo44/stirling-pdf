@@ -4,7 +4,6 @@ export default {
   ignoreFiles: [
     "**/dist/**",
     "**/coverage/**",
-    "**/src-tauri/**",
     // Vendored third-party CSS (its first-party customisation file IS linted).
     "**/public/css/cookieconsent.css",
   ],

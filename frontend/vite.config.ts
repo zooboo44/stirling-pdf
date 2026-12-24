@@ -300,7 +300,7 @@ function compressStaticCopyPlugin(): PluginOption {
 // The SPA sets these client-side for real browsers, but link-unfurling crawlers
 // (Slack, Facebook, X, LinkedIn, iMessage, ...) do not run JavaScript. Prerendering
 // flat per-route files (e.g. dist/compress.html) means every static host - Cloudflare
-// Pages, Docker's bundled static dir, desktop - serves correct previews with NO
+// Pages, Docker's bundled static dir - serves correct previews with NO
 // server-side rendering. Cloudflare Pages serves `compress.html` at `/compress`
 // automatically (clean URLs), and the Spring backend serves the same file.
 //
@@ -596,10 +596,7 @@ export default defineConfig(async ({ mode, command }) => {
             dest: "modern-logo",
           },
           // The web compression pass writes the .br/.gz siblings the backend
-          // JAR serves from classpath:/static/fonts/. Desktop keeps the whole
-          // set in its bundle: PDFium loads these with a blocking request from
-          // every new viewer worker, and fetching them from the bundled
-          // backend held text back for seconds on each opened file.
+          // JAR serves from classpath:/static/fonts/.
           {
             src: "../app/core/src/main/resources/static/fonts/*.ttf",
             dest: "fonts",
@@ -631,15 +628,8 @@ export default defineConfig(async ({ mode, command }) => {
     server: {
       host: true,
       allowedHosts: allowedHosts.length > 0 ? allowedHosts : undefined,
-      // make sure this port matches the devUrl port in tauri.conf.json file
       port: 5173,
-      // Tauri expects a fixed port, fail if that port is not available
       strictPort: true,
-      watch: {
-        // tell vite to ignore watching `src-tauri`
-        ignored: ["**/src-tauri/**"],
-      },
-      // Only use proxy in web mode - Tauri handles backend connections directly
       proxy: backendProxyConfig,
     },
     preview: {
@@ -698,8 +688,8 @@ export default defineConfig(async ({ mode, command }) => {
               return "vendor-embedpdf-core";
             }
             if (inScope(pkg, "@embedpdf")) return "vendor-embedpdf";
-            // Without its own chunk the portal's static import drags the
-            // markdown pipeline into vendor-ui, which the editor preloads.
+            // Without its own chunk the markdown pipeline lands in vendor-ui,
+            // which the editor preloads.
             if (isMarkdownPackage(pkg)) return "vendor-markdown";
             // Splitting these out keeps icon changes from invalidating all of
             // vendor-ui.
@@ -719,19 +709,11 @@ export default defineConfig(async ({ mode, command }) => {
             ) {
               return startupModules(meta).has(id) ? "vendor-ui" : undefined;
             }
-            if (inScope(pkg, "@supabase")) return "vendor-supabase";
             if (pkg === "posthog-js" || inScope(pkg, "@posthog"))
               return "vendor-posthog";
             if (pkg === "@cantoo/pdf-lib" || pkg === "pdf-lib")
               return "vendor-pdflib";
-            if (
-              pkg === "recharts" ||
-              pkg === "d3" ||
-              pkg.startsWith("d3-") ||
-              pkg === "decimal.js"
-            ) {
-              return "vendor-charts";
-            }
+            if (pkg === "d3" || pkg.startsWith("d3-")) return "vendor-charts";
             if (pkg === "jszip" || pkg === "pako") return "vendor-zip";
             if (pkg.includes("i18next")) return "vendor-i18n";
           },

@@ -5,7 +5,7 @@ Read this before adding, changing or styling any icon.
 ## TL;DR rules
 
 1. **Render every icon with `<Icon name="…" />`** from `@editor/ui/Icon`. There is one icon component and one icon set.
-2. **Never write an `<svg>` in a `.ts`/`.tsx` file.** Icons are `.svg` files under `svg/stirling/` or `svg/third-party/`. There are two exceptions, and each needs an `icon-lint-allow: <category> -- <reason>` comment above the `<svg`: `runtime-generated-svg` for geometry computed at runtime (rulers, rings, charts), and `storybook-fixture` for svg text that builds a story's fake image, allowed only in `.stories.tsx`. Nothing else can be silenced.
+2. **Never write an `<svg>` in a `.ts`/`.tsx` file.** Icons are `.svg` files under `svg/stirling/` or `svg/third-party/`. The one exception is geometry computed at runtime (rulers, rings, charts), which needs an `icon-lint-allow: runtime-generated-svg -- <reason>` comment above the `<svg`. Nothing else can be silenced.
 3. **Size with the `size` prop, never `fontSize`.** The old icons were font glyphs; `<Icon>` sizes via `width`/`height`, so `style={{ fontSize }}` does nothing at all.
 4. **A name has to be in `icons.ts`.** Adding one is two lines: the `?react` import and the map entry. `IconName` comes from that map, so anything missing is a compile error.
 5. `task frontend:lint:icons` enforces 1–3 (see [Linter](#linter)).
@@ -14,7 +14,7 @@ Read this before adding, changing or styling any icon.
 
 **Lucide**, rendered at **stroke width 1.75** — the weight the processor chrome was drawn at. Every monochrome icon inherits colour from `currentColor`, so it themes automatically.
 
-`icons.ts` maps a name to the component `?react` compiles from its svg, and `IconName` is `keyof` that map, so an unknown name is a compile error at the call site rather than a placeholder someone notices in production. Browse the set in Storybook under **Icons/Registry**: *In use* is what the app renders today, *All icons* is everything the map accepts.
+`icons.ts` maps a name to the component `?react` compiles from its svg, and `IconName` is `keyof` that map, so an unknown name is a compile error at the call site rather than a placeholder someone notices in production.
 
 One `--c-*` note: colour icons the same way you colour text. `<Icon name="x" style={{ color: "var(--c-danger)" }} />`, not a `fill`.
 
@@ -40,7 +40,7 @@ The component lives with the other shared primitives, in `core/ui/Icon.tsx` — 
 | `svg/stirling/*.svg` | Our own drawings, for glyphs lucide has no equivalent for. |
 | `svg/third-party/*.svg` | Brand marks (S3, Slack, Jira…), which keep their own colours. |
 
-`?react` compiles each svg into a component at build time, configured once in `scripts/icons/svgrOptions.mts` so the app, Storybook and the tests transform them the same way. Lucide's own svgs are read from `lucide-static` in `node_modules`, so none of its artwork is checked in.
+`?react` compiles each svg into a component at build time, configured once in `scripts/icons/svgrOptions.mts` so the app and the tests transform them the same way. Lucide's own svgs are read from `lucide-static` in `node_modules`, so none of its artwork is checked in.
 
 ## Adding an icon
 

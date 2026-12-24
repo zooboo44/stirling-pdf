@@ -19,7 +19,7 @@ Read this before touching colours or theming anywhere in the frontend.
 | `primitives.css` | **The palette.** 41 literal colours (`--p-*`) — one neutral ramp (`--p-gray-*` light, `--p-zinc-*` dark) + status hues (blue/green/amber/red). The ONLY place literals live. |
 | `colors.css` | **Semantic tokens** (`--c-*`), mapped from primitives per theme. This is what you should reference. |
 | `dimensions.css` | Non-colour tokens: spacing, radius, z-index, type, motion. |
-| `index.css` | Barrel that `@import`s the above. Imported by `ThemeProvider` (and Storybook). |
+| `index.css` | Barrel that `@import`s the above. Imported by `ThemeProvider`. |
 | `mantineTheme.ts` | Mantine theme object wiring. |
 
 The old `compat.css` legacy-alias layer has been removed — every component now references `--c-*` directly. Two **legacy** colour files still exist outside this folder and are being phased out — prefer `--c-*` over their tokens, and don't add to them:

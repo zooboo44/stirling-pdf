@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Builds the OCR language catalogue the backend installs from (and
-// fetch-tessdata.mjs bundles from): every model in one tesseract-ocr tessdata
+// Builds the OCR language catalogue the backend installs from: every model in one tesseract-ocr tessdata
 // repository at a pinned commit, with its size and SHA-256. Codes listed after
 // a second repository and commit come from that one instead, for languages its
 // models read better. Git symlinks are skipped, because their raw URL serves

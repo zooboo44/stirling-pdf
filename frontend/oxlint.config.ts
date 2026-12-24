@@ -1,44 +1,20 @@
 import { defineConfig, type OxlintGlobals } from "oxlint";
 
-// Glob for all editor app source, and the two layers that need their own
-// import scope. `no-restricted-imports` is repeated per scope on purpose:
-// oxlint REPLACES (does not merge) a rule across matching overrides, so each
-// scope must restate the full set of bans that apply to it.
+// Glob for all editor app source. `no-restricted-imports` is repeated per scope
+// on purpose: oxlint REPLACES (does not merge) a rule across matching overrides,
+// so each scope must restate the full set of bans that apply to it.
 const APP_SOURCE = "src/**/*.{js,mjs,jsx,ts,tsx}";
-// processor/desktop is the processor's desktop edition and processor/cloud its
-// hosted edition, so each takes the import scope of the editor layer it pairs with.
-const DESKTOP_SOURCE =
-  "src/{editor/desktop,processor/desktop}/**/*.{js,mjs,jsx,ts,tsx}";
-const CLOUD_SOURCE =
-  "src/{editor/cloud,processor/cloud}/**/*.{js,mjs,jsx,ts,tsx}";
 
 // Shared import-ban building blocks -----------------------------------------
 
 const aliasOverRelative = {
   regex: "^\\.",
-  message:
-    "Use a workspace alias (@editor/* for editor, @processor/* for portal) instead of relative imports.",
+  message: "Use a workspace alias (@editor/*) instead of relative imports.",
 };
 const aliasOverSrc = {
   regex: "^src/",
   message: "Use a workspace alias instead of absolute src/ imports.",
 };
-const noTauriOutsideDesktop = {
-  regex: "^@tauri-apps/",
-  message:
-    "Tauri APIs are desktop-only. Review frontend/DeveloperGuide.md for structure advice.",
-};
-const cloudNoTauri = {
-  regex: "^@tauri-apps/",
-  message:
-    "cloud/ must stay platform-portable. Tauri APIs are desktop-only — reach native features via an @editor/* seam (e.g. @editor/platform/openExternal).",
-};
-const cloudNoSupabase = {
-  regex: "^@supabase/",
-  message:
-    "cloud/ must stay platform-portable. Reach Supabase via an @editor/* seam (e.g. @editor/auth/supabase, @editor/auth/session) provided per-platform in saas/ and desktop/.",
-};
-
 // Shared-DS Button/SegmentedControl/Chip family must come from @editor/ui, not
 // Mantine. (The raw-<button> ban from the ESLint config used
 // no-restricted-syntax, which oxlint does not implement, so it is dropped.)
@@ -167,7 +143,6 @@ const nestedTernaryBacklog = [
   "src/editor/core/hooks/useNewFolderFlow.ts",
   "src/editor/core/hooks/useOneDriveSave.ts",
   "src/editor/core/i18n.ts",
-  "src/editor/core/icons/IconRegistry.stories.tsx",
   "src/editor/core/pages/HomePage.tsx",
   "src/editor/core/pages/MobileScannerPage.tsx",
   "src/editor/core/pages/SettingsPage.tsx",
@@ -224,14 +199,11 @@ export default defineConfig({
   },
   ignorePatterns: [
     "dist",
-    "dist-portal",
     "node_modules",
     "playwright-report",
-    "storybook-static",
     "test-results",
     "dist",
     "public",
-    "src-tauri",
     "playwright-report",
     "test-results",
   ],
@@ -388,36 +360,17 @@ export default defineConfig({
       globals: modernGlobals,
     },
     {
-      // Node globals for build scripts, config files, and Storybook config.
-      files: [
-        "scripts/**/*.{js,ts,mjs,mts}",
-        "*.config.{js,ts,mjs}",
-        ".storybook/*.{js,ts,mjs,mts,tsx}",
-      ],
+      // Node globals for build scripts and config files.
+      files: ["scripts/**/*.{js,ts,mjs,mts}", "*.config.{js,ts,mjs}"],
       globals: modernGlobals,
       env: {
         node: true,
       },
     },
     {
-      // Editor app source (excluding desktop): ban relative/src imports, ban
-      // Tauri (desktop-only), and the shared-DS Mantine import ban.
+      // Editor app source: ban relative/src imports, and the shared-DS Mantine
+      // import ban.
       files: [APP_SOURCE],
-      excludeFiles: [DESKTOP_SOURCE],
-      rules: {
-        "no-restricted-imports": [
-          "error",
-          {
-            patterns: [aliasOverRelative, aliasOverSrc, noTauriOutsideDesktop],
-            paths: mantineDsPaths,
-          },
-        ],
-      },
-    },
-    {
-      // Desktop source: same DS import ban, but Tauri is allowed here (this is
-      // the only layer that may reach @tauri-apps/* directly).
-      files: [DESKTOP_SOURCE],
       rules: {
         "no-restricted-imports": [
           "error",
@@ -429,97 +382,18 @@ export default defineConfig({
       },
     },
     {
-      // The cloud/ layer is the SHARED hosted/SaaS experience consumed by BOTH
-      // the saas and desktop leaves, so it must stay platform-portable: no
-      // Supabase or Tauri directly, and no raw fetch/localStorage/sessionStorage
-      // - those arrive via @editor/* seams that each leaf provides for its own
-      // platform. window.location and import.meta.env are banned below via the
-      // no-restricted-properties.
-      files: [CLOUD_SOURCE],
-      rules: {
-        "no-restricted-imports": [
-          "error",
-          {
-            patterns: [
-              aliasOverRelative,
-              aliasOverSrc,
-              cloudNoTauri,
-              cloudNoSupabase,
-            ],
-            paths: mantineDsPaths,
-          },
-        ],
-        "no-restricted-globals": [
-          "error",
-          {
-            name: "fetch",
-            message:
-              "cloud/ must not call raw fetch — use @editor/services/apiClient so each platform supplies its own transport.",
-          },
-          {
-            name: "localStorage",
-            message:
-              "cloud/ must not touch localStorage — use an @editor/* storage seam so desktop/web can differ.",
-          },
-          {
-            name: "sessionStorage",
-            message:
-              "cloud/ must not touch sessionStorage — use an @editor/* storage seam so desktop/web can differ.",
-          },
-        ],
-        "no-restricted-properties": [
-          "error",
-          {
-            object: "window",
-            property: "location",
-            message:
-              "cloud/ must not touch window.location - use an @editor/* seam (e.g. @editor/platform/openExternal) so desktop/web can differ.",
-          },
-          {
-            // Property-only: import.meta.env's object is a MetaProperty, which
-            // no-restricted-properties can't target, so this bans every `.env`
-            // read in cloud/ - which matches the intent (config comes via seams,
-            // never env). cloud/ has no other `.env` access today.
-            property: "env",
-            message:
-              "cloud/ must not read import.meta.env - config comes from @editor/constants/app / @editor/platform seams, not env.",
-          },
-        ],
-      },
-    },
-    {
       // Exempt from the shared-DS Mantine import ban (these layers may use
-      // Mantine directly): the shared DS itself wraps Mantine and stories/tests
-      // demo it. Module-path bans still apply.
+      // Mantine directly): the shared DS itself wraps Mantine and tests
+      // exercise it. Module-path bans still apply.
       // The three named files are ARIA tablist/segmented controls that the
       // ESLint config exempted from the (now-dropped) raw-<button> and Mantine
-      // rules. Comes after the scoped bans above so it wins for these files;
-      // desktop/cloud keep theirs.
+      // rules. Comes after the scoped ban above so it wins for these files.
       files: [
         "src/editor/core/ui/**/*.{js,mjs,jsx,ts,tsx}",
-        "**/*.stories.{js,mjs,jsx,ts,tsx}",
         "**/*.test.{js,mjs,jsx,ts,tsx}",
         "src/editor/core/components/shared/FileSelectorPicker.tsx",
         "src/editor/core/components/filesPage/FileManagerView.tsx",
         "src/editor/core/pages/HomePage.tsx",
-      ],
-      excludeFiles: [DESKTOP_SOURCE, CLOUD_SOURCE],
-      rules: {
-        "no-restricted-imports": [
-          "error",
-          {
-            patterns: [aliasOverRelative, aliasOverSrc, noTauriOutsideDesktop],
-          },
-        ],
-      },
-    },
-    {
-      // Desktop test/story files: like every other *.test/*.stories file they
-      // are exempt from the shared-DS Mantine import ban; being desktop they also
-      // keep the Tauri allowance.
-      files: [
-        "src/{editor/desktop,processor/desktop}/**/*.test.{js,mjs,jsx,ts,tsx}",
-        "src/{editor/desktop,processor/desktop}/**/*.stories.{js,mjs,jsx,ts,tsx}",
       ],
       rules: {
         "no-restricted-imports": [
@@ -533,10 +407,7 @@ export default defineConfig({
     {
       // A provider stack nests one context per level in dependency order, so its
       // depth counts providers rather than measuring how hard the tree is to read.
-      files: [
-        "src/editor/core/components/AppProviders.tsx",
-        ".storybook/preview.tsx",
-      ],
+      files: ["src/editor/core/components/AppProviders.tsx"],
       rules: {
         "react/jsx-max-depth": "off",
       },

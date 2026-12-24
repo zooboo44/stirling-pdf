@@ -16,14 +16,11 @@ export default defineConfig({
   categories: { correctness: "off" },
   ignorePatterns: [
     "dist",
-    "dist-portal",
     "node_modules",
     "playwright-report",
-    "storybook-static",
     "test-results",
     "dist",
     "public",
-    "src-tauri",
   ],
   rules: {
     "comments/quality": "error",

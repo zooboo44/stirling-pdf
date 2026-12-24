@@ -1,4 +1,4 @@
-# Dev-only test and tooling dependencies; none ship in the web, server or desktop builds.
+# Dev-only test and tooling dependencies; none ship in the web or server builds.
 
 [[IgnoredVulns]]
 id = "GHSA-5gmw-xhrv-c9v3"
@@ -31,7 +31,3 @@ reason = "extract-zip: puppeteer browser download, dev only, trusted archives"
 [[IgnoredVulns]]
 id = "GHSA-mrhx-c7xc-m3w5"
 reason = "zod 3: chromium-bidi under puppeteer, dev only"
-
-[[IgnoredVulns]]
-id = "GHSA-g3hv-75wg-m249"
-reason = "minimatch: Storybook docgen tooling, dev only, patterns are ours"

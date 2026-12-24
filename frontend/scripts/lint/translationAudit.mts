@@ -53,12 +53,7 @@ export interface MissingKey {
 }
 
 const IGNORED_DIRS = new Set(["tests", "__mocks__"]);
-const IGNORED_FILE_PATTERNS = [
-  /\.d\.ts$/,
-  /\.test\./,
-  /\.spec\./,
-  /\.stories\./,
-];
+const IGNORED_FILE_PATTERNS = [/\.d\.ts$/, /\.test\./, /\.spec\./];
 const LIKELY_TRANSLATION_USAGE_RE = /(?:^|[^\w$])t\s*\(|\.t\s*\(|\bi18nKey\b/;
 const PLURAL_SUFFIX_RE = /_(zero|one|two|few|many|other)$/;
 

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 // oxlint-disable-next-line no-restricted-imports -- sibling build script; no alias covers scripts/
-import { iconNames } from "../icons/usedIcons.mts";
+import { iconNames } from "../icons/iconNames.mts";
 
 const EDITOR = path.join(import.meta.dirname, "..", "..");
 const SRC = path.join(EDITOR, "src");
@@ -37,14 +37,9 @@ const SVG_ALLOWED = [
  * within ALLOW_REACH lines below it. Every other rule has none: a finding there is a bug in
  * the rule, so fix the rule.
  */
-const ALLOWANCES: Record<string, { why: string; storiesOnly: boolean }> = {
+const ALLOWANCES: Record<string, { why: string }> = {
   "runtime-generated-svg": {
     why: "geometry computed from props or state at runtime: rulers, rings, charts",
-    storiesOnly: false,
-  },
-  "storybook-fixture": {
-    why: "svg text built into a fake image for a story, never rendered by the app",
-    storiesOnly: true,
   },
 };
 const ALLOW =
@@ -194,7 +189,6 @@ for (const file of files) {
   const lines = text.split("\n");
   const inIconsDir = isWithin(file, ICONS_DIR);
 
-  const isStory = /\.stories\.tsx?$/.test(file);
   const svgLines = new Set<number>();
   lines.forEach((line, i) => {
     if (/<svg(?:[\s>]|$)/.test(line)) svgLines.add(i);
@@ -223,10 +217,6 @@ for (const file of files) {
     } else if (!m[2]) {
       problems.push(
         `${rel(file)}:${i + 1}: icon-lint-allow: ${category} needs " -- <reason>".`,
-      );
-    } else if (allowance.storiesOnly && !isStory) {
-      problems.push(
-        `${rel(file)}:${i + 1}: icon-lint-allow: ${category} is only for .stories.tsx files.`,
       );
     } else {
       const covered = [...svgLines].filter(
