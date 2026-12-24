@@ -5,10 +5,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,7 +73,7 @@ public abstract class AccountsIntegrationTest {
     @TestConfiguration
     public static class EventLog {
 
-        private final List<AccountEvent> published = new ArrayList<>();
+        private final List<AccountEvent> published = new CopyOnWriteArrayList<>();
 
         @EventListener
         void on(AccountEvent event) {

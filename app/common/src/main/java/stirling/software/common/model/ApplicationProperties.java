@@ -1078,6 +1078,8 @@ public class ApplicationProperties {
         private SAML2 saml2 = new SAML2();
         private int loginAttemptCount;
         private long loginResetTimeMinutes;
+        // Days to keep the audit log; 0 or less keeps it forever.
+        private int auditRetentionDays = 90;
         private String loginMethod = "all";
         private String customGlobalAPIKey;
         // Bearer token (32+ chars) for SCIM 2.0 provisioning at /api/v1/scim/v2; blank disables it.

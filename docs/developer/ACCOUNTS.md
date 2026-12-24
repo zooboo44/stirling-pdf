@@ -153,3 +153,31 @@ lists identities and `DELETE .../identities/{identityId}` removes one and ends t
 A sign-in returns to the app root. A refusal returns to `/login?error=<code>`, with a code from
 `SsoError`. For a refusal that gives no clear reason, `debugLogging` writes claims to the log; turn it
 off afterwards.
+
+## Audit log
+
+Two kinds of record go into `audit_records`:
+
+- Every `AccountEvent`, once its transaction commits. A failure is recorded even if the transaction
+  rolls back. Publishing an event is all a new feature has to do.
+- `tool.request`, for each POST, PUT, PATCH or DELETE to a route under the areas listed in
+  `ToolRoutes`. The target is the route declared by the controller, never the path that was sent.
+  The details are `method`, `status`, `durationMs` and `via` (`session`, `key`, `internal` or
+  `none`). Requests refused by security count; requests that match no route do not. A tool started
+  as a background job (`async=true`) is recorded when the job is accepted, not when it ends.
+
+Event details must never hold secrets, form values or file names: they are stored as given.
+
+Records are written by one background thread from a bounded queue, so storing them cannot slow down
+or fail a request. They appear a moment later, and a crash loses those still queued; a normal
+shutdown stores them first. Records that could not be stored are counted in an
+`audit.records_lost` record.
+
+`GET /api/v1/accounts/audit` answers `{items, page, size, total}`, newest first, with pages counted
+from 0 and at most 200 records each. `from` (inclusive) and `to` (exclusive) are ISO-8601 instants,
+`actor` is a whole username in any case, and `action` a whole action name. `/audit.csv` takes the
+same filters and returns every match.
+
+`security.auditRetentionDays` (default 90) sets how long records are kept; 0 keeps them forever. The
+cleanup runs shortly after startup and then daily. The older `premium.enterpriseFeatures.audit`
+settings have no effect on this log.
