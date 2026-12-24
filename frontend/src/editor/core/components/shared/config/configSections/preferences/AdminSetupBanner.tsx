@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "@editor/ui/Icon";
-import { Anchor, Code, Group, Paper, Stack, Text } from "@mantine/core";
+import { Code, Group, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
@@ -8,8 +8,8 @@ import { useAppConfig } from "@editor/contexts/AppConfigContext";
 const BANNER_DISMISSED_KEY = "stirlingpdf_features_banner_dismissed";
 
 /**
- * Shown only when login is off: the two env vars that turn on accounts, teams
- * and the admin surface. Dismissed for good once closed.
+ * Shown only when login is off: the env var that turns on accounts. Dismissed
+ * for good once closed.
  */
 export function AdminSetupBanner() {
   const { t } = useTranslation();
@@ -79,28 +79,7 @@ export function AdminSetupBanner() {
             {t("settings.general.enableFeatures.action", "Configure")}
           </Text>
           <Code>SECURITY_ENABLELOGIN=true</Code>
-          <Text size="sm" c="dimmed">
-            {t("settings.general.enableFeatures.and", "and")}
-          </Text>
-          <Code>DISABLE_ADDITIONAL_FEATURES=false</Code>
         </Group>
-        <Text size="xs" c="dimmed" fs="italic">
-          {t(
-            "settings.general.enableFeatures.benefit",
-            "Enables user roles, team collaboration, admin controls, and enterprise features.",
-          )}
-        </Text>
-        <Anchor
-          href="https://docs.stirlingpdf.com/Configuration/System%20and%20Security/"
-          target="_blank"
-          size="sm"
-        >
-          {t(
-            "settings.general.enableFeatures.learnMore",
-            "Learn more in documentation",
-          )}{" "}
-          →
-        </Anchor>
       </Stack>
     </Paper>
   );

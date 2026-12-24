@@ -61,12 +61,7 @@ export const REGULAR_TOOL_IDS = [
 
 export const SUPER_TOOL_IDS = ["multiTool", "read", "automate"] as const;
 
-export const LINK_TOOL_IDS = [
-  "devApi",
-  "devFolderScanning",
-  "devSsoGuide",
-  "devAirgapped",
-] as const;
+export const LINK_TOOL_IDS = ["devApi", "devFolderScanning"] as const;
 
 export const TOOL_IDS = [
   ...REGULAR_TOOL_IDS,

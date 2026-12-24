@@ -3,14 +3,11 @@ import { useLocation } from "react-router-dom";
 import HomePage from "@editor/pages/HomePage";
 import { LoadingFallback } from "@editor/components/shared/LoadingFallback";
 import { stripBasePath } from "@editor/constants/app";
-import { DOCS_PATH, HAS_DOCS } from "@editor/routes/docsRoute";
 import { StartupPrompts } from "@editor/components/startup/StartupPrompts";
 import { usePdfEngineWarmUp } from "@editor/hooks/usePdfEngineWarmUp";
 
-// Their own chunks: the settings tree (account, spaces, people)
-// and the docs manifest are both large, and most sessions open neither.
+// Its own chunk: the settings tree is large and most sessions never open it.
 const SettingsPage = lazy(() => import("@editor/pages/SettingsPage"));
-const DocsPage = lazy(() => import("@editor/components/docs/DocsPage"));
 
 function AppContent() {
   const { pathname } = useLocation();
@@ -20,14 +17,6 @@ function AppContent() {
     return (
       <Suspense fallback={<LoadingFallback />}>
         <SettingsPage />
-      </Suspense>
-    );
-  }
-
-  if (HAS_DOCS && path.startsWith(DOCS_PATH)) {
-    return (
-      <Suspense fallback={<LoadingFallback />}>
-        <DocsPage />
       </Suspense>
     );
   }

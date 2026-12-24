@@ -60,17 +60,16 @@ export function resolveDeployBases({
 }
 
 /**
- * Build the OG/Twitter <meta> block for one route. `ogTitle` lets the social
- * card show a punchier headline than the (SEO) <title>; falls back to `title`.
+ * Build the OG/Twitter <meta> block for one route.
  *
  * `ogBase` is the absolute URL of the deploy root, so every root-relative path
  * (`entry.image`, `pageUrlPath`) is appended to it verbatim. Callers must not
  * fold a sub-path in twice.
- * @param {{image:string,title:string,description:string,ogTitle?:string}} entry
+ * @param {{image:string,title:string,description:string}} entry
  * @param {{ogBase?:string, pageUrlPath?:string|null}} opts
  */
 export function buildOgTags(entry, { ogBase = "", pageUrlPath = null } = {}) {
-  const title = escapeHtml(entry.ogTitle ?? entry.title);
+  const title = escapeHtml(entry.title);
   const description = escapeHtml(entry.description);
   const imageUrl = absolute(entry.image, ogBase);
   const image = escapeHtml(imageUrl);
@@ -117,7 +116,7 @@ export function buildCanonicalTag(canonicalUrl) {
  * Build a JSON-LD structured-data block. Home gets WebSite + Organization;
  * tool pages get a WebApplication plus a Home > Tool breadcrumb. Needs an
  * absolute origin, so callers only invoke it when a canonical base is known.
- * @param {{title:string,description:string,noOffer?:boolean}} entry
+ * @param {{title:string,description:string}} entry
  * @param {{siteRoot:string, pageUrl:string, isHome:boolean}} opts
  */
 export function buildJsonLd(entry, { siteRoot, pageUrl, isHome }) {
@@ -151,12 +150,7 @@ export function buildJsonLd(entry, { siteRoot, pageUrl, isHome }) {
           applicationCategory: "BusinessApplication",
           operatingSystem: "All",
           browserRequirements: "Requires JavaScript. Requires HTML5.",
-          // Manifest entries for metered products opt out (see noOffer).
-          ...(entry.noOffer
-            ? {}
-            : {
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-              }),
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteRoot },
           publisher: organization,
         },

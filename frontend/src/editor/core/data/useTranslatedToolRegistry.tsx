@@ -1114,48 +1114,6 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         supportsAutomate: false,
         automationSettings: null,
       },
-      devSsoGuide: {
-        icon: (
-          <Icon
-            name="external-link"
-            size="1.5rem"
-            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
-          />
-        ),
-        name: t("home.devSsoGuide.title", "SSO Guide"),
-        component: null,
-        description: t("home.devSsoGuide.desc", "Link to SSO guide"),
-        categoryId: ToolCategoryId.ADVANCED_TOOLS,
-        subcategoryId: SubcategoryId.DEVELOPER_TOOLS,
-        link: "https://docs.stirlingpdf.com/Configuration/Single%20Sign-On%20Configuration/",
-        endpoints: ["dev-sso-guide-docs"],
-        synonyms: getSynonyms(t, "devSsoGuide"),
-        supportsAutomate: false,
-        automationSettings: null,
-      },
-      devAirgapped: {
-        icon: (
-          <Icon
-            name="external-link"
-            size="1.5rem"
-            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
-          />
-        ),
-        name: t("home.devAirgapped.title", "Air-gapped Setup"),
-        component: null,
-        description: t(
-          "home.devAirgapped.desc",
-          "Link to air-gapped setup guide",
-        ),
-        categoryId: ToolCategoryId.ADVANCED_TOOLS,
-        subcategoryId: SubcategoryId.DEVELOPER_TOOLS,
-        link: "https://docs.stirlingpdf.com/Paid-Offerings/#activating-your-license",
-        endpoints: ["dev-airgapped-docs"],
-        synonyms: getSynonyms(t, "devAirgapped"),
-        supportsAutomate: false,
-        automationSettings: null,
-      },
-
       // Recommended Tools
       compare: {
         icon: <Icon name="image-compare" size="1.5rem" />,

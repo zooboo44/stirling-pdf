@@ -17,7 +17,7 @@ function toUrlPath(toolId: string): string {
 
 // ─── Tool IDs ────────────────────────────────────────────────────────────────
 
-// Mirror of CORE_REGULAR_TOOL_IDS + CORE_SUPER_TOOL_IDS from toolId.ts
+// Mirror of REGULAR_TOOL_IDS + SUPER_TOOL_IDS from toolId.ts
 // Link tools (devApi, devFolderScanning, etc.) are excluded — they redirect externally.
 const TOOL_IDS = [
   // Regular tools

@@ -8,7 +8,6 @@ import { LINK_TOOL_IDS } from "@editor/types/toolId";
 // Build tooling (plain ESM, node:fs only) - import the helpers for coverage.
 // oxlint-disable-next-line no-restricted-imports -- build script lives outside the @editor alias root
 import {
-  buildJsonLd,
   buildOgTags,
   buildSitemap,
   injectOg,
@@ -130,28 +129,6 @@ describe("injectOg (build-time prerender)", () => {
       '<meta property="og:image" content="https://abc123.stirling-pdf.pages.dev/og_images/compress.png" />',
     );
   });
-
-  it("uses ogTitle for the social card but title for the <title> tag", () => {
-    const out = injectOg(
-      TEMPLATE,
-      {
-        image: "/og_images/saas/app.png",
-        title: "Stirling - Edit any PDF. Govern every PDF.",
-        ogTitle: "Edit any PDF. Govern every PDF.",
-        description: "d",
-      },
-      {},
-    );
-    expect(out).toContain(
-      "<title>Stirling - Edit any PDF. Govern every PDF.</title>",
-    );
-    expect(out).toContain(
-      '<meta property="og:title" content="Edit any PDF. Govern every PDF." />',
-    );
-    expect(out).toContain(
-      '<meta name="twitter:title" content="Edit any PDF. Govern every PDF." />',
-    );
-  });
 });
 
 describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
@@ -190,18 +167,7 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
     expect(out).toContain('<script type="application/ld+json">');
     expect(out).toContain('"@type":"WebApplication"');
     expect(out).toContain('"@type":"BreadcrumbList"');
-  });
-
-  it("omits the price-0 Offer when the entry opts out (metered surfaces)", () => {
-    const opts = {
-      siteRoot: "https://stirling.com/",
-      pageUrl: "https://stirling.com/processor",
-      isHome: false,
-    };
-    expect(buildJsonLd(entry, opts)).toContain('"price":"0"');
-    expect(buildJsonLd({ ...entry, noOffer: true }, opts)).not.toContain(
-      '"offers"',
-    );
+    expect(out).toContain('"price":"0"');
   });
 
   it("escapes '<' inside JSON-LD so a value cannot close the script early", () => {
@@ -738,30 +704,18 @@ describe("shipped OG manifests", () => {
     "%s labels every app surface the router actually renders",
     async (name) => {
       const manifest = await load(name);
-      // Routes that render a page of their own. Redirect-only paths
-      // (/processor/users and friends) are deliberately absent.
       const surfaces = [
         "/editor",
         "/files",
         "/login",
-        "/docs",
         "/settings",
-        "/settings/api-keys",
-        "/processor",
-        "/processor/pipelines",
-        "/processor/sources",
-        "/processor/integrations",
-        "/processor/documents",
-        "/processor/review",
+        "/settings/account",
       ];
       for (const routePath of surfaces) {
         const entry = manifest.byTool[manifest.byPath[routePath]];
         expect(entry, routePath).toBeDefined();
         expect(entry.title, routePath).not.toBe(manifest.default.title);
       }
-      // Redirects have nothing to label, so they get no prerendered page.
-      for (const gone of ["/processor/users", "/processor/usage"])
-        expect(manifest.byPath[gone], gone).toBeUndefined();
     },
   );
 

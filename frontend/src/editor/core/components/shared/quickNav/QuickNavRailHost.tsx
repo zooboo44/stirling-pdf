@@ -13,7 +13,6 @@ import {
 } from "@editor/contexts/QuickNavHostContext";
 import { requestReaderMode } from "@editor/utils/pendingReaderMode";
 import { EDITOR_BASENAME } from "@editor/routes/editorBasename";
-import { DOCS_PATH, HAS_DOCS } from "@editor/routes/docsRoute";
 import { stripBasePath } from "@editor/constants/app";
 
 import { Icon } from "@editor/ui/Icon";
@@ -31,10 +30,8 @@ export function QuickNavRailHost() {
 
   const path = stripBasePath(pathname);
   const inSettings = path.startsWith("/settings");
-  const inDocs = path.startsWith(DOCS_PATH);
-  // Settings and the docs browser are pages in their own right, so the editor
-  // is not current while you are on them.
-  const inEditor = !inSettings && !inDocs;
+  // Settings is a page in its own right, so the editor is not current there.
+  const inEditor = !inSettings;
 
   // Only the app knows its own default state.
   const returnHome = () => {
@@ -203,10 +200,6 @@ export function QuickNavRailHost() {
     ...(signMenuEmpty ? [] : [signEntry]),
   ];
 
-  // Reference material, not a workspace: it sits at the foot of the bar under a
-  // question mark rather than competing with the workspaces for the top.
-  const openDocs = HAS_DOCS ? () => go(DOCS_PATH) : undefined;
-
   // Inside settings a section change is a tab switch (replace); from an app it
   // is a navigation that remembers where to return to.
   const openSettingsAt = (target: string) => {
@@ -240,8 +233,6 @@ export function QuickNavRailHost() {
       resolveAccountMenu={resolveAccountMenu}
       // The avatar stands for the whole page, not just its own section.
       accountActive={inSettings}
-      onOpenDocs={openDocs}
-      docsActive={inDocs}
       onToggleNotifications={() =>
         host?.actions.current?.toggleNotifications?.()
       }

@@ -1,6 +1,4 @@
-import { useTranslation } from "react-i18next";
 import { NavSurface } from "@editor/ui/NavSurface";
-import { Icon } from "@editor/ui/Icon";
 import { QuickNavBrand } from "@editor/components/shared/quickNav/QuickNavBrand";
 import type {
   QuickNavAccountMenu,
@@ -8,7 +6,6 @@ import type {
 } from "@editor/contexts/QuickNavHostContext";
 import {
   QuickNavRailBase,
-  RailButton,
   type QuickNavRailBaseProps,
 } from "@editor/components/shared/quickNav/QuickNavRailBase";
 import { QuickNavRailAccount } from "@editor/components/shared/quickNav/QuickNavRailAccount";
@@ -31,9 +28,6 @@ export interface QuickNavRailContainerProps extends Omit<
   resolveAccountMenu?: () => QuickNavAccountMenu | undefined;
   /** Marks the avatar current for the whole settings page, which it now owns. */
   accountActive?: boolean;
-  /** Omitted in builds with no docs to browse. */
-  onOpenDocs?: () => void;
-  docsActive?: boolean;
   onToggleNotifications?: () => void;
   notificationsOpen?: boolean;
   identity?: QuickNavIdentity | null;
@@ -46,15 +40,12 @@ export function QuickNavRailContainer({
   onOpenAccountShortcut,
   resolveAccountMenu,
   accountActive = false,
-  onOpenDocs,
-  docsActive = false,
   onToggleNotifications,
   notificationsOpen,
   identity = null,
   onReturnHome,
   ...railProps
 }: QuickNavRailContainerProps) {
-  const { t } = useTranslation();
   return (
     <div className="quick-nav-rail-container">
       <QuickNavBrand onReturnHome={onReturnHome} />
@@ -68,17 +59,6 @@ export function QuickNavRailContainer({
                 onToggle={onToggleNotifications}
                 open={notificationsOpen}
               />
-              {onOpenDocs && (
-                <RailButton
-                  label={t("quickNav.docs", "Documentation")}
-                  // No `filled`: the mark is a ring around a stroked glyph, so a
-                  // fill swallows the question mark and leaves a blank disc.
-                  icon={<Icon name="circle-question-mark" size="1.125rem" />}
-                  current={docsActive}
-                  testId="docs-button"
-                  onClick={onOpenDocs}
-                />
-              )}
               {onOpenAccount && (
                 <QuickNavRailAccount
                   onOpenSettings={onOpenAccount}

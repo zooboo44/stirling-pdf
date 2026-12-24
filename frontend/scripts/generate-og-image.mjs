@@ -245,8 +245,6 @@ const MISSING_TOOL_ICONS = {
   formFill: "list-checks",
   devApi: "api",
   devFolderScanning: "folder-open",
-  devSsoGuide: "key",
-  devAirgapped: "cloud-off",
 };
 
 const kebab = (id) => id.replace(/([A-Z])/g, "-$1").toLowerCase();

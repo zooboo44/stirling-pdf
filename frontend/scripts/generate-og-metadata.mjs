@@ -216,11 +216,12 @@ function idArray(name) {
   const m = idSrc.match(
     new RegExp("export const " + name + " = \\[([\\s\\S]*?)\\] as const"),
   );
-  return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+  if (!m) throw new Error(`[og] ${name} not found in toolId.ts`);
+  return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
 }
-const regularIds = idArray("CORE_REGULAR_TOOL_IDS");
-const superIds = idArray("CORE_SUPER_TOOL_IDS");
-const linkIds = idArray("CORE_LINK_TOOL_IDS");
+const regularIds = idArray("REGULAR_TOOL_IDS");
+const superIds = idArray("SUPER_TOOL_IDS");
+const linkIds = idArray("LINK_TOOL_IDS");
 const allIds = [...regularIds, ...superIds, ...linkIds];
 
 // --- parse URL aliases ------------------------------------------------------
@@ -314,11 +315,11 @@ for (const [p, id] of Object.entries(urlToTool)) byPath[p] = id;
 // mobile scanner, and each settings section. These have no bespoke art (default
 // image) but carry a page-specific title so shared links are labelled correctly.
 // Keyed by path (tool ids never start with "/", so there is no collision).
-const navKeys = (
-  read("src/editor/core/components/shared/config/types.ts")
-    .match(/export const VALID_NAV_KEYS = \[([\s\S]*?)\] as const/)?.[1]
-    .match(/"([^"]+)"/g) || []
-).map((s) => s.replace(/"/g, ""));
+const navKeyUnion = read(
+  "src/editor/core/components/shared/config/types.ts",
+).match(/export type NavKey =([^;]+);/);
+if (!navKeyUnion) throw new Error("[og] NavKey union not found in types.ts");
+const navKeys = [...navKeyUnion[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 
 const humanizeLabel = (s) =>
   s
@@ -330,28 +331,18 @@ const humanizeLabel = (s) =>
     .replace(/\b(Ai|Api|Mcp)\b/g, (acronym) => acronym.toUpperCase());
 
 const pageTitles = {
-  // The editor's own URL ("/" only routes, by role).
   "/editor": "Editor",
   "/login": "Sign In",
   "/mobile-scanner": "Mobile Scanner",
   "/files": "Files",
   "/settings": "Settings",
-  "/docs": "Documentation",
-  // Processor views per portal/ViewRouter. Its redirect-only paths
-  // (/processor/users and friends, now settings) render nothing to label.
-  "/processor": "Processor",
-  "/processor/pipelines": "Pipelines",
-  "/processor/sources": "Sources",
-  "/processor/integrations": "Integrations",
-  "/processor/documents": "Documents",
-  "/processor/review": "Review",
 };
 
 for (const key of navKeys)
   pageTitles[`/settings/${key}`] = `${humanizeLabel(key)} Settings`;
 
 // App surfaces, not landing pages: noindex keeps them out of the index and the
-// sitemap. Docs and processor render client-side, so a shell would be thin.
+// sitemap.
 for (const [routePath, label] of Object.entries(pageTitles)) {
   byTool[routePath] = {
     image: `/og_images/${DEFAULT_IMAGE_BASENAME}.png`,
