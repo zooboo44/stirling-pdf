@@ -111,7 +111,7 @@ describe("AuditPage", () => {
     await waitFor(() => expect(made(AUDIT)).toHaveLength(2));
     expect(made(AUDIT)[1].params).toMatchObject({
       from: new Date(2026, 2, 4).toISOString(),
-      to: new Date(2026, 2, 5, 23, 59, 59, 999).toISOString(),
+      to: new Date(2026, 2, 6).toISOString(),
     });
   });
 

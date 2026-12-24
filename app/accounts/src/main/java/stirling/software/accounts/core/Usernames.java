@@ -21,6 +21,7 @@ public final class Usernames {
     // Names the rest of the application gives a meaning of its own.
     private static final Set<String> RESERVED =
             Set.of(
+                    key(AccountEvent.ANONYMOUS),
                     key("anonymousUser"),
                     key("ALL_USERS"),
                     key("system"),

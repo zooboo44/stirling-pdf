@@ -44,16 +44,11 @@ function startOfDay(day: string, plusDays = 0): string | undefined {
   return new Date(year, month - 1, date + plusDays).toISOString();
 }
 
-/** The last day is included whole, so the range ends a moment before the next one starts. */
-function endOfDay(day: string): string | undefined {
-  const next = startOfDay(day, 1);
-  return next && new Date(Date.parse(next) - 1).toISOString();
-}
-
 function toFilters(form: FilterForm): AuditFilters {
   return {
     from: startOfDay(form.fromDay),
-    to: endOfDay(form.toDay),
+    // The server leaves this moment out, so the last day is included whole.
+    to: startOfDay(form.toDay, 1),
     actor: form.actor.trim() || undefined,
     action: form.action.trim() || undefined,
   };
@@ -136,7 +131,7 @@ export default function AuditPage() {
       get: (record) =>
         record.outcome === "SUCCESS"
           ? { tone: "success", label: t("accounts.audit.success", "Done") }
-          : { tone: "danger", label: t("accounts.audit.failure", "Refused") },
+          : { tone: "danger", label: t("accounts.audit.failure", "Failed") },
     }),
     column.muted<AuditRecord>({
       key: "clientIp",

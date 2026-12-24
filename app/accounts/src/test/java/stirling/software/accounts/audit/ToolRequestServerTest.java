@@ -224,6 +224,26 @@ class ToolRequestServerTest {
     }
 
     @Test
+    void finishesAnAsynchronousRequestMadeWithAnApiKey() throws Exception {
+        try (HttpClient client = signedIn()) {
+            HttpRequest create = post(client, "/api/v1/accounts/me/keys", "{\"label\":\"test\"}");
+            String created = client.send(create, HttpResponse.BodyHandlers.ofString()).body();
+            HttpRequest request =
+                    HttpRequest.newBuilder(uri("/api/v1/misc/later"))
+                            .header("X-API-KEY", json.readTree(created).get("key").asString())
+                            .POST(HttpRequest.BodyPublishers.noBody())
+                            .build();
+            try (HttpClient script = HttpClient.newHttpClient()) {
+                HttpResponse<String> answer =
+                        script.send(request, HttpResponse.BodyHandlers.ofString());
+                assertThat(answer.statusCode()).isEqualTo(200);
+                assertThat(answer.body()).isEqualTo("done");
+            }
+        }
+        assertRecorded("later", 200, AccountEvent.Outcome.SUCCESS, DELAY_MILLIS - 20);
+    }
+
+    @Test
     void recordsAsynchronousWorkThatEndsBeforeTheFilterReturns() throws Exception {
         assertThat(call("at-once").body()).isEqualTo("done");
         assertRecorded("at-once", 200, AccountEvent.Outcome.SUCCESS, 0);
@@ -244,8 +264,7 @@ class ToolRequestServerTest {
     @Test
     void recordsAStreamThatBreaksAsAFailure() throws Exception {
         try {
-            HttpResponse<String> answer = call("broken-stream");
-            System.err.println("DBG " + answer.statusCode() + answer.body());
+            call("broken-stream");
         } catch (IOException e) {
             // The server may cut the connection.
         }

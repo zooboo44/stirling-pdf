@@ -30,6 +30,7 @@ class UsernamesTest {
     @ParameterizedTest
     @ValueSource(
             strings = {
+                "Anonymous",
                 "anonymousUser",
                 "ANONYMOUSUSER",
                 "all_users",

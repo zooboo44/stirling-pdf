@@ -49,6 +49,12 @@ class ApiKeyAuthenticationFilter extends OncePerRequestFilter {
         chain.doFilter(request, response);
     }
 
+    /** No session carries the sign-in over to the dispatch that finishes an async response. */
+    @Override
+    protected boolean shouldNotFilterAsyncDispatch() {
+        return false;
+    }
+
     private Optional<AccountPrincipal> authenticate(HttpServletRequest request) {
         String secret = request.getHeader(HEADER);
         if (secret == null || secret.isBlank()) {
