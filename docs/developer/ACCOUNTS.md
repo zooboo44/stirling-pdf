@@ -122,3 +122,34 @@ deleted only if nobody else is in it. Files stay in their space when their uploa
 is written to `incoming/`, then moved in the transaction that records it. Every six hours a sweep
 deletes uploads abandoned for a day and moves files that no record refers to into `orphaned/`. They
 are deleted a week later, or moved back if their record reappears.
+
+## Setting up SSO
+
+Set `security.enableLogin` and `security.oauth2.enabled` to true, then fill in one or more
+providers and restart. A provider with incomplete settings is skipped and named in the log.
+
+| Provider | Settings under `security.oauth2` | Id |
+| --- | --- | --- |
+| Any OpenID Connect provider | `issuer`, `clientId`, `clientSecret`, `provider` | `provider` in lower case, or `oidc` |
+| Keycloak | `client.keycloak.issuer`, `.clientId`, `.clientSecret` | `keycloak` |
+| Google | `client.google.clientId`, `.clientSecret` | `google` |
+| GitHub | `client.github.clientId`, `.clientSecret` | `github` |
+
+- Register `<public address>/login/oauth2/code/<id>` with the provider as the redirect address. Set
+  `redirectBaseUrl` if a proxy hides the public host, HTTPS or path.
+- `issuer` must match the provider's metadata exactly, including any final slash. ID tokens must be
+  signed with RS256. The issuer is contacted at the first sign-in, not at startup.
+- `useAsUsername` names an account when it is created; later changes at the provider do not rename
+  it. Spaces become dots. GitHub supplies `email` only for people who made theirs public.
+- With `autoCreateUser` off or `blockRegistration` on, only linked identities can sign in.
+- `loginMethod: oauth2` turns passwords off. Before setting it, sign in through the provider and make
+  that account an administrator, or link an identity to an existing one.
+
+Identities are stored by issuer and subject, so changing `issuer` detaches them. To link one, an
+administrator sends `POST /api/v1/accounts/users/{id}/identities` with `{provider, subject}`; the
+subject of a refused sign-in is in its audit details. For GitHub it is the numeric user id. `GET`
+lists identities and `DELETE .../identities/{identityId}` removes one and ends the account's sessions.
+
+A sign-in returns to the app root. A refusal returns to `/login?error=<code>`, with a code from
+`SsoError`. For a refusal that gives no clear reason, `debugLogging` writes claims to the log; turn it
+off afterwards.
