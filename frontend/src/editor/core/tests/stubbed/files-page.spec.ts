@@ -48,7 +48,6 @@ async function seedFiles(
       owner: "testuser",
       ownedByCurrentUser: true,
       accessRole: "owner",
-      shareLinks: [],
       filePurpose: "generic",
       folderId: null,
     }));
@@ -131,10 +130,6 @@ async function seedFiles(
               : null,
             remoteOwnerUsername: f.remoteStorageId ? "testuser" : null,
             remoteOwnedByCurrentUser: f.remoteStorageId ? true : null,
-            remoteAccessRole: f.remoteStorageId ? "owner" : null,
-            remoteSharedViaLink: false,
-            remoteHasShareLinks: false,
-            remoteShareToken: null,
             localFilePath: f.localFilePath,
             isDirty: f.isDirty,
           });
@@ -153,15 +148,13 @@ async function seedFiles(
 /** Stub the storage + config endpoints hit on mount. */
 async function stubStorageApis(
   page: Page,
-  opts: { storageEnabled?: boolean; sharingEnabled?: boolean } = {},
+  opts: { storageEnabled?: boolean } = {},
 ): Promise<void> {
-  const { storageEnabled = true, sharingEnabled = false } = opts;
+  const { storageEnabled = true } = opts;
   // No enableLogin; setting it would trigger the auth redirect.
   const configPayload = {
     appVersion: "test",
     storageEnabled,
-    storageSharingEnabled: sharingEnabled,
-    storageShareLinksEnabled: sharingEnabled,
   };
   await page.route("**/api/v1/config/app-config", (route: Route) =>
     route.fulfill({ json: configPayload }),
@@ -783,7 +776,6 @@ test.describe("Files page", () => {
           owner: "testuser",
           ownedByCurrentUser: true,
           accessRole: "owner",
-          shareLinks: [],
           filePurpose: "generic",
           folderId: destination === "root" ? null : folder.id,
         };
@@ -934,7 +926,6 @@ test.describe("Files page", () => {
               owner: "testuser",
               ownedByCurrentUser: true,
               accessRole: "owner",
-              shareLinks: [],
               filePurpose: "generic",
               folderId: null,
             },
@@ -970,59 +961,6 @@ test.describe("Files page", () => {
       expect(downloadHit).toBe(true);
     });
 
-    test("Shared-link file appears in /files and materializes on open", async ({
-      page,
-    }) => {
-      await stubStorageApis(page, { sharingEnabled: true });
-      const SHARE_TOKEN = "tok-abc-123";
-      // Owner-side listing has no entry for the shared file.
-      await page.route("**/api/v1/storage/files", (route: Route) =>
-        route.fulfill({ json: [] }),
-      );
-      await page.route(
-        "**/api/v1/storage/share-links/accessed",
-        (route: Route) =>
-          route.fulfill({
-            json: [
-              {
-                shareToken: SHARE_TOKEN,
-                fileId: 4242,
-                fileName: "shared-report.pdf",
-                owner: "alice",
-                ownedByCurrentUser: false,
-                createdAt: new Date().toISOString(),
-                lastAccessedAt: new Date().toISOString(),
-              },
-            ],
-          }),
-      );
-      let shareDownloadHit = false;
-      await page.route(
-        `**/api/v1/storage/share-links/${SHARE_TOKEN}`,
-        (route: Route) => {
-          shareDownloadHit = true;
-          route.fulfill({
-            status: 200,
-            headers: {
-              "content-type": "application/pdf",
-              "content-disposition": 'attachment; filename="shared-report.pdf"',
-            },
-            body: Buffer.from("%PDF-1.4\n%%EOF", "utf8"),
-          });
-        },
-      );
-      await page.goto("/files?view=all", { waitUntil: "domcontentloaded" });
-      const card = page
-        .locator(".files-page-card:not(.is-folder)")
-        .filter({ hasText: "shared-report.pdf" });
-      await expect(card).toBeVisible({ timeout: 5_000 });
-      // Open the card and confirm the share-link download endpoint fires.
-      await card.getByRole("button", { name: /File actions/i }).click();
-      await page.getByRole("menuitem", { name: /Add to workspace/i }).click();
-      await expect(page).toHaveURL(/\/editor(\?|$)/, { timeout: 5_000 });
-      expect(shareDownloadHit).toBe(true);
-    });
-
     test("Server-only files appear in /files on a fresh browser", async ({
       page,
     }) => {
@@ -1043,7 +981,6 @@ test.describe("Files page", () => {
               owner: "testuser",
               ownedByCurrentUser: true,
               accessRole: "owner",
-              shareLinks: [],
               filePurpose: "generic",
               folderId: null,
             },

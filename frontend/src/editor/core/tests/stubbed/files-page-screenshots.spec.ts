@@ -26,7 +26,6 @@ async function seedFiles(page: Page, files: SeedFile[]): Promise<void> {
       owner: "testuser",
       ownedByCurrentUser: true,
       accessRole: "owner",
-      shareLinks: [],
       filePurpose: "generic",
       folderId: null,
     }));
@@ -84,10 +83,6 @@ async function seedFiles(page: Page, files: SeedFile[]): Promise<void> {
             remoteStorageUpdatedAt: f.remoteStorageId ? now : null,
             remoteOwnerUsername: f.remoteStorageId ? "testuser" : null,
             remoteOwnedByCurrentUser: f.remoteStorageId ? true : null,
-            remoteAccessRole: f.remoteStorageId ? "owner" : null,
-            remoteSharedViaLink: false,
-            remoteHasShareLinks: false,
-            remoteShareToken: null,
           });
         }
         tx.oncomplete = () => db.close();
@@ -105,8 +100,6 @@ async function stubStorageApis(
   const configPayload = {
     appVersion: "test",
     storageEnabled,
-    storageSharingEnabled: false,
-    storageShareLinksEnabled: false,
   };
   await page.route("**/api/v1/config/app-config", (route: Route) =>
     route.fulfill({ json: configPayload }),

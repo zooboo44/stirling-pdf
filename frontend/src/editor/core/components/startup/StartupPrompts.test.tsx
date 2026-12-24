@@ -148,8 +148,7 @@ describe("startup prompts", () => {
     "/editor",
     "/compress",
     "/settings/account",
-    "/share",
-    "/share/token/extra",
+    "/files",
     "/mobile-scanner/extra",
     "/login/extra",
   ])("asks an admin about analytics on direct entry to %s", async (path) => {
@@ -191,7 +190,7 @@ describe("startup prompts", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it.each(["/editor", "/share"])(
+  it.each(["/editor", "/files"])(
     "sequences analytics, agreement and cookie consent on %s",
     async (path) => {
       config.enableAnalytics = null;

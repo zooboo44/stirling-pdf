@@ -16,8 +16,6 @@ describe("isUnfiledLocalFile", () => {
       true,
     ],
     ["server file at the library root", { remoteStorageId: 42 }, false],
-    ["shared file", { remoteOwnedByCurrentUser: false }, false],
-    ["file opened through a share link", { remoteSharedViaLink: true }, false],
   ])("identifies a %s", (_name, metadata, expected) => {
     expect(isUnfiledLocalFile(metadata as StirlingFileStub, folders)).toBe(
       expected,

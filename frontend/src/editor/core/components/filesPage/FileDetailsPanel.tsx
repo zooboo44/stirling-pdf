@@ -12,8 +12,6 @@ import {
   downloadFileFromStorage,
   downloadMultipleFiles,
 } from "@editor/utils/downloadUtils";
-import ShareManagementModal from "@editor/components/shared/ShareManagementModal";
-import { useSharingEnabled } from "@editor/hooks/useSharingEnabled";
 import { fileStorage } from "@editor/services/fileStorage";
 import { readStubClassificationLabels } from "@editor/services/fileClassification";
 import { useLabelName } from "@editor/data/labelDisplay";
@@ -63,7 +61,6 @@ export function FileDetailsPanel({
   onOpenVersionHistory,
 }: FileDetailsPanelProps) {
   const { t } = useTranslation();
-  const { sharingEnabled } = useSharingEnabled();
   const files = useMemo(
     () =>
       selectedFileIds
@@ -73,7 +70,6 @@ export function FileDetailsPanel({
   );
 
   const [downloading, setDownloading] = useState(false);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
   // Collapsed metadata leaves room for the preview and footer actions.
   const [fieldsOpen, setFieldsOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
@@ -393,7 +389,6 @@ export function FileDetailsPanel({
           single={single}
           fileCount={files.length}
           localOnlyFiles={localOnlyFiles}
-          sharingEnabled={sharingEnabled}
           downloading={downloading}
           onDownload={handleDownload}
           onAddToWorkspace={onAddToWorkspace}
@@ -401,14 +396,6 @@ export function FileDetailsPanel({
           onRemove={onRemove}
           onSaveToServer={onSaveToServer}
           saveToServerDisabledReason={saveToServerDisabledReason}
-          onShare={() => setShareModalOpen(true)}
-        />
-      )}
-      {single && sharingEnabled && !onPickVersion && (
-        <ShareManagementModal
-          opened={shareModalOpen}
-          onClose={() => setShareModalOpen(false)}
-          file={single}
         />
       )}
     </aside>

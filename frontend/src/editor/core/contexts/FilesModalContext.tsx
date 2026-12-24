@@ -92,8 +92,6 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       remoteStorageUpdatedAt?: number,
       remoteOwnerUsername?: string,
       remoteOwnedByCurrentUser?: boolean,
-      remoteSharedViaLink?: boolean,
-      remoteShareToken?: string,
     ): Promise<FileId[]> => {
       const bundle = isZipBundle(contentType, filename)
         ? await loadShareBundleEntries(blob)
@@ -117,8 +115,6 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
             remoteStorageUpdatedAt: remoteUpdatedAt,
             remoteOwnerUsername,
             remoteOwnedByCurrentUser,
-            remoteSharedViaLink,
-            remoteShareToken,
           },
         );
         return currentFiles.map(({ file }) => file.fileId);
@@ -141,8 +137,6 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
           remoteStorageUpdatedAt: remoteUpdatedAt,
           remoteOwnerUsername,
           remoteOwnedByCurrentUser,
-          remoteSharedViaLink,
-          remoteShareToken,
         };
         actions.updateStirlingFileStub(fileId, updates);
         await fileStorage.updateFileMetadata(fileId, updates);
@@ -153,9 +147,8 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const downloadRemoteFile = useCallback(async (stub: StirlingFileStub) => {
-    const path = stub.remoteShareToken
-      ? `/api/v1/storage/share-links/${stub.remoteShareToken}`
-      : stub.remoteStorageId && stub.id.startsWith("server-")
+    const path =
+      stub.remoteStorageId && stub.id.startsWith("server-")
         ? `/api/v1/storage/files/${stub.remoteStorageId}/download`
         : null;
     if (!path) return null;
@@ -259,8 +252,6 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
             stub.remoteStorageUpdatedAt,
             stub.remoteOwnerUsername,
             stub.remoteOwnedByCurrentUser,
-            stub.remoteShareToken ? true : stub.remoteSharedViaLink,
-            stub.remoteShareToken,
           );
           requestedIds.push(...importedIds);
         } catch (cause) {

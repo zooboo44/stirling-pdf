@@ -242,25 +242,7 @@ export function FileSelectorPicker({
       try {
         let stirlingFile: StirlingFile | null = null;
 
-        if (stub.remoteShareToken) {
-          const res = await apiClient.get(
-            `/api/v1/storage/share-links/${stub.remoteShareToken}`,
-            {
-              responseType: "blob",
-              suppressErrorToast: true,
-              skipAuthRedirect: true,
-            },
-          );
-          const ct = readResponseHeader(res.headers, "content-type");
-          const disp = readResponseHeader(res.headers, "content-disposition");
-          const files = await extractLatestFilesFromBundle(
-            res.data as Blob,
-            parseContentDispositionFilename(disp) || "shared-file",
-            ct,
-          );
-          if (files[0])
-            stirlingFile = createStirlingFile(files[0], createFileId());
-        } else if (stub.remoteStorageId) {
+        if (stub.remoteStorageId) {
           const res = await apiClient.get(
             `/api/v1/storage/files/${stub.remoteStorageId}/download`,
             {

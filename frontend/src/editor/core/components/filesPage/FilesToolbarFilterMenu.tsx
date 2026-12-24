@@ -81,10 +81,6 @@ export function FilesToolbarFilterMenu({
               { value: "all", label: t("filesPage.origin.all", "All sources") },
               { value: "local", label: t("filesPage.origin.local", "Local") },
               { value: "cloud", label: t("filesPage.origin.cloud", "Cloud") },
-              {
-                value: "shared-with-me",
-                label: t("filesPage.origin.shared", "Shared"),
-              },
             ]}
             label={t("filesPage.originFilter", "Filter by source")}
             comboboxProps={{ withinPortal: false }}

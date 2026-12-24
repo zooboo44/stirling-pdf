@@ -63,11 +63,7 @@ export function useLibraryFiles({
   }, [folderRecords, currentFolderId]);
 
   const visibleFolders = useMemo(() => {
-    if (
-      currentTab === "recent" ||
-      currentTab === "shared" ||
-      currentTab === "sharedByMe"
-    ) {
+    if (currentTab === "recent") {
       return [];
     }
     const lc = search.toLowerCase();
@@ -116,14 +112,6 @@ export function useLibraryFiles({
         });
       case "recent":
         return allFiles;
-      case "shared":
-        return allFiles.filter((f) => f.remoteOwnedByCurrentUser === false);
-      case "sharedByMe":
-        return allFiles.filter(
-          (f) =>
-            f.remoteOwnedByCurrentUser !== false &&
-            (f.remoteHasShareLinks === true || f.remoteHasUserShares === true),
-        );
     }
   }, [
     allFiles,

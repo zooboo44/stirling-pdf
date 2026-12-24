@@ -81,10 +81,6 @@ export function LibraryToolbar({
                   value: "cloud",
                   label: t("filesPage.origin.cloud", "Cloud"),
                 },
-                {
-                  value: "shared-with-me",
-                  label: t("filesPage.origin.shared", "Shared"),
-                },
               ]}
               style={{ width: 140 }}
               aria-label={t("filesPage.originFilter", "Filter by source")}

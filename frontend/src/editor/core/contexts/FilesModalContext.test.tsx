@@ -111,22 +111,23 @@ describe("file picker caller contract", () => {
     expect(result.current.maxSelectable).toBeNull();
   });
 
-  it("inserts readable files when a share is revoked and another local blob is missing", async () => {
+  it("inserts readable files when a server file is gone and another local blob is missing", async () => {
     allowConsole.error(/Could not load selected file/);
     const first = new File(["first"], "First.pdf");
     const last = new File(["last"], "Last.pdf");
     const stubs = [first, new File([], "Missing.pdf"), last].map((file) =>
       createNewStirlingFileStub(file),
     );
-    const shared = {
-      ...createNewStirlingFileStub(new File([], "Revoked.pdf")),
-      remoteShareToken: "revoked",
+    const remote = {
+      ...createNewStirlingFileStub(new File([], "Gone.pdf")),
+      id: "server-7" as StirlingFileStub["id"],
+      remoteStorageId: 7,
     };
     const upload = new File(["upload"], "Upload.pdf");
     state.getStirlingFile.mockImplementation(async (id) =>
       id === stubs[0].id ? first : id === stubs[2].id ? last : null,
     );
-    state.apiGet.mockRejectedValueOnce(new Error("Share revoked"));
+    state.apiGet.mockRejectedValueOnce(new Error("Not found"));
     const handler = vi.fn();
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
@@ -142,10 +143,10 @@ describe("file picker caller contract", () => {
       result.current.closeFilesModal();
       await expect(
         result.current.onRecentFileSelect(
-          [stubs[0], shared, ...stubs.slice(1)],
+          [stubs[0], remote, ...stubs.slice(1)],
           [upload],
         ),
-      ).rejects.toThrow(/Revoked.pdf[\s\S]*Missing.pdf/);
+      ).rejects.toThrow(/Gone.pdf[\s\S]*Missing.pdf/);
     });
 
     expect(handler).toHaveBeenCalledExactlyOnceWith([first, last, upload], 3);
@@ -158,19 +159,20 @@ describe("file picker caller contract", () => {
     const locals = ["First.pdf", "Last.pdf"].map((name) =>
       createNewStirlingFileStub(new File([], name)),
     );
-    const shared = {
-      ...createNewStirlingFileStub(new File([], "Revoked.pdf")),
-      remoteShareToken: "revoked",
+    const remote = {
+      ...createNewStirlingFileStub(new File([], "Gone.pdf")),
+      id: "server-7" as StirlingFileStub["id"],
+      remoteStorageId: 7,
     };
-    state.apiGet.mockRejectedValueOnce(new Error("Share revoked"));
+    state.apiGet.mockRejectedValueOnce(new Error("Not found"));
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
     });
 
     await act(async () => {
       await expect(
-        result.current.onRecentFileSelect([locals[0], shared, locals[1]]),
-      ).rejects.toThrow("Revoked.pdf");
+        result.current.onRecentFileSelect([locals[0], remote, locals[1]]),
+      ).rejects.toThrow("Gone.pdf");
     });
 
     expect(state.addStirlingFileStubs).toHaveBeenCalledWith(locals, {
@@ -190,57 +192,35 @@ describe("file picker caller contract", () => {
       data: new Blob(["PDF"], { type: "application/pdf" }),
       headers: {
         "content-type": "application/pdf",
-        "content-disposition": `attachment; filename="${path.includes("share-links") ? "Shared.pdf" : "Server.pdf"}"`,
+        "content-disposition": `attachment; filename="${path.includes("/12/") ? "First.pdf" : "Second.pdf"}"`,
       },
     }));
-    const server = {
-      ...createNewStirlingFileStub(new File([], "Server.pdf")),
+    const first = {
+      ...createNewStirlingFileStub(new File([], "First.pdf")),
       id: "server-12" as StirlingFileStub["id"],
       remoteStorageId: 12,
     };
-    const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
-      remoteShareToken: "share-token",
+    const second = {
+      ...createNewStirlingFileStub(new File([], "Second.pdf")),
+      id: "server-13" as StirlingFileStub["id"],
+      remoteStorageId: 13,
     };
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
     });
     const files = await result.current.loadFiles([
-      server,
+      first,
       createNewStirlingFileStub(local),
-      shared,
+      second,
     ]);
     expect(files.map((file) => file.name)).toEqual([
-      "Server.pdf",
+      "First.pdf",
       "Local.pdf",
-      "Shared.pdf",
+      "Second.pdf",
     ]);
   });
 
-  it("downloads a shared server entry once through its share link", async () => {
-    state.apiGet.mockResolvedValue({
-      data: new Blob(["PDF"], { type: "application/pdf" }),
-      headers: { "content-type": "application/pdf" },
-    });
-    const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
-      id: "server-12" as StirlingFileStub["id"],
-      remoteStorageId: 12,
-      remoteShareToken: "share-token",
-    };
-    const { result } = renderHook(useFilesModalContext, {
-      wrapper: FilesModalProvider,
-    });
-    const files = await result.current.loadFiles([shared]);
-    expect(files.map((file) => file.name)).toEqual(["Shared.pdf"]);
-    expect(state.apiGet).toHaveBeenCalledExactlyOnceWith(
-      "/api/v1/storage/share-links/share-token",
-      expect.anything(),
-    );
-    expect(state.getStirlingFile).not.toHaveBeenCalled();
-  });
-
-  it("loads server and shared files through the existing download paths", async () => {
+  it("downloads server files for a caller that handles the selection itself", async () => {
     state.apiGet.mockResolvedValue({
       data: new Blob(["PDF"], { type: "application/pdf" }),
       headers: {
@@ -253,25 +233,17 @@ describe("file picker caller contract", () => {
       id: "server-12" as StirlingFileStub["id"],
       remoteStorageId: 12,
     };
-    const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
-      remoteShareToken: "share-token",
-    };
     const handler = vi.fn();
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
     });
     act(() => result.current.openFilesModal({ customHandler: handler }));
-    await act(() => result.current.onRecentFileSelect([server, shared]));
-    expect(state.apiGet).toHaveBeenCalledWith(
+    await act(() => result.current.onRecentFileSelect([server]));
+    expect(state.apiGet).toHaveBeenCalledExactlyOnceWith(
       "/api/v1/storage/files/12/download",
       expect.anything(),
     );
-    expect(state.apiGet).toHaveBeenCalledWith(
-      "/api/v1/storage/share-links/share-token",
-      expect.anything(),
-    );
-    expect(handler.mock.calls[0][0]).toHaveLength(2);
+    expect(handler.mock.calls[0][0]).toHaveLength(1);
     expect(state.setWorkbench).not.toHaveBeenCalled();
   });
   it("delivers stored and new files together to a page-insertion handler without navigation", async () => {

@@ -98,9 +98,6 @@ vi.mock("@editor/contexts/FileContext", () => ({
 vi.mock("@editor/contexts/AppConfigContext", () => ({
   useAppConfig: () => ({ config: { storageEnabled: state.storageEnabled } }),
 }));
-vi.mock("@editor/hooks/useSharingEnabled", () => ({
-  useSharingEnabled: () => ({ sharingEnabled: false }),
-}));
 vi.mock("@editor/hooks/useGoogleDrivePicker", () => ({
   useGoogleDrivePicker: () => ({
     isEnabled: true,

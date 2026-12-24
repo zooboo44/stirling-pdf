@@ -18,20 +18,7 @@ interface StoredFileResponse {
   updatedAt?: string | null;
   owner?: string | null;
   ownedByCurrentUser?: boolean;
-  accessRole?: string | null;
-  shareLinks?: Array<{ token?: string | null }>;
-  sharedWithUsers?: string[];
   filePurpose?: string | null;
-}
-
-interface AccessedShareLinkResponse {
-  shareToken?: string | null;
-  fileId?: number | null;
-  fileName?: string | null;
-  owner?: string | null;
-  ownedByCurrentUser?: boolean;
-  createdAt?: string | null;
-  lastAccessedAt?: string | null;
 }
 
 export const useFileManager = () => {
@@ -156,21 +143,12 @@ export const useFileManager = () => {
             }
             const serverFile = serverMap.get(stub.remoteStorageId);
             if (!serverFile) {
-              if (stub.remoteSharedViaLink) {
-                return {
-                  ...stub,
-                  remoteOwnedByCurrentUser: false,
-                };
-              }
               return {
                 ...stub,
                 remoteStorageId: undefined,
                 remoteStorageUpdatedAt: undefined,
                 remoteOwnerUsername: undefined,
                 remoteOwnedByCurrentUser: undefined,
-                remoteAccessRole: undefined,
-                remoteSharedViaLink: false,
-                remoteHasShareLinks: undefined,
               };
             }
             // If this server file is a signing-workflow file, detach it from the file manager
@@ -184,9 +162,6 @@ export const useFileManager = () => {
                 remoteStorageUpdatedAt: undefined,
                 remoteOwnerUsername: undefined,
                 remoteOwnedByCurrentUser: undefined,
-                remoteAccessRole: undefined,
-                remoteSharedViaLink: false,
-                remoteHasShareLinks: undefined,
               };
             }
             const updatedAtMs = serverFile.updatedAt
@@ -201,9 +176,6 @@ export const useFileManager = () => {
                 typeof serverFile.ownedByCurrentUser === "boolean"
                   ? serverFile.ownedByCurrentUser
                   : stub.remoteOwnedByCurrentUser,
-              remoteAccessRole: serverFile.accessRole ?? stub.remoteAccessRole,
-              remoteSharedViaLink: stub.remoteSharedViaLink,
-              remoteHasShareLinks: Boolean(serverFile.shareLinks?.length),
               remoteStorageUpdatedAt:
                 typeof updatedAtMs === "number" && Number.isFinite(updatedAtMs)
                   ? updatedAtMs
@@ -251,120 +223,12 @@ export const useFileManager = () => {
                 typeof file.ownedByCurrentUser === "boolean"
                   ? file.ownedByCurrentUser
                   : undefined,
-              remoteAccessRole: file.accessRole ?? undefined,
-              remoteSharedViaLink: false,
-              remoteHasShareLinks: Boolean(file.shareLinks?.length),
             });
           }
 
           combinedStubs = [...updatedLocalStubs, ...serverStubs];
         } catch (error) {
           console.warn("Failed to load server files:", error);
-        }
-
-        if (config?.storageShareLinksEnabled === true) {
-          try {
-            const sharedResponse = await apiClient.get<
-              AccessedShareLinkResponse[]
-            >("/api/v1/storage/share-links/accessed", {
-              suppressErrorToast: true,
-              skipAuthRedirect: true,
-            });
-            const sharedLinks = Array.isArray(sharedResponse.data)
-              ? sharedResponse.data
-              : [];
-            const allowedShareTokens = new Set(
-              sharedLinks
-                .map((link) => link.shareToken)
-                .filter((token): token is string => Boolean(token)),
-            );
-            const shareClearUpdates: Array<Promise<boolean>> = [];
-            combinedStubs = combinedStubs.map((stub) => {
-              if (
-                stub.remoteSharedViaLink &&
-                stub.remoteShareToken &&
-                !allowedShareTokens.has(stub.remoteShareToken)
-              ) {
-                const cleared = {
-                  ...stub,
-                  remoteStorageId: undefined,
-                  remoteStorageUpdatedAt: undefined,
-                  remoteOwnerUsername: undefined,
-                  remoteOwnedByCurrentUser: undefined,
-                  remoteSharedViaLink: false,
-                  remoteHasShareLinks: undefined,
-                  remoteShareToken: undefined,
-                };
-                shareClearUpdates.push(
-                  fileStorage.updateFileMetadata(stub.id, {
-                    remoteStorageId: undefined,
-                    remoteStorageUpdatedAt: undefined,
-                    remoteOwnerUsername: undefined,
-                    remoteOwnedByCurrentUser: undefined,
-                    remoteSharedViaLink: false,
-                    remoteHasShareLinks: undefined,
-                    remoteShareToken: undefined,
-                  }),
-                );
-                return cleared;
-              }
-              return stub;
-            });
-            if (shareClearUpdates.length > 0) {
-              await Promise.all(shareClearUpdates);
-            }
-            const existingShareTokens = new Set(
-              combinedStubs
-                .map((stub) => stub.remoteShareToken)
-                .filter((token): token is string => Boolean(token)),
-            );
-            const sharedStubs: StirlingFileStub[] = [];
-
-            for (const link of sharedLinks) {
-              if (!link || !link.shareToken) {
-                continue;
-              }
-              if (existingShareTokens.has(link.shareToken)) {
-                continue;
-              }
-              const createdAtMs = link.lastAccessedAt
-                ? new Date(link.lastAccessedAt).getTime()
-                : link.createdAt
-                  ? new Date(link.createdAt).getTime()
-                  : Date.now();
-              const lastModified = Number.isFinite(createdAtMs)
-                ? createdAtMs
-                : Date.now();
-              const name = normalizeServerFileName(
-                link.fileName || "shared-file",
-              );
-              const id = `shared-${link.shareToken}` as FileId;
-              sharedStubs.push({
-                id,
-                name,
-                type: "application/octet-stream",
-                size: 0,
-                lastModified,
-                createdAt: lastModified,
-                isLeaf: true,
-                originalFileId: id,
-                versionNumber: 1,
-                toolHistory: [],
-                quickKey: `${name}|0|${lastModified}`,
-                remoteStorageId: link.fileId ?? undefined,
-                remoteStorageUpdatedAt: lastModified,
-                remoteOwnerUsername: link.owner ?? undefined,
-                remoteOwnedByCurrentUser: false,
-                remoteSharedViaLink: true,
-                remoteHasShareLinks: false,
-                remoteShareToken: link.shareToken,
-              });
-            }
-
-            combinedStubs = [...combinedStubs, ...sharedStubs];
-          } catch (error) {
-            console.warn("Failed to load shared links:", error);
-          }
         }
       }
 
@@ -384,7 +248,6 @@ export const useFileManager = () => {
     indexedDB,
     config?.enableLogin,
     config?.storageEnabled,
-    config?.storageShareLinksEnabled,
     isAnonymous,
     normalizeServerFileName,
     openFileIdsRef,

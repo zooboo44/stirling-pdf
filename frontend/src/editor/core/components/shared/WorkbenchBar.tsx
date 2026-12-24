@@ -37,8 +37,6 @@ import { ViewerContext, useViewer } from "@editor/contexts/ViewerContext";
 import { WorkbenchType, isBaseWorkbench } from "@editor/types/workbench";
 import SuperSearch from "@editor/components/shared/superSearch/SuperSearch";
 import { useEditorSearchScopes } from "@editor/hooks/useSuperSearch";
-import ViewerShareButton from "@editor/components/viewer/ViewerShareButton";
-import { useSharingEnabled } from "@editor/hooks/useSharingEnabled";
 import { usePolicyFileBadges } from "@editor/hooks/usePolicyFileBadges";
 import {
   POLICY_IN_FLIGHT_STATUSES,
@@ -148,7 +146,6 @@ export default function WorkbenchBar({
   const disableForFullscreen = useIsFullscreenExpanded();
   const terminology = useFileActionTerminology();
   const icons = useFileActionIcons();
-  const { sharingEnabled } = useSharingEnabled();
   const viewerContext = React.useContext(ViewerContext);
   const isMobile = useIsMobile();
   // Below this width the rail, and the bell it carries, is hidden.
@@ -584,11 +581,6 @@ export default function WorkbenchBar({
       {barRowButtons.length > 0 && (
         <div className="workbench-bar-divider workbench-bar-globals-sep" />
       )}
-      {/* Share (viewer only; opens the same modal as My Files "Manage sharing") */}
-      {currentView === "viewer" && sharingEnabled && (
-        <ViewerShareButton disabled={actionsDisabled} />
-      )}
-
       {isMobile ? (
         <WorkbenchBarMobileActions {...globalActionProps} />
       ) : (

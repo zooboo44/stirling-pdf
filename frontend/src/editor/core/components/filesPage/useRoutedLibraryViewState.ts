@@ -20,8 +20,6 @@ function tabFromRoute(pathname: string, search: string): FilesPageTab {
     case "all":
     case "recent":
     case "cloud":
-    case "shared":
-    case "sharedByMe":
       return view;
     default:
       return defaultTab(folderFromPath(pathname));

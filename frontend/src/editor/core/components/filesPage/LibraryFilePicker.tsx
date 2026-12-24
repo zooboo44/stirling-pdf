@@ -12,7 +12,6 @@ import { useFilesPage } from "@editor/contexts/FilesPageContext";
 import { useFolders } from "@editor/contexts/FolderContext";
 import { useAllFiles } from "@editor/contexts/FileContext";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
-import { useSharingEnabled } from "@editor/hooks/useSharingEnabled";
 import { useCloudFilePickers } from "@editor/hooks/useCloudFilePickers";
 import { useProcessingFolders } from "@editor/hooks/useProcessingFolders";
 import { useFolderFileStates } from "@editor/components/filesPage/useFolderFileStates";
@@ -89,7 +88,6 @@ export function LibraryFilePicker({
     [activeFileIds],
   );
   const { config } = useAppConfig();
-  const { sharingEnabled } = useSharingEnabled();
   const cloudPickers = useCloudFilePickers();
   const cloudError = cloudPickers.find((picker) => picker.error)?.error ?? null;
   const isPhone = useIsMobile();
@@ -656,7 +654,6 @@ export function LibraryFilePicker({
       <LibraryTabs
         libraryOnly={Boolean(destination)}
         currentTab={currentTab}
-        sharingEnabled={sharingEnabled}
         onOpenRoot={() => openFolder(null)}
         onChange={(tab) => {
           setShowSelected(false);

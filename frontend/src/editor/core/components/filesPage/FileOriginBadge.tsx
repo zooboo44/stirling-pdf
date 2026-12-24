@@ -35,11 +35,6 @@ const styles = {
     background: "color-mix(in srgb, var(--c-primary) 16%, transparent)",
     color: "var(--c-accent-text)",
   },
-  shared: {
-    background:
-      "color-mix(in srgb, var(--mantine-color-orange-6) 16%, transparent)",
-    color: "var(--color-amber-dark)",
-  },
 };
 
 export function FileOriginBadge({
@@ -62,13 +57,6 @@ export function FileOriginBadge({
             "filesPage.origin.cloudHint",
             "Stored on the Stirling server",
           ),
-        };
-      case "shared-with-me":
-        return {
-          label: t("filesPage.origin.shared", "Shared"),
-          icon: <Icon name="users" size={"0.85rem"} />,
-          style: styles.shared,
-          tooltip: t("filesPage.origin.sharedHint", "Shared with you via link"),
         };
       case "local":
       default:

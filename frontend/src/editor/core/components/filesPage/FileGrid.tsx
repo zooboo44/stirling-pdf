@@ -156,7 +156,7 @@ interface FileGridProps {
   sortMode?: FilesPageSortMode;
   onChangeSortMode?: (mode: FilesPageSortMode) => void;
 
-  currentTab?: "all" | "cloud" | "recent" | "shared" | "sharedByMe";
+  currentTab?: "all" | "cloud" | "recent";
   /** A filter is applied; an empty result then means "no matches", not "no files". */
   searchActive?: boolean;
   /** Cloud reachability; switches the cloud empty-state copy. */
@@ -421,7 +421,7 @@ function SkeletonGrid({
 }
 
 interface EmptyStateProps {
-  tab?: "all" | "cloud" | "recent" | "shared" | "sharedByMe";
+  tab?: "all" | "cloud" | "recent";
   /** When true the empty list is the result of a filter, not a bare folder. */
   searchActive?: boolean;
   /** Switches the cloud empty-state copy. */
@@ -484,21 +484,6 @@ function EmptyState({
           hintKey: "filesPage.empty.recent.hint",
           hintFallback: "Files you open or edit will appear here.",
         };
-      case "shared":
-        return {
-          titleKey: "filesPage.empty.shared.title",
-          titleFallback: "Nothing shared with you",
-          hintKey: "filesPage.empty.shared.hint",
-          hintFallback: "When someone shares a file via link, it appears here.",
-        };
-      case "sharedByMe":
-        return {
-          titleKey: "filesPage.empty.sharedByMe.title",
-          titleFallback: "You haven't shared any files yet",
-          hintKey: "filesPage.empty.sharedByMe.hint",
-          hintFallback:
-            "Create a share link or invite a teammate from any of your files to see it here.",
-        };
       case "all":
       default:
         return {
@@ -511,8 +496,7 @@ function EmptyState({
     }
   })();
 
-  const readOnlyTab =
-    tab === "recent" || tab === "shared" || tab === "sharedByMe";
+  const readOnlyTab = tab === "recent";
   const showUpload = Boolean(onUpload) && !readOnlyTab;
   const showCreateFolder = Boolean(newFolderControl) && !readOnlyTab;
   const showCtas = showUpload || showCreateFolder;

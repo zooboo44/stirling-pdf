@@ -770,8 +770,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
             remoteStorageId: undefined,
             remoteStorageUpdatedAt: undefined,
             remoteOwnedByCurrentUser: undefined,
-            remoteSharedViaLink: false,
-            remoteHasShareLinks: undefined,
           };
           fileActions.updateStirlingFileStub(stub.id, cleared);
           await fileStorage.updateFileMetadata(stub.id, cleared);
@@ -1255,7 +1253,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           }
           localFilePath={stub.localFilePath}
           onSaveToCloud={handleSaveToCloud}
-          canSaveToCloud={storageEnabled && fileOrigin !== "shared-with-me"}
+          canSaveToCloud={storageEnabled}
           isUploadedToCloud={fileOrigin === "cloud"}
           hasOneDriveOrigin={Boolean(stub.cloudOrigin)}
           oneDriveUnsaved={

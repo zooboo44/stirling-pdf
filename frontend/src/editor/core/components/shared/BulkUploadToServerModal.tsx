@@ -69,13 +69,11 @@ const BulkUploadToServerModal: React.FC<BulkUploadToServerModalProps> = ({
           remoteStorageId: remoteId,
           remoteStorageUpdatedAt: updatedAt,
           remoteOwnedByCurrentUser: true,
-          remoteSharedViaLink: false,
         });
         await fileStorage.updateFileMetadata(stub.id, {
           remoteStorageId: remoteId,
           remoteStorageUpdatedAt: updatedAt,
           remoteOwnedByCurrentUser: true,
-          remoteSharedViaLink: false,
         });
       }
 

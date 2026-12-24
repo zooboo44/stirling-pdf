@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@editor/ui/Button";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { Icon } from "@editor/ui/Icon";
-import { useAuth } from "@editor/auth/UseSession";
 import { isBrowserOnlyFile } from "@editor/components/filesPage/fileOrigin";
 import { FileId } from "@editor/types/file";
 import { StirlingFileStub } from "@editor/types/fileContext";
@@ -15,7 +14,6 @@ export interface FileDetailsActionsProps {
   fileCount: number;
   /** Selected files with no server copy yet; empty hides Add to library. */
   localOnlyFiles: StirlingFileStub[];
-  sharingEnabled: boolean;
   downloading: boolean;
   onDownload: () => void;
   onAddToWorkspace: (fileIds: FileId[]) => void;
@@ -24,7 +22,6 @@ export interface FileDetailsActionsProps {
   onSaveToServer?: (files: StirlingFileStub[]) => void;
   /** Keeps Add to library visible but disabled, with this explanation as a tooltip. */
   saveToServerDisabledReason?: string | null;
-  onShare: () => void;
 }
 
 const ICON_SIZE = 20;
@@ -35,7 +32,6 @@ export function FileDetailsActions({
   single,
   fileCount,
   localOnlyFiles,
-  sharingEnabled,
   downloading,
   onDownload,
   onAddToWorkspace,
@@ -43,18 +39,8 @@ export function FileDetailsActions({
   onRemove,
   onSaveToServer,
   saveToServerDisabledReason,
-  onShare,
 }: FileDetailsActionsProps) {
   const { t } = useTranslation();
-  const { isAnonymous } = useAuth();
-  // Guests are off because they have no server storage, not because sharing is off.
-  const shareDisabledHint = isAnonymous
-    ? t("filesPage.signInRequired", "Sign in to use cloud storage.")
-    : t(
-        "filesPage.shareDisabledHint",
-        "File sharing isn't enabled on this server. Ask your admin to enable it.",
-      );
-
   const addLabel =
     fileCount === 1
       ? t("filesPage.addToWorkspace", "Add to workspace")
@@ -101,24 +87,6 @@ export function FileDetailsActions({
             </ActionIcon>
           </Menu.Target>
           <Menu.Dropdown>
-            {/* Keep sharing discoverable when server settings disable it. */}
-            {single && (
-              <Tooltip
-                label={shareDisabledHint}
-                disabled={sharingEnabled}
-                withinPortal
-                multiline
-                w={260}
-              >
-                <Menu.Item
-                  leftSection={<Icon name="link" size={MENU_ICON_SIZE} />}
-                  disabled={!sharingEnabled}
-                  onClick={onShare}
-                >
-                  {t("filesPage.shareManage", "Manage sharing")}
-                </Menu.Item>
-              </Tooltip>
-            )}
             {movableIds.length > 0 && (
               <Menu.Item
                 leftSection={<Icon name="folder-input" size={MENU_ICON_SIZE} />}

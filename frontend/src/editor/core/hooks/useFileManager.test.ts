@@ -24,7 +24,7 @@ vi.mock("@editor/hooks/useDiskLinkReconcile", () => ({
 }));
 vi.mock("@editor/contexts/AppConfigContext", () => ({
   useAppConfig: () => ({
-    config: { storageEnabled: true, storageShareLinksEnabled: true },
+    config: { storageEnabled: true },
   }),
 }));
 const authState = vi.hoisted(() => ({ isAnonymous: false }));
@@ -50,7 +50,7 @@ describe("useFileManager server files", () => {
     expect(mockGet).not.toHaveBeenCalled();
   });
 
-  it("loads stored files and accessed share links for an account", async () => {
+  it("loads stored files for an account", async () => {
     const { result } = renderHook(() => useFileManager());
 
     await act(async () => {
@@ -58,9 +58,6 @@ describe("useFileManager server files", () => {
     });
 
     const urls = mockGet.mock.calls.map(([url]) => url);
-    expect(urls).toEqual([
-      "/api/v1/storage/files",
-      "/api/v1/storage/share-links/accessed",
-    ]);
+    expect(urls).toEqual(["/api/v1/storage/files"]);
   });
 });

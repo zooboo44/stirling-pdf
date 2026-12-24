@@ -52,13 +52,9 @@ export type FilesPageSortMode =
   | "modified-asc"
   | "size-desc"
   | "size-asc";
-export type FilesPageOriginFilter =
-  | "all"
-  | "local"
-  | "cloud"
-  | "shared-with-me";
+export type FilesPageOriginFilter = "all" | "local" | "cloud";
 
-export type FilesPageTab = "all" | "cloud" | "recent" | "shared" | "sharedByMe";
+export type FilesPageTab = "all" | "cloud" | "recent";
 
 export interface FolderNameDialogState {
   mode: "new" | "rename" | null;
@@ -192,7 +188,6 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
 
   const setFoldersError = folders.setError;
   const storageEnabled = appConfig?.storageEnabled === true;
-  const shareLinksEnabled = appConfig?.storageShareLinksEnabled === true;
   const [diskRevision, setDiskRevision] = useState(0);
   const bumpDiskRevision = useCallback(() => setDiskRevision((n) => n + 1), []);
 
@@ -216,7 +211,6 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
       setAllFiles(localLeaf);
       const merged = await reconcileServerFiles(localLeaf, {
         storageEnabled,
-        shareLinksEnabled,
         isAnonymous,
       });
       if (gen !== refreshGenRef.current) return;
@@ -235,7 +229,6 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
   }, [
     setFoldersError,
     storageEnabled,
-    shareLinksEnabled,
     isAnonymous,
     openFileIdsRef,
     onOpenFilesDetached,
@@ -460,13 +453,11 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
                 remoteStorageId: remoteId,
                 remoteStorageUpdatedAt: updatedAt,
                 remoteOwnedByCurrentUser: true,
-                remoteSharedViaLink: false,
               });
               await fileStorage.updateFileMetadata(chainStub.id, {
                 remoteStorageId: remoteId,
                 remoteStorageUpdatedAt: updatedAt,
                 remoteOwnedByCurrentUser: true,
-                remoteSharedViaLink: false,
               });
             }
             cloudFiles.push({
@@ -474,7 +465,6 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
               remoteStorageId: remoteId,
               remoteStorageUpdatedAt: updatedAt,
               remoteOwnedByCurrentUser: true,
-              remoteSharedViaLink: false,
             });
           } catch (err) {
             uploadErrors.push(

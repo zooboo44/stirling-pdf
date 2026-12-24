@@ -37,7 +37,6 @@ import HoverActionMenu, {
 } from "@editor/components/shared/HoverActionMenu";
 import { CloseFilesConfirmModal } from "@editor/components/shared/CloseFilesConfirmModal";
 import UploadToServerModal from "@editor/components/shared/UploadToServerModal";
-import ShareFileModal from "@editor/components/shared/ShareFileModal";
 import { VersionHistoryModal } from "@editor/components/filesPage/VersionHistoryModal";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useAuth } from "@editor/auth/UseSession";
@@ -194,15 +193,9 @@ const FileEditorThumbnail = ({
     return (m?.[1] || "").toUpperCase();
   }, [file.name]);
 
-  // Guests have no server storage to save or share into.
+  // Guests have no server storage to save into.
   const uploadEnabled = config?.storageEnabled === true && !isAnonymous;
-  const sharingEnabled =
-    uploadEnabled && config?.storageSharingEnabled === true;
-  const shareLinksEnabled =
-    sharingEnabled && config?.storageShareLinksEnabled === true;
   const isOwnedOrLocal = file.remoteOwnedByCurrentUser !== false;
-  const isSharedFile =
-    file.remoteOwnedByCurrentUser === false || file.remoteSharedViaLink;
   const localUpdatedAt = file.createdAt ?? file.lastModified ?? 0;
   const remoteUpdatedAt = file.remoteStorageUpdatedAt ?? 0;
   const isUploaded = Boolean(file.remoteStorageId);
@@ -212,7 +205,6 @@ const FileEditorThumbnail = ({
     isOwnedOrLocal &&
     file.isLeaf &&
     (!isUploaded || !isUpToDate);
-  const canShare = shareLinksEnabled && isOwnedOrLocal && file.isLeaf;
 
   const pageLabel = useMemo(
     () =>
@@ -236,7 +228,6 @@ const FileEditorThumbnail = ({
   const [renaming, setRenaming] = useState(false);
   const [showCloseModal, setShowCloseModal] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
-  const [showShareModal, setShowShareModal] = useState(false);
   const [showSharedEditNotice, setShowSharedEditNotice] = useState(false);
   const [showVersionHistory, setShowVersionHistory] = useState(false);
   const [enforcingDismissed, setEnforcingDismissed] = useState(false);
@@ -247,7 +238,6 @@ const FileEditorThumbnail = ({
     renaming ||
     showCloseModal ||
     showUploadModal ||
-    showShareModal ||
     showSharedEditNotice ||
     showVersionHistory ||
     (policyEnforcing && enforcingDismissed);
@@ -515,23 +505,6 @@ const FileEditorThumbnail = ({
             },
           ]
         : []),
-      ...(canShare
-        ? [
-            {
-              id: "share",
-              icon: <Icon name="link" size={20} />,
-              label: t("fileManager.share", "Share"),
-              disabled: policyEnforcing,
-              tooltip: policyEnforcing
-                ? enforcingTooltip(t("fileManager.share", "Share"))
-                : undefined,
-              onClick: (e: React.MouseEvent) => {
-                e.stopPropagation();
-                setShowShareModal(true);
-              },
-            },
-          ]
-        : []),
       {
         id: "unzip",
         icon: <Icon name="archive-restore" size={20} />,
@@ -595,7 +568,6 @@ const FileEditorThumbnail = ({
     handleCloseWithConfirmation,
     policyEnforcing,
     canUpload,
-    canShare,
     isUploaded,
     pinFile,
     unpinFile,
@@ -610,7 +582,7 @@ const FileEditorThumbnail = ({
         void _e;
       }
     }
-    if (isSharedFile && !sharedEditNoticeShownRef.current) {
+    if (!isOwnedOrLocal && !sharedEditNoticeShownRef.current) {
       sharedEditNoticeShownRef.current = true;
       setShowSharedEditNotice(true);
     }
@@ -783,7 +755,7 @@ const FileEditorThumbnail = ({
                     <Icon name="pin" size={12} filled />
                   </span>
                 )}
-                {isSharedFile && !isOwnedOrLocal && (
+                {!isOwnedOrLocal && (
                   <span className={styles.ownershipBadge}>
                     {t("fileManager.sharedWithYou", "Shared")}
                   </span>
@@ -932,13 +904,6 @@ const FileEditorThumbnail = ({
         <UploadToServerModal
           opened={showUploadModal}
           onClose={() => setShowUploadModal(false)}
-          file={file}
-        />
-      )}
-      {canShare && (
-        <ShareFileModal
-          opened={showShareModal}
-          onClose={() => setShowShareModal(false)}
           file={file}
         />
       )}

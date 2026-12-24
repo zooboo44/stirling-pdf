@@ -45,27 +45,12 @@ interface StoredFileResponse {
   updatedAt?: string | null;
   owner?: string | null;
   ownedByCurrentUser?: boolean;
-  accessRole?: string | null;
-  shareLinks?: Array<{ token?: string | null }>;
-  sharedUsers?: Array<{ username?: string | null }>;
-  sharedWithUsers?: string[];
   filePurpose?: string | null;
   folderId?: string | null;
 }
 
-interface AccessedShareLinkResponse {
-  shareToken?: string | null;
-  fileId?: number | null;
-  fileName?: string | null;
-  owner?: string | null;
-  ownedByCurrentUser?: boolean;
-  createdAt?: string | null;
-  lastAccessedAt?: string | null;
-}
-
 export interface ReconcileOptions {
   storageEnabled: boolean;
-  shareLinksEnabled: boolean;
   /**
    * Guests (anonymous sessions) have no cloud library; pulling it just 401s and
    * surfaces a "sign in to load cloud files" toast. Skip the server pull for
@@ -112,7 +97,7 @@ function normalizeServerFileName(fileName: string | undefined | null): string {
   return fallback;
 }
 
-/** Pull the server file list (and share-links) and reconcile with local stubs. */
+/** Pull the server file list and reconcile with local stubs. */
 export async function reconcileServerFiles(
   localStubs: StirlingFileStub[],
   opts: ReconcileOptions,
@@ -159,21 +144,13 @@ export async function reconcileServerFiles(
       }
       const serverFile = serverMap.get(stub.remoteStorageId);
       if (!serverFile) {
-        // Server no longer knows this file; if it was a shared-link link,
-        // demote rather than detach. Otherwise drop remote metadata so the
-        // file becomes local-only.
-        if (stub.remoteSharedViaLink) {
-          return { ...stub, remoteOwnedByCurrentUser: false };
-        }
+        // The server no longer knows this file, so it becomes local-only.
         return {
           ...stub,
           remoteStorageId: undefined,
           remoteStorageUpdatedAt: undefined,
           remoteOwnerUsername: undefined,
           remoteOwnedByCurrentUser: undefined,
-          remoteAccessRole: undefined,
-          remoteSharedViaLink: false,
-          remoteHasShareLinks: undefined,
         };
       }
       if (serverFile.filePurpose && serverFile.filePurpose !== "generic") {
@@ -184,9 +161,6 @@ export async function reconcileServerFiles(
           remoteStorageUpdatedAt: undefined,
           remoteOwnerUsername: undefined,
           remoteOwnedByCurrentUser: undefined,
-          remoteAccessRole: undefined,
-          remoteSharedViaLink: false,
-          remoteHasShareLinks: undefined,
         };
       }
       const updatedAtMs = serverFile.updatedAt
@@ -201,12 +175,6 @@ export async function reconcileServerFiles(
           typeof serverFile.ownedByCurrentUser === "boolean"
             ? serverFile.ownedByCurrentUser
             : stub.remoteOwnedByCurrentUser,
-        remoteAccessRole: serverFile.accessRole ?? stub.remoteAccessRole,
-        remoteSharedViaLink: stub.remoteSharedViaLink,
-        remoteHasShareLinks: Boolean(serverFile.shareLinks?.length),
-        remoteHasUserShares: Boolean(
-          serverFile.sharedUsers?.length || serverFile.sharedWithUsers?.length,
-        ),
         remoteStorageUpdatedAt:
           typeof updatedAtMs === "number" && Number.isFinite(updatedAtMs)
             ? updatedAtMs
@@ -260,12 +228,6 @@ export async function reconcileServerFiles(
           typeof file.ownedByCurrentUser === "boolean"
             ? file.ownedByCurrentUser
             : undefined,
-        remoteAccessRole: file.accessRole ?? undefined,
-        remoteSharedViaLink: false,
-        remoteHasShareLinks: Boolean(file.shareLinks?.length),
-        remoteHasUserShares: Boolean(
-          file.sharedUsers?.length || file.sharedWithUsers?.length,
-        ),
         folderId: safeParseFolderId(file.folderId),
       });
     }
@@ -298,104 +260,6 @@ export async function reconcileServerFiles(
       durationMs: 5000,
     });
     return localStubs;
-  }
-
-  if (!opts.shareLinksEnabled) {
-    return combinedStubs;
-  }
-
-  try {
-    const response = await apiClient.get<AccessedShareLinkResponse[]>(
-      "/api/v1/storage/share-links/accessed",
-      { suppressErrorToast: true, skipAuthRedirect: true },
-    );
-    const sharedLinks = Array.isArray(response.data) ? response.data : [];
-    const allowed = new Set(
-      sharedLinks
-        .map((l) => l.shareToken)
-        .filter((t): t is string => Boolean(t)),
-    );
-    const writes: Array<Promise<boolean>> = [];
-    combinedStubs = combinedStubs.map((stub) => {
-      if (
-        stub.remoteSharedViaLink &&
-        stub.remoteShareToken &&
-        !allowed.has(stub.remoteShareToken)
-      ) {
-        writes.push(
-          fileStorage.updateFileMetadata(stub.id, {
-            remoteStorageId: undefined,
-            remoteStorageUpdatedAt: undefined,
-            remoteOwnerUsername: undefined,
-            remoteOwnedByCurrentUser: undefined,
-            remoteSharedViaLink: false,
-            remoteHasShareLinks: undefined,
-            remoteShareToken: undefined,
-          }),
-        );
-        return {
-          ...stub,
-          remoteStorageId: undefined,
-          remoteStorageUpdatedAt: undefined,
-          remoteOwnerUsername: undefined,
-          remoteOwnedByCurrentUser: undefined,
-          remoteSharedViaLink: false,
-          remoteHasShareLinks: undefined,
-          remoteShareToken: undefined,
-        };
-      }
-      return stub;
-    });
-    if (writes.length > 0) {
-      // Fire-and-forget; the in-memory list is the user-visible source.
-      void Promise.all(writes).catch(() => {});
-    }
-
-    // Synthesize ephemeral shared-{token} stubs for share-links the user has
-    // accessed but doesn't have cached locally yet. Materialize on demand.
-    const existingShareTokens = new Set(
-      combinedStubs
-        .map((stub) => stub.remoteShareToken)
-        .filter((token): token is string => Boolean(token)),
-    );
-    const sharedStubs: StirlingFileStub[] = [];
-    for (const link of sharedLinks) {
-      if (!link || !link.shareToken) continue;
-      if (existingShareTokens.has(link.shareToken)) continue;
-      const accessedMs = link.lastAccessedAt
-        ? new Date(link.lastAccessedAt).getTime()
-        : link.createdAt
-          ? new Date(link.createdAt).getTime()
-          : Date.now();
-      const lastModified = Number.isFinite(accessedMs)
-        ? accessedMs
-        : Date.now();
-      const name = normalizeServerFileName(link.fileName || "shared-file");
-      const id = `shared-${link.shareToken}` as FileId;
-      sharedStubs.push({
-        id,
-        name,
-        type: "application/octet-stream",
-        size: 0,
-        lastModified,
-        createdAt: lastModified,
-        isLeaf: true,
-        originalFileId: id,
-        versionNumber: 1,
-        toolHistory: [],
-        quickKey: `${name}|0|${lastModified}`,
-        remoteStorageId: link.fileId ?? undefined,
-        remoteStorageUpdatedAt: lastModified,
-        remoteOwnerUsername: link.owner ?? undefined,
-        remoteOwnedByCurrentUser: false,
-        remoteSharedViaLink: true,
-        remoteHasShareLinks: false,
-        remoteShareToken: link.shareToken,
-      });
-    }
-    combinedStubs = [...combinedStubs, ...sharedStubs];
-  } catch (err) {
-    console.warn("[fileSyncService] failed to pull share-links", err);
   }
 
   return combinedStubs;
@@ -443,19 +307,13 @@ export async function materializeServerStubs(
       typeof stub.id === "string" &&
       stub.id.startsWith("server-") &&
       typeof stub.remoteStorageId === "number";
-    const isSharedStub =
-      typeof stub.id === "string" &&
-      stub.id.startsWith("shared-") &&
-      typeof stub.remoteShareToken === "string";
-    if (!isServerStub && !isSharedStub) {
+    if (!isServerStub) {
       out.push(stub);
       successfulSourceCount += 1;
       continue;
     }
     try {
-      const downloadUrl = isSharedStub
-        ? `/api/v1/storage/share-links/${stub.remoteShareToken}`
-        : `/api/v1/storage/files/${stub.remoteStorageId}/download`;
+      const downloadUrl = `/api/v1/storage/files/${stub.remoteStorageId}/download`;
       const response = await apiClient.get(downloadUrl, {
         responseType: "blob",
         suppressErrorToast: true,
@@ -498,10 +356,6 @@ export async function materializeServerStubs(
         remoteStorageUpdatedAt: stub.remoteStorageUpdatedAt,
         remoteOwnerUsername: stub.remoteOwnerUsername,
         remoteOwnedByCurrentUser: stub.remoteOwnedByCurrentUser,
-        remoteAccessRole: stub.remoteAccessRole,
-        remoteSharedViaLink: isSharedStub ? true : false,
-        remoteHasShareLinks: stub.remoteHasShareLinks,
-        remoteShareToken: isSharedStub ? stub.remoteShareToken : undefined,
       };
 
       if (bundle) {

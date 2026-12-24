@@ -9,9 +9,7 @@ export interface AppConfig {
   enableLogin?: boolean;
   honorOwnerPasswords?: boolean;
   blockSignedPdfEdits?: boolean;
-  enableEmailInvites?: boolean;
   enableOAuth?: boolean;
-  enableSaml?: boolean;
   isAdmin?: boolean;
   shouldShowUpdate?: boolean;
   enableAlphaFunctionality?: boolean;
@@ -28,7 +26,6 @@ export interface AppConfig {
   accessibilityStatement?: string;
   runningProOrHigher?: boolean;
   license?: string;
-  SSOAutoLogin?: boolean;
   serverCertificateEnabled?: boolean;
   hardwareSigningAvailable?: boolean;
   enableMobileScanner?: boolean;
@@ -54,10 +51,6 @@ export interface AppConfig {
   /** As `defaultHideUnavailableTools`, for the Convert tool's options. */
   defaultHideUnavailableConversions?: boolean;
   storageEnabled?: boolean;
-  storageSharingEnabled?: boolean;
-  storageShareLinksEnabled?: boolean;
-  storageShareEmailEnabled?: boolean;
-  storageGroupSigningEnabled?: boolean;
   hideDisabledToolsGoogleDrive?: boolean;
   hideDisabledToolsMobileQRScanner?: boolean;
   googleDriveEnabled?: boolean;

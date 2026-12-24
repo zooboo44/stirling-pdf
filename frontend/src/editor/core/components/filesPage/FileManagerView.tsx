@@ -18,7 +18,6 @@ import { NewFolderButton } from "@editor/components/filesPage/NewFolderButton";
 import { useFileLibraryWorkbenchBarButtons } from "@editor/components/filesPage/useFileLibraryWorkbenchBarButtons";
 
 import { useAuth } from "@editor/auth/UseSession";
-import { useSharingEnabled } from "@editor/hooks/useSharingEnabled";
 import { useFolders } from "@editor/contexts/FolderContext";
 import { useOpenFolder } from "@editor/components/filesPage/useOpenFolder";
 import { useFileActions } from "@editor/contexts/file/fileHooks";
@@ -101,8 +100,6 @@ export default function FileManagerView() {
   const location = useLocation();
   const openFolder = useOpenFolder();
   const folderDropHandlers = useFolderDropHandlers();
-
-  const { sharingEnabled } = useSharingEnabled();
 
   const isCompactDetailsViewport = useMediaQuery("(max-width: 800px)") ?? false;
 
@@ -236,15 +233,6 @@ export default function FileManagerView() {
     resolveDiskFolder,
     folders.loading,
   ]);
-
-  useEffect(() => {
-    if (
-      !sharingEnabled &&
-      (currentTab === "shared" || currentTab === "sharedByMe")
-    ) {
-      setCurrentTab("all");
-    }
-  }, [sharingEnabled, currentTab, setCurrentTab]);
 
   const currentFolder = currentFolderId
     ? folders.foldersById.get(currentFolderId)
@@ -1162,7 +1150,6 @@ export default function FileManagerView() {
         <main className="files-page-main">
           <LibraryTabs
             currentTab={currentTab}
-            sharingEnabled={sharingEnabled}
             onChange={setCurrentTab}
             onOpenRoot={() => openFolder(ROOT_FOLDER_ID)}
             rootDropHandlers={folderDropHandlers(ROOT_FOLDER_ID)}

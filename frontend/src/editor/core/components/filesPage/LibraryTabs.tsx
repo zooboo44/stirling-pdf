@@ -9,7 +9,6 @@ export function LibraryTabs({
   onChange,
   onOpenRoot,
   rootDropHandlers,
-  sharingEnabled,
   breadcrumbs,
   libraryOnly = false,
 }: {
@@ -18,7 +17,6 @@ export function LibraryTabs({
   /** The active library tab returns to root; switching tabs restores the remembered folder. */
   onOpenRoot: () => void;
   rootDropHandlers?: Pick<ButtonProps, "onDragOver" | "onDrop">;
-  sharingEnabled: boolean;
   breadcrumbs?: ReactNode;
   libraryOnly?: boolean;
 }) {
@@ -29,14 +27,6 @@ export function LibraryTabs({
       id: "all",
       label: t("filesPage.allFiles", "Stirling library"),
     },
-    ...(sharingEnabled
-      ? [
-          {
-            id: "shared" as const,
-            label: t("fileManager.sharedWithYou", "Shared with you"),
-          },
-        ]
-      : []),
   ];
   return (
     <div className="files-page-navigation">
