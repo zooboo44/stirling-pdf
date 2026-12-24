@@ -17,6 +17,13 @@ export interface FormDialogProps {
   children: ReactNode;
 }
 
+/** Without this mark the dialog focuses its Close button, and Enter would discard the form. */
+function startInFirstField(form: HTMLFormElement | null) {
+  form
+    ?.querySelector("input, select, textarea")
+    ?.setAttribute("data-autofocus", "");
+}
+
 /** A dialog that is a real form, so Enter submits from any field. */
 export function FormDialog({
   title,
@@ -58,7 +65,13 @@ export function FormDialog({
         </>
       }
     >
-      <form id={formId} className="accounts-form" onSubmit={submit} noValidate>
+      <form
+        ref={startInFirstField}
+        id={formId}
+        className="accounts-form"
+        onSubmit={submit}
+        noValidate
+      >
         {children}
         <ErrorNote>{error}</ErrorNote>
       </form>

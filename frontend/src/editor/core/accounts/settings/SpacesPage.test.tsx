@@ -65,6 +65,16 @@ beforeEach(() => vi.mocked(downloadBlob).mockClear());
 afterEach(cleanup);
 
 describe("the list of spaces", () => {
+  it("lets you type the name as soon as the form opens", async () => {
+    installBackend({ [SPACES]: { data: [] } });
+    renderAs(sessionOf(anAccount()), <SpacesPage />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "accounts.spaces.create" }),
+    );
+    const name = await screen.findByLabelText("accounts.spaces.name");
+    await waitFor(() => expect(document.activeElement).toBe(name));
+  });
+
   it("creates the first one", async () => {
     const { routes, made } = installBackend({
       [SPACES]: { data: [] },
