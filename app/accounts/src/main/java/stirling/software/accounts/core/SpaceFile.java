@@ -47,6 +47,10 @@ public class SpaceFile {
     @Column(name = "size_bytes", nullable = false, updatable = false)
     private long size;
 
+    /** Lower-case hexadecimal, taken while the upload was written. */
+    @Column(nullable = false, updatable = false, length = 64)
+    private String sha256;
+
     /** Not a foreign key: the file stays when its uploader's account is deleted. */
     @Column(updatable = false)
     private UUID uploadedById;
@@ -63,6 +67,7 @@ public class SpaceFile {
             String storedName,
             String contentType,
             long size,
+            String sha256,
             Account uploader,
             Instant uploadedAt) {
         this.space = space;
@@ -70,6 +75,7 @@ public class SpaceFile {
         this.storedName = storedName;
         this.contentType = contentType;
         this.size = size;
+        this.sha256 = sha256;
         this.uploadedById = uploader.getId();
         this.uploadedByName = uploader.getUsername();
         this.uploadedAt = uploadedAt;

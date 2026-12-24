@@ -118,11 +118,12 @@ class AccountServiceTest extends AccountsIntegrationTest {
 
     @Test
     void deletesWhatBelongsToTheAccountAndKeepsWhatBelongsToASpace() {
-        createAccount("admin", AccountRole.ADMIN);
+        Account admin = createAccount("admin", AccountRole.ADMIN);
         Account sam = createAccount("sam", AccountRole.MEMBER);
         accountService.linkIdentity(sam.getId(), "acme", "subject-1");
         Space space = spaces.save(new Space("Team", null, sam.getCreatedAt()));
         spaceMembers.save(new SpaceMember(space, sam, SpaceRole.OWNER, sam.getCreatedAt()));
+        spaceMembers.save(new SpaceMember(space, admin, SpaceRole.VIEWER, sam.getCreatedAt()));
         SpaceFile file =
                 spaceFiles.save(
                         new SpaceFile(
@@ -131,6 +132,7 @@ class AccountServiceTest extends AccountsIntegrationTest {
                                 UUID.randomUUID().toString(),
                                 "application/pdf",
                                 3,
+                                "0".repeat(64),
                                 sam,
                                 sam.getCreatedAt()));
         assertThat(spaceMembers.findMembership(space.getId(), sam.getId())).isPresent();
@@ -139,11 +141,14 @@ class AccountServiceTest extends AccountsIntegrationTest {
         accountService.delete(sam.getId());
 
         assertThat(identities.findAll()).isEmpty();
-        assertThat(spaceMembers.findWithAccountBySpaceId(space.getId())).isEmpty();
+        assertThat(spaceMembers.findWithAccountBySpaceId(space.getId()))
+                .extracting(member -> member.getAccount().getUsername())
+                .containsExactly("admin");
         assertThat(spaceFiles.findByIdAndSpaceId(file.getId(), space.getId()))
                 .map(SpaceFile::getUploadedByName)
                 .contains("sam");
         spaceFiles.deleteAll();
+        spaceMembers.deleteAll();
         spaces.deleteAll();
     }
 

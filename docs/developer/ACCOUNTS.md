@@ -84,3 +84,41 @@ There is never a limit on the number of accounts, keys, spaces or members.
 - `auth/UseSession.tsx` reads the session context, and `configNavSections.tsx` adds the pages.
   Admin pages show only to administrators.
 - All text goes through `t(key, fallback)` with keys under `accounts.*`.
+
+## Spaces
+
+There is no limit on spaces, members or files. One upload may be as large as the server's multipart
+limit. Everyone may create a space; administrators have no access to a space they are not in.
+
+| Method and path under `/api/v1/spaces` | Role | Answer |
+| --- | --- | --- |
+| `GET` | any account | array of spaces the caller belongs to |
+| `POST` `{name}` | any account | 201, the space; the caller owns it |
+| `PATCH /{id}` `{name}` | `OWNER` | the space |
+| `DELETE /{id}` | `OWNER` | 204; deletes its files too |
+| `POST /{id}/members` `{username, role}` | `OWNER` | 201, the member |
+| `PUT /{id}/members/{accountId}` `{role}` | `OWNER` | the member, added if new |
+| `DELETE /{id}/members/{accountId}` | `OWNER`, or any member for themselves | 204 |
+| `GET /{id}/files` | `VIEWER` | array of files, newest first |
+| `POST /{id}/files`, multipart field `file` | `EDITOR` | 201, the file |
+| `GET /{id}/files/{fileId}` | `VIEWER` | the contents, always as an attachment |
+| `DELETE /{id}/files/{fileId}` | `EDITOR` | 204 |
+
+- Space: `{id, name, role, createdAt, members: [member]}`, where `role` is the caller's own.
+- Member: `{accountId, username, displayName, role}`. File: `{id, name, size, uploadedBy, uploadedAt}`.
+- Error codes: `not_found` (404, also for a non-member), `space_role_too_low` (403),
+  `account_unknown` (404, no enabled account has exactly that username), `already_member` (409),
+  `last_owner` (409), `storage_disabled` (403, `storage.enabled` is false).
+
+A username must match in full, ignoring case. An owner can therefore learn whether a name they
+already know exists, but cannot search or list accounts.
+
+**Deleted accounts.** When a space's only owner is deleted, the most senior remaining member becomes
+its owner: enabled accounts first, then the highest role, then the longest membership. A space is
+deleted only if nobody else is in it. Files stay in their space when their uploader is deleted.
+
+**Storage.** Contents are kept in `spaces/` under `storage.local.basePath`, whatever
+`storage.provider` says, as `files/<uuid>`; back that folder up together with the database. An upload
+is written to `incoming/`, then moved in the transaction that records it. Every six hours a sweep
+deletes uploads abandoned for a day and moves files that no record refers to into `orphaned/`. They
+are deleted a week later, or moved back if their record reappears.
