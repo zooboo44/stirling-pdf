@@ -97,10 +97,6 @@
   pointer-events: none;
 }
 
-.quick-nav-rail-badge[data-tone="warning"] {
-  background: var(--c-warning-solid);
-}
-
 /* Top margin only: the group below supplies the other half, centring the rule. */
 .quick-nav-rail-divider {
   width: 100%;

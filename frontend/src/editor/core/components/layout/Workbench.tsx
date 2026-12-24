@@ -31,9 +31,6 @@ import { ReviewHost } from "@editor/tools/pdfTextEditor/components/review/Review
 // Workbench panels are loaded on demand. Viewer pulls in pdfjs-dist and the
 // full @embedpdf plugin set; FileEditor/PageTracks are only needed once a file
 // is open. Lazy-loading keeps all of that out of the initial bundle.
-const SigningWorkspace = lazy(
-  () => import("@editor/components/shared/signing/SigningWorkspace"),
-);
 const loadFileEditor = () => import("@editor/components/fileEditor/FileEditor");
 const FileEditor = lazy(loadFileEditor);
 const PageTracks = lazy(
@@ -93,16 +90,13 @@ export default function Workbench() {
     (v) => v.workbenchId === currentView,
   );
   const topControlsAvailable =
-    currentView !== "signing" &&
-    !activeCustomView?.hideTopControls &&
-    !pageToolOwnsTop;
+    !activeCustomView?.hideTopControls && !pageToolOwnsTop;
   const hasWorkbenchContent =
     hasFiles ||
     fileIds.length > 0 ||
     !isBaseWorkbench(currentView) ||
     // The library browses stored files, so it has content of its own with none open.
-    currentView === "myFiles" ||
-    currentView === "signing";
+    currentView === "myFiles";
   // Reading hides the bar; the rail's Reader entry is the way back. A takeover hides
   // the switcher and search too: both navigate away from a flow that must finish.
   const showWorkbenchBar =
@@ -151,8 +145,6 @@ export default function Workbench() {
         return <CustomComponent data={customView.data} />;
       }
     }
-
-    if (currentView === "signing") return <SigningWorkspace />;
 
     // The file-library workbench is available regardless of whether files are
     // currently loaded into the workbench - it lives on top of the IDB store.

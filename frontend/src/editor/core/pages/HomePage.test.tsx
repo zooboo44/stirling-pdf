@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -9,11 +8,9 @@ import HomePage from "@editor/pages/HomePage";
 
 const state = vi.hoisted(() => ({
   mobile: false,
-  workbench: "signing",
-  mounted: vi.fn(),
-  unmounted: vi.fn(),
+  workbench: "viewer",
   actions: {
-    viewDerivedFromPathRef: { current: "/shared-sign" },
+    viewDerivedFromPathRef: { current: "/editor" },
     setWorkbench: vi.fn(),
     setToolAndWorkbench: vi.fn(),
   },
@@ -68,9 +65,6 @@ vi.mock("@editor/hooks/useDocumentMeta", () => ({ useDocumentMeta: vi.fn() }));
 vi.mock("@editor/hooks/useBaseUrl", () => ({
   useBaseUrl: () => "http://localhost",
 }));
-vi.mock("@editor/hooks/signing/useOpenSigning", () => ({
-  useOpenSigning: vi.fn(),
-}));
 vi.mock("@editor/components/shared/quickNav/QuickNavHostBridge", () => ({
   QuickNavHostBridge: () => null,
 }));
@@ -91,92 +85,32 @@ vi.mock("@editor/components/viewer/readerRail/ReaderSuperSearch", () => ({
   ReaderSuperSearch: () => null,
 }));
 vi.mock("@editor/components/tools/RightSidebar", () => ({
-  default: () => <aside aria-label="Tool panel" />,
+  default: () => null,
 }));
 vi.mock("@editor/contexts/FilesPageContext", () => ({
   FilesPageProvider: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@editor/components/layout/Workbench", () => ({
-  default: function StatefulWorkbench() {
-    const [view, setView] = useState("Signing sessions");
-    const [draft, setDraft] = useState("");
-    useEffect(() => {
-      state.mounted();
-      return () => state.unmounted();
-    }, []);
-    return (
-      <main aria-label="Workbench">
-        <h1>{view}</h1>
-        <button onClick={() => setView("Request signatures")}>
-          New request
-        </button>
-        <input
-          aria-label="Draft"
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-      </main>
-    );
-  },
-}));
+vi.mock("@editor/components/layout/Workbench", () => ({ default: () => null }));
 
 beforeEach(() => {
+  // jsdom has no scrolling.
+  Element.prototype.scrollTo = vi.fn();
   vi.clearAllMocks();
   state.mobile = false;
-  state.workbench = "signing";
   state.workflow.toolRegistry = {};
   state.workflow.toolAvailability = {};
-  state.actions.viewDerivedFromPathRef.current = "/shared-sign";
+  state.actions.viewDerivedFromPathRef.current = "/editor";
 });
 
 function Page() {
   return (
-    <MemoryRouter initialEntries={["/shared-sign"]}>
+    <MemoryRouter initialEntries={["/editor"]}>
       <MantineProvider env="test">
         <HomePage />
       </MantineProvider>
     </MemoryRouter>
   );
 }
-
-it.each([false, true])(
-  "preserves signing view and draft across repeated breakpoint changes (starts mobile: %s)",
-  async (startsMobile) => {
-    state.mobile = startsMobile;
-    const user = userEvent.setup();
-    const { rerender } = render(<Page />);
-    await user.click(screen.getByRole("button", { name: "New request" }));
-    await user.type(
-      screen.getByRole("textbox", { name: "Draft" }),
-      "Unsaved request",
-    );
-    const workbench = screen.getByRole("main", { name: "Workbench" });
-
-    for (const mobile of [!startsMobile, startsMobile, !startsMobile]) {
-      state.mobile = mobile;
-      rerender(<Page />);
-      expect(
-        screen.getByRole("heading", { name: "Request signatures" }),
-      ).toBeVisible();
-      expect(screen.getByRole("textbox", { name: "Draft" })).toHaveValue(
-        "Unsaved request",
-      );
-      expect(screen.getByRole("main", { name: "Workbench" })).toBe(workbench);
-      expect(screen.getAllByRole("main", { name: "Workbench" })).toHaveLength(
-        1,
-      );
-      expect(
-        screen.queryByRole("button", { name: "signMenu.title" }) !== null,
-      ).toBe(mobile);
-      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-      expect(
-        screen.queryByRole("complementary", { name: "Tool panel" }),
-      ).not.toBeInTheDocument();
-    }
-    expect(state.mounted).toHaveBeenCalledTimes(1);
-    expect(state.unmounted).not.toHaveBeenCalled();
-  },
-);
 
 it.each([
   [true, false, true],

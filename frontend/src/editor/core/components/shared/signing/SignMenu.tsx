@@ -1,15 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Dropdown, type DropdownTriggerProps } from "@editor/ui/Dropdown";
-import type {
-  QuickNavEntryId,
-  QuickNavToolReasons,
-} from "@editor/contexts/QuickNavHostContext";
+import type { QuickNavToolReasons } from "@editor/contexts/QuickNavHostContext";
 import type { ToolId } from "@editor/types/toolId";
-import type { SigningIntent } from "@editor/utils/pendingSigningIntent";
-import type { SigningMenuItem } from "@editor/utils/signingItems";
 import { SignMenuPersonalSection } from "@editor/components/shared/signing/SignMenuPersonalSection";
-import { SignMenuSessionsSection } from "@editor/components/shared/signing/SignMenuSessionsSection";
-import { useSignMenuSessions } from "@editor/components/shared/signing/useSignMenuSessions";
 import "@editor/components/shared/signing/signing.css";
 
 interface SignMenuProps {
@@ -17,14 +10,12 @@ interface SignMenuProps {
   opened: boolean;
   onClose: () => void;
   onSelect: (tool: ToolId) => void;
-  onOpenSigning: (intent: SigningIntent) => void;
   reasons: QuickNavToolReasons;
   /** Entries the hide-unavailable-tools setting leaves out. */
-  hidden?: QuickNavEntryId[];
-  items: SigningMenuItem[];
+  hidden?: ToolId[];
 }
 
-const NO_HIDDEN: QuickNavEntryId[] = [];
+const NO_HIDDEN: ToolId[] = [];
 
 /** The global rail cannot depend on either app's file, authentication or Mantine providers. */
 export function SignMenu({
@@ -32,17 +23,10 @@ export function SignMenu({
   opened,
   onClose,
   onSelect,
-  onOpenSigning,
   reasons,
   hidden = NO_HIDDEN,
-  items,
 }: SignMenuProps) {
   const { t } = useTranslation();
-  const sessions = useSignMenuSessions(items, opened);
-  const openSigning = (intent: SigningIntent) => {
-    onClose();
-    onOpenSigning(intent);
-  };
   const selectTool = (tool: ToolId) => {
     onClose();
     onSelect(tool);
@@ -58,7 +42,7 @@ export function SignMenu({
     >
       <Dropdown.Trigger popupRole="dialog">{children}</Dropdown.Trigger>
       <Dropdown.Menu
-        className={`sign-menu${reasons.sharedSign ? " sign-menu--unavailable" : ""}`}
+        className="sign-menu"
         width="min(400px, calc(100vw - 24px))"
         autoFocus
         role="dialog"
@@ -70,13 +54,6 @@ export function SignMenu({
           hidden={hidden}
           onSelectTool={selectTool}
         />
-        {!hidden.includes("sharedSign") && (
-          <SignMenuSessionsSection
-            sessions={sessions}
-            unavailableReason={reasons.sharedSign}
-            onOpenSigning={openSigning}
-          />
-        )}
       </Dropdown.Menu>
     </Dropdown.Root>
   );

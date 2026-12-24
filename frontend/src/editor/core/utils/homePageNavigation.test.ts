@@ -34,6 +34,11 @@ describe("getStartupNavigationAction", () => {
     ).toBeNull();
   });
 
+  it("stays in the file library when an upload adds files", () => {
+    expect(getStartupNavigationAction(0, 1, null, "myFiles")).toBeNull();
+    expect(getStartupNavigationAction(1, 2, null, "myFiles")).toBeNull();
+  });
+
   it("does not navigate when file count decreases", () => {
     expect(getStartupNavigationAction(2, 1, null, "viewer")).toBeNull();
     expect(getStartupNavigationAction(3, 1, null, "fileEditor")).toBeNull();

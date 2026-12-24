@@ -183,7 +183,7 @@ export const NavigationProvider: React.FC<{
         (state.workbench === "pageEditor" &&
           workbench !== "pageEditor" &&
           hasUnsavedChanges) ||
-        ((state.workbench === "viewer" || state.workbench === "signing") &&
+        (state.workbench === "viewer" &&
           workbench !== state.workbench &&
           hasUnsavedChanges) ||
         (state.workbench.startsWith("custom:") &&
@@ -253,7 +253,7 @@ export const NavigationProvider: React.FC<{
         (state.workbench === "pageEditor" &&
           workbench !== "pageEditor" &&
           hasUnsavedChanges) ||
-        ((state.workbench === "viewer" || state.workbench === "signing") &&
+        (state.workbench === "viewer" &&
           workbench !== state.workbench &&
           hasUnsavedChanges) ||
         (state.workbench.startsWith("custom:") &&

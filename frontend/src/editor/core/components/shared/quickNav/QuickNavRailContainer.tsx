@@ -12,10 +12,7 @@ import { QuickNavRailAccount } from "@editor/components/shared/quickNav/QuickNav
 import { QuickNavRailNotifications } from "@editor/components/shared/quickNav/QuickNavRailNotifications";
 import "@editor/components/shared/quickNav/QuickNavRailContainer.css";
 
-export type {
-  QuickNavEntry,
-  QuickNavTarget,
-} from "@editor/components/shared/quickNav/QuickNavRailBase";
+export type { QuickNavEntry } from "@editor/components/shared/quickNav/QuickNavRailBase";
 
 export interface QuickNavRailContainerProps extends Omit<
   QuickNavRailBaseProps,

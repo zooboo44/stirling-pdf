@@ -7,9 +7,9 @@ import type { QuickNavEntry } from "@editor/components/shared/quickNav/QuickNavR
 import {
   QuickNavHostProvider,
   useRegisterQuickNavView,
-  type QuickNavEntryId,
   type QuickNavToolReasons,
 } from "@editor/contexts/QuickNavHostContext";
+import type { ToolId } from "@editor/types/toolId";
 
 vi.mock("@editor/ui/Icon", () => ({ Icon: () => null }));
 vi.mock("@editor/components/shared/quickNav/QuickNavRailContainer", () => ({
@@ -28,7 +28,7 @@ const NO_ACTIONS = {};
 
 function View(props: {
   toolReasons?: QuickNavToolReasons;
-  hiddenTools?: QuickNavEntryId[];
+  hiddenTools?: ToolId[];
 }) {
   useRegisterQuickNavView(props, NO_ACTIONS);
   return null;
@@ -64,13 +64,13 @@ it("leaves a hidden tool off the rail", () => {
 });
 
 it("keeps Sign while any of its entries is still offered", () => {
-  setup({ hiddenTools: ["sign", "certSign"] });
+  setup({ hiddenTools: ["sign"] });
 
   expect(sign()).toBeInTheDocument();
 });
 
 it("drops Sign once every entry it would offer is hidden", () => {
-  setup({ hiddenTools: ["sign", "certSign", "sharedSign"] });
+  setup({ hiddenTools: ["sign", "certSign"] });
 
   expect(sign()).toBeNull();
 });

@@ -84,15 +84,15 @@ describe("the dirty state the disk reconciliation reads", () => {
     expect(hasUnsavedWork()).toBe(false);
   });
 
-  it("guards leaving the signing workspace and keeps it open when cancelled", () => {
+  it("guards leaving the viewer and keeps it open when cancelled", () => {
     renderEditor();
-    act(() => editor.setWorkbench("signing"));
+    act(() => editor.setWorkbench("viewer"));
     act(() => editor.setHasUnsavedChanges(true));
     act(() => editor.setWorkbench("myFiles"));
-    expect(editor.workbench).toBe("signing");
+    expect(editor.workbench).toBe("viewer");
     expect(editor.pendingNavigation).toEqual(expect.any(Function));
     act(() => editor.cancelNavigation());
-    expect(editor.workbench).toBe("signing");
+    expect(editor.workbench).toBe("viewer");
     expect(editor.pendingNavigation).toBeNull();
   });
 });

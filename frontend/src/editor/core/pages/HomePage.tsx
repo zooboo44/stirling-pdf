@@ -44,7 +44,6 @@ import type { QuickNavToolReasons } from "@editor/contexts/QuickNavHostContext";
 import { useQuickNavHost } from "@editor/contexts/QuickNavHostContext";
 import { SignMenu } from "@editor/components/shared/signing/SignMenu";
 import { useSignMenuEmpty } from "@editor/components/shared/signing/useSignMenuEmpty";
-import { useOpenSigning } from "@editor/hooks/signing/useOpenSigning";
 import { usePreferences } from "@editor/contexts/PreferencesContext";
 import {
   getToolDisabledReason,
@@ -141,7 +140,6 @@ export default function HomePage() {
   const { requestNavigation } = useNavigationGuard();
   const quickNavHost = useQuickNavHost();
   const signMenuEmpty = useSignMenuEmpty(quickNavHost?.hiddenTools);
-  const openSigning = useOpenSigning();
   const [mobileSignOpen, setMobileSignOpen] = useState(false);
 
   // From the processor's Reader entry. Ref-guarded: one-shot, and StrictMode double-invokes.
@@ -175,7 +173,6 @@ export default function HomePage() {
   }, [readerMode, searchInterfaceActions]);
 
   const goToDefaultState = useCallback(() => {
-    if (navigationState.workbench === "signing") navigate(EDITOR_BASENAME);
     handleBackToTools();
     actions.setWorkbench(getDefaultWorkbenchForFileCount(activeFiles.length));
   }, [
@@ -218,12 +215,7 @@ export default function HomePage() {
       if (navigationState.workbench !== "myFiles") {
         actions.setWorkbench("myFiles");
       }
-    } else if (location.pathname === "/shared-sign") {
-      actions.setToolAndWorkbench(null, "signing");
-    } else if (
-      navigationState.workbench === "myFiles" ||
-      navigationState.workbench === "signing"
-    ) {
+    } else if (navigationState.workbench === "myFiles") {
       // A restore is reopening a recorded view onto files still loading. Leave the
       // path unmarked so the correction runs once those files land.
       if (isApplyingRestoredView()) return;
@@ -330,9 +322,7 @@ export default function HomePage() {
     },
   );
 
-  const isWorkspaceHub =
-    navigationState.workbench === "myFiles" ||
-    navigationState.workbench === "signing";
+  const isWorkspaceHub = navigationState.workbench === "myFiles";
   const hideToolPanel =
     isWorkspaceHub ||
     (customWorkbenchViews.find(
@@ -488,7 +478,7 @@ export default function HomePage() {
     }
   }, [isMobile, readerMode, selectedToolKey]);
 
-  // Automatically switch to workbench slide when a custom workbench (e.g. signing) is active on mobile.
+  // Automatically switch to workbench slide when a custom workbench is active on mobile.
   // hideToolPanel is true for all custom workbenches that take over the full screen.
   useEffect(() => {
     if (isMobile && hideToolPanel) {
@@ -556,8 +546,6 @@ export default function HomePage() {
           onClose={() => setMobileSignOpen(false)}
           reasons={quickNavHost?.toolReasons ?? {}}
           hidden={quickNavHost?.hiddenTools}
-          items={quickNavHost?.signingItems ?? []}
-          onOpenSigning={openSigning}
           onSelect={(tool) => {
             handleToolSelect(tool);
             setActiveMobileView("tools");
@@ -566,23 +554,10 @@ export default function HomePage() {
           <Button
             variant="tertiary"
             className="mobile-bottom-button"
-            aria-label={
-              quickNavHost?.signingBadge
-                ? t(
-                    "signMenu.triggerUnreadCount",
-                    "Sign · {{count}} unread sessions",
-                    { count: quickNavHost.signingBadge },
-                  )
-                : t("signMenu.title", "Sign")
-            }
+            aria-label={t("signMenu.title", "Sign")}
             onClick={() => setMobileSignOpen((open) => !open)}
           >
             <Icon name="pen-tool" size="1.5rem" />
-            {quickNavHost && quickNavHost.signingBadge > 0 && (
-              <span className="sign-menu__trigger-badge" aria-hidden>
-                {quickNavHost.signingBadge}
-              </span>
-            )}
             <span className="mobile-bottom-button-label">
               {t("signMenu.title", "Sign")}
             </span>
@@ -669,8 +644,7 @@ export default function HomePage() {
         }
       />
       <FilesPageProvider>
-        {/* Keep signing in the same tree across breakpoints to preserve drafts and placed signatures. */}
-        {isMobile && navigationState.workbench !== "signing" ? (
+        {isMobile ? (
           <div className="mobile-layout" data-files-mode={isWorkspaceHub}>
             {/* The library brings its own tabs and folder path, so the
               tools/workspace toggle would only cost it vertical space. Every
@@ -776,7 +750,7 @@ export default function HomePage() {
           >
             {/* Reading leaves the document and nothing beside it, so the wing goes
                 rather than shrinking to a rail. Everywhere else it is fixed open. */}
-            {wingsMounted && navigationState.workbench !== "signing" && (
+            {wingsMounted && (
               <div className="workspace-frame">
                 <MyFilesAwareFileSidebar
                   ref={quickAccessRef}

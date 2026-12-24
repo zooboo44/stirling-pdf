@@ -1,4 +1,3 @@
-import type { SigningMenuItem } from "@editor/utils/signingItems";
 import type { IconName } from "@editor/ui/Icon";
 
 export interface QuickNavIdentity {
@@ -37,18 +36,14 @@ export interface QuickNavAccountMenu {
 export interface QuickNavAccount {
   accountId: string | null;
   identity: QuickNavIdentity | null;
-  signingBadge: number;
-  signingItems: SigningMenuItem[];
 }
 
-/** Undefined fields retain their previous value; null, false and zero replace it. */
+/** Undefined fields retain their previous value; null replaces it. */
 export type QuickNavAccountUpdate = Partial<QuickNavAccount>;
 
 export const EMPTY_QUICK_NAV_ACCOUNT: QuickNavAccount = {
   accountId: null,
   identity: null,
-  signingBadge: 0,
-  signingItems: [],
 };
 
 /** Clears the previous account before applying an update for a different account. */
@@ -64,14 +59,10 @@ export function updateQuickNavAccount(
     accountId,
     identity:
       update.identity === undefined ? current.identity : update.identity,
-    signingBadge: update.signingBadge ?? current.signingBadge,
-    signingItems: update.signingItems ?? current.signingItems,
   };
 
   const unchanged =
     next.accountId === previous.accountId &&
-    next.signingBadge === previous.signingBadge &&
-    next.signingItems === previous.signingItems &&
     next.identity?.displayName === previous.identity?.displayName &&
     next.identity?.profilePictureUrl === previous.identity?.profilePictureUrl;
   return unchanged ? previous : next;

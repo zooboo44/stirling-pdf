@@ -18,8 +18,7 @@ import {
   type ReactNode,
 } from "react";
 
-export type QuickNavEntryId = ToolId | "sharedSign";
-export type QuickNavToolReasons = Partial<Record<QuickNavEntryId, string>>;
+export type QuickNavToolReasons = Partial<Record<ToolId, string>>;
 
 export type {
   QuickNavIdentity,
@@ -39,7 +38,7 @@ export interface QuickNavViewData {
   /** Translated; absent means usable. */
   toolReasons: QuickNavToolReasons;
   /** Unavailable entries the hide-unavailable-tools setting leaves off the rail. */
-  hiddenTools: QuickNavEntryId[];
+  hiddenTools: ToolId[];
   /** Mirrors `openFromComputer`, which lives in a ref and so cannot trigger a render. */
   hasOpenFromComputer: boolean;
 }
@@ -79,7 +78,7 @@ interface QuickNavHostValue extends QuickNavAccount, QuickNavViewData {
 }
 
 const EMPTY_REASONS: QuickNavToolReasons = {};
-const EMPTY_HIDDEN: QuickNavEntryId[] = [];
+const EMPTY_HIDDEN: ToolId[] = [];
 
 const EMPTY_VIEW: QuickNavViewData = {
   toolReasons: EMPTY_REASONS,
@@ -97,12 +96,10 @@ function sameReasons(
 ): boolean {
   const nextKeys = Object.keys(next);
   if (nextKeys.length !== Object.keys(prev).length) return false;
-  return nextKeys.every(
-    (key) => next[key as QuickNavEntryId] === prev[key as QuickNavEntryId],
-  );
+  return nextKeys.every((key) => next[key as ToolId] === prev[key as ToolId]);
 }
 
-function sameEntries(next: QuickNavEntryId[], prev: QuickNavEntryId[]) {
+function sameEntries(next: ToolId[], prev: ToolId[]) {
   return next.length === prev.length && next.every((id) => prev.includes(id));
 }
 

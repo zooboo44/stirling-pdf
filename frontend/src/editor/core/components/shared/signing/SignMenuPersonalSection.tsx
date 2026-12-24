@@ -1,9 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@editor/ui/Icon";
-import type {
-  QuickNavEntryId,
-  QuickNavToolReasons,
-} from "@editor/contexts/QuickNavHostContext";
+import type { QuickNavToolReasons } from "@editor/contexts/QuickNavHostContext";
 import type { ToolId } from "@editor/types/toolId";
 
 interface SignToolButtonProps {
@@ -38,7 +35,7 @@ function SignToolButton({
 
 interface SignMenuPersonalSectionProps {
   reasons: QuickNavToolReasons;
-  hidden: QuickNavEntryId[];
+  hidden: ToolId[];
   onSelectTool: (tool: ToolId) => void;
 }
 

@@ -7,9 +7,6 @@ const h = vi.hoisted(() => ({
   endpointStatus: {} as Record<string, boolean>,
   endpointDetails: {} as Record<string, { reason?: string }>,
   loading: false,
-  configLoading: false,
-  groupSigningEnabled: true,
-  isAnonymous: false,
   hideUnavailableTools: false,
 }));
 
@@ -21,23 +18,6 @@ vi.mock("@editor/hooks/useEndpointConfig", () => ({
     error: null,
     refetch: async () => {},
   }),
-}));
-
-vi.mock("@editor/contexts/AppConfigContext", () => ({
-  useAppConfig: () => ({
-    config: null,
-    loading: h.configLoading,
-    error: null,
-    refetch: async () => {},
-  }),
-}));
-
-vi.mock("@editor/hooks/useGroupSigningEnabled", () => ({
-  useGroupSigningEnabled: () => h.groupSigningEnabled,
-}));
-
-vi.mock("@editor/auth/UseSession", () => ({
-  useAuth: () => ({ isAnonymous: h.isAnonymous }),
 }));
 
 vi.mock("@editor/contexts/PreferencesContext", () => ({
@@ -58,29 +38,10 @@ describe("useQuickNavToolReasons", () => {
     h.endpointStatus = {};
     h.endpointDetails = {};
     h.loading = false;
-    h.configLoading = false;
-    h.groupSigningEnabled = true;
-    h.isAnonymous = false;
     h.hideUnavailableTools = false;
   });
 
   const reasons = () => renderHook(() => useQuickNavToolReasons()).result;
-
-  it("asks a guest to sign in and does not remember that for the next user", () => {
-    h.groupSigningEnabled = false;
-    h.isAnonymous = true;
-
-    const { result } = renderHook(() => useQuickNavToolReasons());
-    expect(result.current.reasons?.sharedSign).toBe(
-      "Sign in to request signatures and see requests sent to you",
-    );
-
-    h.loading = true;
-    h.groupSigningEnabled = true;
-    h.isAnonymous = false;
-    const next = renderHook(() => useQuickNavToolReasons());
-    expect(next.result.current.reasons?.sharedSign).toBeUndefined();
-  });
 
   it("admits it does not know rather than reporting nothing wrong", () => {
     h.loading = true;
@@ -146,27 +107,8 @@ describe("useQuickNavToolReasons", () => {
     );
   });
 
-  it("greys out shared signing when the server has the feature switched off", () => {
-    // A whole feature rather than a removable endpoint, so it has its own signal.
-    h.groupSigningEnabled = false;
-
-    const { result } = renderHook(() => useQuickNavToolReasons());
-    expect(result.current.reasons?.sharedSign).toBe(
-      "Collaborative signing isn't enabled on this server",
-    );
-  });
-
-  it("waits for the config before judging shared signing", () => {
-    // The config loads separately and reads as "off" before it arrives.
-    h.configLoading = true;
-    h.groupSigningEnabled = false;
-
-    expect(reasons().current.reasons).toBeNull();
-  });
-
   it("leaves unavailable entries off instead of greying them while tools are hidden", () => {
     h.hideUnavailableTools = true;
-    h.groupSigningEnabled = false;
     h.endpointStatus = { automate: false, sign: false };
     h.endpointDetails = {
       automate: { reason: "CONFIG" },
@@ -175,23 +117,6 @@ describe("useQuickNavToolReasons", () => {
 
     const { current } = reasons();
     expect(current.reasons).toEqual({});
-    expect([...current.hidden].sort()).toEqual([
-      "automate",
-      "sharedSign",
-      "sign",
-    ]);
-  });
-
-  it("still asks a guest to sign in while tools are hidden", () => {
-    // Signing in makes shared signing usable, so it is not an unavailable tool.
-    h.hideUnavailableTools = true;
-    h.groupSigningEnabled = false;
-    h.isAnonymous = true;
-
-    const { current } = reasons();
-    expect(current.hidden).toEqual([]);
-    expect(current.reasons?.sharedSign).toBe(
-      "Sign in to request signatures and see requests sent to you",
-    );
+    expect([...current.hidden].sort()).toEqual(["automate", "sign"]);
   });
 });

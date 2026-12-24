@@ -2,15 +2,11 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { SignMenu } from "@editor/components/shared/signing/SignMenu";
 import { useSignMenuEmpty } from "@editor/components/shared/signing/useSignMenuEmpty";
-import { requestSigningIntent } from "@editor/utils/pendingSigningIntent";
 import { useLocation, useNavigate } from "react-router-dom";
 import { QuickNavRailContainer } from "@editor/components/shared/quickNav/QuickNavRailContainer";
 import type { QuickNavEntry } from "@editor/components/shared/quickNav/QuickNavRailBase";
 import type { ToolId } from "@editor/types/toolId";
-import {
-  useQuickNavHost,
-  type QuickNavEntryId,
-} from "@editor/contexts/QuickNavHostContext";
+import { useQuickNavHost } from "@editor/contexts/QuickNavHostContext";
 import { requestReaderMode } from "@editor/utils/pendingReaderMode";
 import { EDITOR_BASENAME } from "@editor/routes/editorBasename";
 import { stripBasePath } from "@editor/constants/app";
@@ -71,7 +67,7 @@ export function QuickNavRailHost() {
   };
 
   const hiddenTools = host?.hiddenTools ?? [];
-  const hidden = (id: QuickNavEntryId) => hiddenTools.includes(id);
+  const hidden = (id: ToolId) => hiddenTools.includes(id);
   const signMenuEmpty = useSignMenuEmpty(hiddenTools);
 
   // Reading is a surface of its own rather than a tool inside the editor, and it
@@ -100,11 +96,7 @@ export function QuickNavRailHost() {
     icon: <Icon name="pencil" size={SIZE} />,
     // The library and reading are places of their own, not the editor with a
     // different centre.
-    current:
-      inEditor &&
-      !host?.fileLibrary &&
-      !host?.readerMode &&
-      path !== "/shared-sign",
+    current: inEditor && !host?.fileLibrary && !host?.readerMode,
     onClick: () => {
       if (inEditor) {
         returnHome();
@@ -116,19 +108,9 @@ export function QuickNavRailHost() {
 
   const signEntry: QuickNavEntry = {
     id: "sign",
-    label: host?.signingBadge
-      ? t("signMenu.triggerUnreadCount", "Sign · {{count}} unread sessions", {
-          count: host.signingBadge,
-        })
-      : t("signMenu.title", "Sign"),
+    label: t("signMenu.title", "Sign"),
     icon: <Icon name="pen-tool" size={SIZE} />,
-    badge: host?.signingBadge,
-    badgeMax: null,
-    badgeTone: "warning",
-    current:
-      host?.activeTool === "sign" ||
-      host?.activeTool === "certSign" ||
-      path === "/shared-sign",
+    current: host?.activeTool === "sign" || host?.activeTool === "certSign",
     expanded: signMenuOpen,
     onClick: () => setSignMenuOpen((open) => !open),
     wrap: (button) => (
@@ -137,13 +119,6 @@ export function QuickNavRailHost() {
         onClose={() => setSignMenuOpen(false)}
         reasons={host?.toolReasons ?? {}}
         hidden={hiddenTools}
-        items={host?.signingItems ?? []}
-        onOpenSigning={(intent) =>
-          guarded(() => {
-            requestSigningIntent(intent);
-            navigate("/shared-sign");
-          })
-        }
         onSelect={(tool) =>
           openTool(tool, tool === "certSign" ? "/cert-sign" : "/sign")
         }

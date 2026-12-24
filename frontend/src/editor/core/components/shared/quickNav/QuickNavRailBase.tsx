@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Tooltip } from "@editor/components/shared/Tooltip";
 import "@editor/components/shared/quickNav/QuickNavRail.css";
 
-export type QuickNavTarget = "reader" | "editor" | "files" | "processor";
+const MAX_BADGE = 9;
 
 export interface QuickNavEntry {
   id: string;
@@ -17,13 +17,9 @@ export interface QuickNavEntry {
   disabled?: boolean;
   reason?: string;
   badge?: number;
-  /** Counts above this use a plus suffix; null shows the full count. Defaults to nine. */
-  badgeMax?: number | null;
   /** Popup semantics for an entry whose panel is rendered in another tree. */
   expanded?: boolean;
   controls?: string;
-  /** "danger" waits on the user; "warning" is awareness only. */
-  badgeTone?: "danger" | "warning";
   /** Stable hook for tests and tours. */
   testId?: string;
   /** Stable guided-tour anchor when it differs from the test hook. */
@@ -47,8 +43,6 @@ export function RailButton({
   disabled,
   reason,
   badge,
-  badgeMax = 9,
-  badgeTone = "danger",
   current,
   expanded,
   controls,
@@ -92,12 +86,8 @@ export function RailButton({
       >
         {icon}
         {badge !== undefined && badge > 0 && (
-          <span
-            className="quick-nav-rail-badge"
-            data-tone={badgeTone}
-            aria-hidden="true"
-          >
-            {badgeMax !== null && badge > badgeMax ? `${badgeMax}+` : badge}
+          <span className="quick-nav-rail-badge" aria-hidden="true">
+            {badge > MAX_BADGE ? `${MAX_BADGE}+` : badge}
           </span>
         )}
       </button>
