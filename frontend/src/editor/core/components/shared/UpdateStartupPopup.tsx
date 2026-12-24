@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
-import { useFrontendVersionInfo } from "@editor/hooks/useFrontendVersionInfo";
 import { useIsMobile } from "@editor/hooks/useIsMobile";
 import {
   updateService,
@@ -9,35 +8,19 @@ import {
 import { isUpdatePopupAllowed } from "@editor/components/shared/updatePopupGate";
 import UpdateModal from "@editor/components/shared/UpdateModal";
 
-/**
- * How long to wait after mount before checking for an update. Matches the
- * desktop popup delay (15s) so the first-launch experience feels the same
- * in both environments and the check doesn't race with initial app config
- * load / auth handshake on slow networks.
- */
+/** Keeps the check from racing the initial config load and sign-in on slow networks. */
 const STARTUP_DELAY_MS = 15_000;
 
-/**
- * localStorage key used by the "Remind me later" button on the UpdateModal.
- * Shared with the desktop popup so snoozing in either context suppresses
- * both popups for the same 24h window.
- */
+/** localStorage key used by the "Remind me later" button on the UpdateModal. */
 const SNOOZE_KEY = "stirling-pdf-updater:snoozedUntil";
 const SNOOZE_DURATION_MS = 24 * 60 * 60 * 1000;
 
-/**
- * Web/server-side auto-popup that shows the UpdateModal on startup when a
- * newer Stirling-PDF version is available.
- */
+/** Shows the UpdateModal on startup when a newer Stirling-PDF version is available. */
 export function UpdateStartupPopup() {
   const { config } = useAppConfig();
   const isMobile = useIsMobile();
-  const { appVersion } = useFrontendVersionInfo(config?.appVersion);
 
-  // The version to compare against the latest. Prefer the frontend version
-  // (which is always known) so we don't wait for the backend handshake in
-  // offline / self-hosted-down scenarios.
-  const currentVersion = appVersion ?? config?.appVersion ?? null;
+  const currentVersion = config?.appVersion ?? null;
 
   const [updateSummary, setUpdateSummary] = useState<UpdateSummary | null>(
     null,

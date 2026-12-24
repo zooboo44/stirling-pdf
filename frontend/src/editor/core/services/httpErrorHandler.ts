@@ -7,30 +7,15 @@ import {
 } from "@editor/services/errorUtils";
 import { showSpecialErrorToast } from "@editor/services/specialErrorToasts";
 import axios from "axios";
-import { handleSaaSError } from "@editor/services/saasErrorInterceptor";
 import {
   clampText,
   extractAxiosErrorMessage,
 } from "@editor/services/httpErrorUtils";
 import { stripBasePath, withBasePath } from "@editor/constants/app";
-import { isSafePostLoginRedirect } from "@editor/services/postLoginRedirect";
-import { reportAccountLinkBlock } from "@editor/services/accountLinkBlock";
 
 // Module-scoped state to reduce global variable usage
 const recentSpecialByEndpoint: Record<string, number> = {};
 const SPECIAL_SUPPRESS_MS = 1500; // brief window to suppress generic duplicate after special toast
-
-// Mirrors the key in proprietary/auth/springAuthClient.ts; AuthCallback consumes it.
-const POST_LOGIN_REDIRECT_STORAGE_KEY = "stirling_post_login_path";
-
-function stashPostLoginRedirect(path: string): void {
-  try {
-    if (typeof window === "undefined" || !isSafePostLoginRedirect(path)) return;
-    window.sessionStorage.setItem(POST_LOGIN_REDIRECT_STORAGE_KEY, path);
-  } catch {
-    // sessionStorage unavailable (private mode) — fail open
-  }
-}
 
 // Loop breaker: a second 401 redirect within this window means the login page
 // bounced us back with a live session — redirecting again would loop forever.
@@ -61,46 +46,18 @@ function markLoginRedirectFired(): void {
   }
 }
 
-// Reset the throttle when the user establishes a fresh session via interactive
-// login. Otherwise a genuine expiry that happens within the throttle window of
-// the redirect that sent them to /login would be wrongly suppressed, leaving
-// them on a page with silently failing requests. Login dispatches
-// "jwt-available"; token refresh does not (it fires "TOKEN_REFRESHED"), so
-// refresh-driven redirect churn is still dampened by the throttle.
-if (typeof window !== "undefined") {
-  window.addEventListener("jwt-available", () => {
-    try {
-      window.sessionStorage.removeItem(LOGIN_REDIRECT_THROTTLE_KEY);
-    } catch {
-      // sessionStorage unavailable - nothing to clear
-    }
-  });
-}
-
 /**
  * Handles HTTP errors with toast notifications and file error broadcasting
  * Returns true if the error should be suppressed (deduplicated), false otherwise
  */
 export async function handleHttpError(error: unknown): Promise<boolean> {
   // A request the caller aborted (a cancelled run) is not a failure to report.
-  // The desktop client reports an abort as a network error, so its signal is
-  // checked as well as axios's own cancel type.
+  // Its signal is checked as well as axios's own cancel type: an abort can also
+  // surface as a network error.
   const signal = (error as { config?: { signal?: AbortSignal } } | null)?.config
     ?.signal;
   if (axios.isCancel(error) || signal?.aborted) return false;
   const axiosError = axios.isAxiosError(error) ? error : undefined;
-  if (axiosError?.response?.status === 402) {
-    const body = await normalizeAxiosErrorData(axiosError.response.data).catch(
-      () => undefined,
-    );
-    if (
-      reportAccountLinkBlock(
-        { status: 402, body },
-        axiosError.config?.accountLinkBlockContext,
-      )
-    )
-      return true;
-  }
   const skipAuthRedirect = axiosError?.config?.skipAuthRedirect === true;
   // Check if this error should skip the global toast (component will handle it)
   if (axiosError?.config?.suppressErrorToast === true) {
@@ -122,7 +79,6 @@ export async function handleHttpError(error: unknown): Promise<boolean> {
     const isPublicMobilePage =
       pathname.includes("/mobile-scanner") || pathname.includes("/mobile-sign");
 
-    // If not on auth page, redirect to login with expired session message
     if (!isAuthPage && !isPublicMobilePage && !skipAuthRedirect) {
       if (loginRedirectRecentlyFired()) {
         console.warn(
@@ -132,23 +88,13 @@ export async function handleHttpError(error: unknown): Promise<boolean> {
         return true;
       }
       console.debug("[httpErrorHandler] 401 detected, redirecting to login");
-      // Spring 302-strips the ?from= query from /login, so stash the return
-      // path in sessionStorage (AuthCallback reads it after SSO round-trip).
-      // Router-relative, not browser-relative: every consumer replays this
+      // Router-relative, not browser-relative: the sign-in gate replays this
       // through navigate(), which re-applies the basename. Keeping the base
       // path here yields /app/app/<tool> on a subpath deploy.
       const currentLocation =
         stripBasePath(window.location.pathname) + window.location.search;
-      stashPostLoginRedirect(currentLocation);
-      let hadStoredJwt = false;
-      try {
-        hadStoredJwt = Boolean(localStorage.getItem("stirling_jwt"));
-      } catch {
-        // ignore storage access failures
-      }
-      const expiredPrefix = hadStoredJwt ? "expired=true&" : "";
       markLoginRedirectFired();
-      window.location.href = `${withBasePath("/login")}?${expiredPrefix}from=${encodeURIComponent(currentLocation)}`;
+      window.location.href = `${withBasePath("/login")}?from=${encodeURIComponent(currentLocation)}`;
       return true; // Suppress toast since we're redirecting
     }
 
@@ -156,8 +102,6 @@ export async function handleHttpError(error: unknown): Promise<boolean> {
     console.debug("[httpErrorHandler] Suppressing 401 on auth page:", pathname);
     return true;
   }
-
-  if (handleSaaSError(error)) return true;
 
   // Normalize response data ONCE, reuse for the message, ID extraction and special toasts
   const raw = axiosError?.response?.data;

@@ -6,13 +6,9 @@ import {
   isImageFormat,
   isWebFormat,
   getAvailableToExtensions as defaultGetAvailableToExtensions,
-  getEndpointName,
 } from "@editor/utils/convertUtils";
 import { getConversionEndpoints } from "@editor/data/toolsTaxonomy";
 import { usePreferences } from "@editor/contexts/PreferencesContext";
-import { useToolActions } from "@editor/contexts/ToolActionsContext";
-import { useConversionCloudStatus } from "@editor/hooks/useConversionCloudStatus";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import GroupedFormatDropdown from "@editor/components/tools/convert/GroupedFormatDropdown";
 import ConvertToImageSettings from "@editor/components/tools/convert/ConvertToImageSettings";
 import ConvertFromImageSettings from "@editor/components/tools/convert/ConvertFromImageSettings";
@@ -69,50 +65,20 @@ const ConvertSettings = ({
 }: ConvertSettingsProps) => {
   const { t } = useTranslation();
   const { preferences } = usePreferences();
-  const localProcessingOnly = useLocalProcessingOnly();
-  const hideUnavailableConversions =
-    localProcessingOnly || preferences.hideUnavailableConversions;
+  const { hideUnavailableConversions } = preferences;
 
   const allEndpoints = useMemo(() => {
     const endpoints = getConversionEndpoints(EXTENSION_TO_ENDPOINT);
     return endpoints;
   }, []);
 
-  const { endpointStatus, endpointDetails } =
-    useMultipleEndpointsEnabled(allEndpoints);
-  const { onEndpointUnavailableClick } = useToolActions();
-
-  const unlockedBySignIn = (fromExt: string, toExt: string): boolean => {
-    const endpointKey = getEndpointName(fromExt, toExt);
-    return (
-      !localProcessingOnly &&
-      !!onEndpointUnavailableClick &&
-      !!endpointKey &&
-      endpointDetails?.[endpointKey]?.reason === "NOT_SUPPORTED_LOCALLY"
-    );
-  };
-
-  // Get comprehensive conversion status (availability + cloud routing)
-  const conversionStatus = useConversionCloudStatus();
+  const { endpointStatus } = useMultipleEndpointsEnabled(allEndpoints);
 
   const isConversionAvailable = (fromExt: string, toExt: string): boolean => {
-    const conversionKey = `${fromExt}-${toExt}`;
-
-    // In desktop SaaS mode, check combined availability (local OR SaaS)
-    if (conversionStatus.availability[conversionKey] !== undefined) {
-      return conversionStatus.availability[conversionKey];
-    }
-
-    // Fallback to local-only check (web mode or desktop non-SaaS mode)
     const endpointKey = EXTENSION_TO_ENDPOINT[fromExt]?.[toExt];
     if (!endpointKey) return false;
 
-    const isAvailable = endpointStatus[endpointKey] === true;
-    return isAvailable;
-  };
-
-  const doesConversionUseCloud = (fromExt: string, toExt: string): boolean => {
-    return conversionStatus.cloudStatus[`${fromExt}-${toExt}`] || false;
+    return endpointStatus[endpointKey] === true;
   };
 
   // Enhanced FROM options with endpoint availability
@@ -124,16 +90,10 @@ const ConvertSettings = ({
         (targetOption) =>
           isConversionAvailable(option.value, targetOption.value),
       );
-      const needsSignIn =
-        !hasAvailableConversions &&
-        availableConversions.some((targetOption) =>
-          unlockedBySignIn(option.value, targetOption.value),
-        );
 
       return {
         ...option,
-        enabled: hasAvailableConversions || needsSignIn,
-        needsSignIn,
+        enabled: hasAvailableConversions,
       };
     });
 
@@ -160,16 +120,9 @@ const ConvertSettings = ({
     }
 
     return filteredOptions;
-  }, [
-    parameters.fromExtension,
-    endpointStatus,
-    endpointDetails,
-    onEndpointUnavailableClick,
-    hideUnavailableConversions,
-    conversionStatus,
-  ]);
+  }, [parameters.fromExtension, endpointStatus, hideUnavailableConversions]);
 
-  // Enhanced TO options with endpoint availability and cloud status
+  // Enhanced TO options with endpoint availability
   const enhancedToOptions = useMemo(() => {
     if (!parameters.fromExtension) return [];
 
@@ -180,16 +133,9 @@ const ConvertSettings = ({
         parameters.fromExtension,
         option.value,
       );
-      const needsSignIn =
-        !enabled && unlockedBySignIn(parameters.fromExtension, option.value);
-      const usesCloud =
-        !needsSignIn &&
-        doesConversionUseCloud(parameters.fromExtension, option.value);
       return {
         ...option,
-        enabled: enabled || needsSignIn,
-        usesCloud,
-        needsSignIn,
+        enabled,
       };
     });
 
@@ -198,14 +144,7 @@ const ConvertSettings = ({
     }
 
     return enhanced;
-  }, [
-    parameters.fromExtension,
-    endpointStatus,
-    endpointDetails,
-    onEndpointUnavailableClick,
-    hideUnavailableConversions,
-    conversionStatus,
-  ]);
+  }, [parameters.fromExtension, endpointStatus, hideUnavailableConversions]);
 
   const resetParametersToDefaults = () => {
     onParameterChange("imageOptions", {

@@ -2,7 +2,7 @@
  * URL synchronization hooks for tool routing with registry support
  */
 
-import { useEffect, useCallback, useRef, type MutableRefObject } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ToolId } from "@editor/types/toolId";
 import {
@@ -34,7 +34,6 @@ export function useNavigationUrlSync(
   startupSelectedToolRef?: MutableRefObject<ToolId | null>,
 ) {
   const { config } = useAppConfig();
-  const premiumEnabled = config?.premiumEnabled;
   const navigate = useNavigate();
   const location = useLocation();
   const { pathname } = location;
@@ -51,25 +50,10 @@ export function useNavigationUrlSync(
     here.current = location;
   }, [location]);
 
-  // Check if tool requires premium and redirect if needed
-  const checkPremiumAndSelect = useCallback(
-    (toolId: ToolId) => {
-      const tool = registry[toolId];
-      if (tool?.requiresPremium === true && premiumEnabled !== true) {
-        // Replaced, not pushed: Back would land on an address that bounces again.
-        const target = editorHomeRoute(here.current);
-        if (target) navigate(target, { replace: true });
-        return;
-      }
-      handleToolSelect(toolId);
-    },
-    [registry, premiumEnabled, handleToolSelect, navigate],
-  );
-
   // Initialize workbench and tool from URL on mount
   useEffect(() => {
     if (!enableSync) return;
-    // Wait for config to load before checking premium status
+    // Wait for config to load before reading the address
     if (config === null) return;
     // Only run once on initial mount
     if (hasInitialized.current) return;
@@ -82,7 +66,7 @@ export function useNavigationUrlSync(
     if (route.toolId) {
       // URL specifies a tool — navigate to it (URL takes precedence over startup view preference)
       if (route.toolId !== selectedTool) {
-        checkPremiumAndSelect(route.toolId);
+        handleToolSelect(route.toolId);
       }
     }
     // When the URL is the home path (no tool), leave selectedTool untouched so that
@@ -90,14 +74,7 @@ export function useNavigationUrlSync(
 
     hasInitialized.current = true;
     countedPath.current = pathname;
-  }, [
-    checkPremiumAndSelect,
-    config,
-    enableSync,
-    pathname,
-    registry,
-    selectedTool,
-  ]);
+  }, [handleToolSelect, config, enableSync, pathname, registry, selectedTool]);
 
   // Address -> selection, for every move after arrival, Back and forward included.
   // The mount pass above leaves an address carrying no tool alone so the
@@ -121,7 +98,7 @@ export function useNavigationUrlSync(
     const route = parseToolRoute(registry, here.current);
     if (route.toolId === selectedTool) return;
     if (route.toolId) {
-      checkPremiumAndSelect(route.toolId);
+      handleToolSelect(route.toolId);
     } else {
       clearToolSelection();
     }
@@ -131,7 +108,7 @@ export function useNavigationUrlSync(
     clearToolSelection,
     registry,
     enableSync,
-    checkPremiumAndSelect,
+    handleToolSelect,
   ]);
 
   // Selection -> address. The pass above owns what an address change means.

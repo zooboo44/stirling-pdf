@@ -1,9 +1,4 @@
-export type EndpointDisableReason =
-  | "CONFIG"
-  | "DEPENDENCY"
-  | "UNKNOWN"
-  | "NOT_SUPPORTED_LOCALLY"
-  | null;
+export type EndpointDisableReason = "CONFIG" | "DEPENDENCY" | "UNKNOWN" | null;
 
 export interface EndpointAvailabilityDetails {
   enabled: boolean;

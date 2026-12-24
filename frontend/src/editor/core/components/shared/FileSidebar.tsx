@@ -40,8 +40,6 @@ import { useViewer } from "@editor/contexts/ViewerContext";
 import { useFileHandler } from "@editor/hooks/useFileHandler";
 import { openFilesFromDisk } from "@editor/services/openFilesFromDisk";
 import { useAccountIdentity } from "@editor/hooks/useAccountIdentity";
-import { useFreeCreditsSummary } from "@editor/hooks/useFreeCreditsSummary";
-import { useOpenPlan } from "@editor/hooks/useOpenPlan";
 import { NavFooter } from "@editor/components/shared/navFooter/NavFooter";
 import {
   useIndexedDB,
@@ -67,8 +65,6 @@ import { useFileSources } from "@editor/components/shared/useFileSources";
 import { RenameFileDialog } from "@editor/components/shared/RenameFileDialog";
 import { duplicateStoredFile } from "@editor/utils/duplicateFile";
 import { isPdfFile } from "@editor/utils/fileUtils";
-import { SidebarChecklistSlot } from "@editor/components/shared/SidebarChecklistSlot";
-import { SidebarChat } from "@editor/components/chat/SidebarChat";
 import {
   deleteServerFile,
   type DeleteScope,
@@ -631,8 +627,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
 
     const { displayName, profilePictureUrl, isAnonymous } =
       useAccountIdentity();
-    const credits = useFreeCreditsSummary();
-    const openPlan = useOpenPlan();
 
     const [allFileStubs, setAllFileStubs] = useState<StirlingFileStub[]>([]);
     // Keep unreadable records so a reload can retry their bytes.
@@ -1421,20 +1415,13 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           onConfirm={handleConfirmClearRecents}
         />
 
-        {/* Getting-started checklist, floating above the footer (SaaS only). */}
-        <SidebarChecklistSlot />
-
         <NavFooter
           className="file-sidebar-footer-box"
           displayName={displayName}
           profilePictureUrl={profilePictureUrl}
           onOpenSettings={onOpenSettings}
           showAccount={!accountHoisted}
-          credits={credits}
-          onOpenPlan={openPlan ?? undefined}
         />
-
-        {currentWorkbench !== "myFiles" && <SidebarChat />}
       </div>
     );
   },

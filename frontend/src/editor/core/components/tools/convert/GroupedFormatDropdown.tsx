@@ -20,8 +20,6 @@ interface FormatOption {
   labelKey?: string;
   group: string;
   enabled?: boolean;
-  usesCloud?: boolean;
-  needsSignIn?: boolean;
 }
 
 interface GroupedFormatDropdownProps {
@@ -171,26 +169,6 @@ const GroupedFormatDropdown = ({
                     size="sm"
                     onClick={() => handleOptionSelect(option.value)}
                     disabled={option.enabled === false}
-                    title={
-                      option.needsSignIn
-                        ? t("convert.signInToUse", "Sign in to use")
-                        : undefined
-                    }
-                    rightSection={
-                      option.needsSignIn ? (
-                        <Icon
-                          name="lock"
-                          size={"0.625rem"}
-                          style={{ marginLeft: "0.25rem", opacity: 0.7 }}
-                        />
-                      ) : option.usesCloud ? (
-                        <Icon
-                          name="cloud"
-                          size={"0.625rem"}
-                          style={{ marginLeft: "0.25rem", opacity: 0.7 }}
-                        />
-                      ) : undefined
-                    }
                     style={{
                       fontSize: "0.75rem",
                       height: "2rem",

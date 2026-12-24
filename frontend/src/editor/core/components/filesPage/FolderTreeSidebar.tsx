@@ -1,6 +1,5 @@
 import React, { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import { Menu } from "@mantine/core";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { Icon } from "@editor/ui/Icon";
@@ -132,7 +131,6 @@ interface RootRowProps {
 
 function RootRow({ fileCount, isActive, onSelect, onDropFiles }: RootRowProps) {
   const { t } = useTranslation();
-  const localOnly = useLocalProcessingOnly();
   const { setError } = useFolders();
   const { handlers, isOver } = useDropTarget({
     dragType: FILES_PAGE_DRAG_TYPE,
@@ -176,9 +174,7 @@ function RootRow({ fileCount, isActive, onSelect, onDropFiles }: RootRowProps) {
         <Icon name="house" size={18} />
       </span>
       <span className="files-page-tree-name">
-        {localOnly
-          ? t("desktopPrivacy.localFiles", "Local files")
-          : t("filesPage.allFiles", "Stirling library")}
+        {t("filesPage.allFiles", "Stirling library")}
       </span>
       <span className="files-page-tree-count">{fileCount}</span>
     </div>

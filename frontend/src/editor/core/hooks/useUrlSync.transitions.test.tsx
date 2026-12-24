@@ -24,7 +24,7 @@ vi.mock("react-router-dom", () => ({
 }));
 vi.mock("@editor/utils/scarfTracking", () => ({ firePixel: vi.fn() }));
 vi.mock("@editor/contexts/AppConfigContext", () => ({
-  useAppConfig: () => ({ config: { premiumEnabled: true } }),
+  useAppConfig: () => ({ config: {} }),
 }));
 
 const registry = {

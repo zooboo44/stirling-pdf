@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { MultiSelect, Loader, Text, Stack, TextInput } from "@mantine/core";
 import { Icon } from "@editor/ui/Icon";
-import { InviteTeammateButton } from "@editor/components/shared/InviteTeammateButton";
 import styles from "@editor/components/shared/UserSelector.module.css";
 import { alert } from "@editor/components/toast";
 import { fetchUsers } from "@editor/api/users";
@@ -43,7 +42,6 @@ const UserSelector = ({
     data: users,
     isPending: loading,
     error,
-    refetch,
   } = useQuery({
     queryKey: qk.users(),
     queryFn: fetchUsers,
@@ -123,24 +121,12 @@ const UserSelector = ({
     return <Loader size="sm" />;
   }
 
-  const inviteButton = (
-    <InviteTeammateButton
-      search={search}
-      disabled={disabled}
-      onInvited={() => {
-        setSearch("");
-        void refetch();
-      }}
-    />
-  );
-
   if (selectData.length === 0 && presentation !== "cards") {
     return (
       <Stack gap="xs" align="flex-start">
         <Text size="sm" c="dimmed">
           {t("certSign.collab.userSelector.noUsers", "No other users found.")}
         </Text>
-        {inviteButton}
       </Stack>
     );
   }
@@ -218,7 +204,6 @@ const UserSelector = ({
             {t("signWorkspace.noPeopleMatch", "No people match your search.")}
           </Text>
         )}
-        {inviteButton}
       </Stack>
     );
   }

@@ -13,7 +13,6 @@ import ToolSearch from "@editor/components/tools/toolPicker/ToolSearch";
 import { ToolId } from "@editor/types/toolId";
 import { Z_INDEX_AUTOMATE_DROPDOWN } from "@editor/styles/zIndex";
 import { useToolWorkflowData } from "@editor/contexts/ToolWorkflowContext";
-import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { getToolDisabledReason } from "@editor/components/tools/fullscreen/shared";
 
 const DROPDOWN_MAX_HEIGHT = 300;
@@ -47,8 +46,6 @@ function ToolResults({
 }: ToolResultsProps) {
   const { t } = useTranslation();
   const { toolAvailability } = useToolWorkflowData();
-  const { config } = useAppConfig();
-  const premiumEnabled = config?.premiumEnabled;
 
   // Offer only tools a step can actually run: not excluded (Automate itself),
   // automatable, with an operationConfig for the executor to resolve, and
@@ -61,10 +58,9 @@ function ToolResults({
           !excludeTools.includes(key) &&
           getToolSupportsAutomate(tool) &&
           Boolean(tool.operationConfig) &&
-          getToolDisabledReason(key, tool, toolAvailability, premiumEnabled) ===
-            null,
+          getToolDisabledReason(key, tool, toolAvailability) === null,
       ),
-    [toolRegistry, excludeTools, toolAvailability, premiumEnabled],
+    [toolRegistry, excludeTools, toolAvailability],
   );
 
   const matchingTools = useMemo(() => {

@@ -13,7 +13,6 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { createPortal } from "react-dom";
 import { Button } from "@editor/ui/Button";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { SegmentedControl } from "@editor/ui/SegmentedControl";
@@ -38,7 +37,6 @@ import { ViewerContext, useViewer } from "@editor/contexts/ViewerContext";
 import { WorkbenchType, isBaseWorkbench } from "@editor/types/workbench";
 import SuperSearch from "@editor/components/shared/superSearch/SuperSearch";
 import { useEditorSearchScopes } from "@editor/hooks/useSuperSearch";
-import { useTitleBarStrip } from "@editor/contexts/TitleBarStripContext";
 import ViewerShareButton from "@editor/components/viewer/ViewerShareButton";
 import { useSharingEnabled } from "@editor/hooks/useSharingEnabled";
 import { usePolicyFileBadges } from "@editor/hooks/usePolicyFileBadges";
@@ -85,7 +83,6 @@ export default function WorkbenchBar({
 }: WorkbenchBarProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const strip = useTitleBarStrip();
   const searchScopes = useEditorSearchScopes();
   const returnRoute = useSyncExternalStore(
     subscribeFilesPageReturnRoute,
@@ -392,9 +389,6 @@ export default function WorkbenchBar({
   // little room for a usable search, bump the search to its own row
   const barRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    // The strip lays its single row out itself; search isn't in the inline bar
-    // to measure, so there's nothing to reflow.
-    if (strip.enabled) return;
     const bar = barRef.current;
     if (!bar) return;
     const MIN_SEARCH_WIDTH = 320;
@@ -434,7 +428,7 @@ export default function WorkbenchBar({
     if (globalsEl) ro.observe(globalsEl);
     measure();
     return () => ro.disconnect();
-  }, [strip.enabled]);
+  }, []);
 
   // Left: optional "Back to File library" + view switcher.
   const viewsCluster = (
@@ -612,28 +606,6 @@ export default function WorkbenchBar({
       )}
     </div>
   );
-
-  // With a title-bar strip, the top row lives in it: portal the view switcher and
-  // globals into its slots, keep the tool row inline, and leave search to the
-  // strip (which owns the single SuperSearch instance).
-  if (strip.enabled) {
-    return (
-      <>
-        {strip.viewsSlot && createPortal(viewsCluster, strip.viewsSlot)}
-        {strip.globalsSlot && createPortal(globalsCluster, strip.globalsSlot)}
-        {toolRow && (
-          <div
-            ref={barRef}
-            className="workbench-bar"
-            data-wrapped="false"
-            data-portaled="true"
-          >
-            {toolRow}
-          </div>
-        )}
-      </>
-    );
-  }
 
   return (
     <div

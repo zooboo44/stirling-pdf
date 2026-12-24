@@ -1,58 +1,31 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@editor/ui/Icon";
-import { InfoTooltip } from "@editor/ui/InfoTooltip";
-import { Badge, Group, Paper, Select, Stack, Text } from "@mantine/core";
+import { Badge, Group, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Button } from "@editor/ui/Button";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import UpdateModal from "@editor/components/shared/UpdateModal";
 import { updateService, UpdateSummary } from "@editor/services/updateService";
-import { useFrontendVersionInfo } from "@editor/hooks/useFrontendVersionInfo";
-import { Z_INDEX_OVER_CONFIG_MODAL } from "@editor/styles/zIndex";
-import type { SoftwareUpdatesCardProps } from "@editor/components/shared/config/configSections/preferences/preferencesCardProps";
-import {
-  AppVersionLabel,
-  BackendVersionLabel,
-  VersionMismatchMessage,
-} from "@editor/components/shared/config/configSections/preferences/VersionLabels";
 
 /**
  * Version information and the update check. The page decides whether this card
  * exists at all, so mounting it is what arms the on-open check.
  */
-export function SoftwareUpdatesCard({
-  desktopInstall,
-  desktopUpdateMode,
-}: SoftwareUpdatesCardProps) {
+export function SoftwareUpdatesCard() {
   const { t } = useTranslation();
-  const labelIds = useId();
-  const updateModeLabelId = `${labelIds}-update-mode`;
   const { config } = useAppConfig();
   const [updateSummary, setUpdateSummary] = useState<UpdateSummary | null>(
     null,
   );
   const [updateModalOpened, setUpdateModalOpened] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const { appVersion, backendVersion, mismatchVersion } =
-    useFrontendVersionInfo(config?.appVersion);
-  const frontendVersionLabel = appVersion ?? t("common.loading", "Loading..."); // null = loading, shown only when appVersion !== undefined
+  const currentVersion = config?.appVersion ?? null;
 
-  // The version update checks run against: the Tauri app version on desktop,
-  // falling back to the backend version.
-  const currentVersion = appVersion ?? backendVersion ?? null;
-
-  // An administrator turned updates off: the card still reports the version and
-  // the locked mode, but must not reach the update server.
-  const updatesManagedOff =
-    desktopUpdateMode?.mode === "disabled" && desktopUpdateMode.locked;
-
-  // Check for updates on mount. The card is not rendered at all when the update
-  // UI is hidden (SaaS build), so no call fires there.
   useEffect(() => {
-    if (currentVersion && !updatesManagedOff) {
+    if (currentVersion) {
       checkForUpdate();
     }
-  }, [currentVersion, config?.machineType, updatesManagedOff]);
+  }, [currentVersion, config?.machineType]);
 
   const checkForUpdate = async () => {
     if (!currentVersion) return;
@@ -82,32 +55,16 @@ export function SoftwareUpdatesCard({
     setCheckingUpdate(false);
   };
 
-  // Build desktop install props for the UpdateModal (only when provided by desktop override)
-  const desktopInstallProps = desktopInstall?.tauriInstallReady
-    ? {
-        state: desktopInstall.state,
-        progress: desktopInstall.progress,
-        errorMessage: desktopInstall.errorMessage,
-        canInstall: desktopInstall.canInstall,
-        actions: desktopInstall.actions,
-      }
-    : undefined;
-
   return (
     <>
       <Paper withBorder p="md" radius="md">
         <Stack gap="md">
           <Group justify="space-between" align="center">
             <Text size="xs" c="dimmed">
-              {updatesManagedOff
-                ? t(
-                    "settings.general.updates.descriptionManaged",
-                    "View version information",
-                  )
-                : t(
-                    "settings.general.updates.description",
-                    "Check for updates and view version information",
-                  )}
+              {t(
+                "settings.general.updates.description",
+                "Check for updates and view version information",
+              )}
             </Text>
             {updateSummary && (
               <Badge
@@ -120,30 +77,17 @@ export function SoftwareUpdatesCard({
               </Badge>
             )}
           </Group>
-          {appVersion !== undefined && (
-            <Group justify="space-between" align="center">
-              <div>
-                <Text size="sm" c="dimmed">
-                  <AppVersionLabel />:{" "}
-                  <Text component="span" fw={500}>
-                    {frontendVersionLabel}
-                  </Text>
-                </Text>
-                {mismatchVersion && (
-                  <Text size="sm" c="var(--color-red-dark)" mt={4}>
-                    <VersionMismatchMessage />
-                  </Text>
-                )}
-              </div>
-            </Group>
-          )}
           <Group justify="space-between" align="center">
             <div>
-              {backendVersion && (
+              {currentVersion && (
                 <Text size="sm" c="dimmed">
-                  <BackendVersionLabel />:{" "}
+                  {t(
+                    "settings.general.updates.currentBackendVersion",
+                    "Current Backend Version",
+                  )}
+                  :{" "}
                   <Text component="span" fw={500}>
-                    {backendVersion}
+                    {currentVersion}
                   </Text>
                 </Text>
               )}
@@ -161,21 +105,19 @@ export function SoftwareUpdatesCard({
               )}
             </div>
             <Group gap="sm">
-              {!updatesManagedOff && (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={checkForUpdate}
-                  loading={checkingUpdate}
-                  disabled={!currentVersion}
-                  leftSection={<Icon name="refresh-cw" size="1rem" />}
-                >
-                  {t(
-                    "settings.general.updates.checkForUpdates",
-                    "Check for Updates",
-                  )}
-                </Button>
-              )}
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={checkForUpdate}
+                loading={checkingUpdate}
+                disabled={!currentVersion}
+                leftSection={<Icon name="refresh-cw" size="1rem" />}
+              >
+                {t(
+                  "settings.general.updates.checkForUpdates",
+                  "Check for Updates",
+                )}
+              </Button>
               {updateSummary && (
                 <Button
                   size="sm"
@@ -192,86 +134,6 @@ export function SoftwareUpdatesCard({
               )}
             </Group>
           </Group>
-
-          {/* Desktop-only: update behaviour selector (prompt / auto / disabled).
-              Rendered disabled with a "Managed by administrator" hint when the
-              mode was pinned by a provisioning file. */}
-          {desktopUpdateMode && (
-            <Stack gap="xs">
-              <Group gap="xs" align="center">
-                <Text id={updateModeLabelId} fw={600} size="sm">
-                  {t(
-                    "settings.general.updates.updateBehavior",
-                    "Update behavior",
-                  )}
-                </Text>
-                {desktopUpdateMode.locked && (
-                  // `color="gray" variant="light"` rendered as near-invisible
-                  // light-on-dark in dark mode. `blue light` has enough
-                  // contrast in both themes to read clearly without being
-                  // shouty.
-                  <Badge color="blue" variant="light" size="sm" radius="sm">
-                    {t(
-                      "settings.general.updates.managedByAdmin",
-                      "Managed by administrator",
-                    )}
-                  </Badge>
-                )}
-                <InfoTooltip
-                  label={
-                    desktopUpdateMode.locked
-                      ? t(
-                          "settings.general.updates.updateBehaviorLockedDescription",
-                          "Your administrator has configured how Stirling-PDF handles updates on this machine. Contact them to change this.",
-                        )
-                      : t(
-                          "settings.general.updates.updateBehaviorDescription",
-                          "Choose whether to prompt before installing updates, install them automatically, or skip update checks entirely.",
-                        )
-                  }
-                />
-              </Group>
-              <Select
-                aria-labelledby={updateModeLabelId}
-                disabled={desktopUpdateMode.locked}
-                value={desktopUpdateMode.mode}
-                onChange={(value) => {
-                  if (!value) return;
-                  void desktopUpdateMode.onChange(
-                    value as "prompt" | "auto" | "disabled",
-                  );
-                }}
-                data={[
-                  {
-                    value: "prompt",
-                    label: t(
-                      "settings.general.updates.modePrompt",
-                      "Ask me before installing updates",
-                    ),
-                  },
-                  {
-                    value: "auto",
-                    label: t(
-                      "settings.general.updates.modeAuto",
-                      "Install updates automatically",
-                    ),
-                  },
-                  {
-                    value: "disabled",
-                    label: t(
-                      "settings.general.updates.modeDisabled",
-                      "Don't check for updates",
-                    ),
-                  },
-                ]}
-                maw={360}
-                comboboxProps={{
-                  withinPortal: true,
-                  zIndex: Z_INDEX_OVER_CONFIG_MODAL,
-                }}
-              />
-            </Stack>
-          )}
         </Stack>
       </Paper>
 
@@ -293,7 +155,6 @@ export function SoftwareUpdatesCard({
             activeSecurity: config?.activeSecurity ?? false,
             licenseType: config?.license ?? "NORMAL",
           }}
-          desktopInstall={desktopInstallProps}
         />
       )}
     </>

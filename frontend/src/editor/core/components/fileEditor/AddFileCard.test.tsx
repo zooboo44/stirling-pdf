@@ -8,10 +8,7 @@ import AddFileCard from "@editor/components/fileEditor/AddFileCard";
 const mocks = vi.hoisted(() => ({
   openFilesModal: vi.fn(),
   openFilesFromDisk: vi.fn(),
-  openFolderCreation: vi.fn(),
   config: { enableMobileScanner: true } as { enableMobileScanner: boolean },
-  signedIn: true,
-  canCreateFolders: true,
 }));
 
 vi.mock("react-i18next", () => ({
@@ -27,15 +24,6 @@ vi.mock("@editor/contexts/AppConfigContext", () => ({
   useAppConfig: () => ({ config: mocks.config }),
 }));
 vi.mock("@editor/hooks/useIsMobile", () => ({ useIsPhone: () => false }));
-vi.mock("@editor/hooks/useProcessingFolderCreation", () => ({
-  useProcessingFolderCreation: () => ({
-    open: mocks.canCreateFolders ? mocks.openFolderCreation : undefined,
-    dialog: null,
-  }),
-}));
-vi.mock("@editor/components/policies/usePoliciesEnabled", () => ({
-  usePoliciesEnabled: () => mocks.signedIn,
-}));
 vi.mock("@editor/services/openFilesFromDisk", () => ({
   openFilesFromDisk: mocks.openFilesFromDisk,
 }));
@@ -66,8 +54,6 @@ describe("AddFileCard", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.config = { enableMobileScanner: true };
-    mocks.signedIn = true;
-    mocks.canCreateFolders = true;
   });
 
   test("Add Files opens the file library", async () => {
@@ -118,30 +104,5 @@ describe("AddFileCard", () => {
     expect(
       screen.queryByRole("menuitem", { name: "Upload from Mobile" }),
     ).toBeNull();
-  });
-
-  test("hides Process a folder in builds without processing", () => {
-    mocks.canCreateFolders = false;
-    renderCard();
-    expect(
-      screen.queryByRole("button", { name: "processingFolders.setup.title" }),
-    ).toBeNull();
-  });
-
-  test("disables Process a folder when signed out", () => {
-    mocks.signedIn = false;
-    renderCard();
-    const folder = screen.getByRole("button", {
-      name: "processingFolders.setup.title",
-    }) as HTMLButtonElement;
-    expect(folder.disabled).toBe(true);
-  });
-
-  test("Process a folder opens the folder setup", async () => {
-    renderCard();
-    await userEvent.click(
-      screen.getByRole("button", { name: "processingFolders.setup.title" }),
-    );
-    expect(mocks.openFolderCreation).toHaveBeenCalledTimes(1);
   });
 });

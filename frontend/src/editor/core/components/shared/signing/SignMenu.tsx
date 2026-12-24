@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import { Dropdown, type DropdownTriggerProps } from "@editor/ui/Dropdown";
 import type {
   QuickNavEntryId,
@@ -39,7 +38,6 @@ export function SignMenu({
   items,
 }: SignMenuProps) {
   const { t } = useTranslation();
-  const localOnly = useLocalProcessingOnly();
   const sessions = useSignMenuSessions(items, opened);
   const openSigning = (intent: SigningIntent) => {
     onClose();
@@ -72,7 +70,7 @@ export function SignMenu({
           hidden={hidden}
           onSelectTool={selectTool}
         />
-        {!localOnly && !hidden.includes("sharedSign") && (
+        {!hidden.includes("sharedSign") && (
           <SignMenuSessionsSection
             sessions={sessions}
             unavailableReason={reasons.sharedSign}

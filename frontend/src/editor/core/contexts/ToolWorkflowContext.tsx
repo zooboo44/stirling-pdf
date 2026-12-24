@@ -178,18 +178,12 @@ const ToolWorkflowDataContext = createContext<
   ToolWorkflowDataValue | undefined
 >(undefined);
 
-// Login, signup, invite, share, and the account-link page all sit inside these
-// providers and then navigate into the editor without remounting. Spending the
-// launch there would drop the admin default. A tool URL is not one of these:
-// that address wins.
+// The sign-in and share pages sit inside these providers and then navigate into
+// the editor without remounting. Spending the launch there would drop the admin
+// default. A tool URL is not one of these: that address wins.
 function defersStartupView(pathname: string): boolean {
   if (isAuthRoute(pathname)) return true;
-  return (
-    pathname === "/link" ||
-    pathname.startsWith("/link/") ||
-    pathname === "/share" ||
-    pathname.startsWith("/share/")
-  );
+  return pathname === "/share" || pathname.startsWith("/share/");
 }
 
 function isEditorHome(pathname: string): boolean {

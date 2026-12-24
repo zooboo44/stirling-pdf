@@ -10,10 +10,6 @@ vi.mock("@editor/services/notifications", () => ({
   fetchNotifications: (...args: unknown[]) => fetchNotifications(...args),
 }));
 
-vi.mock("@editor/services/localFilePresence", () => ({
-  hasLocalFile: () => Promise.resolve(false),
-}));
-
 const h = vi.hoisted(() => ({ notificationsAvailable: true }));
 
 vi.mock("@editor/components/notifications/useNotificationsAvailable", () => ({

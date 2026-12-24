@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import axios from "axios";
 import apiClient from "@editor/services/apiClient";
 import { serverErrorReason } from "@editor/services/errorUtils";
@@ -35,7 +35,6 @@ import {
   SHEET_LAYOUTS,
   type SheetLayout,
 } from "@editor/constants/convertConstants";
-import { useToolCloudStatus } from "@editor/hooks/useToolCloudStatus";
 import { alert } from "@editor/components/toast";
 import { detectFileExtension } from "@editor/utils/fileUtils";
 
@@ -641,19 +640,8 @@ export const convertOperationConfig = defineCustomTool({
   fromApiParams: convertFromApiParams,
 });
 
-export const useConvertOperation = (parameters?: ConvertParameters) => {
+export const useConvertOperation = (_parameters?: ConvertParameters) => {
   const { t } = useTranslation();
-
-  // Calculate current endpoint name for cloud detection
-  const currentEndpointName = useMemo(() => {
-    if (!parameters?.fromExtension || !parameters?.toExtension)
-      return undefined;
-
-    return getEndpointName(parameters.fromExtension, parameters.toExtension);
-  }, [parameters?.fromExtension, parameters?.toExtension]);
-
-  // Check if current conversion will use cloud
-  const willUseCloud = useToolCloudStatus(currentEndpointName);
 
   const customConvertProcessor = useCallback(
     async (
@@ -693,7 +681,7 @@ export const useConvertOperation = (parameters?: ConvertParameters) => {
     [t],
   );
 
-  const operation = useToolOperation<ConvertParameters>({
+  return useToolOperation<ConvertParameters>({
     ...convertOperationConfig,
     customProcessor: customConvertProcessor, // Use instance-specific processor for translation support
     getErrorMessage: (error) => {
@@ -713,10 +701,4 @@ export const useConvertOperation = (parameters?: ConvertParameters) => {
       );
     },
   });
-
-  // Override willUseCloud with our calculated value
-  return {
-    ...operation,
-    willUseCloud,
-  };
 };

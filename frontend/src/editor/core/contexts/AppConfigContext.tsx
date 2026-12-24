@@ -18,7 +18,8 @@ import type {
   AppConfigBootstrapMode,
 } from "@editor/types/appConfig";
 import { usePurviewSwitch } from "@editor/hooks/useRightsManagedPdf";
-import { useJwtConfigSync } from "@editor/hooks/useJwtConfigSync";
+import { isAuthRoute } from "@editor/constants/routes";
+import { stripBasePath } from "@editor/constants/app";
 import {
   setPdfAccessPolicy,
   setSignedPdfEditPolicy,
@@ -36,8 +37,7 @@ interface AppConfigContextValue {
   /**
    * True only for a real /app-config payload, or a caller-supplied seed with
    * fetching disabled. The 401 stand-in (the DEFAULT_APP_CONFIG singleton) and
-   * the auth-page fallback are not the server's answer; the desktop hook also
-   * clears this for its startup placeholder.
+   * the auth-page fallback are not the server's answer.
    */
   configFromServer: boolean;
   loading: boolean;
@@ -115,7 +115,7 @@ export const AppConfigProvider: React.FC<AppConfigProviderProps> = ({
     });
   }, [queryClient, fetchConfig]);
 
-  const { isAuthPage } = useJwtConfigSync(refetch);
+  const isAuthPage = isAuthRoute(stripBasePath(window.location.pathname));
   const fetching = autoFetch && (!isAuthPage || signedIn);
 
   const { data, error, isFetching } = useQuery({

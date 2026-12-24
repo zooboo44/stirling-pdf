@@ -1,5 +1,6 @@
 import React, { useState, useEffect, type ReactNode } from "react";
 import {
+  Alert,
   Modal,
   Stack,
   Text,
@@ -9,10 +10,7 @@ import {
   Center,
   Box,
   Collapse,
-  Progress,
-  Alert,
   Divider,
-  Anchor,
 } from "@mantine/core";
 import { Button } from "@editor/ui/Button";
 import { ActionIcon } from "@editor/ui/ActionIcon";
@@ -28,45 +26,6 @@ import {
 } from "@editor/services/updateService";
 import { Z_INDEX_OVER_CONFIG_MODAL } from "@editor/styles/zIndex";
 import { handleExternalLinkClick } from "@editor/platform/externalLinkClick";
-export type DesktopInstallState =
-  | "idle"
-  | "downloading"
-  | "installing"
-  | "ready-to-restart"
-  | "error";
-
-export interface DesktopInstallProgress {
-  downloaded: number;
-  total: number | null;
-  percent: number;
-}
-
-export interface DesktopInstallActions {
-  /**
-   * Kick off the Tauri updater download + install. Resolves to `true` on
-   * success and `false` on failure — never rejects. Auto-mode callers MUST
-   * check the return value before calling [`restartApp`]; restarting on a
-   * failed install puts the app in a restart loop because the install state
-   * (`hasChecked`) resets on every launch.
-   */
-  startInstall: () => Promise<boolean>;
-  restartApp: () => Promise<void>;
-}
-
-/**
- * Passed alongside the install state when the Tauri `can_install_updates`
- * probe has run. When `canInstall` is `false` the UpdateModal shows an
- * inline "admin permissions required" warning and disables the Install Now
- * button so users can't trip themselves into a UAC prompt they can't satisfy.
- */
-export interface DesktopInstallCanInstall {
-  canInstall: boolean;
-  reason: string | null;
-}
-
-/** Docs URL referenced from the blocked alert. */
-const WINDOWS_INSTALL_DOCS_URL =
-  "https://docs.stirlingpdf.com/Installation/Windows%20Installation/#automated-installation-msi-installer";
 
 interface UpdateModalProps {
   opened: boolean;
@@ -75,34 +34,8 @@ interface UpdateModalProps {
   currentVersion: string;
   updateSummary: UpdateSummary;
   machineInfo: MachineInfo;
-  downloadSizeBytes?: number | null;
-  desktopInstall?: {
-    state: DesktopInstallState;
-    progress: DesktopInstallProgress | null;
-    errorMessage: string | null;
-    actions: DesktopInstallActions;
-    /**
-     * Optional: result of the `can_install_updates` probe. When present
-     * with `canInstall: false` the modal shows an inline admin-permissions
-     * warning and disables the Install Now button. Absent or
-     * `canInstall: true` preserves the existing interactive flow.
-     */
-    canInstall?: DesktopInstallCanInstall | null;
-  };
 }
 
-function formatBytes(bytes: number): string {
-  if (bytes < 1_024) return `${bytes} B`;
-  if (bytes < 1_024 * 1_024) return `${(bytes / 1_024).toFixed(1)} KB`;
-  return `${(bytes / (1_024 * 1_024)).toFixed(1)} MB`;
-}
-
-function formatSize(bytes: number | null | undefined): string {
-  if (!bytes) return "~220 MB";
-  return `~${formatBytes(bytes)}`;
-}
-
-type DesktopInstall = NonNullable<UpdateModalProps["desktopInstall"]>;
 type MigrationGuide = NonNullable<UpdateSummary["migration_guides"]>[number];
 
 const RELEASES_URL = "https://github.com/Stirling-Tools/Stirling-PDF/releases";
@@ -140,12 +73,7 @@ const handleExternalLink =
     handleExternalLinkClick(url, e);
   };
 
-interface UpdateModalHeaderProps {
-  canClose: boolean;
-  onClose: () => void;
-}
-
-function UpdateModalHeader({ canClose, onClose }: UpdateModalHeaderProps) {
+function UpdateModalHeader({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <Box style={{ padding: "24px 28px 16px", flexShrink: 0 }}>
@@ -181,16 +109,14 @@ function UpdateModalHeader({ canClose, onClose }: UpdateModalHeaderProps) {
             </Text>
           </Box>
         </Group>
-        {canClose && (
-          <ActionIcon
-            onClick={onClose}
-            size="lg"
-            variant="tertiary"
-            aria-label={t("update.closeModal", "Close update modal")}
-          >
-            <Icon name="x" size={20} />
-          </ActionIcon>
-        )}
+        <ActionIcon
+          onClick={onClose}
+          size="lg"
+          variant="tertiary"
+          aria-label={t("update.closeModal", "Close update modal")}
+        >
+          <Icon name="x" size={20} />
+        </ActionIcon>
       </Group>
     </Box>
   );
@@ -320,48 +246,6 @@ function UpdatePriority({ updateSummary }: { updateSummary: UpdateSummary }) {
           )}
       </Text>
     </Group>
-  );
-}
-
-/**
- * Shown when can_install_updates reported that msiexec would need UAC
- * elevation this user can't satisfy.
- */
-function InstallBlockedAlert({ show }: { show: boolean }) {
-  const { t } = useTranslation();
-  if (!show) return null;
-  return (
-    <Alert
-      variant="light"
-      color="orange"
-      radius="md"
-      icon={<Icon name="triangle-alert" size={18} />}
-      title={t(
-        "desktopUpdate.blocked.title",
-        "Administrator permissions required",
-      )}
-    >
-      <Text size="sm">
-        {t(
-          "desktopUpdate.blocked.message",
-          "Stirling-PDF does not have permission to update itself on this machine.",
-        )}{" "}
-        <Anchor
-          href={WINDOWS_INSTALL_DOCS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handleExternalLink(WINDOWS_INSTALL_DOCS_URL)}
-          // Sits inside a sentence, so the accent alone does not
-          // separate it from the surrounding copy.
-          underline="always"
-        >
-          {t(
-            "desktopUpdate.blocked.docsLink",
-            "View installation documentation",
-          )}
-        </Anchor>
-      </Text>
-    </Alert>
   );
 }
 
@@ -768,126 +652,8 @@ function VersionHistory({
   );
 }
 
-interface InstallProgressProps {
-  state: "downloading" | "installing";
-  progress: DesktopInstallProgress | null;
-}
-
-function InstallProgress({ state, progress }: InstallProgressProps) {
-  const { t } = useTranslation();
-  return (
-    <Stack gap="sm">
-      <Group justify="space-between" align="center">
-        <Text size="sm" fw={600}>
-          {state === "downloading"
-            ? t("desktopUpdate.downloading", "Downloading update...")
-            : t("desktopUpdate.installing", "Installing update...")}
-        </Text>
-        {progress && progress.total !== null && (
-          <Text size="xs" c="dimmed">
-            {formatBytes(progress.downloaded)} / {formatBytes(progress.total)}
-          </Text>
-        )}
-      </Group>
-      <Progress
-        value={state === "installing" ? 100 : (progress?.percent ?? 0)}
-        size="lg"
-        animated
-        radius="xl"
-      />
-      {state === "installing" && (
-        <Alert variant="light" color="blue" radius="sm" py="xs">
-          <Text size="xs">
-            {t(
-              "desktopUpdate.installingWarning",
-              "The app will close automatically to complete the installation.",
-            )}
-          </Text>
-        </Alert>
-      )}
-    </Stack>
-  );
-}
-
-function DesktopInstallMessage({
-  desktopInstall,
-}: {
-  desktopInstall: DesktopInstall;
-}) {
-  const { t } = useTranslation();
-  switch (desktopInstall.state) {
-    case "downloading":
-    case "installing":
-      return (
-        <InstallProgress
-          state={desktopInstall.state}
-          progress={desktopInstall.progress}
-        />
-      );
-    case "ready-to-restart":
-      return (
-        <Alert
-          icon={<Icon name="circle-check" />}
-          color="green"
-          variant="light"
-          radius="md"
-          title={t("desktopUpdate.readyToRestart", "Update Ready")}
-        >
-          {t(
-            "desktopUpdate.restartMessage",
-            "The update has been installed. Restart the app to finish.",
-          )}
-        </Alert>
-      );
-    case "error":
-      return (
-        <Alert
-          icon={<Icon name="circle-alert" />}
-          color="red"
-          variant="light"
-          radius="md"
-          title={t("desktopUpdate.updateFailed", "Update Failed")}
-        >
-          {desktopInstall.errorMessage ??
-            t(
-              "desktopUpdate.updateFailedMessage",
-              "Failed to download or install the update.",
-            )}
-        </Alert>
-      );
-    default:
-      return null;
-  }
-}
-
-function DesktopInstallStatus({
-  desktopInstall,
-}: {
-  desktopInstall: DesktopInstall | undefined;
-}) {
-  if (!desktopInstall || desktopInstall.state === "idle") return null;
-  return (
-    <Box
-      style={{
-        border:
-          "1px solid var(--c-border-subtle, var(--mantine-color-default-border))",
-        borderRadius: 12,
-        padding: "16px 20px",
-      }}
-    >
-      <DesktopInstallMessage desktopInstall={desktopInstall} />
-    </Box>
-  );
-}
-
 /** Link to the release download page; renders nothing without a URL. */
-function DownloadLatestButton({
-  url,
-  secondary = false,
-}: {
-  url: string | null;
-  secondary?: boolean;
-}) {
+function DownloadLatestButton({ url }: { url: string | null }) {
   const { t } = useTranslation();
   if (!url) return null;
   return (
@@ -896,88 +662,21 @@ function DownloadLatestButton({
       href={url}
       target="_blank"
       onClick={handleExternalLink(url)}
-      variant={secondary ? "secondary" : undefined}
       size="md"
-      leftSection={<Icon name="download" size={secondary ? 16 : 20} />}
+      leftSection={<Icon name="download" size={20} />}
     >
       {t("update.downloadLatest", "Download Latest")}
     </Button>
   );
 }
 
-interface UpdateActionsProps {
-  desktopInstall: DesktopInstall | undefined;
-  installBlocked: boolean;
-  downloadUrl: string | null;
-  downloadSizeBytes: number | null | undefined;
-}
-
-function UpdateActions({
-  desktopInstall,
-  installBlocked,
-  downloadUrl,
-  downloadSizeBytes,
-}: UpdateActionsProps) {
-  const { t } = useTranslation();
-  if (!desktopInstall) {
-    // Tauri updater not available at all: only show the external download
-    // link. This is the fallback when latest.json is unreachable, the pubkey
-    // is wrong, signatures don't match, etc.
-    return <DownloadLatestButton url={downloadUrl} />;
-  }
-  if (desktopInstall.state === "ready-to-restart") {
-    return (
-      <Button
-        size="md"
-        leftSection={<Icon name="rotate-ccw" size={20} />}
-        onClick={() => void desktopInstall.actions.restartApp()}
-      >
-        {t("desktopUpdate.restartNow", "Restart Now")}
-      </Button>
-    );
-  }
-  if (desktopInstall.state !== "idle" && desktopInstall.state !== "error") {
-    return null;
-  }
-  // When install is blocked (non-admin) or the tauri updater failed, the user
-  // still needs a way forward: offer the GitHub release page alongside the
-  // disabled Install Now button.
-  const offerDownload = installBlocked || desktopInstall.state === "error";
-  return (
-    <>
-      <DownloadLatestButton
-        url={offerDownload ? downloadUrl : null}
-        secondary
-      />
-      <Button
-        size="md"
-        leftSection={<Icon name="download" size={20} />}
-        onClick={() => void desktopInstall.actions.startInstall()}
-        disabled={installBlocked}
-      >
-        <Box>
-          <Text size="sm" fw={700} lh={1.2}>
-            {t("desktopUpdate.installNow", "Install Now")}
-          </Text>
-          <Text size="xs" lh={1.2} style={{ opacity: 0.7 }}>
-            {formatSize(downloadSizeBytes)}
-          </Text>
-        </Box>
-      </Button>
-    </>
-  );
-}
-
-interface UpdateModalFooterProps extends UpdateActionsProps {
-  canClose: boolean;
-  onLater: () => void;
-}
-
 function UpdateModalFooter({
-  canClose,
   onLater,
-  ...actions
-}: UpdateModalFooterProps) {
+  downloadUrl,
+}: {
+  onLater: () => void;
+  downloadUrl: string | null;
+}) {
   const { t } = useTranslation();
   return (
     <Box
@@ -989,15 +688,10 @@ function UpdateModalFooter({
       }}
     >
       <Group justify="flex-end" gap="sm">
-        <Button
-          variant="secondary"
-          onClick={onLater}
-          disabled={!canClose}
-          size="md"
-        >
+        <Button variant="secondary" onClick={onLater} size="md">
           {t("update.later", "Later")}
         </Button>
-        <UpdateActions {...actions} />
+        <DownloadLatestButton url={downloadUrl} />
       </Group>
     </Box>
   );
@@ -1010,8 +704,6 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
   currentVersion,
   updateSummary,
   machineInfo,
-  downloadSizeBytes,
-  desktopInstall,
 }) => {
   const { t } = useTranslation();
   const [fullUpdateInfo, setFullUpdateInfo] = useState<FullUpdateInfo | null>(
@@ -1055,23 +747,6 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
   };
 
   const downloadUrl = updateService.getDownloadUrl(machineInfo);
-  const canClose =
-    !desktopInstall ||
-    desktopInstall.state === "idle" ||
-    desktopInstall.state === "error" ||
-    desktopInstall.state === "ready-to-restart";
-
-  // When the install-probe reported that we cannot write to the install
-  // directory (non-admin on a per-machine install, Intune/MDM deploys, etc),
-  // surface an inline warning and disable the Install Now button. We only
-  // block the interactive flow — auto mode silently skips upstream in
-  // useDesktopUpdatePopup so the user is never prompted.
-  const installBlocked = Boolean(
-    desktopInstall &&
-    desktopInstall.canInstall &&
-    desktopInstall.canInstall.canInstall === false,
-  );
-
   const handleLater = () => {
     if (onRemindLater) onRemindLater();
     onClose();
@@ -1090,7 +765,7 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
     // the dialog needs an aria-label to have an accessible name.
     <Modal.Root
       opened={opened}
-      onClose={canClose ? onClose : () => undefined}
+      onClose={onClose}
       centered
       size="xl"
       padding={0}
@@ -1107,7 +782,7 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
         aria-label={t("update.modalTitle", "Update Available")}
       >
         <Modal.Body>
-          <UpdateModalHeader canClose={canClose} onClose={onClose} />
+          <UpdateModalHeader onClose={onClose} />
 
           <Box style={{ flex: 1, overflowY: "auto", padding: "0 28px 16px" }}>
             <Stack gap="lg">
@@ -1116,10 +791,6 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
                 updateSummary={updateSummary}
               />
               <UpdatePriority updateSummary={updateSummary} />
-              {/* Right after the priority row so it's the first thing users
-                  see when they open the modal and the Install Now button
-                  (below) is disabled as a result. */}
-              <InstallBlockedAlert show={installBlocked} />
               <WhatsNewCard version={updateSummary.latest_version} />
               <MigrationGuides guides={updateSummary.migration_guides} />
               <Divider />
@@ -1131,18 +802,10 @@ const UpdateModal: React.FC<UpdateModalProps> = ({
                 showAll={showAllVersions}
                 onToggleShowAll={() => setShowAllVersions(!showAllVersions)}
               />
-              <DesktopInstallStatus desktopInstall={desktopInstall} />
             </Stack>
           </Box>
 
-          <UpdateModalFooter
-            canClose={canClose}
-            onLater={handleLater}
-            desktopInstall={desktopInstall}
-            installBlocked={installBlocked}
-            downloadUrl={downloadUrl}
-            downloadSizeBytes={downloadSizeBytes}
-          />
+          <UpdateModalFooter onLater={handleLater} downloadUrl={downloadUrl} />
         </Modal.Body>
       </Modal.Content>
     </Modal.Root>

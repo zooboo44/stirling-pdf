@@ -15,9 +15,6 @@ import { useAuth } from "@editor/auth/UseSession";
 import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
 import { useNavigationActions } from "@editor/contexts/NavigationContext";
 import { ViewerContext } from "@editor/contexts/ViewerContext";
-import { usePortalAccess } from "@editor/hooks/usePortalAccess";
-import { isProcessorGateOpen } from "@editor/hooks/processorSearchGate";
-import { useOfflineLicensed } from "@editor/hooks/useOfflineLicensed";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useFileActions } from "@editor/contexts/file/fileHooks";
 import { fileStorage } from "@editor/services/fileStorage";
@@ -44,12 +41,6 @@ import {
   findSettingsContentMatch,
 } from "@editor/data/settingsContentSearch";
 import {
-  PROCESSOR_SEARCH_INDEX,
-  isPortalEntityScopeAccessible,
-  type ProcessorSearchEntry,
-} from "@editor/data/processorSearchIndex";
-import { useProcessorEntityGroups } from "@editor/data/processorEntitySearch";
-import {
   ACCESSIBILITY_SEARCH_INDEX,
   type AccessibilitySearchAction,
 } from "@editor/data/accessibilitySearchIndex";
@@ -58,20 +49,17 @@ import {
   useEditOrReview,
   useCanOpenReview,
 } from "@editor/tools/pdfTextEditor/hooks/useEditOrReview";
-import {
-  PORTAL_ENTITY_SCOPE_DEFS,
-  PORTAL_DOCS_SCOPE_ID,
-  type SuperSearchGates,
-  type SuperSearchGroup,
-  type SuperSearchGroupId,
-  type SuperSearchQueryOptions,
-  type SuperSearchResult,
-  type SuperSearchScope,
-  type UseSuperSearchResult,
+import type {
+  SuperSearchGates,
+  SuperSearchGroup,
+  SuperSearchGroupId,
+  SuperSearchQueryOptions,
+  SuperSearchResult,
+  SuperSearchScope,
+  UseSuperSearchResult,
 } from "@editor/types/superSearch";
 
-// Re-exported so existing consumers keep one import site; the definitions
-// live in the types leaf (see that module for why).
+// Re-exported so existing consumers keep one import site.
 export type {
   SuperSearchGates,
   SuperSearchGroup,
@@ -89,60 +77,29 @@ export type {
  */
 export const GROUP_RESULT_CEILING = 24;
 /** Group display order in the dropdown. */
-const GROUP_ORDER: SuperSearchGroupId[] = [
-  "files",
-  "tools",
-  "settings",
-  "processor",
-];
+const GROUP_ORDER: SuperSearchGroupId[] = ["files", "tools", "settings"];
 
 /** The editor's visibility gates, from app config + the session's flags. */
 export function useSuperSearchGates(): SuperSearchGates | null {
-  const authState = useAuth();
+  const { isAdmin } = useAuth();
   const { config } = useAppConfig();
-  // Through the seam, not authState: on SaaS the editor's Supabase session
-  // carries no permission flags, so reading it here hid every processor lane.
-  const portalAccessible = usePortalAccess();
-  const offlineLicensed = useOfflineLicensed();
   return useMemo(
     () =>
       config
         ? {
-            isAdmin: authState.isAdmin ?? config.isAdmin ?? false,
+            isAdmin: isAdmin ?? config.isAdmin ?? false,
             loginEnabled: config.enableLogin ?? false,
-            portalAccessible,
-            isAnonymous: authState.isAnonymous,
-            showSettingsWhenNoLogin: config.showSettingsWhenNoLogin ?? true,
-            mcpEnabled: config.mcpEnabled ?? false,
-            offlineLicensed,
           }
         : null,
-    [
-      authState.isAdmin,
-      authState.isAnonymous,
-      portalAccessible,
-      offlineLicensed,
-      config,
-    ],
+    [isAdmin, config],
   );
 }
 
-/**
- * The editor bar's filter chips — one per source lane, granular over the
- * Processor's contents (pages plus each entity type). Processor lanes only
- * show when this build ships the portal and the user can enter it.
- */
+/** The editor bar's filter chips — one per source lane. */
 export function useEditorSearchScopes(): SuperSearchScope[] {
   const { t } = useTranslation();
-  const gates = useSuperSearchGates();
-  const processorAvailable =
-    PROCESSOR_SEARCH_INDEX.length > 0 && isProcessorGateOpen(gates);
-
-  return useMemo(() => {
-    const visibleViewIds = new Set(
-      PROCESSOR_SEARCH_INDEX.map((entry) => entry.id),
-    );
-    return [
+  return useMemo(
+    () => [
       {
         id: "files",
         label: t("superSearch.group.files", "Files"),
@@ -158,37 +115,9 @@ export function useEditorSearchScopes(): SuperSearchScope[] {
         label: t("superSearch.group.settings", "Settings"),
         aliases: ["setting", "settings"],
       },
-      ...(processorAvailable
-        ? [
-            {
-              id: "processor",
-              label: t("superSearch.group.pages", "Pages"),
-              aliases: ["page", "pages", "processor", "portal"],
-            },
-            ...PORTAL_ENTITY_SCOPE_DEFS.filter(
-              (def) =>
-                // A settings-hosted entity is reachable wherever the processor is.
-                (def.settingsKey !== undefined ||
-                  visibleViewIds.has(def.viewId)) &&
-                isPortalEntityScopeAccessible(def.id, gates?.isAdmin ?? false),
-            ).map((def) => ({
-              id: def.id,
-              label: t(def.labelKey, def.labelFallback),
-              aliases: [...def.aliases],
-            })),
-            ...(visibleViewIds.has("docs")
-              ? [
-                  {
-                    id: PORTAL_DOCS_SCOPE_ID,
-                    label: t("superSearch.group.docs", "Docs"),
-                    aliases: ["doc", "docs", "documentation"],
-                  },
-                ]
-              : []),
-          ]
-        : []),
-    ];
-  }, [t, processorAvailable, gates?.isAdmin]);
+    ],
+    [t],
+  );
 }
 
 /**
@@ -209,12 +138,6 @@ export function useSearchScopeFilter(options?: SuperSearchQueryOptions): {
   );
   return { scopeEnabled };
 }
-
-// ---------------------------------------------------------------------------
-// Shared sources. Every host bar (editor workbench, portal shell) builds its
-// results from these, so a query ranks identically everywhere — only the
-// select actions differ (in-app contexts vs cross-app navigation).
-// ---------------------------------------------------------------------------
 
 /** Loads the My Files stubs whenever the search surface is open. */
 export function useMyFilesStubs(active: boolean): {
@@ -322,34 +245,14 @@ export function rankSettingsResults(
 ): SuperSearchResult[] {
   if (!trimmed) return [];
 
-  // Sections gated like the settings nav. The registry resolves per build
-  // (core / proprietary / saas / desktop), so this only ever sees sections
-  // the current build's settings page can actually show.
-  const visibleSections = SETTINGS_SECTION_REGISTRY.filter((s) => {
-    // Null gates (config still loading): hide every gated section.
-    // requiresLogin keys off the deployment's login *mode*, mirroring the nav
-    // builder: with login on the editor is login-walled (an unauthenticated
-    // visitor never reaches this code), and with login off those sections
-    // (account, API keys) have no meaning. Actual per-session auth state only
-    // matters on SaaS, where requiresAccount/isAnonymous carries it.
-    if (s.requiresLogin && !(gates?.loginEnabled ?? false)) return false;
-    // Admin-area sections mirror the builder's gate: admins always; no-login
-    // mode only while system.showSettingsWhenNoLogin keeps the admin preview.
-    const adminGateOpen =
-      !!gates &&
-      (gates.isAdmin ||
-        (!gates.loginEnabled && (gates.showSettingsWhenNoLogin ?? true)));
-    if (s.adminArea && !adminGateOpen) return false;
-    // Account-bound sections mirror the SaaS builder's `!isAnonymous` gate.
-    if (s.requiresAccount && (gates ? (gates.isAnonymous ?? false) : true))
-      return false;
-    // The processor's own sections mirror its nav builder's portalAccess gate.
-    if (s.requiresPortalAccess && gates?.portalAccessible !== true)
-      return false;
-    if (s.hiddenWhenOfflineLicensed && gates?.offlineLicensed) return false;
-    if (s.requiresMcp && gates?.mcpEnabled !== true) return false;
-    return true;
-  });
+  // Sections gated like the settings nav. Null gates (config still loading)
+  // hide every gated section. requiresLogin keys off the server's login mode:
+  // with login on, a signed-out visitor never reaches this code.
+  const visibleSections = SETTINGS_SECTION_REGISTRY.filter(
+    (s) =>
+      !(s.requiresLogin && !gates?.loginEnabled) &&
+      !(s.adminArea && !gates?.isAdmin),
+  );
   // Row context: the display label of the section the row lives in.
   const sectionLabelFor = new Map(
     visibleSections.map((s) => [s.key, t(s.labelKey, s.labelFallback)]),
@@ -462,36 +365,8 @@ export function rankAccessibilityResults(
     }));
 }
 
-export function rankProcessorResults(
-  trimmed: string,
-  t: TFunction,
-  gates: SuperSearchGates | null,
-  selectEntry: (entry: ProcessorSearchEntry) => void,
-  limit = GROUP_RESULT_CEILING,
-): SuperSearchResult[] {
-  if (!trimmed || PROCESSOR_SEARCH_INDEX.length === 0) return [];
-  // Only offer Processor pages to users who can actually enter that app.
-  if (!isProcessorGateOpen(gates)) return [];
-  return rankByFuzzy(PROCESSOR_SEARCH_INDEX, trimmed, [
-    (e) => t(e.labelKey, e.labelFallback),
-    (e) => e.labelFallback,
-    (e) => e.keywords?.join(" ") ?? "",
-  ])
-    .slice(0, limit)
-    .map(({ item, score }) => ({
-      key: `processor:${item.id}`,
-      group: "processor",
-      title: t(item.labelKey, item.labelFallback),
-      iconName: "layout-grid",
-      score,
-      onSelect: () => selectEntry(item),
-    }));
-}
-
 /**
- * Orders the sources into the shared group layout, dropping empties. Hosts
- * pass their own order so local results lead (the editor puts its own
- * files/tools first and Processor pages last; the portal the reverse).
+ * Orders the sources into the shared group layout, dropping empties.
  */
 export function assembleSuperSearchGroups(
   byId: Partial<Record<SuperSearchGroupId, SuperSearchResult[]>>,
@@ -502,7 +377,6 @@ export function assembleSuperSearchGroups(
     files: t("superSearch.group.files", "Files"),
     tools: t("superSearch.group.tools", "Tools"),
     settings: t("superSearch.group.settings", "Settings"),
-    processor: t("superSearch.group.processor", "Processor"),
   };
   return order
     .map((id) => ({
@@ -516,7 +390,7 @@ export function assembleSuperSearchGroups(
 /**
  * The editor's results provider: the shared sources wired to in-app select
  * actions (open file → viewer, select tool in the workbench, deep-link into
- * the settings page, route into the Processor).
+ * the settings page).
  *
  * @param query   current search text
  * @param active  whether the search surface is open; gates the My Files load
@@ -602,17 +476,6 @@ export function useSuperSearch(
     [navigate],
   );
 
-  const selectProcessorEntry = useCallback(
-    (item: ProcessorSearchEntry) => {
-      if (item.externalUrl) {
-        openExternalUrl(item.externalUrl);
-      } else {
-        navigate(item.path);
-      }
-    },
-    [navigate],
-  );
-
   const { startReview } = useEditOrReview();
   const openAccessibility = useCallback(
     (action: AccessibilitySearchAction) => {
@@ -642,18 +505,6 @@ export function useSuperSearch(
   // --- Assemble ----------------------------------------------------------
   const gates = useSuperSearchGates();
 
-  // Processor entities (users, policies, pipelines, sources) join the pages
-  // under the Processor section — same access gate as the pages group, each
-  // entity type filterable by its own scope.
-  const entityGroups = useProcessorEntityGroups(
-    trimmed,
-    active && trimmed.length > 0 && isProcessorGateOpen(gates),
-    t,
-    navigate,
-    scopeEnabled,
-    gates?.isAdmin ?? false,
-  );
-
   const groups = useMemo<SuperSearchGroup[]>(() => {
     const assembledGroups = assembleSuperSearchGroups(
       {
@@ -673,35 +524,17 @@ export function useSuperSearch(
         settings: scopeEnabled("settings")
           ? rankSettingsResults(trimmed, t, gates, openSettings)
           : [],
-        processor: scopeEnabled("processor")
-          ? rankProcessorResults(trimmed, t, gates, selectProcessorEntry)
-          : [],
       },
       t,
     );
 
-    // Section order: Editor first, Settings second, Processor last.
-    const processorSection = t("superSearch.group.processor", "Processor");
-    const sectionFor = (groupId: string): string => {
-      if (groupId === "processor") return processorSection;
-      if (groupId === "settings")
-        return t("superSearch.group.settings", "Settings");
-      return t("portal.nav.editor", "Editor");
-    };
-    return [
-      ...assembledGroups.map((group) => ({
-        ...group,
-        label:
-          group.id === "processor"
-            ? t("superSearch.group.pages", "Pages")
-            : group.label,
-        sectionLabel: sectionFor(group.id),
-      })),
-      ...entityGroups.map((group) => ({
-        ...group,
-        sectionLabel: processorSection,
-      })),
-    ];
+    return assembledGroups.map((group) => ({
+      ...group,
+      sectionLabel:
+        group.id === "settings"
+          ? t("superSearch.group.settings", "Settings")
+          : t("portal.nav.editor", "Editor"),
+    }));
   }, [
     stubs,
     trimmed,
@@ -712,9 +545,7 @@ export function useSuperSearch(
     openAccessibility,
     gates,
     openSettings,
-    selectProcessorEntry,
     scopeEnabled,
-    entityGroups,
     t,
   ]);
 

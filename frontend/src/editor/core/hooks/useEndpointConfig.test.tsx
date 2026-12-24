@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, waitFor, act } from "@testing-library/react";
+import { renderHook, waitFor } from "@testing-library/react";
 import { TestQueryProvider } from "@editor/tests/utils/TestQueryProvider";
 import {
   useEndpointEnabled,
@@ -129,22 +129,5 @@ describe("useMultipleEndpointsEnabled", () => {
 
     expect(result.current.loading).toBe(false);
     expect(mockAll).not.toHaveBeenCalled();
-  });
-
-  it("refetches when a JWT becomes available", async () => {
-    mockAll.mockResolvedValue({ "ocr-pdf": { enabled: true, reason: null } });
-
-    const { result } = renderHook(
-      () => useMultipleEndpointsEnabled(["ocr-pdf"]),
-      { wrapper: TestQueryProvider },
-    );
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    await act(async () => {
-      window.dispatchEvent(new CustomEvent("jwt-available"));
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-
-    await waitFor(() => expect(mockAll).toHaveBeenCalledTimes(2));
   });
 });

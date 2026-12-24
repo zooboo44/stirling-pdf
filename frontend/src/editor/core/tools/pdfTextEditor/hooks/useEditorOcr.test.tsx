@@ -15,8 +15,6 @@ const mocks = vi.hoisted(() => ({
   get: vi.fn(),
   post: vi.fn(),
   exportPdf: vi.fn(),
-  checkCredits: vi.fn(),
-  ensureReady: vi.fn(),
   assertAllowed: vi.fn(),
   extractZipFiles: vi.fn(),
   enabled: true as boolean | null,
@@ -26,17 +24,11 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@editor/services/apiClient", () => ({
   default: { get: mocks.get, post: mocks.post },
 }));
-vi.mock("@editor/services/backendReadinessGuard", () => ({
-  ensureBackendReady: mocks.ensureReady,
-}));
 vi.mock("@editor/services/policyFileGuard", () => ({
   assertFilesNotBlocked: mocks.assertAllowed,
 }));
 vi.mock("@editor/hooks/useEndpointConfig", () => ({
   useEndpointEnabled: () => ({ enabled: mocks.enabled }),
-}));
-vi.mock("@editor/hooks/useCreditCheck", () => ({
-  useCreditCheck: () => ({ checkCredits: mocks.checkCredits }),
 }));
 vi.mock("@editor/hooks/tools/shared/useToolResources", () => ({
   useToolResources: () => ({ extractZipFiles: mocks.extractZipFiles }),
@@ -131,8 +123,6 @@ describe("editor inline OCR", () => {
     mocks.exportPdf.mockResolvedValue(
       new Blob(["%PDF-1.7\ncurrent edits"], { type: "application/pdf" }),
     );
-    mocks.checkCredits.mockResolvedValue(null);
-    mocks.ensureReady.mockResolvedValue(true);
     mocks.assertAllowed.mockImplementation(() => {});
     vi.spyOn(Blob.prototype, "arrayBuffer").mockImplementation(
       function (this: Blob) {
@@ -144,7 +134,7 @@ describe("editor inline OCR", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it.each(["session", "native"])(
-    "blocks protected %s documents before exporting or checking credits",
+    "blocks protected %s documents before exporting",
     async (source) => {
       if (source === "session") protectSource();
       const { result, store, onComplete } = await setup(
@@ -154,7 +144,6 @@ describe("editor inline OCR", () => {
       expect(result.current.available).toBe(true);
       expect(result.current.blockedReason).toContain("protection");
       await act(() => result.current.runOcr());
-      expect(mocks.checkCredits).not.toHaveBeenCalled();
       expect(mocks.exportPdf).not.toHaveBeenCalled();
       expect(mocks.get).not.toHaveBeenCalled();
       expect(mocks.post).not.toHaveBeenCalled();
@@ -211,7 +200,6 @@ describe("editor inline OCR", () => {
     const { result, store, onComplete } = await setup();
     await act(() => result.current.runOcr());
 
-    expect(mocks.ensureReady).toHaveBeenCalledWith("/api/v1/misc/ocr-pdf");
     expect(mocks.get).toHaveBeenCalledWith(
       "/api/v1/ui-data/ocr-pdf",
       expect.objectContaining({ signal: expect.any(AbortSignal) }),

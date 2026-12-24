@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 
 import { useFilesPage } from "@editor/contexts/FilesPageContext";
 import { useFolders } from "@editor/contexts/FolderContext";
@@ -14,7 +13,6 @@ export function useLibraryRefresh(): {
   refresh: () => Promise<void>;
 } {
   const { t } = useTranslation();
-  const localOnly = useLocalProcessingOnly();
   const folders = useFolders();
   const { refresh, bumpDiskRevision } = useFilesPage();
   const [refreshing, setRefreshing] = useState(false);
@@ -24,9 +22,7 @@ export function useLibraryRefresh(): {
     try {
       // pullFromServer bumps the folder revision, which the FolderProvider's effect
       // reacts to by re-running refresh() - no need to await folders.refresh() here.
-      const result = localOnly
-        ? { ok: true as const }
-        : await folders.pullFromServer();
+      const result = await folders.pullFromServer();
       if (!result.ok && result.reason !== "endpoint-missing") {
         folders.setError(
           result.reason === "network"
@@ -45,7 +41,7 @@ export function useLibraryRefresh(): {
     } finally {
       setRefreshing(false);
     }
-  }, [folders, refresh, bumpDiskRevision, t, localOnly]);
+  }, [folders, refresh, bumpDiskRevision, t]);
 
   return { refreshing, refresh: run };
 }

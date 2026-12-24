@@ -27,7 +27,6 @@ vi.mock("@editor/contexts/file/fileHooks", () => ({
 
 vi.mock("@editor/auth/UseSession", () => ({
   useAuth: vi.fn(() => ({
-    portalAccess: false,
     isAdmin: false,
     role: null,
   })),
@@ -73,13 +72,6 @@ vi.mock("@editor/data/settingsSectionRegistry", () => ({
       keywords: ["admin"],
       adminArea: true,
     },
-    {
-      key: "teams",
-      labelKey: "settings.teams.title",
-      labelFallback: "Team",
-      keywords: ["team"],
-      requiresAccount: true,
-    },
   ],
 }));
 
@@ -95,31 +87,10 @@ vi.mock("@editor/data/settingsContentSearch", () => ({
   ),
 }));
 
-vi.mock("@editor/data/processorSearchIndex", () => ({
-  PROCESSOR_SEARCH_INDEX: [
-    {
-      id: "users",
-      labelKey: "superSearch.processor.users",
-      labelFallback: "Users",
-      path: "/users",
-      keywords: ["members"],
-    },
-    {
-      id: "docs",
-      labelKey: "superSearch.processor.docs",
-      labelFallback: "Docs",
-      path: "",
-      externalUrl: "https://example.com/docs",
-      keywords: ["manual"],
-    },
-  ],
-}));
-
 import type { TFunction } from "i18next";
 import {
   assembleSuperSearchGroups,
   rankAccessibilityResults,
-  rankProcessorResults,
   rankSettingsResults,
   rankToolResults,
 } from "@editor/hooks/useSuperSearch";
@@ -140,22 +111,22 @@ describe("useSuperSearch helpers", () => {
             onSelect: vi.fn(),
           },
         ],
-        processor: [
+        settings: [
           {
-            key: "processor:users",
-            group: "processor",
-            title: "Users",
+            key: "settings:people",
+            group: "settings",
+            title: "People",
             score: 70,
             onSelect: vi.fn(),
           },
         ],
       },
       t,
-      ["processor", "settings", "tools", "files"],
+      ["settings", "files", "tools"],
     );
 
-    expect(groups.map((group) => group.id)).toEqual(["processor", "tools"]);
-    expect(groups.map((group) => group.label)).toEqual(["Processor", "Tools"]);
+    expect(groups.map((group) => group.id)).toEqual(["settings", "tools"]);
+    expect(groups.map((group) => group.label)).toEqual(["Settings", "Tools"]);
   });
 
   it("finds a review action by what it fixes and opens the review there", () => {
@@ -231,37 +202,18 @@ describe("useSuperSearch helpers", () => {
     const results = rankSettingsResults("admin", t, null, vi.fn());
 
     expect(results).toEqual([]);
-    expect(rankSettingsResults("team", t, null, vi.fn())).toEqual([]);
   });
 
-  it("respects showSettingsWhenNoLogin for the no-login admin preview", () => {
-    const noLoginGates = { isAdmin: false, loginEnabled: false };
-
-    // Default (flag unset / true): no-login mode keeps the admin preview.
-    const shown = rankSettingsResults("admin", t, noLoginGates, vi.fn());
-    expect(shown.map((result) => result.key)).toEqual([
-      "setting-section:admin",
-    ]);
-
-    // Flag off: the modal hides admin sections, so search must too.
-    const hidden = rankSettingsResults(
-      "admin",
-      t,
-      { ...noLoginGates, showSettingsWhenNoLogin: false },
-      vi.fn(),
-    );
-    expect(hidden).toEqual([]);
-
-    // Admins keep admin sections regardless of the flag.
-    const admin = rankSettingsResults(
-      "admin",
-      t,
-      { isAdmin: true, loginEnabled: true, showSettingsWhenNoLogin: false },
-      vi.fn(),
-    );
-    expect(admin.map((result) => result.key)).toEqual([
-      "setting-section:admin",
-    ]);
+  it("offers admin sections to administrators only", () => {
+    const keys = (isAdmin: boolean) =>
+      rankSettingsResults(
+        "admin",
+        t,
+        { isAdmin, loginEnabled: true },
+        vi.fn(),
+      ).map((result) => result.key);
+    expect(keys(true)).toEqual(["setting-section:admin"]);
+    expect(keys(false)).toEqual([]);
   });
 
   it("leaves tools kept out of the tool list out of search", () => {
@@ -273,74 +225,5 @@ describe("useSuperSearch helpers", () => {
     expect(keys()).toEqual(["tool:automate"]);
     registry.automate!.hiddenFromToolList = true;
     expect(keys()).toEqual([]);
-  });
-
-  it("hides account-bound settings from anonymous sessions", () => {
-    const anonymous = rankSettingsResults(
-      "team",
-      t,
-      { isAdmin: false, loginEnabled: true, isAnonymous: true },
-      vi.fn(),
-    );
-    expect(anonymous).toEqual([]);
-
-    const signedIn = rankSettingsResults(
-      "team",
-      t,
-      { isAdmin: false, loginEnabled: true, isAnonymous: false },
-      vi.fn(),
-    );
-    expect(signedIn.map((result) => result.key)).toEqual([
-      "setting-section:teams",
-    ]);
-
-    // Hosts that omit the flag (portal, always signed-in) keep the section.
-    const flagless = rankSettingsResults(
-      "team",
-      t,
-      { isAdmin: false, loginEnabled: true },
-      vi.fn(),
-    );
-    expect(flagless.map((result) => result.key)).toEqual([
-      "setting-section:teams",
-    ]);
-  });
-
-  it("keeps the Processor group closed until gates resolve, then opens it for single-user mode", () => {
-    const selectEntry = vi.fn();
-
-    expect(rankProcessorResults("members", t, null, selectEntry)).toEqual([]);
-
-    const results = rankProcessorResults(
-      "members",
-      t,
-      {
-        isAdmin: false,
-        loginEnabled: false,
-      },
-      selectEntry,
-    );
-
-    expect(results.map((result) => result.key)).toEqual(["processor:users"]);
-
-    void results[0]?.onSelect();
-    expect(selectEntry).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "users", path: "/users" }),
-    );
-  });
-
-  it("opens the Processor group for a user with explicit portal access", () => {
-    const results = rankProcessorResults(
-      "members",
-      t,
-      {
-        isAdmin: false,
-        loginEnabled: true,
-        portalAccessible: true,
-      },
-      vi.fn(),
-    );
-
-    expect(results.map((result) => result.key)).toEqual(["processor:users"]);
   });
 });

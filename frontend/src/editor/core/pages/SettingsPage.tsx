@@ -13,17 +13,14 @@ import { LoadingFallback } from "@editor/components/shared/LoadingFallback";
 import { useSectionHeadings } from "@editor/components/settings/useSectionHeadings";
 import { useActiveHeading } from "@editor/components/settings/useActiveHeading";
 import { InfoTooltip } from "@editor/ui/InfoTooltip";
-import LoginRequiredBanner from "@editor/components/shared/config/LoginRequiredBanner";
-import { Badge, Tooltip } from "@mantine/core";
 import { SettingsMobileBackButton } from "@editor/components/shared/config/SettingsMobileBackButton";
 import { SettingsNavChevron } from "@editor/components/shared/config/SettingsNavChevron";
-import { useSettingsNav } from "@editor/components/settings/useSettingsNav";
+import { useConfigNavSections } from "@editor/components/shared/config/configNavSections";
+import { BASE_SECTION_ALIASES } from "@editor/data/settingsAliases";
 import SuperSearch from "@editor/components/shared/superSearch/SuperSearch";
 import { useEditorSearchScopes } from "@editor/hooks/useSuperSearch";
-import { useTitleBarStrip } from "@editor/contexts/TitleBarStripContext";
 import type { NavKey } from "@editor/components/shared/config/types";
 import { useIsMobile } from "@editor/hooks/useIsMobile";
-import { useLicenseAlert } from "@editor/hooks/useLicenseAlert";
 import {
   UnsavedChangesProvider,
   useUnsavedChanges,
@@ -34,7 +31,6 @@ import { READER_PATH } from "@editor/routes/readerRoute";
 import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
 import { usePreferences } from "@editor/contexts/PreferencesContext";
 import { stripBasePath } from "@editor/constants/app";
-import { Z_INDEX_OVER_CONFIG_MODAL } from "@editor/styles/zIndex";
 import "@editor/components/shared/config/settingsSections.css";
 import "@editor/pages/SettingsPage.css";
 
@@ -53,7 +49,6 @@ const SettingsPageInner: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isMobile = useIsMobile();
-  const licenseAlert = useLicenseAlert();
   const { confirmIfDirty } = useUnsavedChanges();
   const { preferences } = usePreferences();
   const { toolRegistry } = useToolWorkflow();
@@ -67,21 +62,19 @@ const SettingsPageInner: React.FC = () => {
           : EDITOR_BASENAME,
     );
   };
-  // The same bar as the editor and the processor, so search is one thing
-  // everywhere; settings results deep-link straight back into this page.
+  // The same bar as the editor, so search is one thing everywhere; settings
+  // results deep-link straight back into this page.
   const searchScopes = useEditorSearchScopes();
-  // A title-bar strip already hosts the one Super Search; don't add a second here.
-  const strip = useTitleBarStrip();
   const [mobilePane, setMobilePane] = useState<"nav" | "content">(() =>
     sectionFromPath(window.location.pathname) ? "content" : "nav",
   );
   // Always the editor, not where settings was opened from: the Help tours
-  // walk the editor's own controls, which the reader and processor don't render.
+  // walk the editor's own controls, which the reader doesn't render.
   const leave = useCallback(() => {
     navigate(EDITOR_BASENAME, { replace: true });
   }, [navigate]);
 
-  const { sections, overlay, aliases, pending } = useSettingsNav(leave);
+  const sections = useConfigNavSections(leave);
   const items = useMemo(() => sections.flatMap((s) => s.items), [sections]);
 
   const urlSection = sectionFromPath(location.pathname);
@@ -101,13 +94,11 @@ const SettingsPageInner: React.FC = () => {
   // follows its alias to whatever replaced it.
   const redirectedFromKeyRef = useRef<string | null>(null);
   useEffect(() => {
-    // `pending` matters as much as an empty list: the permission-gated sections
-    // arrive a request later, so a deep link to one of them is not unknown yet.
-    if (items.length === 0 || activeItem || pending) return;
+    if (activeItem) return;
     if (redirectedFromKeyRef.current === location.key) return;
     redirectedFromKeyRef.current = location.key;
-    const alias = urlSection ? aliases?.[urlSection] : undefined;
-    const target = alias ?? items.find((i) => !i.disabled)?.key ?? items[0].key;
+    const alias = urlSection ? BASE_SECTION_ALIASES[urlSection] : undefined;
+    const target = alias ?? items[0].key;
     // An aliased link keeps its hash; without one it lands on the card that
     // took the retired row's key as its id.
     const hash = location.hash || (alias ? `#${urlSection}` : "");
@@ -117,9 +108,7 @@ const SettingsPageInner: React.FC = () => {
   }, [
     items,
     activeItem,
-    pending,
     urlSection,
-    aliases,
     location.key,
     location.search,
     location.hash,
@@ -157,16 +146,6 @@ const SettingsPageInner: React.FC = () => {
     },
     [confirmIfDirty],
   );
-
-  // Sections dispatch `appConfig:navigate` to send the user to a sibling tab.
-  useEffect(() => {
-    const handler = (ev: Event) => {
-      const key = (ev as CustomEvent<{ key?: NavKey }>).detail?.key;
-      if (key) switchSection(key);
-    };
-    window.addEventListener("appConfig:navigate", handler);
-    return () => window.removeEventListener("appConfig:navigate", handler);
-  }, [switchSection]);
 
   const headings = useSectionHeadings(activeItem?.key, contentRef);
   const { active: activeHeading, focus: focusHeading } = useActiveHeading(
@@ -217,10 +196,6 @@ const SettingsPageInner: React.FC = () => {
     };
   }, [activeKey, anchor, focusHeading]);
 
-  // Sections that bring their own page header get the whole pane; on mobile the
-  // bar stays anyway, because it carries the only way back to the list.
-  const fullBleed = activeItem?.fullBleed ?? false;
-
   return (
     <div className="settings-page">
       <QuickNavHostBridge
@@ -264,23 +239,13 @@ const SettingsPageInner: React.FC = () => {
                 >
                   {section.items.map((item) => {
                     const isActive = activeItem?.key === item.key;
-                    const isDisabled = item.disabled ?? false;
-                    const showPlanWarning =
-                      item.key === "adminPlan" &&
-                      licenseAlert.active &&
-                      licenseAlert.audience === "admin";
                     const row = (
                       <button
                         type="button"
-                        onClick={() => {
-                          if (!isDisabled) void handleNavigation(item.key);
-                        }}
+                        onClick={() => void handleNavigation(item.key)}
                         className={`modal-nav-item ${isActive ? "active" : ""} ${isMobile ? "mobile" : ""}`}
                         data-tour={`admin-${item.key}-nav`}
                         aria-current={isActive ? "page" : undefined}
-                        // Not `disabled`: it stays focusable, so the tooltip
-                        // saying why it is off is reachable by keyboard.
-                        aria-disabled={isDisabled || undefined}
                       >
                         <Icon
                           name={item.icon}
@@ -290,37 +255,10 @@ const SettingsPageInner: React.FC = () => {
                         <span className="settings-page__nav-label">
                           {item.label}
                         </span>
-                        {item.badge && (
-                          <Badge
-                            size="xs"
-                            variant="light"
-                            color={item.badgeColor ?? "orange"}
-                            className="modal-nav-item-badge"
-                          >
-                            {item.badge}
-                          </Badge>
-                        )}
-                        {showPlanWarning && (
-                          <Icon
-                            name="triangle-alert"
-                            size={14}
-                            className="settings-page__nav-warning"
-                          />
-                        )}
                         <SettingsNavChevron show={isMobile} />
                       </button>
                     );
-                    return isDisabled && item.disabledTooltip ? (
-                      <Tooltip
-                        key={item.key}
-                        label={item.disabledTooltip}
-                        position="right"
-                        withArrow
-                        zIndex={Z_INDEX_OVER_CONFIG_MODAL}
-                      >
-                        {row}
-                      </Tooltip>
-                    ) : (
+                    return (
                       <React.Fragment key={item.key}>
                         {row}
                         {isActive && headings.length > 1 && (
@@ -360,15 +298,13 @@ const SettingsPageInner: React.FC = () => {
           isMobile && mobilePane !== "content" ? { display: "none" } : undefined
         }
       >
-        {!strip.enabled && (
-          <div className="settings-page__search-bar">
-            <SuperSearch
-              inputId="settings-search-input"
-              scopes={searchScopes}
-              dropdownClassName="settings-search-dropdown"
-            />
-          </div>
-        )}
+        <div className="settings-page__search-bar">
+          <SuperSearch
+            inputId="settings-search-input"
+            scopes={searchScopes}
+            dropdownClassName="settings-search-dropdown"
+          />
+        </div>
         <div className="modal-content-scroll" ref={setContentRef}>
           {isMobile && (
             <div className="settings-page__mobile-bar modal-header">
@@ -381,8 +317,8 @@ const SettingsPageInner: React.FC = () => {
               </span>
             </div>
           )}
-          <div className={`modal-body${fullBleed ? " is-full-bleed" : ""}`}>
-            {activeItem && !fullBleed && (
+          <div className="modal-body">
+            {activeItem && (
               <header className="settings-page__header">
                 {activeGroup && (
                   <span className="settings-page__eyebrow">{activeGroup}</span>
@@ -398,9 +334,6 @@ const SettingsPageInner: React.FC = () => {
                 </div>
               </header>
             )}
-            {/* Once, here: every admin section used to draw this itself, so an
-                admin with login off met the same block on all thirteen. */}
-            <LoginRequiredBanner show={activeItem?.disabled ?? false} />
             {/* Its own boundary: a section that suspends must not take the
                 nav and the header down with it. */}
             <Suspense fallback={<LoadingFallback />}>
@@ -409,13 +342,11 @@ const SettingsPageInner: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {overlay}
     </div>
   );
 };
 
-/** Full-page settings: account, preferences and every server setting. */
+/** Full-page settings: preferences, account and server administration. */
 export default function SettingsPage() {
   return (
     <UnsavedChangesProvider>

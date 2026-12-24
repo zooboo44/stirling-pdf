@@ -12,10 +12,8 @@ import { SignatureProvider } from "@editor/contexts/SignatureContext";
 import { SigningOverlayProvider } from "@editor/contexts/SigningOverlayContext";
 import { AnnotationProvider } from "@editor/contexts/AnnotationContext";
 import { TourOrchestrationProvider } from "@editor/contexts/TourOrchestrationContext";
-import { AdminTourOrchestrationProvider } from "@editor/contexts/AdminTourOrchestrationContext";
 import { BannerProvider } from "@editor/contexts/BannerContext";
 import ErrorBoundary from "@editor/components/shared/ErrorBoundary";
-import { useAppInitialization } from "@editor/hooks/useAppInitialization";
 import { useLogoAssets } from "@editor/hooks/useLogoAssets";
 import { useManifestUrl } from "@editor/hooks/useManifestUrl";
 import AppConfigLoader from "@editor/components/shared/AppConfigLoader";
@@ -29,7 +27,6 @@ import { retireLegacyFolderWorker } from "@editor/services/retireLegacyFolderWor
 
 // Component to run app-level initialization (must be inside AppProviders for context access)
 function AppInitializer() {
-  useAppInitialization();
   useEffect(() => {
     void retireLegacyFolderWorker();
   }, []);
@@ -92,12 +89,10 @@ export function AppProviders({ children }: AppProvidersProps) {
                                 <AnnotationProvider>
                                   <WorkbenchBarProvider>
                                     <TourOrchestrationProvider>
-                                      <AdminTourOrchestrationProvider>
-                                        <WorkbenchSessionPersistence />
-                                        <DamagedFileRepairProvider>
-                                          {children}
-                                        </DamagedFileRepairProvider>
-                                      </AdminTourOrchestrationProvider>
+                                      <WorkbenchSessionPersistence />
+                                      <DamagedFileRepairProvider>
+                                        {children}
+                                      </DamagedFileRepairProvider>
                                     </TourOrchestrationProvider>
                                   </WorkbenchBarProvider>
                                 </AnnotationProvider>

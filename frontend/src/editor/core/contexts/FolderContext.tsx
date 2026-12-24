@@ -15,7 +15,6 @@
  * dialog Alert pattern.
  */
 
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import React, {
   createContext,
   useCallback,
@@ -287,7 +286,6 @@ function shouldStrandedReset(
 }
 
 export function FolderProvider({ children }: FolderProviderProps) {
-  const localOnly = useLocalProcessingOnly();
   const [storedFolders, setFolders] = useState<FolderRecord[]>([]);
   // Never persisted: a directory is its own record, so a listing rebuilds these.
   const [diskSubfolders, setDiskSubfolders] = useState<
@@ -304,13 +302,10 @@ export function FolderProvider({ children }: FolderProviderProps) {
         }
       }
     }
-    const combined = synthesized.length
+    return synthesized.length
       ? [...storedFolders, ...synthesized]
       : storedFolders;
-    return localOnly
-      ? combined.filter((folder) => folderKind(folder) !== "server")
-      : combined;
-  }, [storedFolders, diskSubfolders, localOnly]);
+  }, [storedFolders, diskSubfolders]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // Start `false` so folder-mutation buttons are disabled until the first

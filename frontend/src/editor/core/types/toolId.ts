@@ -1,12 +1,6 @@
-import {
-  PROPRIETARY_REGULAR_TOOL_IDS,
-  PROPRIETARY_SUPER_TOOL_IDS,
-  PROPRIETARY_LINK_TOOL_IDS,
-} from "@editor/types/proprietaryToolId";
-
 export type ToolKind = "regular" | "super" | "link";
 
-export const CORE_REGULAR_TOOL_IDS = [
+export const REGULAR_TOOL_IDS = [
   "certSign",
   "sign",
   "addText",
@@ -65,28 +59,13 @@ export const CORE_REGULAR_TOOL_IDS = [
   "autoFormDetection",
 ] as const;
 
-export const CORE_SUPER_TOOL_IDS = ["multiTool", "read", "automate"] as const;
+export const SUPER_TOOL_IDS = ["multiTool", "read", "automate"] as const;
 
-export const CORE_LINK_TOOL_IDS = [
+export const LINK_TOOL_IDS = [
   "devApi",
   "devFolderScanning",
   "devSsoGuide",
   "devAirgapped",
-] as const;
-
-export const REGULAR_TOOL_IDS = [
-  ...CORE_REGULAR_TOOL_IDS,
-  ...PROPRIETARY_REGULAR_TOOL_IDS,
-] as const;
-
-export const SUPER_TOOL_IDS = [
-  ...CORE_SUPER_TOOL_IDS,
-  ...PROPRIETARY_SUPER_TOOL_IDS,
-] as const;
-
-export const LINK_TOOL_IDS = [
-  ...CORE_LINK_TOOL_IDS,
-  ...PROPRIETARY_LINK_TOOL_IDS,
 ] as const;
 
 export const TOOL_IDS = [

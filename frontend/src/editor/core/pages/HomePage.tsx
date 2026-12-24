@@ -33,15 +33,12 @@ import { Icon } from "@editor/ui/Icon";
 import RightSidebar from "@editor/components/tools/RightSidebar";
 import { ReaderRail } from "@editor/components/viewer/readerRail/ReaderRail";
 import { ReaderSuperSearch } from "@editor/components/viewer/readerRail/ReaderSuperSearch";
-import { useTitleBarStrip } from "@editor/contexts/TitleBarStripContext";
 import Workbench from "@editor/components/layout/Workbench";
 import FileSidebar from "@editor/components/shared/FileSidebar";
 import FileManager from "@editor/components/FileManager";
 import { getDefaultWorkbenchForFileCount } from "@editor/utils/homePageNavigation";
 import { EDITOR_BASENAME } from "@editor/routes/editorBasename";
 import { READER_PATH } from "@editor/routes/readerRoute";
-import { PolicyAutoRunController } from "@editor/components/policies/PolicyAutoRunController";
-import { usePoliciesEnabled } from "@editor/components/policies/usePoliciesEnabled";
 import { QuickNavHostBridge } from "@editor/components/shared/quickNav/QuickNavHostBridge";
 import type { QuickNavToolReasons } from "@editor/contexts/QuickNavHostContext";
 import { useQuickNavHost } from "@editor/contexts/QuickNavHostContext";
@@ -70,8 +67,6 @@ import { useAuth } from "@editor/auth/UseSession";
 import { canPickDirectory } from "@editor/services/directoryPicker";
 import { useLibraryUpload } from "@editor/components/filesPage/useLibraryUpload";
 import { useStartupNavigation } from "@editor/hooks/useStartupNavigation";
-import { useProcessingFolderCreation } from "@editor/hooks/useProcessingFolderCreation";
-import { consumeProcessingFolderCreationRequest } from "@editor/utils/pendingProcessingFolderCreation";
 import type { FileSidebarProps } from "@editor/components/shared/FileSidebar";
 
 import { Button } from "@editor/ui/Button";
@@ -112,7 +107,6 @@ type MobileView = "tools" | "workbench";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
-  const policiesEnabled = usePoliciesEnabled();
   const { sidebarRefs } = useSidebarContext();
 
   const { quickAccessRef } = sidebarRefs;
@@ -132,25 +126,12 @@ export default function HomePage() {
 
   const navigate = useNavigate();
   const { config } = useAppConfig();
-  // When a title-bar strip owns Super Search, suppress the reader-mode float so
-  // only one SuperSearch instance is ever live.
-  const strip = useTitleBarStrip();
-  const processingFolderCreation = useProcessingFolderCreation();
   const isMobile = useIsMobile();
   const isTouch = useIsTouch();
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [activeMobileView, setActiveMobileView] = useState<MobileView>("tools");
   const isProgrammaticScroll = useRef(false);
   const location = useLocation();
-  useEffect(() => {
-    if (
-      processingFolderCreation.open &&
-      consumeProcessingFolderCreationRequest()
-    ) {
-      processingFolderCreation.open();
-    }
-  }, [location.key, processingFolderCreation.open]);
-
   const openSettings = useCallback(() => {
     navigate("/settings");
   }, [navigate]);
@@ -366,18 +347,13 @@ export default function HomePage() {
     for (const id of ["automate"] as const) {
       const tool = toolRegistry[id];
       if (!tool) continue;
-      const disabledReason = getToolDisabledReason(
-        id,
-        tool,
-        toolAvailability,
-        config?.premiumEnabled,
-      );
+      const disabledReason = getToolDisabledReason(id, tool, toolAvailability);
       if (!disabledReason) continue;
       const { key, fallback } = getDisabledLabel(disabledReason);
       reasons[id] = t(key, fallback).replace(/:\s*$/, "");
     }
     return reasons;
-  }, [toolRegistry, toolAvailability, config?.premiumEnabled, t]);
+  }, [toolRegistry, toolAvailability, t]);
 
   const openFromComputerRef = useRef<(() => void) | null>(null);
   // Reading unmounts the sidebar that owns the picker, so a request made there
@@ -677,8 +653,6 @@ export default function HomePage() {
 
   return (
     <div className="h-screen overflow-hidden">
-      {processingFolderCreation.dialog}
-      {policiesEnabled && <PolicyAutoRunController />}
       <QuickNavHostBridge
         requestNavigation={requestNavigation}
         readerMode={readerMode}
@@ -689,7 +663,6 @@ export default function HomePage() {
         onSelectTool={handleToolSelect}
         activeTool={selectedToolKey}
         onShowFileLibrary={() => actions.setWorkbench("myFiles")}
-        onCreateProcessingFolder={processingFolderCreation.open}
         toolReasons={quickNavToolReasons}
         onOpenFromComputer={
           navigationState.workbench === "myFiles" ? undefined : openFromComputer
@@ -821,7 +794,7 @@ export default function HomePage() {
                 Both render together only while the panel is on its way out. */}
             {wingsMounted && !hideToolPanel && <RightSidebar />}
             {readerMode && <ReaderRail />}
-            {readerMode && !strip.enabled && <ReaderSuperSearch />}
+            {readerMode && <ReaderSuperSearch />}
           </Group>
         )}
         <FileManager selectedTool={selectedTool} />

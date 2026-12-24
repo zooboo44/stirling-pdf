@@ -1,4 +1,3 @@
-import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@editor/components/shared/config/SettingsCard";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
@@ -8,28 +7,7 @@ import { EditorDefaultsCard } from "@editor/components/shared/config/configSecti
 import { DownloadsCard } from "@editor/components/shared/config/configSections/preferences/DownloadsCard";
 import { SoftwareUpdatesCard } from "@editor/components/shared/config/configSections/preferences/SoftwareUpdatesCard";
 import { HotkeysCard } from "@editor/components/shared/config/configSections/preferences/HotkeysCard";
-import type {
-  DesktopInstall,
-  DesktopUpdateModeControl,
-} from "@editor/components/shared/config/configSections/preferences/preferencesCardProps";
 import "@editor/components/shared/config/configSections/preferences/PreferencesSection.css";
-
-export interface PreferencesSectionProps {
-  /** SaaS: login is always on, so the "turn login on" banner never applies. */
-  hideAdminBanner?: boolean;
-  /** SaaS build: no update UI, and no update call. */
-  hideUpdateSection?: boolean;
-  desktopInstall?: DesktopInstall;
-  desktopUpdateMode?: DesktopUpdateModeControl;
-  /**
-   * The Account and Two-factor cards. Core has no accounts, so the flavors that
-   * do pass them in (AccountCards) rather than core reaching into proprietary.
-   * The slot supplies its own `<section>` wrappers and anchors.
-   */
-  accountSlot?: ReactNode;
-  /** Extra rows under Editor defaults: login landing, desktop file defaults. */
-  editorDefaultsSlot?: ReactNode;
-}
 
 /** True when the URL deep-links at the shortcuts card, which starts collapsed. */
 function focusIsHotkeys(): boolean {
@@ -38,38 +16,24 @@ function focusIsHotkeys(): boolean {
 }
 
 /**
- * Everything you set for yourself, previously three nav rows (General, Keyboard
- * Shortcuts and Account). None of them saves through the admin API, so this page
- * has no draft and no save footer: every control writes as you touch it.
+ * Everything you set for yourself. Every control writes as you touch it, so the
+ * page has no draft and no save footer.
  *
- * The old General row was one unlabelled card of unrelated controls; it is split
- * into Appearance, Editor defaults, Downloads and Software updates so each can
- * be linked to. Shortcuts stays last and collapsed: it renders a row per
- * registered tool and would otherwise bury everything above it.
+ * Shortcuts stays last and collapsed: it renders a row per registered tool and
+ * would otherwise bury everything above it.
  */
-export default function PreferencesSection({
-  hideAdminBanner = false,
-  hideUpdateSection = false,
-  desktopInstall,
-  desktopUpdateMode,
-  accountSlot,
-  editorDefaultsSlot,
-}: PreferencesSectionProps) {
+export default function PreferencesSection() {
   const { t } = useTranslation();
   const { config } = useAppConfig();
   const startHotkeysOpen = focusIsHotkeys();
 
-  // Same condition the standalone section used: a version to report, or the
-  // desktop updater. Not mounting the card is what skips the update check.
-  const showUpdates =
-    !hideUpdateSection && Boolean(config?.appVersion || desktopInstall);
+  // Not mounting the card is what skips the update check.
+  const showUpdates = Boolean(config?.appVersion);
 
   return (
     <div className="settings-section-container">
       <div className="preferences-section">
-        {!hideAdminBanner && <AdminSetupBanner />}
-
-        {accountSlot}
+        <AdminSetupBanner />
 
         <SettingsCard
           id="appearance"
@@ -83,7 +47,6 @@ export default function PreferencesSection({
           title={t("settings.preferences.editorDefaults", "Editor defaults")}
         >
           <EditorDefaultsCard />
-          {editorDefaultsSlot}
         </SettingsCard>
 
         <SettingsCard
@@ -98,10 +61,7 @@ export default function PreferencesSection({
             id="softwareUpdates"
             title={t("settings.general.updates.title", "Software Updates")}
           >
-            <SoftwareUpdatesCard
-              desktopInstall={desktopInstall}
-              desktopUpdateMode={desktopUpdateMode}
-            />
+            <SoftwareUpdatesCard />
           </SettingsCard>
         )}
 

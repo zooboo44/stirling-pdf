@@ -15,60 +15,16 @@ import type { TFunction } from "i18next";
 /**
  * Translation subtrees whose strings appear on each settings section, for the
  * sections where the nav key doesn't map 1:1 onto a toml prefix. Keys missing
- * here fall back to the inferred `settings.<key>` / `admin.settings.<key>`
- * prefix.
+ * here fall back to the inferred `settings.<key>` prefix.
  */
 const SECTION_TRANSLATION_PREFIXES: Partial<Record<string, string[]>> = {
-  general: ["settings.general", "settings.hotkeys", "account"],
-  users: ["settings.workspace", "settings.team", "users", "portal.users"],
-  "api-keys": ["settings.developer"],
-  connectionMode: ["settings.connection"],
-  planBilling: ["settings.planBilling"],
-  adminGeneral: [
-    "admin.settings.general",
-    "admin.settings.features",
-    "admin.settings.endpoints",
-    "admin.settings.storageSharing",
-    "admin.settings.folderAccess",
-  ],
-  adminAdvanced: ["admin.settings.advanced"],
-  adminDatabase: ["admin.settings.database"],
-  // One page now, so one entry: mapping four keys at the same subtree returned
-  // four byte-identical results for every AI query.
-  adminAi: ["admin.settings.ai"],
-  adminSecurity: ["admin.settings.security", "admin.settings.connections"],
-  adminConnections: [
-    "admin.settings.connections",
-    "admin.settings.mail",
-    "admin.settings.telegram",
-    "admin.settings.mcp",
-  ],
-  adminLegal: ["admin.settings.legal", "admin.settings.privacy"],
-  adminPlan: [
-    "settings.planBilling",
-    "admin.settings.premium",
-    "settings.licensingAnalytics",
-  ],
-  adminAudit: ["settings.licensingAnalytics"],
-  adminUsage: ["settings.licensingAnalytics"],
+  general: ["settings.general", "settings.hotkeys"],
 };
 
-export const getTranslationPrefixesForNavKey = (key: string): string[] => {
-  const explicitPrefixes = SECTION_TRANSLATION_PREFIXES[key] ?? [];
-
-  const inferredPrefixes: string[] = [];
-
-  if (key.startsWith("admin")) {
-    const adminSuffix = key.replace(/^admin/, "");
-    const normalizedAdminSuffix =
-      adminSuffix.charAt(0).toLowerCase() + adminSuffix.slice(1);
-    inferredPrefixes.push(`admin.settings.${normalizedAdminSuffix}`);
-  } else {
-    inferredPrefixes.push(`settings.${key}`);
-  }
-
-  return Array.from(new Set([...explicitPrefixes, ...inferredPrefixes]));
-};
+export const getTranslationPrefixesForNavKey = (key: string): string[] =>
+  Array.from(
+    new Set([...(SECTION_TRANSLATION_PREFIXES[key] ?? []), `settings.${key}`]),
+  );
 
 const INTERPOLATION_PLACEHOLDER_PATTERN = /\{\{\s*[^}]+?\s*\}\}/;
 const INDEXED_TRANS_TAG_PATTERN = /<\/?\d+>/g;

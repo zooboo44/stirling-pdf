@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { getToolOgImage } from "@editor/data/ogImage";
-import { CORE_LINK_TOOL_IDS } from "@editor/types/toolId";
+import { LINK_TOOL_IDS } from "@editor/types/toolId";
 // Build tooling (plain ESM, node:fs only) - import the helpers for coverage.
 // oxlint-disable-next-line no-restricted-imports -- build script lives outside the @editor alias root
 import {
@@ -670,7 +670,7 @@ describe("shipped OG manifests", () => {
     "%s marks every link tool noindex and keeps it out of the sitemap",
     async (name) => {
       const manifest = await load(name);
-      const linkIds: readonly string[] = CORE_LINK_TOOL_IDS;
+      const linkIds: readonly string[] = LINK_TOOL_IDS;
       for (const id of linkIds)
         expect(manifest.byTool[id]?.noindex, id).toBe(true);
 

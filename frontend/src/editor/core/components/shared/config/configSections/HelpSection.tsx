@@ -6,19 +6,15 @@ import { Icon } from "@editor/ui/Icon";
 import { requestStartTour } from "@editor/constants/events";
 
 interface HelpSectionProps {
-  isAdmin: boolean;
   onRequestClose: () => void;
 }
 
-const HelpSection: React.FC<HelpSectionProps> = ({
-  isAdmin,
-  onRequestClose,
-}) => {
+const HelpSection: React.FC<HelpSectionProps> = ({ onRequestClose }) => {
   const { t } = useTranslation();
 
-  const startTour = (tourType: "tools" | "admin") => {
+  const startTour = () => {
     onRequestClose();
-    setTimeout(() => requestStartTour(tourType), 300);
+    setTimeout(() => requestStartTour("tools"), 300);
   };
 
   return (
@@ -41,35 +37,11 @@ const HelpSection: React.FC<HelpSectionProps> = ({
               variant="secondary"
               size="sm"
               leftSection={<Icon name="wrench" size="1rem" />}
-              onClick={() => startTour("tools")}
+              onClick={startTour}
             >
               {t("settings.help.toolsTour.start", "Start")}
             </Button>
           </Group>
-
-          {isAdmin && (
-            <Group justify="space-between" align="center">
-              <div>
-                <Text fw={600} size="sm">
-                  {t("settings.help.adminTour.title", "Admin Tour")}
-                </Text>
-                <Text size="xs" c="dimmed" mt={4}>
-                  {t(
-                    "settings.help.adminTour.description",
-                    "Explore team management, system settings, and enterprise features.",
-                  )}
-                </Text>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                leftSection={<Icon name="user" size="1rem" />}
-                onClick={() => startTour("admin")}
-              >
-                {t("settings.help.adminTour.start", "Start")}
-              </Button>
-            </Group>
-          )}
         </Stack>
       </Paper>
     </Stack>

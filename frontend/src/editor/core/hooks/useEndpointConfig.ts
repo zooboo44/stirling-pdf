@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   fetchEndpointEnabled,
   fetchEndpointsAvailability,
@@ -7,7 +7,6 @@ import {
 import { qk } from "@editor/query/keys";
 import i18n from "i18next";
 import { CONFIG_STALE_TIME } from "@editor/query/staleTime";
-import { useJwtConfigSync } from "@editor/hooks/useJwtConfigSync";
 import type { EndpointAvailabilityDetails } from "@editor/types/endpointAvailability";
 
 const OPTIMISTIC: EndpointAvailabilityDetails = { enabled: true, reason: null };
@@ -56,7 +55,6 @@ export function useMultipleEndpointsEnabled(endpoints: string[]): {
   error: string | null;
   refetch: () => Promise<void>;
 } {
-  const queryClient = useQueryClient();
   const wanted = endpoints ?? [];
 
   const { data, isPending, error, refetch } = useQuery({
@@ -72,14 +70,6 @@ export function useMultipleEndpointsEnabled(endpoints: string[]): {
   const reload = useCallback(async () => {
     await refetch();
   }, [refetch]);
-
-  useJwtConfigSync(
-    useCallback(() => {
-      void queryClient.invalidateQueries({
-        queryKey: qk.endpointsAvailability(),
-      });
-    }, [queryClient]),
-  );
 
   const key = wanted.join(",");
   const projected = useMemo(() => {

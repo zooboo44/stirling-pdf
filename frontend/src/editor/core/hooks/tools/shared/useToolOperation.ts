@@ -53,13 +53,9 @@ import {
 } from "@editor/contexts/file/fileActions";
 import { createNewStirlingFileStub } from "@editor/types/fileContext";
 import { ToolOperation } from "@editor/types/file";
-import { ensureBackendReady } from "@editor/services/backendReadinessGuard";
 import { trackEditorOperation } from "@editor/services/analytics";
 import { notifyToolCompleted } from "@editor/services/toolUsageTracker";
-import { useWillUseCloud } from "@editor/hooks/useWillUseCloud";
-import { useCreditCheck } from "@editor/hooks/useCreditCheck";
 import { useToolRunComplete } from "@editor/hooks/useToolRunComplete";
-import { notifyPdfProcessingComplete } from "@editor/services/desktopNotificationService";
 import {
   buildInputTracking,
   buildOutputPairs,
@@ -137,18 +133,6 @@ export const useToolOperation = <TParams>(
     extractZipFiles,
   } = useToolResources();
 
-  // Determine endpoint for cloud usage check and credit routing.
-  // For function endpoints, use defaultParameters to get a representative static value.
-  const endpointString = config.endpoint
-    ? typeof config.endpoint === "function"
-      ? config.defaultParameters
-        ? (config.endpoint(config.defaultParameters) ?? undefined)
-        : undefined
-      : config.endpoint
-    : undefined;
-
-  const { checkCredits } = useCreditCheck(config.operationType, endpointString);
-  const willUseCloud = useWillUseCloud(endpointString);
   const continueResolutions = useResolutionContinuation();
   const notificationsAvailable = useNotificationsAvailable();
   const onToolRunComplete = useToolRunComplete();
@@ -329,32 +313,6 @@ export const useToolOperation = <TParams>(
         actions.setError(t("noValidFiles", "No valid files to process"));
         return;
       }
-
-      // Credit check — no-op in core builds, real check in desktop/SaaS versions.
-      // Pass runtime endpoint so the check can determine if this routes locally (no credits needed).
-      const creditError = await checkCredits(runtimeEndpoint);
-      if (creditError !== null) {
-        actions.setError(creditError);
-        return;
-      }
-
-      // Backend readiness check (will skip for SaaS-routed endpoints).
-      // Custom processors without an endpoint skip this — they manage their own backend calls.
-      const endpointForReadyCheck =
-        config.toolType !== ToolType.custom ? runtimeEndpoint : undefined;
-      const backendReady = await ensureBackendReady(endpointForReadyCheck);
-      if (!backendReady) {
-        actions.setError(
-          t(
-            "backendHealth.offline",
-            "Embedded backend is offline. Please try again shortly.",
-          ),
-        );
-        return;
-      }
-
-      // Cancelled while the checks above were awaited.
-      if (userCancel.signal.aborted) return;
 
       // Reset state
       actions.setLoading(true);
@@ -746,9 +704,6 @@ export const useToolOperation = <TParams>(
             if (outputFileIds.length === 1) setActiveFileId(outputFileIds[0]);
             producedFileIds = outputFileIds;
 
-            // Notify on desktop when processing completes
-            await notifyPdfProcessingComplete(outputFileIds.length);
-
             // Carry the desktop save path forward so the output can be saved back to the same file
             if (toConsumeInputIds.length === 1 && outputFileIds.length === 1) {
               const inputStub = selectors.getStirlingFileStub(
@@ -819,9 +774,6 @@ export const useToolOperation = <TParams>(
               outputStirlingFileStubs,
             );
             producedFileIds = outputFileIds;
-
-            // Notify on desktop when processing completes
-            await notifyPdfProcessingComplete(outputFileIds.length);
 
             actions.setDownloadInfo(
               downloadInfo.url,
@@ -930,8 +882,6 @@ export const useToolOperation = <TParams>(
       createDownloadInfo,
       cleanupBlobUrls,
       extractZipFiles,
-      willUseCloud,
-      checkCredits,
       continueResolutions,
       notificationsAvailable,
       onToolRunComplete,
@@ -1044,7 +994,6 @@ export const useToolOperation = <TParams>(
     status: state.status,
     errorMessage: state.errorMessage,
     progress: state.progress,
-    willUseCloud,
 
     // Actions
     getEligibleFiles,

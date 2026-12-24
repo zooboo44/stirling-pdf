@@ -261,51 +261,6 @@ describe("AppConfigContext", () => {
     expect(apiClient.get).not.toHaveBeenCalled();
   });
 
-  it("should refetch config when jwt-available event is triggered", async () => {
-    const initialConfig = {
-      enableLogin: true,
-      appNameNavbar: "Stirling PDF",
-    };
-
-    const updatedConfig = {
-      enableLogin: true,
-      appNameNavbar: "Stirling PDF",
-      isAdmin: true,
-      enableAnalytics: true,
-    };
-
-    // First call returns initial config
-    vi.mocked(apiClient.get).mockResolvedValueOnce({
-      status: 200,
-      data: initialConfig,
-    });
-
-    const { result } = renderHook(() => useAppConfig(), { wrapper });
-
-    await waitFor(() => {
-      expect(result.current.config).toEqual(initialConfig);
-    });
-
-    // Setup second call for refetch
-    vi.mocked(apiClient.get).mockResolvedValueOnce({
-      status: 200,
-      data: updatedConfig,
-    });
-
-    // Trigger jwt-available event wrapped in act
-    await act(async () => {
-      window.dispatchEvent(new CustomEvent("jwt-available"));
-      // Wait a tick for event handler to run
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-
-    await waitFor(() => {
-      expect(result.current.config).toEqual(updatedConfig);
-    });
-
-    expect(apiClient.get).toHaveBeenCalledTimes(2);
-  });
-
   it("should provide refetch function", async () => {
     const mockConfig = {
       enableLogin: false,
@@ -404,12 +359,10 @@ describe("AppConfigContext", () => {
     expect(apiClient.get).toHaveBeenCalled();
   });
 
-  it("fetches on an auth page once a JWT arrives, flipping loading", async () => {
-    // Signing in on /login must load the config the first-login password
-    // prompt reads. useOnboardingOrchestrator keys its effect on
+  it("fetches on an auth page once sign-in asks for it, flipping loading", async () => {
+    // useOnboardingOrchestrator keys its effect on
     // [config?.enableLogin, configLoading] — both primitives — so the config
-    // value changing is not enough. loading has to go true then false, or the
-    // prompt never opens.
+    // value changing is not enough. loading has to go true then false.
     Object.defineProperty(window, "location", {
       value: { pathname: "/login" },
       writable: true,
@@ -426,7 +379,7 @@ describe("AppConfigContext", () => {
     expect(result.current.loading).toBe(false);
 
     await act(async () => {
-      window.dispatchEvent(new CustomEvent("jwt-available"));
+      void result.current.refetch();
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
@@ -450,7 +403,7 @@ describe("AppConfigContext", () => {
     // /login. That cached default means isPending is already false, so loading
     // has to track isFetching or useOnboardingOrchestrator — whose effect deps
     // are [config?.enableLogin, configLoading], both unchanged here — never
-    // re-runs, and the first-login password prompt never opens.
+    // re-runs.
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     });
@@ -493,7 +446,7 @@ describe("AppConfigContext", () => {
     expect(result.current.loading).toBe(false);
 
     await act(async () => {
-      window.dispatchEvent(new CustomEvent("jwt-available"));
+      void result.current.refetch();
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 

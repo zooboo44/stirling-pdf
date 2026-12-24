@@ -9,7 +9,6 @@ import {
 import "@editor/components/shared/config/configSections/AboutSection.css";
 
 export interface AboutSectionProps {
-  isAdmin: boolean;
   /** Tours need the settings page out of the way before they can run. */
   onRequestClose: () => void;
 }
@@ -21,10 +20,7 @@ export interface AboutSectionProps {
  * Backend licences come last: it is the only card here that fetches, and the
  * only one that can render an error in place of its list.
  */
-export default function AboutSection({
-  isAdmin,
-  onRequestClose,
-}: AboutSectionProps) {
+export default function AboutSection({ onRequestClose }: AboutSectionProps) {
   const { t } = useTranslation();
   return (
     <div className="settings-section-container">
@@ -37,7 +33,7 @@ export default function AboutSection({
             "Guided walkthroughs of the editor and the admin area.",
           )}
         >
-          <HelpSection isAdmin={isAdmin} onRequestClose={onRequestClose} />
+          <HelpSection onRequestClose={onRequestClose} />
         </SettingsCard>
 
         <SettingsCard

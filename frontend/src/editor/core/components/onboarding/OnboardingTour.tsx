@@ -1,9 +1,7 @@
 /**
  * OnboardingTour Component
  *
- * Reusable tour wrapper that encapsulates all Reactour configuration.
- * Used by the main Onboarding component for both the 'tour' step and
- * when the tour is open but onboarding is inactive.
+ * Encapsulates all Reactour configuration.
  */
 
 import React, { type ReactNode } from "react";
@@ -171,7 +169,7 @@ interface CloseArgs {
 
 interface OnboardingTourProps {
   tourSteps: StepType[];
-  // Open tour id (see tourRegistry.ts); "admin" gets the dark mask.
+  /** Changing it restarts the tour. */
   tourType: string;
   isRTL: boolean;
   t: TFunction;
@@ -204,7 +202,6 @@ export default function OnboardingTour({
     <TourProvider
       key={`${tourType}-${i18n.language}`}
       steps={tourSteps}
-      maskClassName={tourType === "admin" ? "admin-tour-mask" : undefined}
       onClickClose={onClose}
       onClickMask={onAdvance}
       onClickHighlighted={(e, clickProps) => {

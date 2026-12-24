@@ -21,7 +21,6 @@ import {
   useIsWorkbenchFileDragOver,
   useWorkbenchFileDrop,
 } from "@editor/components/layout/useWorkbenchFileDrop";
-import { useTitleBarStrip } from "@editor/contexts/TitleBarStripContext";
 import WorkbenchFloatingSearch from "@editor/components/shared/WorkbenchFloatingSearch";
 import LandingPage from "@editor/components/shared/LandingPage";
 import DismissAllErrorsButton from "@editor/components/shared/DismissAllErrorsButton";
@@ -50,7 +49,6 @@ export default function Workbench() {
   // A flow that owns the canvas outright (desktop onboarding's Downloads sweep).
   // Null in every other case, which is every case in core.
   const takeover = useWorkbenchTakeover();
-  const strip = useTitleBarStrip();
 
   // Use context-based hooks to eliminate all prop drilling
   const { files: activeFiles, fileIds } = useAllFiles();
@@ -110,11 +108,7 @@ export default function Workbench() {
   const showWorkbenchBar =
     topControlsAvailable && hasWorkbenchContent && !readerMode && !takeover;
   const showFloatingSearch =
-    topControlsAvailable &&
-    !hasWorkbenchContent &&
-    !readerMode &&
-    !takeover &&
-    !strip.enabled;
+    topControlsAvailable && !hasWorkbenchContent && !readerMode && !takeover;
 
   // Fetched ahead of need: while it loads, the grid is a bare spinner and the
   // view being left keeps its toolbar.

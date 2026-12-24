@@ -61,9 +61,6 @@ vi.mock("@editor/contexts/ViewerContext", () => ({
     setActiveFileIndex: vi.fn(),
   }),
 }));
-vi.mock("@editor/contexts/TitleBarStripContext", () => ({
-  useTitleBarStrip: () => ({ enabled: false }),
-}));
 vi.mock("@editor/contexts/QuickNavHostContext", () => ({
   useQuickNavHost: () => null,
 }));
@@ -73,15 +70,6 @@ vi.mock("@editor/hooks/useBaseUrl", () => ({
 }));
 vi.mock("@editor/hooks/signing/useOpenSigning", () => ({
   useOpenSigning: vi.fn(),
-}));
-vi.mock("@editor/hooks/useProcessingFolderCreation", () => ({
-  useProcessingFolderCreation: () => ({ dialog: null }),
-}));
-vi.mock("@editor/components/policies/usePoliciesEnabled", () => ({
-  usePoliciesEnabled: () => false,
-}));
-vi.mock("@editor/components/policies/PolicyAutoRunController", () => ({
-  PolicyAutoRunController: () => null,
 }));
 vi.mock("@editor/components/shared/quickNav/QuickNavHostBridge", () => ({
   QuickNavHostBridge: () => null,

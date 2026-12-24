@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import { useBanner } from "@editor/contexts/BannerContext";
 import NavigationWarningModal from "@editor/components/shared/NavigationWarningModal";
-import { TitleBarSearch } from "@editor/components/layout/TitleBarSearch";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -23,7 +22,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       `}</style>
       <div
         style={{
-          height: "var(--titlebar-body-h, 100dvh)",
+          height: "100dvh",
           display: "flex",
           flexDirection: "column",
         }}
@@ -31,9 +30,6 @@ export function AppLayout({ children }: AppLayoutProps) {
         {banner}
         <div style={{ flex: 1, minHeight: 0, height: 0 }}>{children}</div>
       </div>
-      {/* Portals Super Search into the title-bar strip when a layer provides one;
-          otherwise renders nothing. Kept here so it stays mounted across views. */}
-      <TitleBarSearch />
       <NavigationWarningModal />
     </>
   );

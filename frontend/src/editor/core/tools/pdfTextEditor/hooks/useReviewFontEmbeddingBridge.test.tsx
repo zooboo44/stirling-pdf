@@ -16,9 +16,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@editor/services/apiClient", () => ({
   default: { post: mocks.post },
 }));
-vi.mock("@editor/services/backendReadinessGuard", () => ({
-  ensureBackendReady: async () => true,
-}));
 vi.mock("@editor/services/policyFileGuard", () => ({
   assertFilesNotBlocked: () => {},
 }));

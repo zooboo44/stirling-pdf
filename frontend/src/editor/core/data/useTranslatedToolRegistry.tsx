@@ -18,7 +18,6 @@ import {
 } from "@editor/hooks/tools/shared/toolOperationTypes";
 import { adjustContrastOperationConfig } from "@editor/hooks/tools/adjustContrast/useAdjustContrastOperation";
 import { getSynonyms } from "@editor/utils/toolSynonyms";
-import { useProprietaryToolRegistry } from "@editor/data/useProprietaryToolRegistry";
 import { classifyOperationConfig } from "@editor/hooks/tools/classify/useClassifyOperation";
 import { compressOperationConfig } from "@editor/hooks/tools/compress/useCompressOperation";
 import { splitOperationConfig } from "@editor/hooks/tools/split/useSplitOperation";
@@ -80,12 +79,10 @@ export interface TranslatedToolCatalog {
 // Hook to get the translated tool registry
 export function useTranslatedToolCatalog(): TranslatedToolCatalog {
   const { t } = useTranslation();
-  const proprietaryTools = useProprietaryToolRegistry();
 
   return useMemo(() => {
     const allTools: ToolRegistry = {
       // Proprietary tools (if any)
-      ...proprietaryTools,
       // Recommended Tools in order
       pdfTextEditor: {
         icon: <Icon name="square-pen" size="1.5rem" />,
@@ -1312,5 +1309,5 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
       superTools,
       linkTools,
     };
-  }, [t, proprietaryTools]);
+  }, [t]);
 }

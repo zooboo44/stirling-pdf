@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
-import { ensureBackendReady } from "@editor/services/backendReadinessGuard";
 import { assertFilesNotBlocked } from "@editor/services/policyFileGuard";
 import { useEndpointEnabled } from "@editor/hooks/useEndpointConfig";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
-import { useCreditCheck } from "@editor/hooks/useCreditCheck";
 import { useToolResources } from "@editor/hooks/tools/shared/useToolResources";
 import {
   buildOCRFormData,
@@ -46,7 +44,6 @@ export function useEditorOcr({
   const { enabled } = useEndpointEnabled("ocr-pdf");
   usePdfAccess(fileId);
   const blockedReason = getEditorOcrBlockedReason(store.document, fileId, t);
-  const { checkCredits } = useCreditCheck("ocr", OCR_ENDPOINT);
   const { extractZipFiles } = useToolResources();
   const [running, setRunning] = useState(false);
   const requestRef = useRef<AbortController | null>(null);
@@ -101,18 +98,6 @@ export function useEditorOcr({
     try {
       assertEditorOcrAllowed(doc, fileId, t);
       assertFilesNotBlocked([fileId ?? undefined]);
-      const creditError = await checkCredits(OCR_ENDPOINT);
-      if (!isCurrent()) return;
-      if (creditError) throw new Error(creditError);
-      if (!(await ensureBackendReady(OCR_ENDPOINT))) {
-        throw new Error(
-          t(
-            "backendHealth.offline",
-            "Embedded backend is offline. Please try again shortly.",
-          ),
-        );
-      }
-      if (!isCurrent()) return;
       const { data } = await apiClient.get<{ languages: string[] }>(
         "/api/v1/ui-data/ocr-pdf",
         { signal: request.signal },
@@ -187,7 +172,6 @@ export function useEditorOcr({
     enabled,
     fileId,
     fileName,
-    checkCredits,
     i18n.language,
     extractZipFiles,
     onComplete,

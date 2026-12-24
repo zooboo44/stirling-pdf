@@ -1,4 +1,3 @@
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import { Icon } from "@editor/ui/Icon";
 import React, {
   useCallback,
@@ -142,7 +141,6 @@ export default function FileManagerView() {
           "Sign in to refresh from the server.",
         ));
   const uploadEnabled = appConfig?.storageEnabled === true;
-  const localProcessingOnly = useLocalProcessingOnly();
   const saveToServerDisabledReason: string | null =
     signInRequiredReason ??
     (uploadEnabled
@@ -1095,7 +1093,7 @@ export default function FileManagerView() {
         selectedCount={selectedFiles.length}
         onAddToWorkspace={() => handleAddToWorkspace(selectedFiles)}
         onSaveToServer={
-          !localProcessingOnly && localOnlySelectedStubs.length > 0
+          localOnlySelectedStubs.length > 0
             ? () => setSaveToServerTarget(localOnlySelectedStubs)
             : undefined
         }
@@ -1353,11 +1351,7 @@ export default function FileManagerView() {
                   }),
                 )
               }
-              onSaveToServer={
-                localProcessingOnly
-                  ? undefined
-                  : (file) => setSaveToServerTarget([file])
-              }
+              onSaveToServer={(file) => setSaveToServerTarget([file])}
               onVersionHistory={(file) => setVersionHistoryFile(file)}
               onDownloadFile={handleDownloadFile}
               onRenameFile={setRenameTarget}
@@ -1411,11 +1405,7 @@ export default function FileManagerView() {
             onAddToWorkspace={handleAddToWorkspace}
             onMove={promptMoveFiles}
             onRemove={handleRemoveFiles}
-            onSaveToServer={
-              localProcessingOnly
-                ? undefined
-                : (files) => setSaveToServerTarget(files)
-            }
+            onSaveToServer={(files) => setSaveToServerTarget(files)}
             saveToServerDisabledReason={saveToServerDisabledReason}
           />
         )}
@@ -1465,11 +1455,7 @@ export default function FileManagerView() {
               onAddToWorkspace={handleAddToWorkspace}
               onMove={promptMoveFiles}
               onRemove={handleRemoveFiles}
-              onSaveToServer={
-                localProcessingOnly
-                  ? undefined
-                  : (files) => setSaveToServerTarget(files)
-              }
+              onSaveToServer={(files) => setSaveToServerTarget(files)}
               saveToServerDisabledReason={saveToServerDisabledReason}
               compactVersions
               onOpenVersionHistory={() => {

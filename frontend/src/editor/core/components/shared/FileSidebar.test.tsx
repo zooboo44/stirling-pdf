@@ -62,10 +62,6 @@ vi.mock("@editor/hooks/useAccountIdentity", () => ({
     isAnonymous: false,
   }),
 }));
-vi.mock("@editor/hooks/useFreeCreditsSummary", () => ({
-  useFreeCreditsSummary: () => null,
-}));
-vi.mock("@editor/hooks/useOpenPlan", () => ({ useOpenPlan: () => null }));
 vi.mock("@editor/components/shared/navFooter/NavFooter", () => ({
   NavFooter: () => null,
 }));
@@ -99,12 +95,6 @@ vi.mock("@editor/components/shared/RenameFileDialog", () => ({
 }));
 vi.mock("@editor/components/shared/useFileSources", () => ({
   useFileSources: () => ({ sources: [], pickers: null }),
-}));
-vi.mock("@editor/components/shared/SidebarChecklistSlot", () => ({
-  SidebarChecklistSlot: () => null,
-}));
-vi.mock("@editor/components/chat/SidebarChat", () => ({
-  SidebarChat: () => null,
 }));
 vi.mock("@editor/extensions/openInNewWindow", () => ({
   useOpenInNewWindow: () => ({

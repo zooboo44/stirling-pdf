@@ -5,9 +5,6 @@ vi.mock("@editor/components/toast", () => ({ alert: vi.fn() }));
 vi.mock("@editor/services/specialErrorToasts", () => ({
   showSpecialErrorToast: vi.fn(() => false),
 }));
-vi.mock("@editor/services/saasErrorInterceptor", () => ({
-  handleSaaSError: vi.fn(() => false),
-}));
 vi.mock("@editor/services/errorUtils", () => ({
   broadcastErroredFiles: vi.fn(),
   extractErrorFileIds: vi.fn(() => []),
@@ -59,9 +56,6 @@ describe("401 return path is router-relative", () => {
     const handle = await loadAt("/app/", "/app/compress");
     await handle(unauthorized);
 
-    expect(sessionStorage.getItem("stirling_post_login_path")).toBe(
-      "/compress",
-    );
     expect(hrefs[0]).toBe("/app/login?from=%2Fcompress");
   });
 
@@ -69,9 +63,6 @@ describe("401 return path is router-relative", () => {
     const handle = await loadAt("/", "/compress");
     await handle(unauthorized);
 
-    expect(sessionStorage.getItem("stirling_post_login_path")).toBe(
-      "/compress",
-    );
     expect(hrefs[0]).toBe("/login?from=%2Fcompress");
   });
 });

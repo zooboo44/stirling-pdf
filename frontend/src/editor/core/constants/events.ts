@@ -1,37 +1,7 @@
-import type { LicenseNotice } from "@editor/types/types";
-
-export const SERVER_LICENSE_REQUEST_EVENT = "stirling:server-license-requested";
-export const UPGRADE_BANNER_TEST_EVENT = "stirling:upgrade-banner-test";
-export const UPGRADE_BANNER_ALERT_EVENT = "stirling:upgrade-banner-alert";
 export const START_TOUR_EVENT = "stirling:start-tour";
 export const TOUR_STATE_EVENT = "stirling:tour-state";
 
-export interface ServerLicenseRequestPayload {
-  licenseNotice?: Partial<LicenseNotice>;
-  deferUntilTourComplete?: boolean;
-  selfReportedAdmin?: boolean;
-}
-
-export type UpgradeBannerTestScenario =
-  | "friendly"
-  | "urgent-admin"
-  | "urgent-user"
-  | null;
-
-export interface UpgradeBannerTestPayload {
-  scenario: UpgradeBannerTestScenario;
-}
-
-export interface UpgradeBannerAlertPayload {
-  active: boolean;
-  audience?: "admin" | "user";
-  totalUsers?: number | null;
-  freeTierLimit?: number;
-}
-
-// Open string keyed into the tour registry (see tourRegistry.ts). Kept as a
-// named alias so intent is clear at call sites; known ids are "admin", "tools",
-// "whatsnew" but builds/features may register their own.
+/** "tools" or "whatsnew"; anything else opens "whatsnew". */
 export type TourType = string;
 
 export interface StartTourPayload {

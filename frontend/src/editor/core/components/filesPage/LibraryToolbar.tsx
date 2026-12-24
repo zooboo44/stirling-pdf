@@ -1,7 +1,5 @@
 import { MultiSelect, Select } from "@mantine/core";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import { Icon } from "@editor/ui/Icon";
 import { SegmentedControl } from "@editor/ui/SegmentedControl";
 import { FilesToolbarFilterMenu } from "@editor/components/filesPage/FilesToolbarFilterMenu";
@@ -49,15 +47,6 @@ export function LibraryToolbar({
   hideFilters = false,
 }: Props) {
   const { t } = useTranslation();
-  const localOnly = useLocalProcessingOnly();
-  useEffect(() => {
-    if (
-      localOnly &&
-      (originFilter === "cloud" || originFilter === "shared-with-me")
-    ) {
-      setOriginFilter("all");
-    }
-  }, [localOnly, originFilter, setOriginFilter]);
   return (
     <>
       {!hideFilters &&
@@ -96,12 +85,7 @@ export function LibraryToolbar({
                   value: "shared-with-me",
                   label: t("filesPage.origin.shared", "Shared"),
                 },
-              ].filter(
-                (source) =>
-                  !localOnly ||
-                  source.value === "all" ||
-                  source.value === "local",
-              )}
+              ]}
               style={{ width: 140 }}
               aria-label={t("filesPage.originFilter", "Filter by source")}
             />

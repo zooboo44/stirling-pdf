@@ -1,79 +1,21 @@
 import { useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Modal, Stack, Text } from "@mantine/core";
-import { useTranslation } from "react-i18next";
+import { AnalyticsPrompt } from "@editor/components/startup/AnalyticsPrompt";
 import { useAuth } from "@editor/auth/UseSession";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
-import { useServerExperience } from "@editor/hooks/useServerExperience";
-import { useAccountLogout } from "@editor/extensions/accountLogout";
-import {
-  accountService,
-  type AccountData,
-} from "@editor/services/accountService";
 import apiClient from "@editor/services/apiClient";
-import { withBasePath } from "@editor/constants/app";
-import { DEFAULT_RUNTIME_STATE } from "@editor/components/onboarding/orchestrator/onboardingConfig";
-import StaticOnboardingSlide from "@editor/components/onboarding/StaticOnboardingSlide";
-import { Button } from "@editor/ui/Button";
-import { Z_INDEX_ONBOARDING_CARD } from "@editor/styles/zIndex";
-import {
-  ServerSetupGate,
-  ServerSetupLoading,
-  useServerSetupPending,
-} from "@editor/components/startup/ServerSetupGate";
 
-function requiresMfaSetup(account: AccountData): boolean {
-  if (account.mfaEnabled) return false;
-  if (account.mfaRequired !== undefined) return account.mfaRequired;
-  try {
-    const settings: unknown = JSON.parse(account.settings);
-    return (
-      typeof settings === "object" &&
-      settings !== null &&
-      "mfaRequired" in settings &&
-      String(settings.mfaRequired).toLowerCase() === "true"
-    );
-  } catch {
-    return false;
-  }
-}
-
-/** Rechecks setup on app entry. */
+/** Holds the app back until an admin has answered the server's open analytics question. */
 export function StartupSetup({ children }: { children: ReactNode }) {
-  const { t } = useTranslation();
   const { config, refetch } = useAppConfig();
-  const { user, signOut, isAnonymous } = useAuth();
-  const { effectiveIsAdmin } = useServerExperience();
-  const accountLogout = useAccountLogout();
-  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
-  const [analyticsLoading, setAnalyticsLoading] = useState(false);
-  const [analyticsConfigured, setAnalyticsConfigured] = useState(false);
-  const [mfaCompleted, setMfaCompleted] = useState(false);
-  const [passwordChangedInSetup, setPasswordChangedInSetup] = useState(false);
-  const serverSetupPending = useServerSetupPending();
-  const loginEnabled = config?.enableLogin === true;
+  const { isAdmin } = useAuth();
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [answered, setAnswered] = useState(false);
 
-  const requirements = useQuery({
-    queryKey: ["startup", "requirements", user?.id, loginEnabled],
-    queryFn: async () => {
-      if (!loginEnabled || !user || isAnonymous) return null;
-      const [account, login] = await Promise.all([
-        accountService.getAccountData(),
-        accountService.getLoginPageData(),
-      ]);
-      return { account, login };
-    },
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    retry: false,
-  });
-
-  const handleAnalyticsChoice = async (enabled: boolean) => {
-    if (analyticsLoading) return;
-    setAnalyticsLoading(true);
-    setAnalyticsError(null);
+  const handleChoice = async (enabled: boolean) => {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
     const formData = new FormData();
     formData.append("enabled", String(enabled));
     try {
@@ -82,118 +24,26 @@ export function StartupSetup({ children }: { children: ReactNode }) {
         formData,
       );
       await refetch();
-      setAnalyticsConfigured(true);
-    } catch (error) {
-      setAnalyticsError(error instanceof Error ? error.message : String(error));
+      setAnswered(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
-      setAnalyticsLoading(false);
+      setSaving(false);
     }
   };
 
-  const handlePasswordChanged = async () => {
-    await accountLogout({
-      signOut,
-      redirectToLogin: () => window.location.assign(withBasePath("/login")),
-    });
-  };
+  // Without sign-in nobody is known to be the admin, so nobody is asked.
+  const canAnswer =
+    config?.enableLogin !== false && (isAdmin ?? Boolean(config?.isAdmin));
 
-  if (requirements.isPending || requirements.isFetching) {
-    return <ServerSetupLoading />;
-  }
-
-  if (requirements.isError) {
+  if (!answered && canAnswer && config?.enableAnalytics == null) {
     return (
-      <Modal
-        opened
-        onClose={() => {}}
-        withCloseButton={false}
-        closeOnEscape={false}
-        closeOnClickOutside={false}
-        title={t("common.error", "Error")}
-        zIndex={Z_INDEX_ONBOARDING_CARD}
-        centered
-      >
-        <Stack>
-          <Text role="alert">{requirements.error.message}</Text>
-          <Button onClick={() => void requirements.refetch()}>
-            {t("common.retry", "Retry")}
-          </Button>
-        </Stack>
-      </Modal>
-    );
-  }
-
-  const runtimeState = DEFAULT_RUNTIME_STATE;
-  // Server setup asks the analytics question itself, after the password change.
-  if (
-    !serverSetupPending &&
-    !analyticsConfigured &&
-    effectiveIsAdmin &&
-    config?.enableAnalytics == null
-  ) {
-    return (
-      <StaticOnboardingSlide
-        key="analytics-choice"
-        slideId="analytics-choice"
-        runtimeState={runtimeState}
-        params={{ analyticsError, analyticsLoading }}
-        onSkip={() => {}}
-        allowDismiss={false}
-        onAction={(action) => {
-          if (action === "enable-analytics" || action === "disable-analytics") {
-            void handleAnalyticsChoice(action === "enable-analytics");
-          }
-        }}
+      <AnalyticsPrompt
+        error={error}
+        onChoose={(enabled) => void handleChoice(enabled)}
       />
     );
   }
 
-  const { account, login } = requirements.data ?? {};
-  const mustChangePassword =
-    account?.changeCredsFlag === true && !passwordChangedInSetup;
-  // Server setup ends by setting the password, so it replaces this screen.
-  if (mustChangePassword && !serverSetupPending) {
-    return (
-      <StaticOnboardingSlide
-        key="first-login"
-        slideId="first-login"
-        runtimeState={runtimeState}
-        params={{
-          firstLoginUsername: account.username,
-          onPasswordChanged: handlePasswordChanged,
-          usingDefaultCredentials: login?.showDefaultCredentials,
-        }}
-        onSkip={() => {}}
-        allowDismiss={false}
-        onAction={() => {}}
-      />
-    );
-  }
-
-  if (account && requiresMfaSetup(account) && !mfaCompleted) {
-    return (
-      <StaticOnboardingSlide
-        key="mfa-setup"
-        slideId="mfa-setup"
-        runtimeState={runtimeState}
-        params={{ onMfaSetupComplete: () => setMfaCompleted(true) }}
-        onSkip={() => {}}
-        allowDismiss={false}
-        onAction={() => {}}
-      />
-    );
-  }
-
-  return (
-    <ServerSetupGate
-      passwordChange={
-        mustChangePassword
-          ? { usingDefaultCredentials: login?.showDefaultCredentials === true }
-          : undefined
-      }
-      onPasswordChanged={() => setPasswordChangedInSetup(true)}
-    >
-      {children}
-    </ServerSetupGate>
-  );
+  return <>{children}</>;
 }

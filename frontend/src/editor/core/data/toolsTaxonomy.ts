@@ -15,7 +15,6 @@ import {
   ToolId,
   ToolKind,
 } from "@editor/types/toolId";
-import { ProprietaryToolId } from "@editor/types/proprietaryToolId";
 
 export enum SubcategoryId {
   AI = "ai",
@@ -69,8 +68,6 @@ export type ToolRegistryEntry = {
   synonyms?: string[];
   // Version status indicator (e.g., "alpha", "beta")
   versionStatus?: "alpha" | "beta";
-  // Whether this tool requires premium access
-  requiresPremium?: boolean;
   // Pre-translated override for the generic "unavailable on server" tooltip label
   unavailableMessage?: string;
 };
@@ -79,10 +76,6 @@ export type RegularToolRegistry = Record<RegularToolId, ToolRegistryEntry>;
 export type SuperToolRegistry = Record<SuperToolId, ToolRegistryEntry>;
 export type LinkToolRegistry = Record<LinkToolId, ToolRegistryEntry>;
 export type ToolRegistry = Record<ToolId, ToolRegistryEntry>;
-export type ProprietaryToolRegistry = Record<
-  ProprietaryToolId,
-  ToolRegistryEntry
->;
 
 export const SUBCATEGORY_ORDER: SubcategoryId[] = [
   // First: AI steps are the ones a user is least likely to know exist.

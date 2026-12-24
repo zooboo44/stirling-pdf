@@ -5,8 +5,6 @@ import { useFilesModalContext } from "@editor/contexts/FilesModalContext";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useFileActionTerminology } from "@editor/hooks/useFileActionTerminology";
 import { useIsPhone } from "@editor/hooks/useIsMobile";
-import { useProcessingFolderCreation } from "@editor/hooks/useProcessingFolderCreation";
-import { usePoliciesEnabled } from "@editor/components/policies/usePoliciesEnabled";
 import { useIsWorkbenchFileDragOver } from "@editor/components/layout/useWorkbenchFileDrop";
 import MobileUploadModal from "@editor/components/shared/MobileUploadModal";
 import { openFilesFromDisk } from "@editor/services/openFilesFromDisk";
@@ -48,8 +46,6 @@ const AddFileCard = ({ onFilesSelected }: AddFileCardProps) => {
   const { openFilesModal } = useFilesModalContext();
   const { config } = useAppConfig();
   const isPhone = useIsPhone();
-  const folderCreation = useProcessingFolderCreation();
-  const signedIn = usePoliciesEnabled();
   const isFileDragOver = useIsWorkbenchFileDragOver();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [mobileUploadOpen, setMobileUploadOpen] = useState(false);
@@ -126,31 +122,6 @@ const AddFileCard = ({ onFilesSelected }: AddFileCardProps) => {
             >
               {terminology.addFiles}
             </Button>
-            {folderCreation.open && (
-              <Tooltip
-                label={t(
-                  "processingFolders.setup.signInRequired",
-                  "Sign in to set up folder processing",
-                )}
-                disabled={signedIn}
-                withArrow
-              >
-                {/* Wrapper keeps the tooltip on hover while the button is
-                    disabled, since a disabled button takes no pointer events. */}
-                <span className={styles.buttonWrap}>
-                  <Button
-                    fat
-                    fullWidth
-                    variant="secondary"
-                    disabled={!signedIn}
-                    leftSection={<Icon name="folder-plus" size="1rem" />}
-                    onClick={() => folderCreation.open?.()}
-                  >
-                    {t("processingFolders.setup.title")}
-                  </Button>
-                </span>
-              </Tooltip>
-            )}
           </div>
           <AddFileCardHint />
         </div>
@@ -168,7 +139,6 @@ const AddFileCard = ({ onFilesSelected }: AddFileCardProps) => {
         onClose={() => setMobileUploadOpen(false)}
         onFilesReceived={onFilesSelected}
       />
-      {folderCreation.dialog}
     </div>
   );
 };

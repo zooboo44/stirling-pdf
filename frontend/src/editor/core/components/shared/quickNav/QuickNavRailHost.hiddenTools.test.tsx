@@ -11,16 +11,6 @@ import {
   type QuickNavToolReasons,
 } from "@editor/contexts/QuickNavHostContext";
 
-vi.mock("@editor/routes/hasPortal", () => ({ HAS_PORTAL: false }));
-vi.mock("@editor/hooks/useConnectedServer", () => ({
-  useConnectedServer: () => true,
-}));
-vi.mock("@editor/hooks/useLocalProcessingOnly", () => ({
-  useLocalProcessingOnly: () => false,
-}));
-vi.mock("@editor/hooks/useProcessingFolderCreation", () => ({
-  canCreateProcessingFolders: false,
-}));
 vi.mock("@editor/ui/Icon", () => ({ Icon: () => null }));
 vi.mock("@editor/components/shared/quickNav/QuickNavRailContainer", () => ({
   QuickNavRailContainer: ({ groups }: { groups: QuickNavEntry[][] }) => (

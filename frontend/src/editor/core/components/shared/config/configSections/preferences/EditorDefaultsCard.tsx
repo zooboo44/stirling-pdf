@@ -4,8 +4,6 @@ import { Badge, Paper, Select, Stack, Switch, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { SegmentedControl } from "@editor/ui/SegmentedControl";
 import { usePreferences } from "@editor/contexts/PreferencesContext";
-import { useOfflineLicensed } from "@editor/hooks/useOfflineLicensed";
-import { useLocalProcessingOnly } from "@editor/hooks/useLocalProcessingOnly";
 import type { ToolPanelMode } from "@editor/constants/toolPanel";
 import {
   type StartupView,
@@ -22,9 +20,6 @@ export function EditorDefaultsCard() {
   const viewerZoomLabelId = `${labelIds}-viewer-zoom`;
   const hideToolsLabelId = `${labelIds}-hide-tools`;
   const hideConversionsLabelId = `${labelIds}-hide-conversions`;
-  const localOnly = useLocalProcessingOnly();
-  const offlineLicensed = useOfflineLicensed();
-  const automateHidden = localOnly || offlineLicensed;
   const { preferences, updatePreference, isPreferenceEnforced } =
     usePreferences();
 
@@ -106,17 +101,10 @@ export function EditorDefaultsCard() {
                 label: t("settings.general.startupView.read", "Reader"),
                 value: "read",
               },
-              ...(automateHidden
-                ? []
-                : [
-                    {
-                      label: t(
-                        "settings.general.startupView.automate",
-                        "Automate",
-                      ),
-                      value: "automate",
-                    },
-                  ]),
+              {
+                label: t("settings.general.startupView.automate", "Automate"),
+                value: "automate",
+              },
             ]}
           />
         </div>

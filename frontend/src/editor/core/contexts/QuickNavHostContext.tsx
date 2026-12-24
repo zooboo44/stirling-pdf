@@ -49,7 +49,6 @@ export interface QuickNavHostActions {
   selectTool?: (toolId: ToolId) => void;
   setReaderMode?: (on: boolean) => void;
   showFileLibrary?: () => void;
-  createProcessingFolder?: () => void;
   toggleNotifications?: () => void;
   goToDefaultState?: () => void;
   /** The view the user chose to launch into, where that differs from the default state. */
@@ -109,7 +108,7 @@ function sameEntries(next: QuickNavEntryId[], prev: QuickNavEntryId[]) {
 
 const QuickNavHostContext = createContext<QuickNavHostValue | null>(null);
 
-/** Outside both apps' providers, so each app registers what only it knows. */
+/** Outside the pages' providers, so each page registers what only it knows. */
 export function QuickNavHostProvider({ children }: { children: ReactNode }) {
   const [account, updateAccount] = useReducer(
     updateQuickNavAccount,

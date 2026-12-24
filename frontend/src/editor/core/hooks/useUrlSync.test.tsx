@@ -17,7 +17,7 @@ vi.mock("@editor/utils/urlRouting", () => ({
 }));
 vi.mock("@editor/utils/scarfTracking", () => ({ firePixel: vi.fn() }));
 vi.mock("@editor/contexts/AppConfigContext", () => ({
-  useAppConfig: () => ({ config: { premiumEnabled: true } }),
+  useAppConfig: () => ({ config: {} }),
 }));
 
 import { useNavigationUrlSync } from "@editor/hooks/useUrlSync";

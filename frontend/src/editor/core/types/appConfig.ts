@@ -9,7 +9,6 @@ export interface AppConfig {
   enableLogin?: boolean;
   honorOwnerPasswords?: boolean;
   blockSignedPdfEdits?: boolean;
-  showSettingsWhenNoLogin?: boolean;
   enableEmailInvites?: boolean;
   enableOAuth?: boolean;
   enableSaml?: boolean;
@@ -19,30 +18,15 @@ export interface AppConfig {
   enableAnalytics?: boolean | null;
   enablePosthog?: boolean | null;
   enableScarf?: boolean | null;
-  enableDesktopInstallSlide?: boolean;
   /** False strips the hidden novelty features - see useSecretClicks. */
   enableEasterEggs?: boolean;
   enableFeedback?: boolean;
-  premiumEnabled?: boolean;
-  premiumKey?: string;
-  /** MCP endpoint state, so the connection guide shows the right URL and auth steps. */
-  mcpEnabled?: boolean;
-  mcpAuthMode?: string;
-  mcpResourceId?: string;
-  paygEnabled?: boolean;
-  /**
-   * Whether this instance can link a Stirling (SaaS) account. False means the account-link
-   * endpoints are absent (404), which is indistinguishable from "not linked" on the client, so
-   * anything that prompts to link must gate on this first.
-   */
-  accountLinkAvailable?: boolean;
   termsAndConditions?: string;
   privacyPolicy?: string;
   cookiePolicy?: string;
   impressum?: string;
   accessibilityStatement?: string;
   runningProOrHigher?: boolean;
-  runningEE?: boolean;
   license?: string;
   SSOAutoLogin?: boolean;
   serverCertificateEnabled?: boolean;
@@ -58,10 +42,6 @@ export interface AppConfig {
   activeSecurity?: boolean;
   dependenciesReady?: boolean;
   error?: string;
-  isNewServer?: boolean;
-  /** False until an admin finishes or skips first-run server setup. */
-  setupCompleted?: boolean;
-  isNewUser?: boolean;
   /** Server tool-panel default; a stored user preference takes precedence. */
   defaultToolPanelMode?: "sidebar" | "fullscreen";
   /** Server startup-view default; a stored user preference takes precedence. */

@@ -8,7 +8,6 @@ import { useFolders } from "@editor/contexts/FolderContext";
 import { useFileActionTerminology } from "@editor/hooks/useFileActionTerminology";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useIsMobile } from "@editor/hooks/useIsMobile";
-import { CreateProcessingFolderButton } from "@editor/components/policies/CreateProcessingFolderButton";
 import { folderKind } from "@editor/types/folder";
 
 type LandingActionsProps = {
@@ -54,8 +53,6 @@ export function LandingActions({
         >
           {terminology.addFiles}
         </Button>
-
-        <CreateProcessingFolderButton />
 
         {config?.enableMobileScanner && !isMobile && (
           <Tooltip label={terminology.mobileUpload} position="bottom">

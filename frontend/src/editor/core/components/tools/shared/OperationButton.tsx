@@ -6,11 +6,8 @@ import {
   type ButtonAccent,
 } from "@editor/ui/Button";
 import { Tooltip } from "@editor/components/shared/Tooltip";
-import { Icon } from "@editor/ui/Icon";
 import { useBackendHealth } from "@editor/hooks/useBackendHealth";
-import { CloudBadge } from "@editor/components/shared/CloudBadge";
 import type { ExecuteDisabledReason } from "@editor/hooks/tools/shared/toolOperationTypes";
-import { useToolActions } from "@editor/contexts/ToolActionsContext";
 
 export interface OperationButtonProps {
   onClick?: () => void;
@@ -24,7 +21,6 @@ export interface OperationButtonProps {
   fullWidth?: boolean;
   mt?: string;
   type?: "button" | "submit" | "reset";
-  showCloudBadge?: boolean;
   "data-testid"?: string;
   "data-tour"?: string;
 }
@@ -61,13 +57,11 @@ const OperationButton = ({
   fullWidth = false,
   mt = "md",
   type = "button",
-  showCloudBadge = false,
   "data-testid": dataTestId,
   "data-tour": dataTour,
 }: OperationButtonProps) => {
   const { t } = useTranslation();
   const { isOnline, message: backendMessage } = useBackendHealth();
-  const { onEndpointUnavailableClick } = useToolActions();
   const blockedByBackend = !isOnline;
 
   const effectiveDisabled =
@@ -98,34 +92,6 @@ const OperationButton = ({
       ? (reasonTooltip[disabledReason] ?? null)
       : null;
 
-  if (disabledReason === "endpointUnavailable" && onEndpointUnavailableClick) {
-    return (
-      <Tooltip
-        content={t(
-          "tool.signInRequired",
-          "This needs a Stirling account. Sign in to continue.",
-        )}
-        position="top"
-        arrow
-      >
-        <Box mx="md" mt={mt} data-testid="sign-in-required">
-          <Button
-            type="button"
-            fullWidth
-            variant="primary"
-            leftSection={<Icon name="log-in" size="1rem" />}
-            onClick={onEndpointUnavailableClick}
-            data-testid={dataTestId}
-            data-tour={dataTour}
-            style={{ minHeight: "2.5rem", height: "auto" }}
-          >
-            {t("tool.signInToUse", "Sign in to use")}
-          </Button>
-        </Box>
-      </Tooltip>
-    );
-  }
-
   const sharedVariant: ButtonVariant =
     operationButtonVariantMap[variant] ?? "primary";
   const sharedAccent: ButtonAccent =
@@ -154,11 +120,6 @@ const OperationButton = ({
       {isLoading
         ? loadingText || t("loading", "Loading...")
         : submitText || t("submit", "Submit")}
-      {showCloudBadge && (
-        <Box style={{ position: "absolute", top: 4, right: 4 }}>
-          <CloudBadge />
-        </Box>
-      )}
     </Button>
   );
 

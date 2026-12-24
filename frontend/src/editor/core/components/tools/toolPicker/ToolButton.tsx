@@ -20,9 +20,6 @@ import {
   getToolDisabledReason,
   resolveDisabledMessage,
 } from "@editor/components/tools/fullscreen/shared";
-import { useAppConfig } from "@editor/contexts/AppConfigContext";
-import { CloudBadge } from "@editor/components/shared/CloudBadge";
-import { useWillUseCloud } from "@editor/hooks/useWillUseCloud";
 
 interface ToolButtonProps {
   id: ToolId;
@@ -34,8 +31,6 @@ interface ToolButtonProps {
   matchedSynonym?: string;
   hasStars?: boolean;
   showDescription?: boolean;
-  /** Called when an unavailable tool is clicked; if provided, overrides the default no-op */
-  onUnavailableClick?: () => void;
   badgeCount?: number;
 }
 
@@ -48,45 +43,20 @@ const ToolButton: React.FC<ToolButtonProps> = ({
   matchedSynonym,
   hasStars = false,
   showDescription = false,
-  onUnavailableClick,
   badgeCount,
 }) => {
   const { t } = useTranslation();
-  const { config } = useAppConfig();
-  const premiumEnabled = config?.premiumEnabled;
   const { isFavorite, toolAvailability } = useToolWorkflowData();
   const { toggleFavorite } = useToolWorkflowActions();
-  const disabledReason = getToolDisabledReason(
-    id,
-    tool,
-    toolAvailability,
-    premiumEnabled,
-  );
+  const disabledReason = getToolDisabledReason(id, tool, toolAvailability);
   const isUnavailable = disabledReason !== null;
-  // If onUnavailableClick is provided for a non-comingSoon tool, render as "cloud-available":
-  // full opacity, cloud badge, normal tooltip — clicking still fires onUnavailableClick (e.g. sign-in).
-  const showAsCloudAvailable =
-    isUnavailable &&
-    !!onUnavailableClick &&
-    disabledReason !== "comingSoon" &&
-    disabledReason !== "selfHostedOffline";
-  const visuallyUnavailable = isUnavailable && !showAsCloudAvailable;
   const { hotkeys } = useHotkeys();
   const binding = hotkeys[id];
   const { getToolNavigation } = useToolNavigation();
   const fav = isFavorite(id);
 
-  // Check if this tool will route to SaaS backend (desktop only)
-  const rawEndpoint = tool.operationConfig?.endpoint;
-  const endpointString =
-    typeof rawEndpoint === "string" ? rawEndpoint : undefined;
-  const usesCloud = useWillUseCloud(endpointString);
-
   const handleClick = (id: ToolId) => {
-    if (isUnavailable) {
-      onUnavailableClick?.();
-      return;
-    }
+    if (isUnavailable) return;
     if (tool.link) {
       // Open external link in new tab
       window.open(tool.link, "_blank", "noopener,noreferrer");
@@ -104,7 +74,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
 
   const disabledMessage = resolveDisabledMessage(t, disabledReason, tool);
 
-  const tooltipContent = visuallyUnavailable ? (
+  const tooltipContent = isUnavailable ? (
     <span>
       <strong>{disabledMessage}</strong> {tool.description}
     </span>
@@ -146,7 +116,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
     <ToolIcon
       icon={tool.icon}
       color="var(--tool-button-fg)"
-      opacity={visuallyUnavailable ? 0.25 : 1}
+      opacity={isUnavailable ? 0.25 : 1}
     />
   );
   const buttonContent = (
@@ -175,7 +145,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
           style={{
             display: "inline-block",
             maxWidth: "100%",
-            opacity: visuallyUnavailable ? 0.25 : 1,
+            opacity: isUnavailable ? 0.25 : 1,
           }}
         />
         {tool.versionStatus === "alpha" && (
@@ -183,7 +153,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
             size="xs"
             variant="light"
             color="orange"
-            style={{ flexShrink: 0, opacity: visuallyUnavailable ? 0.25 : 1 }}
+            style={{ flexShrink: 0, opacity: isUnavailable ? 0.25 : 1 }}
           >
             {t("toolPanel.alpha", "Alpha")}
           </Badge>
@@ -198,12 +168,11 @@ const ToolButton: React.FC<ToolButtonProps> = ({
             {badgeCount}
           </Badge>
         )}
-        {usesCloud && !visuallyUnavailable && <CloudBadge />}
       </div>
       {showDescription && tool.description && (
         <span
           className="tool-button__description"
-          style={{ opacity: visuallyUnavailable ? 0.25 : 1 }}
+          style={{ opacity: isUnavailable ? 0.25 : 1 }}
         >
           {tool.description}
         </span>
@@ -213,7 +182,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
           style={{
             fontSize: "0.75rem",
             color: "var(--mantine-color-dimmed)",
-            opacity: visuallyUnavailable ? 0.25 : 1,
+            opacity: isUnavailable ? 0.25 : 1,
             marginTop: "1px",
             overflow: "visible",
             whiteSpace: "nowrap",
@@ -297,7 +266,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
       leftSection={buttonIcon}
       style={{
         borderRadius: 0,
-        cursor: visuallyUnavailable ? "not-allowed" : undefined,
+        cursor: isUnavailable ? "not-allowed" : undefined,
         overflow: "visible",
         ...selectedBg,
       }}
@@ -307,7 +276,7 @@ const ToolButton: React.FC<ToolButtonProps> = ({
   );
 
   const star =
-    hasStars && !visuallyUnavailable ? (
+    hasStars && !isUnavailable ? (
       <FavoriteStar
         isFavorite={fav}
         onToggle={() => toggleFavorite(id)}

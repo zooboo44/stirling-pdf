@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
-import { ensureBackendReady } from "@editor/services/backendReadinessGuard";
 import { assertFilesNotBlocked } from "@editor/services/policyFileGuard";
 import { useEndpointEnabled } from "@editor/hooks/useEndpointConfig";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
@@ -106,15 +105,6 @@ export function useReviewFontEmbeddingBridge({
     });
     try {
       assertFilesNotBlocked([sourceFileId ?? undefined]);
-      if (!(await ensureBackendReady(EMBED_FONTS_ENDPOINT))) {
-        throw new Error(
-          t(
-            "backendHealth.offline",
-            "Embedded backend is offline. Please try again shortly.",
-          ),
-        );
-      }
-      if (!isCurrent()) return false;
       const name = fileName?.trim() || "document.pdf";
       const form = new FormData();
       form.append(

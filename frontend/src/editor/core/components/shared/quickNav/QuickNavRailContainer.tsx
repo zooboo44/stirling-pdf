@@ -13,7 +13,6 @@ import {
 } from "@editor/components/shared/quickNav/QuickNavRailBase";
 import { QuickNavRailAccount } from "@editor/components/shared/quickNav/QuickNavRailAccount";
 import { QuickNavRailNotifications } from "@editor/components/shared/quickNav/QuickNavRailNotifications";
-import { QuickNavRailFooterExtensions } from "@editor/components/shared/quickNav/QuickNavRailFooterExtensions";
 import "@editor/components/shared/quickNav/QuickNavRailContainer.css";
 
 export type {
@@ -35,8 +34,6 @@ export interface QuickNavRailContainerProps extends Omit<
   /** Omitted in builds with no docs to browse. */
   onOpenDocs?: () => void;
   docsActive?: boolean;
-  /** Omitted in builds with no processor to invite anyone into. */
-  onInvite?: () => void;
   onToggleNotifications?: () => void;
   notificationsOpen?: boolean;
   identity?: QuickNavIdentity | null;
@@ -51,7 +48,6 @@ export function QuickNavRailContainer({
   accountActive = false,
   onOpenDocs,
   docsActive = false,
-  onInvite,
   onToggleNotifications,
   notificationsOpen,
   identity = null,
@@ -68,18 +64,10 @@ export function QuickNavRailContainer({
           footer={
             // Always rendered: the bell lives here too, so gating the footer hides it.
             <div className="quick-nav-rail-footer">
-              <QuickNavRailFooterExtensions />
               <QuickNavRailNotifications
                 onToggle={onToggleNotifications}
                 open={notificationsOpen}
               />
-              {onInvite && (
-                <RailButton
-                  label={t("quickNav.invite", "Invite")}
-                  icon={<Icon name="user-plus" size="1.125rem" />}
-                  onClick={onInvite}
-                />
-              )}
               {onOpenDocs && (
                 <RailButton
                   label={t("quickNav.docs", "Documentation")}

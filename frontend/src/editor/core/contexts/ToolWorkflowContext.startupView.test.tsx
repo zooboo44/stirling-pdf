@@ -25,7 +25,7 @@ const originalGet = apiClient.get.bind(apiClient);
 function LaunchProbe() {
   const workflow = useToolWorkflow();
   const { preferences } = usePreferences();
-  const { configFromServer, loading } = useAppConfig();
+  const { configFromServer, loading, refetch } = useAppConfig();
   const { pathname } = useLocation();
   return (
     <div
@@ -38,6 +38,7 @@ function LaunchProbe() {
       data-from-server={String(configFromServer)}
       data-loading={String(loading)}
       data-path={pathname}
+      onClick={() => void refetch()}
     />
   );
 }
@@ -197,9 +198,8 @@ describe("server default reaches the launch view", () => {
       expect(launch).toHaveAttribute("data-reader", "false");
       expect(launch).toHaveAttribute("data-startup", "tools");
 
-      await act(async () => {
-        window.dispatchEvent(new CustomEvent("jwt-available"));
-      });
+      // Signing in asks for the config again.
+      fireEvent.click(launch);
 
       await waitFor(() => {
         expect(launch).toHaveAttribute("data-reader", "true");

@@ -216,12 +216,6 @@
   color: var(--c-text-muted);
 }
 
-/* A section that draws its own header and gutters gets the whole pane. */
-.settings-page .modal-body.is-full-bleed {
-  max-width: none;
-  padding: 0;
-}
-
 /* The mobile bar, hidden until the panes stack. */
 .settings-page__mobile-bar {
   display: none;

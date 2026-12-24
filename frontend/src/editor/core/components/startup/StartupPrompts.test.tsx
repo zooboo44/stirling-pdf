@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import { type ComponentProps } from "react";
 import {
   act,
   cleanup,
@@ -27,8 +26,6 @@ import {
 import { AppLayout } from "@editor/components/AppLayout";
 import { AppRoot } from "@editor/components/layout/AppRoot";
 import { BannerProvider } from "@editor/contexts/BannerContext";
-import type StaticOnboardingSlide from "@editor/components/onboarding/StaticOnboardingSlide";
-import type { AccountData } from "@editor/services/accountService";
 import type { useAuth } from "@editor/auth/UseSession";
 
 const h = vi.hoisted<{
@@ -37,8 +34,6 @@ const h = vi.hoisted<{
   };
   get: Mock;
   post: Mock;
-  getAccountData: Mock;
-  logout: Mock;
   tracking: Mock;
 }>(() => ({
   auth: {
@@ -49,8 +44,6 @@ const h = vi.hoisted<{
   },
   get: vi.fn(),
   post: vi.fn(),
-  getAccountData: vi.fn(),
-  logout: vi.fn(),
   tracking: vi.fn(),
 }));
 vi.mock("@editor/pages/HomePage", () => ({ default: () => null }));
@@ -63,15 +56,6 @@ vi.mock("@editor/auth/UseSession", () => ({ useAuth: () => h.auth }));
 vi.mock("@editor/services/apiClient", () => ({
   default: { get: h.get, post: h.post },
 }));
-vi.mock("@editor/services/accountService", () => ({
-  accountService: {
-    getAccountData: h.getAccountData,
-    getLoginPageData: async () => ({ showDefaultCredentials: true }),
-  },
-}));
-vi.mock("@editor/extensions/accountLogout", () => ({
-  useAccountLogout: () => h.logout,
-}));
 vi.mock("@editor/hooks/useCookieConsentInitialization", () => ({
   useCookieConsentInitialization: () => h.tracking(),
 }));
@@ -81,29 +65,7 @@ vi.mock("@editor/hooks/useScarfTracking", () => ({
 vi.mock("@editor/hooks/usePosthogTracking", () => ({
   usePosthogTracking: () => {},
 }));
-vi.mock("@editor/components/onboarding/StaticOnboardingSlide", () => ({
-  default: ({
-    slideId,
-    params,
-    onAction,
-    allowDismiss,
-  }: ComponentProps<typeof StaticOnboardingSlide>) => (
-    <div role="dialog" aria-label={slideId} data-dismissible={allowDismiss}>
-      {params?.firstLoginUsername}
-      <span>{params?.analyticsError}</span>
-      <button onClick={() => onAction("disable-analytics")}>
-        Decline analytics
-      </button>
-      <button onClick={() => params?.onPasswordChanged?.()}>
-        Change password
-      </button>
-      <button onClick={() => params?.onMfaSetupComplete?.()}>Finish MFA</button>
-    </div>
-  ),
-}));
-
 let config: AppConfig;
-let account: AccountData;
 let disclaimer: {
   enabled: boolean;
   showInAnonymousMode: boolean;
@@ -114,11 +76,7 @@ const clients: QueryClient[] = [];
 
 function Navigation() {
   const navigate = useNavigate();
-  return (
-    <button onClick={() => navigate("/processor/policies")}>
-      Go to Processor
-    </button>
-  );
+  return <button onClick={() => navigate("/settings")}>Go to settings</button>;
 }
 
 function TestApp({ path, client }: { path: string; client: QueryClient }) {
@@ -165,14 +123,6 @@ describe("startup prompts", () => {
     h.auth.loading = false;
     h.auth.isAnonymous = false;
     config = { enableLogin: true, isAdmin: true, enableAnalytics: false };
-    account = {
-      username: "admin",
-      role: "ROLE_ADMIN",
-      settings: "{}",
-      changeCredsFlag: false,
-      oAuth2Login: false,
-      saml2Login: false,
-    };
     disclaimer = {
       enabled: false,
       showInAnonymousMode: false,
@@ -185,7 +135,6 @@ describe("startup prompts", () => {
         return { data: disclaimer };
       throw new Error(`Unexpected request: ${url}`);
     });
-    h.getAccountData.mockImplementation(async () => ({ ...account }));
     h.post.mockImplementation(async () => {
       config = { ...config, enableAnalytics: false };
     });
@@ -200,61 +149,54 @@ describe("startup prompts", () => {
     "/editor",
     "/compress",
     "/settings/account",
-    "/processor",
-    "/processor/policies",
+    "/docs",
     "/share",
-    "/share/",
     "/share/token/extra",
-    "/invite",
-    "/workflow/sign",
     "/mobile-scanner/extra",
     "/login/extra",
-    "/auth",
-    "/forgot-password",
-    "/reset-password",
-    "/oauth/consent",
-    "/link",
-  ])("requires the password change on direct entry to %s", async (path) => {
-    account.changeCredsFlag = true;
+  ])("asks an admin about analytics on direct entry to %s", async (path) => {
+    config.enableAnalytics = null;
     renderAt(path);
-    const dialog = await screen.findByRole("dialog", { name: "first-login" });
-    expect(dialog).toHaveTextContent("admin");
-    expect(dialog).toHaveAttribute("data-dismissible", "false");
+    expect(
+      await screen.findByRole("dialog", { name: "analytics.title" }),
+    ).toBeVisible();
     expect(h.tracking).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText("Change password"));
-    expect(h.logout).toHaveBeenCalledWith(
-      expect.objectContaining({ signOut: h.auth.signOut }),
-    );
   });
 
-  it("does not let tour bypass or completed onboarding suppress account setup", async () => {
+  it("asks even when tours are bypassed", async () => {
     sessionStorage.setItem("onboarding::bypass-all", "true");
-    localStorage.setItem("onboarding::completed", "true");
-    account.changeCredsFlag = true;
-    renderAt("/processor?bypassOnboarding=true");
+    config.enableAnalytics = null;
+    renderAt("/editor?bypassOnboarding=true");
     expect(
-      await screen.findByRole("dialog", { name: "first-login" }),
+      await screen.findByRole("dialog", { name: "analytics.title" }),
     ).toBeVisible();
   });
 
-  it("checks the account after an interactive login without a reload", async () => {
+  it("asks after an interactive login without a reload", async () => {
     h.auth.user = null;
-    account.changeCredsFlag = true;
+    config.enableAnalytics = null;
     const view = renderAt("/editor");
     await act(async () => {});
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     h.auth.user = { id: "admin" };
     view.refresh();
     expect(
-      await screen.findByRole("dialog", { name: "first-login" }),
+      await screen.findByRole("dialog", { name: "analytics.title" }),
     ).toBeVisible();
   });
 
-  it.each(["/processor", "/share"])(
-    "sequences analytics, MFA, agreement and cookie consent on %s",
+  it("does not ask people who are not admins", async () => {
+    config.enableAnalytics = null;
+    config.isAdmin = false;
+    renderAt("/editor");
+    await waitFor(() => expect(h.tracking).toHaveBeenCalled());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it.each(["/editor", "/share"])(
+    "sequences analytics, agreement and cookie consent on %s",
     async (path) => {
       config.enableAnalytics = null;
-      account.mfaRequired = true;
       disclaimer = {
         enabled: true,
         showInAnonymousMode: false,
@@ -263,21 +205,19 @@ describe("startup prompts", () => {
       };
       renderAt(path);
       expect(
-        await screen.findByRole("dialog", { name: "analytics-choice" }),
+        await screen.findByRole("dialog", { name: "analytics.title" }),
       ).toBeVisible();
       expect(screen.queryByText("Company agreement")).not.toBeInTheDocument();
-      fireEvent.click(screen.getByText("Decline analytics"));
-      expect(
-        await screen.findByRole("dialog", { name: "mfa-setup" }),
-      ).toBeVisible();
-      expect(h.post).toHaveBeenCalledWith(
-        "/api/v1/settings/update-enable-analytics",
-        expect.any(FormData),
+      fireEvent.click(screen.getByRole("button", { name: "no" }));
+      await waitFor(() =>
+        expect(h.post).toHaveBeenCalledWith(
+          "/api/v1/settings/update-enable-analytics",
+          expect.any(FormData),
+        ),
       );
       expect((h.post.mock.calls[0][1] as FormData).get("enabled")).toBe(
         "false",
       );
-      fireEvent.click(screen.getByText("Finish MFA"));
       expect(
         await screen.findByText("Company agreement", {}, { timeout: 5000 }),
       ).toBeVisible();
@@ -292,9 +232,9 @@ describe("startup prompts", () => {
   it("keeps the analytics prompt open when saving fails", async () => {
     config.enableAnalytics = null;
     h.post.mockRejectedValueOnce(new Error("Could not save"));
-    renderAt("/processor");
-    await screen.findByRole("dialog", { name: "analytics-choice" });
-    fireEvent.click(screen.getByText("Decline analytics"));
+    renderAt("/editor");
+    await screen.findByRole("dialog", { name: "analytics.title" });
+    fireEvent.click(screen.getByRole("button", { name: "no" }));
     expect(await screen.findByText("Could not save")).toBeVisible();
     expect(h.tracking).not.toHaveBeenCalled();
   });
@@ -304,7 +244,7 @@ describe("startup prompts", () => {
       defaultOptions: { queries: { retry: false, gcTime: 0 } },
     });
     client.setQueryData(["editor", "appConfig"], { ...config });
-    renderAt("/processor", client);
+    renderAt("/editor", client);
     await waitFor(() => expect(h.tracking).toHaveBeenCalled());
     expect(h.get).not.toHaveBeenCalledWith(
       "/api/v1/config/app-config",
@@ -327,25 +267,16 @@ describe("startup prompts", () => {
     await waitFor(() => expect(h.tracking).toHaveBeenCalled());
     editor.unmount();
     h.tracking.mockClear();
-    renderAt("/processor");
+    renderAt("/settings");
     await waitFor(() => expect(h.tracking).toHaveBeenCalled());
     expect(screen.queryByText("Company agreement")).not.toBeInTheDocument();
   });
 
-  it("allows login-disabled servers without calling account endpoints", async () => {
+  it("starts tracking straight away on a login-disabled server", async () => {
     config.enableLogin = false;
     h.auth.user = null;
     renderAt("/editor");
     await waitFor(() => expect(h.tracking).toHaveBeenCalled());
-    expect(h.getAccountData).not.toHaveBeenCalled();
-  });
-
-  it("does not request MFA setup from an account that has already enabled it", async () => {
-    account.mfaRequired = true;
-    account.mfaEnabled = true;
-    renderAt("/processor");
-    await waitFor(() => expect(h.tracking).toHaveBeenCalled());
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("does not initialize consent while declining the login agreement", async () => {
@@ -356,7 +287,7 @@ describe("startup prompts", () => {
       format: "markdown",
     };
     h.auth.signOut.mockReturnValue(new Promise(() => {}));
-    renderAt("/processor");
+    renderAt("/editor");
     await screen.findByText("Company agreement");
     fireEvent.click(
       screen.getByRole("button", { name: "loginAgreementDecline" }),
@@ -364,21 +295,5 @@ describe("startup prompts", () => {
     await act(async () => {});
     expect(h.auth.signOut).toHaveBeenCalled();
     expect(h.tracking).not.toHaveBeenCalled();
-  });
-
-  it("offers a retry when the required account lookup fails", async () => {
-    h.getAccountData.mockRejectedValueOnce(
-      new Error("Account lookup unavailable"),
-    );
-    account.changeCredsFlag = true;
-    renderAt("/processor");
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Account lookup unavailable",
-    );
-    expect(h.tracking).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "common.retry" }));
-    expect(
-      await screen.findByRole("dialog", { name: "first-login" }),
-    ).toBeVisible();
   });
 });

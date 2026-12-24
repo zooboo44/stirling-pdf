@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { markOnboardingCompleted } from "@editor/components/onboarding/orchestrator/onboardingStorage";
 
 const SESSION_KEY = "onboarding::bypass-all";
 const PARAM_KEY = "bypassOnboarding";
@@ -33,8 +32,7 @@ function setStoredBypass(enabled: boolean): void {
 
 /**
  * Detects the `bypassOnboarding` query parameter and stores it in session storage
- * so that onboarding remains disabled while the app is open. Also marks onboarding
- * as completed to ensure any dependent UI elements remain hidden.
+ * so that guided tours stay disabled while the app is open.
  */
 export function useBypassOnboarding(): boolean {
   const location = useLocation();
@@ -57,7 +55,6 @@ export function useBypassOnboarding(): boolean {
     setBypassOnboarding(nextBypass);
     if (nextBypass) {
       setStoredBypass(true);
-      markOnboardingCompleted();
     }
   }, [shouldBypassFromSearch]);
 
