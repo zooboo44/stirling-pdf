@@ -31,7 +31,12 @@ import stirling.software.common.util.JpdfiumNativePreloader;
 
 @Slf4j
 @EnableScheduling
-@SpringBootApplication(scanBasePackages = {"stirling.software.SPDF", "stirling.software.common"})
+@SpringBootApplication(
+        scanBasePackages = {
+            "stirling.software.SPDF",
+            "stirling.software.common",
+            "stirling.software.accounts"
+        })
 public class SPDFApplication {
 
     private static final Pattern PORT_SUFFIX_PATTERN = Pattern.compile(".+:\\d+$");

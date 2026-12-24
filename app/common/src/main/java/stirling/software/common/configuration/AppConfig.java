@@ -144,7 +144,7 @@ public class AppConfig {
 
     @Bean(name = "activeSecurity")
     public boolean missingActiveSecurity() {
-        return false;
+        return loginEnabled();
     }
 
     @Bean(name = "directoryFilter")

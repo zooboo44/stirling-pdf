@@ -438,6 +438,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
                             "X-Stirling-Detected-Fields")
                     .allowCredentials(true)
                     .maxAge(3600);
+        } else if (applicationProperties.getSecurity() != null
+                && applicationProperties.getSecurity().isEnableLogin()) {
+            logger.debug("Login is on and no CORS origins are configured; same origin only.");
         } else {
             // Default to allowing all origins when nothing is configured
             logger.debug(

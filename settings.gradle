@@ -25,7 +25,8 @@ plugins {
 
 rootProject.name = 'Stirling PDF'
 
-include 'stirling-pdf', 'common'
+include 'stirling-pdf', 'common', 'accounts'
 
 project(':stirling-pdf').projectDir = file('app/core')
 project(':common'      ).projectDir = file('app/common')
+project(':accounts'    ).projectDir = file('app/accounts')

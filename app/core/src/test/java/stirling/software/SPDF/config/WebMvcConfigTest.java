@@ -10,6 +10,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -328,6 +329,28 @@ class WebMvcConfigTest {
             registry = mock(CorsRegistry.class);
             registration = mock(CorsRegistration.class, RETURNS_DEEP_STUBS);
             when(registry.addMapping(anyString())).thenReturn(registration);
+        }
+
+        @Test
+        @DisplayName("login on and nothing configured: no cross-origin access")
+        void loginOnRegistersNothing() {
+            ApplicationProperties real = new ApplicationProperties();
+            real.getSecurity().setEnableLogin(true);
+
+            new WebMvcConfig(endpointInterceptor, pdfMetricsInterceptor, real)
+                    .addCorsMappings(registry);
+
+            verifyNoInteractions(registry);
+        }
+
+        @Test
+        @DisplayName("login off and nothing configured: any origin")
+        void loginOffAllowsAnyOrigin() {
+            new WebMvcConfig(
+                            endpointInterceptor, pdfMetricsInterceptor, new ApplicationProperties())
+                    .addCorsMappings(registry);
+
+            verify(registry).addMapping("/**");
         }
 
         @Test

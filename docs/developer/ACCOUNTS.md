@@ -46,7 +46,8 @@ There is never a limit on the number of accounts, keys, spaces or members.
   code and `/api/v1/accounts/setup` requires it. Setup is closed once any account exists.
 - The last enabled administrator cannot be demoted, disabled or deleted.
 - Everything needs authentication except static assets, the sign-in and setup endpoints, the
-  public app config and the health check.
+  public app config, the health check, and the two endpoints a phone calls after scanning a QR code
+  (`mobile-scanner/validate-session/{id}` and `mobile-scanner/upload/{id}`).
 
 ### Endpoints (JSON)
 

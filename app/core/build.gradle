@@ -11,6 +11,8 @@ configurations {
 
 dependencies {
     implementation project(':common')
+    // runtimeOnly keeps core from importing accounts classes; integrate through :common interfaces.
+    runtimeOnly project(':accounts')
     implementation 'org.springframework.boot:spring-boot-starter-jetty'
     implementation 'org.eclipse.jetty.compression:jetty-compression-server'
     implementation 'org.eclipse.jetty.http2:jetty-http2-server'

@@ -206,11 +206,13 @@ class AppConfigTest {
         }
 
         @Test
-        @DisplayName("activeSecurity reflects classpath presence of SecurityConfiguration")
+        @DisplayName("activeSecurity follows security.enableLogin")
         void activeSecurity() {
-            // Just exercise the branch; result depends on classpath, assert it does not throw.
-            boolean present = appConfig.missingActiveSecurity();
-            assertThat(present).isIn(true, false);
+            assertThat(appConfig.missingActiveSecurity()).isFalse();
+
+            applicationProperties.getSecurity().setEnableLogin(true);
+
+            assertThat(appConfig.missingActiveSecurity()).isTrue();
         }
 
         @Test
