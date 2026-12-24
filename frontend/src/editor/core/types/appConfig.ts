@@ -11,7 +11,6 @@ export interface AppConfig {
   blockSignedPdfEdits?: boolean;
   enableOAuth?: boolean;
   isAdmin?: boolean;
-  shouldShowUpdate?: boolean;
   enableAlphaFunctionality?: boolean;
   enableAnalytics?: boolean | null;
   enablePosthog?: boolean | null;
@@ -25,7 +24,6 @@ export interface AppConfig {
   impressum?: string;
   accessibilityStatement?: string;
   runningProOrHigher?: boolean;
-  license?: string;
   serverCertificateEnabled?: boolean;
   hardwareSigningAvailable?: boolean;
   enableMobileScanner?: boolean;
@@ -35,8 +33,6 @@ export interface AppConfig {
   mobileScannerPageFormat?: string;
   mobileScannerStretchToFit?: boolean;
   appVersion?: string;
-  machineType?: string;
-  activeSecurity?: boolean;
   dependenciesReady?: boolean;
   error?: string;
   /** Server tool-panel default; a stored user preference takes precedence. */

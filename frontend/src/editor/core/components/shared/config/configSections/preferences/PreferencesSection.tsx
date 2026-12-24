@@ -1,11 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@editor/components/shared/config/SettingsCard";
-import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { AdminSetupBanner } from "@editor/components/shared/config/configSections/preferences/AdminSetupBanner";
 import { AppearanceCard } from "@editor/components/shared/config/configSections/preferences/AppearanceCard";
 import { EditorDefaultsCard } from "@editor/components/shared/config/configSections/preferences/EditorDefaultsCard";
 import { DownloadsCard } from "@editor/components/shared/config/configSections/preferences/DownloadsCard";
-import { SoftwareUpdatesCard } from "@editor/components/shared/config/configSections/preferences/SoftwareUpdatesCard";
 import { HotkeysCard } from "@editor/components/shared/config/configSections/preferences/HotkeysCard";
 import "@editor/components/shared/config/configSections/preferences/PreferencesSection.css";
 
@@ -24,11 +22,7 @@ function focusIsHotkeys(): boolean {
  */
 export default function PreferencesSection() {
   const { t } = useTranslation();
-  const { config } = useAppConfig();
   const startHotkeysOpen = focusIsHotkeys();
-
-  // Not mounting the card is what skips the update check.
-  const showUpdates = Boolean(config?.appVersion);
 
   return (
     <div className="settings-section-container">
@@ -55,15 +49,6 @@ export default function PreferencesSection() {
         >
           <DownloadsCard />
         </SettingsCard>
-
-        {showUpdates && (
-          <SettingsCard
-            id="softwareUpdates"
-            title={t("settings.general.updates.title", "Software Updates")}
-          >
-            <SoftwareUpdatesCard />
-          </SettingsCard>
-        )}
 
         <SettingsCard
           id="hotkeys"

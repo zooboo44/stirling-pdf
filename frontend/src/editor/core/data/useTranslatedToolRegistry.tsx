@@ -1092,28 +1092,6 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         supportsAutomate: false,
         automationSettings: null,
       },
-      devFolderScanning: {
-        icon: (
-          <Icon
-            name="external-link"
-            size="1.5rem"
-            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
-          />
-        ),
-        name: t("home.devFolderScanning.title", "Automated Folder Scanning"),
-        component: null,
-        description: t(
-          "home.devFolderScanning.desc",
-          "Link to automated folder scanning guide",
-        ),
-        categoryId: ToolCategoryId.ADVANCED_TOOLS,
-        subcategoryId: SubcategoryId.DEVELOPER_TOOLS,
-        link: "https://docs.stirlingpdf.com/Configuration/Folder%20Scanning/",
-        endpoints: ["dev-folder-scanning-docs"],
-        synonyms: getSynonyms(t, "devFolderScanning"),
-        supportsAutomate: false,
-        automationSettings: null,
-      },
       // Recommended Tools
       compare: {
         icon: <Icon name="image-compare" size="1.5rem" />,

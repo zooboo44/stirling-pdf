@@ -72,21 +72,6 @@ export function AnalyticsPrompt({ error, onChoose }: AnalyticsPromptProps) {
                   "analytics.paragraph2",
                   "Please consider enabling analytics to help Stirling-PDF grow and to allow us to understand our users better.",
                 )}
-                <div className={styles.learnMore}>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      window.open(
-                        "https://docs.stirlingpdf.com/analytics-telemetry/",
-                        "_blank",
-                      )
-                    }
-                    rightSection={<Icon name="external-link" size={16} />}
-                  >
-                    {t("analytics.learnMore", "Learn more about our analytics")}
-                  </Button>
-                </div>
                 {error && <div className={styles.error}>{error}</div>}
               </div>
               <div className={styles.footer}>

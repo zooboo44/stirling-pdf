@@ -244,7 +244,6 @@ const MISSING_TOOL_ICONS = {
   pdfTextEditor: "file-pen",
   formFill: "list-checks",
   devApi: "api",
-  devFolderScanning: "folder-open",
 };
 
 const kebab = (id) => id.replace(/([A-Z])/g, "-$1").toLowerCase();

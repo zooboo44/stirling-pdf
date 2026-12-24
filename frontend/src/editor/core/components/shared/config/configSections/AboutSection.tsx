@@ -36,16 +36,7 @@ export default function AboutSection({ onRequestClose }: AboutSectionProps) {
           <HelpSection onRequestClose={onRequestClose} />
         </SettingsCard>
 
-        <SettingsCard
-          id="legal"
-          title={t("settings.legal.label", "Legal")}
-          description={t(
-            "settings.legal.description",
-            "Terms, privacy policy and your cookie preferences.",
-          )}
-        >
-          <LegalSection />
-        </SettingsCard>
+        <LegalSection />
 
         <SettingsCard
           id="frontendThirdPartyLicenses"

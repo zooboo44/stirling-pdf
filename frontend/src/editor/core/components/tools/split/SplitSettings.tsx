@@ -7,6 +7,7 @@ import {
   Text,
   Select,
 } from "@mantine/core";
+import { withBasePath } from "@editor/constants/app";
 import { Icon } from "@editor/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { SPLIT_METHODS } from "@editor/constants/splitConstants";
@@ -207,7 +208,9 @@ const SplitSettings = ({
   const renderByPageDividerForm = () => (
     <Stack gap="sm">
       <Anchor
-        href="https://stirlingpdf.io/files/Auto%20Splitter%20Divider%20(with%20instructions).pdf"
+        href={withBasePath(
+          "/files/Auto%20Splitter%20Divider%20(with%20instructions).pdf",
+        )}
         target="_blank"
         size="sm"
         style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}

@@ -52,6 +52,5 @@
   "multiTool": "multi-tool",
   "read": "read",
   "automate": "automate",
-  "devApi": "dev-api",
-  "devFolderScanning": "dev-folder-scanning"
+  "devApi": "dev-api"
 }

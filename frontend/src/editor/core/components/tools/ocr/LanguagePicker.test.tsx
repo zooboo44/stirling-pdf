@@ -79,7 +79,7 @@ describe("LanguagePicker", () => {
     ).not.toBeInTheDocument();
   });
 
-  test("falls back to the setup guide when the backend cannot install languages", async () => {
+  test("offers only installed languages when the backend cannot install more", async () => {
     get.mockImplementation((url: string) =>
       url === LANGUAGE_CATALOG_ENDPOINT
         ? Promise.reject(new Error("404"))
@@ -88,8 +88,11 @@ describe("LanguagePicker", () => {
     renderPicker();
     await openDropdown();
 
-    expect(await screen.findByText("View setup guide →")).toBeInTheDocument();
+    expect(await screen.findByText("English")).toBeInTheDocument();
     expect(screen.queryByText(/French \(/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Languages showing a size are added/),
+    ).not.toBeInTheDocument();
   });
 
   test("leaves languages already in the selection alone instead of installing them", async () => {

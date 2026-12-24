@@ -26,7 +26,7 @@ import apiClient from "@editor/services/apiClient";
 import { getAuthHeaders } from "@editor/services/apiClientSetup";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
 
-// Use the configured API base (e.g. api.stirling.com), not the page origin.
+// Use the configured API base, not the page origin.
 const API_BASE = (apiClient.defaults.baseURL ?? "").replace(/\/+$/, "");
 
 type SignatureTab = "draw" | "type" | "photo";

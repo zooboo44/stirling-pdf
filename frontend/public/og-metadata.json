@@ -306,12 +306,6 @@
       "description": "Link to API documentation",
       "noindex": true
     },
-    "devFolderScanning": {
-      "image": "/og_images/dev-folder-scanning.png",
-      "title": "Automated Folder Scanning - Stirling PDF",
-      "description": "Link to automated folder scanning guide",
-      "noindex": true
-    },
     "/editor": {
       "image": "/og_images/home.png",
       "title": "Editor - Stirling PDF",
@@ -536,7 +530,6 @@
     "/read": "read",
     "/automate": "automate",
     "/dev-api": "devApi",
-    "/dev-folder-scanning": "devFolderScanning",
     "/split-pdfs": "split",
     "/merge-pdfs": "merge",
     "/compress-pdf": "compress",

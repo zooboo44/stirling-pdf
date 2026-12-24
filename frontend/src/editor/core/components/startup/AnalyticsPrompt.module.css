@@ -78,10 +78,6 @@
   font-weight: 600;
 }
 
-.learnMore {
-  text-align: right;
-}
-
 .error {
   color: var(--color-red-dark);
   margin-top: 12px;

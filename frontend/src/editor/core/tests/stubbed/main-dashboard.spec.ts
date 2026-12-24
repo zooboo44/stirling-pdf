@@ -103,6 +103,16 @@ test.describe("2. Main Dashboard / Home Page", () => {
     test("legal links live in Settings → Legal, not in a footer", async ({
       page,
     }) => {
+      await page.route("**/api/v1/ui-data/footer-info", (route) =>
+        route.fulfill({
+          json: {
+            analyticsEnabled: false,
+            privacyPolicy: "https://example.com/privacy",
+            termsAndConditions: "https://example.com/terms",
+          },
+        }),
+      );
+      await page.reload();
       await expect(
         page.locator('[data-testid="config-button"]').first(),
       ).toBeVisible({ timeout: 10000 });
