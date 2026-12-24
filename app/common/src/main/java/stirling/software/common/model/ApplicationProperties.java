@@ -3,12 +3,7 @@ package stirling.software.common.model;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.net.InetAddress;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -24,7 +19,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.EnumerablePropertySource;
 import org.springframework.core.env.PropertySource;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.EncodedResource;
@@ -36,14 +30,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.annotation.PostConstruct;
 
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 
 import stirling.software.common.configuration.InstallationPathConfig;
 import stirling.software.common.configuration.YamlPropertySourceFactory;
-import stirling.software.common.constants.JwtConstants;
 import stirling.software.common.model.exception.UnsupportedProviderException;
 import stirling.software.common.model.oauth2.GitHubProvider;
 import stirling.software.common.model.oauth2.GoogleProvider;
@@ -66,26 +57,16 @@ public class ApplicationProperties {
     private Ui ui = new Ui();
     private Endpoints endpoints = new Endpoints();
     private Metrics metrics = new Metrics();
-    private ToolRecommendations toolRecommendations = new ToolRecommendations();
     private AutomaticallyGenerated automaticallyGenerated = new AutomaticallyGenerated();
 
-    private Mail mail = new Mail();
     private Telegram telegram = new Telegram();
 
     private Premium premium = new Premium();
 
-    @JsonIgnore // Deprecated - completely hidden from JSON serialization
-    private EnterpriseEdition enterpriseEdition = new EnterpriseEdition();
-
     private AutoPipeline autoPipeline = new AutoPipeline();
     private ProcessExecutor processExecutor = new ProcessExecutor();
-    private AiEngine aiEngine = new AiEngine();
-    private FormDetection formDetection = new FormDetection();
-    private Docparse docparse = new Docparse();
-    private Mcp mcp = new Mcp();
     private InternalApi internalApi = new InternalApi();
     private Cluster cluster = new Cluster();
-    private SecondLevelCache secondLevelCache = new SecondLevelCache();
     private Policies policies = new Policies();
 
     @Bean
@@ -328,377 +309,6 @@ public class ApplicationProperties {
         private boolean allowCustomApiIntegrations = true;
 
         private long webhookMaxBytes = 104857600L;
-    }
-
-    @Data
-    public static class AiEngine {
-        private boolean enabled = false;
-
-        /** {@code SELF_HOSTED} calls {@link #url}; {@code CLOUD} runs AI on Stirling Cloud. */
-        private AiEngineMode mode = AiEngineMode.SELF_HOSTED;
-
-        private String url = "http://localhost:5001";
-        private int timeoutSeconds = 120;
-
-        /**
-         * Longer timeout for heavy operations like RAG ingestion, which embeds the whole document
-         * and can take multiple minutes for large books. Applied per-call when the caller
-         * explicitly requests it via {@code AiEngineClient.postWithTimeout}.
-         */
-        private int longRunningTimeoutSeconds = 600;
-
-        /** Timeout (seconds) for the SSE stream held open by long-running orchestrator runs. */
-        private int streamTimeoutSeconds = 1800;
-
-        /**
-         * Whether the processor pushes settings-derived AI config to the engine on startup/save.
-         * Pin false for env-driven deployments (SaaS) to keep the engine env-controlled.
-         */
-        private boolean pushConfigToEngine = true;
-
-        /** Model + provider selection, forwarded to the engine per-request. */
-        private Models models = new Models();
-
-        /** Retrieval-augmented-generation (RAG) knobs, forwarded to the engine per-request. */
-        private Rag rag = new Rag();
-
-        /** Request size / cost guardrails. */
-        private Limits limits = new Limits();
-
-        /** Per-capability on/off switches so an admin can disable individual AI tools. */
-        private Features features = new Features();
-
-        /**
-         * Cloud mode only: whether Stirling Cloud may keep document text for later questions. AI
-         * tools send page text either way, so this controls retention, not what leaves the server.
-         */
-        private boolean cloudDocumentIndexing = false;
-
-        /**
-         * Stirling Cloud's API host; blank uses the account-link host, the only one the device
-         * credential is valid for. Not in settings.yml: set it via env or custom_settings.yml.
-         */
-        private String cloudBaseUrl = "";
-
-        public enum AiEngineMode {
-            SELF_HOSTED,
-            CLOUD
-        }
-
-        @Data
-        public static class Models {
-            /** Provider driving the model strings: 'anthropic', 'openai', 'ollama', or 'custom'. */
-            private String provider = "anthropic";
-
-            /** High-quality tier model name (without provider prefix), e.g. 'claude-haiku-5-5'. */
-            private String smartModel = "claude-haiku-5-5";
-
-            /** Cheap/fast tier model name (without provider prefix). */
-            private String fastModel = "claude-haiku-5-5";
-
-            private int smartMaxTokens = 8192;
-            private int fastMaxTokens = 2048;
-
-            /**
-             * API key for the selected provider (secret; masked). Empty means the engine uses its
-             * own env credential (e.g. ANTHROPIC_API_KEY).
-             */
-            private String apiKey = "";
-
-            /**
-             * OpenAI-compatible base URL for 'ollama' / 'custom' providers (e.g.
-             * http://ollama:11434/v1). Ignored for anthropic/openai. SSRF-sensitive - admin only.
-             */
-            private String baseUrl = "";
-        }
-
-        @Data
-        public static class Rag {
-            /**
-             * Embedding provider: 'voyageai', 'openai', 'ollama', or 'custom' (OpenAI-compatible).
-             */
-            private String embeddingProvider = "voyageai";
-
-            /** Embedding model name (without provider prefix), e.g. 'voyage-4'. */
-            private String embeddingModel = "voyage-4";
-
-            /**
-             * Secret API key for the embedding provider; masked + env-overridable like
-             * models.apiKey.
-             */
-            private String embeddingApiKey = "";
-
-            /**
-             * OpenAI-compatible base URL for 'ollama' / 'custom' embedding providers (e.g.
-             * http://ollama:11434/v1). Ignored for voyageai/openai. SSRF-sensitive - admin only.
-             */
-            private String embeddingBaseUrl = "";
-
-            /** How many chunks retrieval returns per search. */
-            private int topK = 20;
-
-            /** Per-run cap on knowledge-search tool calls before the agent must answer. */
-            private int maxSearches = 5;
-        }
-
-        @Data
-        public static class Limits {
-            private int maxPages = 200;
-            private int maxCharacters = 200000;
-
-            /** Process-wide cap on concurrent model API calls (engine restart to apply). */
-            private int modelMaxConcurrency = 32;
-        }
-
-        @Data
-        public static class Features {
-            private boolean chat = true;
-            private boolean documentQuestions = true;
-            private boolean createPdf = true;
-            private boolean mathAuditor = true;
-            private boolean pdfComment = true;
-            private boolean classify = true;
-        }
-    }
-
-    /**
-     * Auto Form Detection settings. The model itself is downloaded on demand by an admin (see
-     * {@code /api/v1/form/form-detection-model/*}); only lightweight pointers are persisted here.
-     */
-    @Data
-    public static class FormDetection {
-        /** Master on/off switch for the whole feature (admin-controlled). */
-        private boolean enabled = true;
-
-        /** Id of the installed model; blank means none installed. */
-        private String activeModelId = "";
-
-        /** Optional override dir; blank uses {@code <configs>/models/form-detection}. */
-        private String modelDir = "";
-
-        /**
-         * Read-only dir of image-baked models, activated on startup when none is active and read in
-         * place rather than copied. Blank disables seeding.
-         */
-        private String preinstalledModelDir = "";
-    }
-
-    /**
-     * DocParse settings (top-level {@code docparse.*}): document understanding for ingestion
-     * pipelines.
-     */
-    @Data
-    public static class Docparse {
-
-        /** Master switch; hides the DocParse endpoints when false. */
-        private boolean enabled = true;
-    }
-
-    /**
-     * Model Context Protocol (MCP) server configuration. All keys live under the top-level {@code
-     * mcp.*} prefix. {@link #enabled} defaults to {@code false}: when off, no MCP beans are wired,
-     * no /mcp endpoint exists, and no protected-resource metadata is published.
-     */
-    @Data
-    public static class Mcp {
-
-        /** Master switch. When {@code false} (default), no MCP beans are wired. */
-        private boolean enabled = false;
-
-        /**
-         * When {@code true} (default), invocations require an OAuth scope: {@code mcp.tools.read}
-         * for read-style operations and {@code mcp.tools.write} for write/destructive ones. When
-         * {@code false}, scope checks are skipped (use only if your IdP issues a single coarse
-         * scope).
-         */
-        private boolean scopesEnabled = true;
-
-        /**
-         * Tool allow-list (operation ids, e.g. {@code compress-pdf}). When non-empty, ONLY these
-         * operations are exposed over MCP; everything else is hidden, undescribable, and
-         * uninvocable - on top of the global endpoint enable/disable config. Empty = allow all.
-         */
-        private List<String> allowedOperations = new ArrayList<>();
-
-        /**
-         * Tool deny-list (operation ids). Any operation listed here is removed from MCP even if it
-         * would otherwise be allowed. Applied after {@link #allowedOperations}. url-to-pdf is never
-         * offered over MCP, whatever either list says.
-         */
-        private List<String> blockedOperations = new ArrayList<>();
-
-        /** Max MCP request body size in bytes; inline file uploads ride in the JSON-RPC body. */
-        private long maxRequestBytes = 10L * 1024 * 1024;
-
-        /** Largest file {@code stirling_download} returns inline as base64. */
-        private long maxInlineResponseBytes = 10L * 1024 * 1024;
-
-        /**
-         * Most bytes of stored files one tool call reads into memory as inputs, summed across every
-         * file it names; 0 or less means no limit.
-         */
-        private long maxInputFileBytes = 500L * 1024 * 1024;
-
-        /** Most stored files one tool call may name as inputs; 0 or less means no limit. */
-        private int maxInputFiles = 50;
-
-        /** How long tool results stay downloadable before storage deletes them. */
-        private int resultTtlMinutes = 60;
-
-        /** Keep results as the user's temporary stored files; false = the shared temp store. */
-        private boolean storeResults = true;
-
-        /** Result download links: private (sign-in), public (anyone with the link) or off. */
-        private String downloadLinks = "private";
-
-        /** Also return results as base64: auto (only without stored files), always or never. */
-        private String inlineResults = "auto";
-
-        /** Wait this long for an operation, then hand back a job id to poll (0 = always wait). */
-        private int syncWaitSeconds = 100;
-
-        /** Tool calls each user may make per minute (0 = unlimited). */
-        private int rateLimitPerMinute = 60;
-
-        /**
-         * Operations one user may have running at once on a node, counting jobs still running after
-         * the client got a job id (0 = unlimited).
-         */
-        private int maxConcurrentCallsPerUser = 4;
-
-        /** Let chat apps run multi-step pipelines and use the team's saved automations. */
-        private boolean automationsEnabled = true;
-
-        /** Most steps one pipeline call may chain. */
-        private int maxPipelineSteps = 10;
-
-        /** Most bytes of step results one pipeline call holds between steps; 0 means no limit. */
-        private long maxPipelineCarryBytes = 500L * 1024 * 1024;
-
-        /** Serve the in-chat widget (MCP Apps) and the file picker tool. */
-        private boolean widgetEnabled = true;
-
-        /**
-         * Attachment hosts (HTTPS): suffix, {@code *} in one label, or lone {@code *}. Empty = off.
-         */
-        private List<String> fileUrlAllowedHosts =
-                new ArrayList<>(
-                        List.of(
-                                "oaiusercontent.com",
-                                "openai.com",
-                                "chatgpt.com",
-                                // ChatGPT serves attachments from regional Azure blob accounts.
-                                "oaisdmntpr*.blob.core.windows.net"));
-
-        /** Max size of a file fetched from a chat app's download URL. */
-        private long maxFileUrlBytes = 100L * 1024 * 1024;
-
-        private Auth auth = new Auth();
-
-        @Data
-        public static class Auth {
-            /**
-             * {@code oauth} (default): resource server for an external IdP. {@code builtin}: also
-             * Stirling's own OAuth 2.1 authorization server. {@code apikey}: X-API-KEY, no OAuth.
-             */
-            private String mode = "oauth";
-
-            /** OAuth2 issuer URI, e.g. {@code http://localhost:9000}. Required when MCP is on. */
-            private String issuerUri = "";
-
-            /**
-             * JWKS URI. When blank, derived from the issuer's {@code
-             * /.well-known/openid-configuration} document.
-             */
-            private String jwksUri = "";
-
-            /**
-             * RFC 8707 resource identifier of THIS MCP server, e.g. {@code
-             * http://localhost:8080/mcp}. Tokens that do not list this id in their {@code aud}
-             * claim are rejected with HTTP 401.
-             */
-            private String resourceId = "";
-
-            /**
-             * Additional JWT audiences accepted at the MCP endpoint, on top of {@link #resourceId}.
-             * Empty (default) keeps strict RFC 8707 binding. Some IdPs cannot mint
-             * resource-specific audiences - e.g. Supabase's OAuth server always issues {@code
-             * aud=authenticated} - so operators list the audience their IdP actually emits here
-             * (env: {@code MCP_AUTH_ACCEPTEDAUDIENCES}, comma-separated).
-             */
-            private List<String> acceptedAudiences = new ArrayList<>();
-
-            /**
-             * JWT claim whose value is matched against a provisioned Stirling username. Defaults to
-             * {@code sub}; set to {@code email} or {@code preferred_username} to match how your IdP
-             * maps users to Stirling accounts.
-             */
-            private String usernameClaim = "sub";
-
-            /**
-             * When {@code true} (default), a validated token is accepted only if its {@link
-             * #usernameClaim} value resolves to an existing, enabled Stirling user account. Tokens
-             * whose subject has no Stirling account (or a disabled one) are rejected with HTTP 403.
-             * Set to {@code false} only if you intentionally want any IdP-valid token to use MCP
-             * without a local account.
-             */
-            private boolean requireExistingAccount = true;
-
-            /** Create a disabled account for an unknown IdP subject instead of a 403. */
-            private boolean autoProvisionUsers = false;
-
-            /**
-             * Bind a token to an account that has no IdP link when the username claim matches its
-             * username. Off on SaaS, where web sign-in only ever uses the Supabase link.
-             */
-            private boolean matchUnlinkedByUsername = true;
-
-            private Builtin builtin = new Builtin();
-
-            /** Built-in authorization server settings ({@code mode: builtin}). */
-            @Data
-            public static class Builtin {
-
-                /** Token issuer. Blank derives it from resourceId minus the trailing /mcp. */
-                private String issuer = "";
-
-                /**
-                 * RFC 7591 dynamic client registration; clients that cannot pre-register need it.
-                 */
-                private boolean allowDynamicRegistration = true;
-
-                /** Accept https client_id URLs as Client ID Metadata Documents. */
-                private boolean allowClientMetadataDocuments = true;
-
-                /** Access-token lifetime in minutes. */
-                private int accessTokenMinutes = 60;
-
-                /** Refresh-token lifetime in days. Zero disables refresh tokens. */
-                private int refreshTokenDays = 30;
-
-                /** Authorization-code lifetime in seconds; also bounds the consent screen. */
-                private int authorizationCodeSeconds = 300;
-
-                /** Per-IP hourly cap on dynamic client registrations. */
-                private int registrationsPerHourPerIp = 20;
-            }
-        }
-    }
-
-    /**
-     * Hibernate second-level cache scope, bound under the top-level {@code secondLevelCache.*}
-     * prefix.
-     */
-    @Data
-    public static class SecondLevelCache {
-
-        /**
-         * The JCache regions are process-local: a write on one instance cannot evict another
-         * instance's entries, so a revocation or role change reaches the other instances only when
-         * the region TTL lapses. Multi-instance deployments either set {@code cluster.enabled=true}
-         * (which disables the cache) or turn it off here.
-         */
-        private boolean enabled = true;
     }
 
     /** Cluster backplane config, bound under the top-level {@code cluster.*} prefix. */
@@ -1054,31 +664,20 @@ public class ApplicationProperties {
         private boolean blockSignedPdfEdits = false;
         private InitialLogin initialLogin = new InitialLogin();
         private OAUTH2 oauth2 = new OAUTH2();
-        private SAML2 saml2 = new SAML2();
         private int loginAttemptCount;
         private long loginResetTimeMinutes;
         // Days to keep the audit log; 0 or less keeps it forever.
         private int auditRetentionDays = 90;
         private String loginMethod = "all";
         private String customGlobalAPIKey;
-        // Bearer token (32+ chars) for SCIM 2.0 provisioning at /api/v1/scim/v2; blank disables it.
-        @ToString.Exclude private String scimToken;
-        // SCIM DELETE erases the user and their files; when false it only deactivates them.
-        private boolean scimDeleteRemovesUser = false;
-        private Jwt jwt = new Jwt();
         private Validation validation = new Validation();
         private Timestamp timestamp = new Timestamp();
         private String xFrameOptions = "DENY";
 
-        public Boolean isAltLogin() {
-            return saml2.getEnabled() || oauth2.getEnabled();
-        }
-
         public enum LoginMethods {
             ALL("all"),
             NORMAL("normal"),
-            OAUTH2("oauth2"),
-            SAML2("saml2");
+            OAUTH2("oauth2");
 
             private String method;
 
@@ -1100,105 +699,14 @@ public class ApplicationProperties {
         public boolean isOauth2Active() {
             return (oauth2 != null
                     && oauth2.getEnabled()
-                    && !loginMethod.equalsIgnoreCase(LoginMethods.NORMAL.toString()));
-        }
-
-        public boolean isSaml2Active() {
-            return (saml2 != null
-                    && saml2.getEnabled()
-                    && !loginMethod.equalsIgnoreCase(LoginMethods.NORMAL.toString()));
+                    && (loginMethod.equalsIgnoreCase(LoginMethods.OAUTH2.toString())
+                            || loginMethod.equalsIgnoreCase(LoginMethods.ALL.toString())));
         }
 
         @Data
         public static class InitialLogin {
             private String username;
             @ToString.Exclude private String password;
-        }
-
-        @Getter
-        @Setter
-        @ToString
-        public static class SAML2 {
-            private String provider;
-            private Boolean enabled = false;
-            private Boolean autoCreateUser = true;
-            private Boolean blockRegistration = false;
-            private String registrationId = "stirling";
-
-            // Opt-in public URL for SAML endpoints; wins over system.backendUrl when set.
-            private String redirectBaseUrl;
-
-            @ToString.Exclude
-            @JsonProperty("idpMetadataUri")
-            private String idpMetadataUri;
-
-            private String idpSingleLogoutUrl;
-            private String idpSingleLoginUrl;
-            private String idpIssuer;
-
-            @JsonProperty("idpCert")
-            private String idpCert;
-
-            @ToString.Exclude
-            @JsonProperty("privateKey")
-            private String privateKey;
-
-            @ToString.Exclude
-            @JsonProperty("spCert")
-            private String spCert;
-
-            @JsonIgnore
-            public InputStream getIdpMetadataUri() throws IOException {
-                if (idpMetadataUri.startsWith("classpath:")) {
-                    return new ClassPathResource(idpMetadataUri.substring("classpath:".length()))
-                            .getInputStream();
-                }
-                try {
-                    URI uri = new URI(idpMetadataUri);
-                    URL url = uri.toURL();
-                    HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-                    connection.setRequestMethod("GET");
-                    return connection.getInputStream();
-                } catch (URISyntaxException e) {
-                    throw new IOException("Invalid URI format: " + idpMetadataUri, e);
-                }
-            }
-
-            @JsonIgnore
-            public Resource getSpCert() {
-                if (spCert == null) return null;
-                if (spCert.startsWith("classpath:")) {
-                    return new ClassPathResource(spCert.substring("classpath:".length()));
-                } else {
-                    return fileResource(spCert);
-                }
-            }
-
-            @JsonIgnore
-            public Resource getIdpCert() {
-                if (idpCert == null) return null;
-                if (idpCert.startsWith("classpath:")) {
-                    return new ClassPathResource(idpCert.substring("classpath:".length()));
-                } else {
-                    return fileResource(idpCert);
-                }
-            }
-
-            @JsonIgnore
-            public Resource getPrivateKey() {
-                if (privateKey == null) return null;
-                if (privateKey.startsWith("classpath:")) {
-                    return new ClassPathResource(privateKey.substring("classpath:".length()));
-                } else {
-                    return fileResource(privateKey);
-                }
-            }
-
-            // Accept Spring's "file:" prefix, otherwise it becomes part of the path
-            private static Resource fileResource(String path) {
-                return new FileSystemResource(
-                        path.startsWith("file:") ? path.substring("file:".length()) : path);
-            }
         }
 
         @Data
@@ -1268,108 +776,6 @@ public class ApplicationProperties {
                                                 + " https://github.com/Stirling-Tools/Stirling-PDF/issues");
                     };
                 }
-            }
-        }
-
-        /**
-         * JWT token configuration.
-         *
-         * <p><b>BREAKING CHANGE (v2.0):</b> Default token expiry increased from 12 hours (720
-         * minutes) to 24 hours (1440 minutes). If you require the previous behavior, explicitly set
-         * {@code tokenExpiryMinutes: 720} in your configuration.
-         */
-        @Data
-        public static class Jwt {
-            private boolean enableKeystore = true;
-            private boolean enableKeyCleanup = true;
-
-            /**
-             * JWT access token lifetime in minutes for web clients.
-             *
-             * <p>Default: {@value JwtConstants#DEFAULT_TOKEN_EXPIRY_MINUTES} minutes (24 hours).
-             *
-             * <p><b>BREAKING CHANGE:</b> Previously hardcoded to 720 minutes (12 hours). Now
-             * defaults to 1440 minutes (24 hours).
-             */
-            private int tokenExpiryMinutes = JwtConstants.DEFAULT_TOKEN_EXPIRY_MINUTES;
-
-            /**
-             * JWT access token lifetime in minutes for desktop clients (Tauri app).
-             *
-             * <p>Desktop clients are automatically detected via User-Agent header and receive
-             * longer-lived tokens because they run on personal devices with OS-level encrypted
-             * storage (macOS Keychain, Windows Credential Manager, Linux Secret Service).
-             *
-             * <p>This provides better UX (login once per month) while maintaining security through
-             * device encryption and secure storage, matching the behavior of popular desktop apps
-             * like Slack, Discord, VS Code, etc.
-             *
-             * <p>Default: 43200 minutes (30 days).
-             */
-            private int desktopTokenExpiryMinutes = 43200;
-
-            /**
-             * Allowed clock skew in seconds for JWT validation.
-             *
-             * <p>Tolerates small time drift between client and server clocks. Tokens that are
-             * slightly expired or slightly in the future (within this window) will still be
-             * accepted.
-             *
-             * <p>Default: {@value JwtConstants#DEFAULT_CLOCK_SKEW_SECONDS} seconds.
-             */
-            private int allowedClockSkewSeconds = JwtConstants.DEFAULT_CLOCK_SKEW_SECONDS;
-
-            /**
-             * Grace period in minutes for refreshing expired tokens.
-             *
-             * <p>Allows token refresh using an expired access token if the token expired within
-             * this many minutes. This provides better UX by allowing users to refresh slightly
-             * expired tokens without re-authentication.
-             *
-             * <p>Rate limiting is applied to prevent abuse of expired tokens within the grace
-             * window (max {@value JwtConstants#MAX_REFRESH_ATTEMPTS_IN_GRACE} attempts).
-             *
-             * <p>Default: {@value JwtConstants#DEFAULT_REFRESH_GRACE_MINUTES} minutes.
-             */
-            private int refreshGraceMinutes = JwtConstants.DEFAULT_REFRESH_GRACE_MINUTES;
-
-            /**
-             * Calculate number of days to retain old JWT signing keys.
-             *
-             * <p>Automatically calculated based on the longest token lifetime plus a proportional
-             * safety buffer. Keys must be retained for at least as long as the tokens they signed
-             * remain valid, otherwise token verification will fail.
-             *
-             * <p>Formula: ceil((maxTokenExpiry + 10% buffer + refreshGrace + clockSkew) / 1440)
-             *
-             * <p>The buffer includes:
-             *
-             * <ul>
-             *   <li>10% of token lifetime (scales with token duration)
-             *   <li>Token refresh grace period ({@link #refreshGraceMinutes})
-             *   <li>Clock skew tolerance ({@link #allowedClockSkewSeconds} converted to minutes)
-             * </ul>
-             *
-             * @return calculated key retention period in days
-             */
-            public int getKeyRetentionDays() {
-                final int MINUTES_PER_DAY = 1440;
-                final double BUFFER_PERCENTAGE = 0.10; // 10% buffer
-
-                int maxTokenExpiryMinutes = Math.max(tokenExpiryMinutes, desktopTokenExpiryMinutes);
-
-                // Add 10% buffer (scales with token lifetime)
-                int bufferMinutes = (int) Math.ceil(maxTokenExpiryMinutes * BUFFER_PERCENTAGE);
-
-                // Add refresh grace period
-                bufferMinutes += refreshGraceMinutes;
-
-                // Add clock skew (convert seconds to minutes, round up)
-                bufferMinutes += (int) Math.ceil(allowedClockSkewSeconds / 60.0);
-
-                // Total retention in minutes, convert to days (round up)
-                int totalMinutes = maxTokenExpiryMinutes + bufferMinutes;
-                return (int) Math.ceil(totalMinutes / (double) MINUTES_PER_DAY);
             }
         }
 
@@ -1454,7 +860,6 @@ public class ApplicationProperties {
         private CustomPaths customPaths = new CustomPaths();
         private String fileUploadLimit;
         private TempFileManagement tempFileManagement = new TempFileManagement();
-        private DatabaseBackup databaseBackup = new DatabaseBackup();
         private List<String> corsAllowedOrigins = new ArrayList<>();
         private String backendUrl; // Backend base URL for SAML/OAuth/API callbacks (e.g.
         // 'http://localhost:8080', 'https://api.example.com'). Required for
@@ -1504,114 +909,12 @@ public class ApplicationProperties {
     @Data
     public static class Storage {
         private boolean enabled = true;
-        private String provider = "local";
         private Local local = new Local();
-        private S3 s3 = new S3();
-        private Quotas quotas = new Quotas();
-        private Sharing sharing = new Sharing();
-        private Signing signing = new Signing();
-        private Encryption encryption = new Encryption();
-
-        /**
-         * Encryption at rest for stored files (Pro/Enterprise). Enabling encrypts new writes;
-         * disabling later only stops encrypting new writes — existing encrypted files keep
-         * decrypting as long as the key material is present. The master key is resolved like the
-         * credential key: {@code stirling.security.fileEncryptionKey} property, {@code
-         * STIRLING_FILE_ENCRYPTION_KEY} env var, or an auto-generated {@code file-encryption.key}
-         * in the config directory.
-         */
-        @Data
-        public static class Encryption {
-            private boolean enabled = false;
-
-            /**
-             * Emit an audit event for every decrypt of an encrypted blob. Compliance reviewers
-             * (HIPAA) expect read audit, so it defaults on; busy multi-user installs can disable.
-             * Denied decrypts and key lifecycle events are always audited regardless.
-             */
-            private boolean auditReads = true;
-        }
 
         @Data
         public static class Local {
             private String basePath = InstallationPathConfig.getPath() + "storage";
         }
-
-        @Data
-        public static class S3 {
-            /**
-             * Optional custom endpoint (e.g. {@code https://<account>.r2.cloudflarestorage.com},
-             * {@code https://<project>.supabase.co/storage/v1/s3}, or {@code http://localhost:9000}
-             * for MinIO). Blank = use AWS regional default.
-             */
-            private String endpoint = "";
-
-            private String bucket = "";
-
-            private String region = "us-east-1";
-
-            private String accessKey = "";
-            private String secretKey = "";
-
-            /**
-             * When {@code true} use path-style URLs ({@code <endpoint>/<bucket>/<key>}) instead of
-             * virtual-hosted ({@code <bucket>.<endpoint>/<key>}). MinIO and most S3-compatible
-             * gateways require path-style; AWS S3 prefers virtual-hosted.
-             */
-            private boolean pathStyleAccess = false;
-
-            /**
-             * When {@code false} (default), {@code endpoint} hostnames that resolve to private,
-             * loopback, or link-local addresses are rejected at startup to block SSRF attacks via
-             * the cloud metadata service (e.g. {@code http://169.254.169.254/}). Set to {@code
-             * true} to opt in for MinIO / in-cluster S3 endpoints on private networks.
-             */
-            private boolean allowPrivateEndpoints = false;
-
-            /**
-             * Controls when the SDK adds an {@code x-amz-checksum-*} header on PUT/UploadPart.
-             * Default {@code WHEN_SUPPORTED} (the SDK default since 2.30) makes the SDK send a
-             * CRC32 checksum on every upload - this works on AWS S3, MinIO, current Supabase,
-             * Backblaze B2 (post-July-2025), and modern R2. Set to {@code WHEN_REQUIRED} to
-             * suppress the auto-checksum on vendors that reject unknown {@code x-amz-checksum-*}
-             * headers (older Backblaze B2, some R2 corner cases, GCS S3 endpoint). Invalid values
-             * fall back to {@code WHEN_SUPPORTED}.
-             */
-            private String requestChecksumCalculation = "WHEN_SUPPORTED";
-
-            /**
-             * Controls when the SDK validates returned {@code x-amz-checksum-*} headers on GET
-             * responses. Default {@code WHEN_SUPPORTED}. Set to {@code WHEN_REQUIRED} if your
-             * vendor never returns these headers and you see false-positive checksum-mismatch
-             * errors. Invalid values fall back to {@code WHEN_SUPPORTED}.
-             */
-            private String responseChecksumValidation = "WHEN_SUPPORTED";
-        }
-
-        @Data
-        public static class Sharing {
-            private boolean enabled = true;
-            private boolean linkEnabled = true;
-            private boolean emailEnabled = false;
-            private int linkExpirationDays = 3;
-        }
-
-        @Data
-        public static class Quotas {
-            private long maxStorageMbPerUser = -1;
-            private long maxStorageMbTotal = -1;
-            private long maxFileMb = -1;
-        }
-
-        @Data
-        public static class Signing {
-            private boolean enabled = true;
-        }
-    }
-
-    @Data
-    public static class DatabaseBackup {
-        private String cron = "0 0 0 * * ?"; // daily at midnight
     }
 
     @Data
@@ -1761,97 +1064,11 @@ public class ApplicationProperties {
     }
 
     @Data
-    public static class ToolRecommendations {
-        private boolean enabled = true;
-        // How long usage and workflow rollups are kept before the retention sweep removes them.
-        private int retentionDays = 180;
-        // Scoring lookback window; events in the recent window count double.
-        private int windowDays = 30;
-        private int recentWindowDays = 7;
-
-        // The getters below clamp rather than reject: a mistyped window should narrow the ranking,
-        // never stop the app booting.
-
-        public int getWindowDays() {
-            return Math.max(1, windowDays);
-        }
-
-        /** Beyond the scoring window every event would be "recent", which says nothing. */
-        public int getRecentWindowDays() {
-            return Math.min(Math.max(0, recentWindowDays), getWindowDays());
-        }
-
-        /**
-         * Zero or less disables the sweep. Otherwise it never runs inside the scoring window, so
-         * retention cannot delete the days the ranking is still reading.
-         */
-        public int getRetentionDays() {
-            return retentionDays <= 0 ? retentionDays : Math.max(retentionDays, getWindowDays());
-        }
-    }
-
-    @Data
     public static class AutomaticallyGenerated {
         @ToString.Exclude private String key;
         private String UUID;
         private String appVersion;
         private Boolean isNewServer;
-    }
-
-    // TODO: Remove post migration
-    @Data
-    @Deprecated(since = "0.45.0")
-    public static class EnterpriseEdition {
-        private boolean enabled;
-        @ToString.Exclude private String key;
-        private int maxUsers;
-        private CustomMetadata customMetadata = new CustomMetadata();
-
-        @Deprecated
-        @Data
-        public static class CustomMetadata {
-            private boolean autoUpdateMetadata;
-            private String author;
-            private String creator;
-            private String producer;
-
-            @Deprecated
-            public String getCreator() {
-                return creator == null || creator.trim().isEmpty() ? "Stirling-PDF" : creator;
-            }
-
-            @Deprecated
-            public String getProducer() {
-                return producer == null || producer.trim().isEmpty() ? "Stirling-PDF" : producer;
-            }
-        }
-    }
-
-    /**
-     * Mail server configuration properties.
-     *
-     * @since 0.46.1
-     */
-    @Data
-    public static class Mail {
-        private boolean enabled;
-        private boolean enableInvites = false;
-        private int inviteLinkExpiryHours = 72; // Default: 72 hours (3 days)
-        private String host;
-        private int port = 587;
-        private String username;
-        @ToString.Exclude private String password;
-        private String from;
-        // STARTTLS upgrades a plain SMTP connection to TLS after connecting (RFC 3207)
-        private Boolean startTlsEnable = true;
-        private Boolean startTlsRequired;
-        // SSL/TLS wrapper for implicit TLS (typically port 465)
-        private Boolean sslEnable;
-        // Hostnames or patterns (e.g., "smtp.example.com" or "*") to trust for TLS certificates;
-        // defaults to "*" (trust all) when not set
-        private String sslTrust;
-        // Enables hostname verification for TLS connections
-        private Boolean sslCheckServerIdentity;
     }
 
     /**
@@ -1952,23 +1169,7 @@ public class ApplicationProperties {
 
     @Data
     public static class Premium {
-        private boolean enabled;
-        @ToString.Exclude private String key;
-        private int maxUsers;
-
-        /**
-         * Servers purchased, and the users each one grants. Both come from licence metadata and are
-         * presentation only: {@code maxUsers} is the limit that is actually enforced. They exist so
-         * the UI can say "2 servers, 100 users each" rather than a bare 200, and so the
-         * add-capacity flow knows what a single additional server buys. Zero means the licence
-         * predates the cap and carries no server breakdown.
-         */
-        private int serverQuantity;
-
-        private int userBlockSize;
-
         private ProFeatures proFeatures = new ProFeatures();
-        private EnterpriseFeatures enterpriseFeatures = new EnterpriseFeatures();
 
         @Data
         public static class ProFeatures {
@@ -2053,52 +1254,6 @@ public class ApplicationProperties {
                             ? "Stirling-PDF"
                             : producer;
                 }
-            }
-        }
-
-        @Data
-        public static class EnterpriseFeatures {
-            private PersistentMetrics persistentMetrics = new PersistentMetrics();
-            private Audit audit = new Audit();
-            private DatabaseNotifications databaseNotifications = new DatabaseNotifications();
-
-            @Data
-            public static class DatabaseNotifications {
-                private Backup backups = new Backup();
-                private Imports imports = new Imports();
-
-                @Data
-                public static class Backup {
-                    private boolean successful = false;
-                    private boolean failed = false;
-                }
-
-                @Data
-                public static class Imports {
-                    private boolean successful = false;
-                    private boolean failed = false;
-                }
-            }
-
-            @Data
-            public static class Audit {
-                private boolean enabled = true;
-                private int level = 2; // 0=OFF, 1=BASIC, 2=STANDARD, 3=VERBOSE
-                private int retentionDays = 90;
-                private boolean captureFileHash =
-                        false; // Capture SHA-256 hash of files (increases processing time)
-                private boolean capturePdfAuthor =
-                        false; // Capture PDF author metadata (increases processing time)
-                private boolean captureOperationResults =
-                        false; // Capture operation return values (not recommended, high volume)
-                private boolean writeToLogFile;
-                private boolean writeToConsole;
-            }
-
-            @Data
-            public static class PersistentMetrics {
-                private boolean enabled;
-                private int retentionDays;
             }
         }
     }

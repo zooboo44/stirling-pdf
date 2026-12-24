@@ -80,20 +80,27 @@ class SpaceMembersTest extends SpacesIntegrationTest {
         statistics.setStatisticsEnabled(true);
         try {
             createSpace("First");
-            statistics.clear();
-            read(SPACES, owner).andExpect(jsonPath("$.length()").value(1));
-            long queriesForOne = statistics.getPrepareStatementCount();
+            long queriesForOne = queriesToList(statistics, 1);
             for (int i = 0; i < 5; i++) {
                 createSpace("Another " + i);
             }
 
-            statistics.clear();
-            read(SPACES, owner).andExpect(jsonPath("$.length()").value(6));
-
-            assertThat(statistics.getPrepareStatementCount()).isEqualTo(queriesForOne);
+            assertThat(queriesToList(statistics, 6)).isEqualTo(queriesForOne);
         } finally {
             statistics.setStatisticsEnabled(false);
         }
+    }
+
+    // The count covers the whole application, and the audit log writes in the background, so the
+    // lowest of a few reads is the one nothing else ran during.
+    private long queriesToList(Statistics statistics, int spaces) throws Exception {
+        long lowest = Long.MAX_VALUE;
+        for (int i = 0; i < 5; i++) {
+            statistics.clear();
+            read(SPACES, owner).andExpect(jsonPath("$.length()").value(spaces));
+            lowest = Math.min(lowest, statistics.getPrepareStatementCount());
+        }
+        return lowest;
     }
 
     @Test

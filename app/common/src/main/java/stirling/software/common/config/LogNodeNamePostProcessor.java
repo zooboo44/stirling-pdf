@@ -12,9 +12,9 @@ import org.springframework.core.env.MapPropertySource;
 import stirling.software.common.model.ApplicationProperties;
 
 /**
- * Names the node in every JSON log line and audit event, so several instances shipping to one SIEM
- * stay distinguishable. Defaults {@value #NODE_NAME_PROPERTY} to {@code cluster.node.id}, else the
- * host name when JSON logs or audit streaming are on; a value set anywhere else wins.
+ * Names the server in every JSON log line, so several servers sending logs to one place stay
+ * distinguishable. Defaults {@value #NODE_NAME_PROPERTY} to {@code cluster.node.id}, else the host
+ * name when JSON logs are on; a value set anywhere else wins.
  *
  * <p>Runs before logging initialises, which is when Spring's ECS encoder reads the property.
  */
@@ -23,8 +23,6 @@ public class LogNodeNamePostProcessor implements EnvironmentPostProcessor, Order
     public static final String NODE_NAME_PROPERTY = "logging.structured.ecs.service.node-name";
 
     static final String SOURCE_NAME = "stirlingLogNodeName";
-
-    private static final String AUDIT_PREFIX = "premium.enterpriseFeatures.audit.";
 
     @Override
     public int getOrder() {
@@ -52,9 +50,7 @@ public class LogNodeNamePostProcessor implements EnvironmentPostProcessor, Order
     }
 
     static boolean needsNodeName(ConfigurableEnvironment environment) {
-        return "json".equalsIgnoreCase(trim(environment.getProperty("system.logFormat")))
-                || environment.getProperty(AUDIT_PREFIX + "writeToLogFile", Boolean.class, false)
-                || environment.getProperty(AUDIT_PREFIX + "writeToConsole", Boolean.class, false);
+        return "json".equalsIgnoreCase(trim(environment.getProperty("system.logFormat")));
     }
 
     private static String trim(String value) {

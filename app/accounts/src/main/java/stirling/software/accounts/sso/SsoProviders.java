@@ -40,7 +40,7 @@ class SsoProviders implements SignInProviderSource {
 
     SsoProviders(ApplicationProperties properties) {
         ApplicationProperties.Security security = properties.getSecurity();
-        if (!isActive(security)) {
+        if (!security.isOauth2Active()) {
             return;
         }
         OAUTH2 settings = security.getOauth2();
@@ -72,14 +72,6 @@ class SsoProviders implements SignInProviderSource {
         return byId.values().stream()
                 .map(provider -> new SignInProvider(provider.id(), provider.label()))
                 .toList();
-    }
-
-    // isOauth2Active() rules out "normal" but not "saml2".
-    private static boolean isActive(ApplicationProperties.Security security) {
-        return security.isOauth2Active()
-                && !ApplicationProperties.Security.LoginMethods.SAML2
-                        .toString()
-                        .equalsIgnoreCase(security.getLoginMethod());
     }
 
     private void add(SsoProvider provider) {

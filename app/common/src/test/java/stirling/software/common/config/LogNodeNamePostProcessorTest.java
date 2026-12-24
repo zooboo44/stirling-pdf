@@ -48,19 +48,6 @@ class LogNodeNamePostProcessorTest {
     }
 
     @Test
-    void fallsBackToHostNameForAuditStreaming() {
-        MockEnvironment environment =
-                new MockEnvironment()
-                        .withProperty("premium.enterpriseFeatures.audit.writeToConsole", "true");
-
-        processor.postProcessEnvironment(environment, null);
-
-        assertEquals(
-                ApplicationProperties.Cluster.localHostname(),
-                environment.getProperty(LogNodeNamePostProcessor.NODE_NAME_PROPERTY));
-    }
-
-    @Test
     void skipsHostNameLookupOnDefaults() {
         MockEnvironment environment =
                 new MockEnvironment().withProperty("system.logFormat", "text");

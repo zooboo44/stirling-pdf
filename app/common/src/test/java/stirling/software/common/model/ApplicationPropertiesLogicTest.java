@@ -32,17 +32,6 @@ class ApplicationPropertiesLogicTest {
     }
 
     @Test
-    void storageDefaultsEnableLocalStorageSigningAndSharingWithoutEncryption() {
-        ApplicationProperties.Storage storage = new ApplicationProperties().getStorage();
-
-        assertTrue(storage.isEnabled());
-        assertTrue(storage.getSigning().isEnabled());
-        assertEquals("local", storage.getProvider());
-        assertTrue(storage.getSharing().isEnabled());
-        assertFalse(storage.getEncryption().isEnabled());
-    }
-
-    @Test
     void tempFileManagement_defaults_and_overrides() {
         Function<String, String> normalize = s -> Path.of(s).normalize().toString();
         ApplicationProperties.TempFileManagement tfm =
@@ -72,35 +61,21 @@ class ApplicationPropertiesLogicTest {
         Security sec = new Security();
 
         sec.getOauth2().setEnabled(true);
-        sec.getSaml2().setEnabled(true);
 
         assertTrue(sec.isUserPass());
         assertTrue(sec.isOauth2Active());
-        assertTrue(sec.isSaml2Active());
 
         sec.setLoginMethod(Security.LoginMethods.NORMAL.toString());
         assertTrue(sec.isUserPass());
         assertFalse(sec.isOauth2Active());
-        assertFalse(sec.isSaml2Active());
-    }
 
-    @Test
-    void security_isAltLogin_reflects_oauth2_or_saml2() {
-        Security sec = new Security();
+        sec.setLoginMethod(Security.LoginMethods.OAUTH2.toString());
+        assertFalse(sec.isUserPass());
+        assertTrue(sec.isOauth2Active());
 
-        assertFalse(sec.isAltLogin());
-
-        sec.getOauth2().setEnabled(true);
-        sec.getSaml2().setEnabled(false);
-        assertTrue(sec.isAltLogin());
-
-        sec.getOauth2().setEnabled(false);
-        sec.getSaml2().setEnabled(true);
-        assertTrue(sec.isAltLogin());
-
-        sec.getOauth2().setEnabled(true);
-        sec.getSaml2().setEnabled(true);
-        assertTrue(sec.isAltLogin());
+        sec.setLoginMethod("saml2");
+        assertFalse(sec.isUserPass());
+        assertFalse(sec.isOauth2Active());
     }
 
     @Test
@@ -153,17 +128,6 @@ class ApplicationPropertiesLogicTest {
         assertEquals(60, t.getInstallAppTimeoutMinutes());
         assertEquals(30, t.getGhostscriptTimeoutMinutes());
         assertEquals(30, t.getOcrMyPdfTimeoutMinutes());
-    }
-
-    @Deprecated(since = "0.45.0")
-    @Test
-    void enterprise_metadata_defaults() {
-        ApplicationProperties.EnterpriseEdition ee = new ApplicationProperties.EnterpriseEdition();
-        ApplicationProperties.EnterpriseEdition.CustomMetadata eMeta = ee.getCustomMetadata();
-        eMeta.setCreator("  ");
-        eMeta.setProducer(null);
-        assertEquals("Stirling-PDF", eMeta.getCreator());
-        assertEquals("Stirling-PDF", eMeta.getProducer());
     }
 
     @Test

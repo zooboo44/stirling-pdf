@@ -35,7 +35,6 @@ public class RuntimePathConfig {
     private final String tessDataPath;
 
     // Auto Form Detection model directory
-    private final String formDetectionModelPath;
 
     // Pipeline paths
     private final String pipelineWatchedFoldersPath;
@@ -105,22 +104,6 @@ public class RuntimePathConfig {
         }
 
         log.info("Using Tesseract data path: {}", this.tessDataPath);
-
-        // Auto Form Detection model directory (kept under <configs> so it survives
-        // restarts/updates)
-        String configuredModelDir =
-                properties.getFormDetection() != null
-                        ? properties.getFormDetection().getModelDir()
-                        : null;
-        this.formDetectionModelPath =
-                StringUtils.isNotBlank(configuredModelDir)
-                        ? configuredModelDir
-                        : Path.of(
-                                        InstallationPathConfig.getConfigPath(),
-                                        "models",
-                                        "form-detection")
-                                .toString();
-        log.info("Using Auto Form Detection model path: {}", this.formDetectionModelPath);
     }
 
     private String resolvePath(String defaultPath, String customPath) {
