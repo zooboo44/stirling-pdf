@@ -256,9 +256,7 @@ public class ConfigController {
             }
 
             // Security settings
-            // enableLogin requires both the config flag AND proprietary features to be loaded
-            // If userService is null, proprietary module isn't loaded
-            // (DISABLE_ADDITIONAL_FEATURES=true or DOCKER_ENABLE_SECURITY=false)
+            // The user service is missing when the accounts module is not on the classpath.
             boolean enableLogin =
                     applicationProperties.getSecurity().isEnableLogin() && userService != null;
             configData.put("enableLogin", enableLogin);
@@ -386,19 +384,6 @@ public class ConfigController {
 
             // Premium/Enterprise settings
             configData.put("premiumEnabled", Boolean.TRUE.equals(isRunningProOrHigher()));
-
-            // Whether this instance can link a Stirling (SaaS) account at all. The account-link
-            // beans live in :proprietary and are @ConditionalOnProperty on this same key, so when
-            // it is off they are absent and /api/v1/account-link/* returns 404. The frontend cannot
-            // tell that 404 apart from "not linked yet", so it needs this told to it explicitly
-            // before it can prompt anyone to link. Read from the environment rather than
-            // AccountLinkProperties because :core must not depend on :proprietary.
-            configData.put(
-                    "accountLinkAvailable",
-                    applicationContext
-                            .getEnvironment()
-                            .getProperty(
-                                    "stirling.billing.account-link.enabled", Boolean.class, false));
 
             // AI Engine settings
             ApplicationProperties.AiEngine aiEngineConfig = applicationProperties.getAiEngine();

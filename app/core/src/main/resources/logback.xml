@@ -9,24 +9,6 @@
         </encoder>
     </appender>
 
-    <!-- Rolling File Appender for Auth Logs -->
-    <appender name="AUTHLOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_PATH}/invalid-auths.log</file>
-        <encoder>
-            <pattern>%d %p %c{1} [%thread] %m%n</pattern>
-        </encoder>
-        <!-- SizeAndTime, not Time alone: the size trigger is what stops a
-             runaway logger filling the disk (see GENERAL appender note).
-             Archives are gzipped, so 64 MB of them holds far more than a
-             day. Worst case on disk is one 100 MB live file plus the cap. -->
-        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_PATH}/auth-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
-            <maxFileSize>100MB</maxFileSize>
-            <maxHistory>7</maxHistory>
-            <totalSizeCap>64MB</totalSizeCap>
-        </rollingPolicy>
-    </appender>
-
     <!-- Rolling File Appender for General Logs
 
          Why SizeAndTimeBased + totalSizeCap: a previous build of the v2 PDF
@@ -90,10 +72,4 @@
         <appender-ref ref="GENERAL"/>
     </root>
 
-    <!-- Specific Logger -->
-    <logger name="stirling.software.proprietary.security.CustomAuthenticationFailureHandler"
-            level="ERROR" additivity="false">
-        <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="AUTHLOG"/>
-    </logger>
 </configuration>

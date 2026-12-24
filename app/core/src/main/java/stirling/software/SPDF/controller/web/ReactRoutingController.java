@@ -51,7 +51,7 @@ public class ReactRoutingController {
     private static final Pattern SAFE_SEGMENT = Pattern.compile("[A-Za-z0-9_-]+");
     // Static HTML that is not a prerendered SPA route.
     private static final Set<String> NON_ROUTE_HTML =
-            Set.of("index", "api-landing", "saas-landing", "mobile-upload", "mobile-sign");
+            Set.of("index", "api-landing", "mobile-upload", "mobile-sign");
     // Route keys that have a prerendered file, discovered once at startup. Requests
     // outside it never reach disk or the cache, so it cannot be grown by a caller.
     private volatile Set<String> prerenderedRoutes = Set.of();
@@ -91,8 +91,6 @@ public class ReactRoutingController {
     private boolean indexHtmlExists = false;
     private boolean useExternalIndexHtml = false;
     private boolean loggedMissingIndex = false;
-    private String cachedSaasLandingHtml;
-    private boolean saasLandingExists = false;
     private String cachedMobileUploadHtml;
     private boolean mobileUploadHtmlExists = false;
     private String cachedMobileSignHtml;
@@ -104,20 +102,6 @@ public class ReactRoutingController {
 
         // Always initialize callback HTML (used for OAuth desktop flow)
         this.cachedCallbackHtml = buildCallbackHtml();
-
-        // SaaS landing page: only present on the classpath when the :saas module is bundled
-        // (app/saas/src/main/resources/static/saas-landing.html). When present it replaces the
-        // root page so the SaaS API host shows its own landing instead of the OSS API-only page.
-        ClassPathResource saasLanding = new ClassPathResource("static/saas-landing.html");
-        if (saasLanding.exists()) {
-            try (InputStream in = saasLanding.getInputStream()) {
-                this.cachedSaasLandingHtml = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-                this.saasLandingExists = true;
-                log.info("SaaS landing page detected; serving it at '/' and '/index.html'");
-            } catch (Exception ex) {
-                log.warn("Failed to read saas-landing.html; falling back to index.html", ex);
-            }
-        }
 
         // Desktop (Tauri) serves the SPA from its bundled webview, so a phone scanning the QR can't
         // load the React /mobile-scanner or /mobile-sign routes from the local backend. Cache the
@@ -331,14 +315,6 @@ public class ReactRoutingController {
             value = {"/", "/index.html"},
             produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> serveRootPage(HttpServletRequest request) {
-        // Swap ONLY the root page for SaaS. SPA entry points that delegate to serveIndexHtml
-        // (/auth/callback, /share/{token}, forwarded routes) keep serving the normal shell.
-        if (saasLandingExists && cachedSaasLandingHtml != null) {
-            return ResponseEntity.ok()
-                    .cacheControl(CacheControl.noCache().mustRevalidate())
-                    .contentType(MediaType.TEXT_HTML)
-                    .body(cachedSaasLandingHtml);
-        }
         return serveIndexHtml(request);
     }
 

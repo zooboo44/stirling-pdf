@@ -34,8 +34,7 @@ import stirling.software.common.annotations.AutoJobPostMapping;
  * contract, the clamp is the safety net.
  *
  * <p>Lives in {@code :stirling-pdf} (core) because that's the module whose compile classpath
- * transitively sees every other module's controllers ({@code :common}, {@code :proprietary}, and
- * {@code :saas} when enabled).
+ * transitively sees every other module's controllers.
  */
 class AutoJobPostMappingWeightTest {
 

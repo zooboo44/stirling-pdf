@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.MockedStatic;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -43,25 +42,8 @@ class ReactRoutingControllerMoreTest {
     class ServeRootPage {
 
         @Test
-        @DisplayName("serves the SaaS landing page when present")
-        void servesSaasLanding() throws Exception {
-            ReactRoutingController controller = newController("/");
-            controller.init();
-            // Simulate a bundled SaaS landing page detected at startup.
-            setField(controller, "saasLandingExists", true);
-            setField(controller, "cachedSaasLandingHtml", "<html>SAAS LANDING</html>");
-
-            ResponseEntity<String> response =
-                    controller.serveRootPage(mock(HttpServletRequest.class));
-
-            assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-            assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.TEXT_HTML);
-            assertThat(response.getBody()).isEqualTo("<html>SAAS LANDING</html>");
-        }
-
-        @Test
-        @DisplayName("falls back to the SPA shell when no SaaS landing exists")
-        void fallsBackToIndex() throws Exception {
+        @DisplayName("serves the SPA shell")
+        void servesIndex() throws Exception {
             ReactRoutingController controller = newController("/");
             controller.init();
 
