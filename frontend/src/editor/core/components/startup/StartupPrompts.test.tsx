@@ -37,6 +37,7 @@ const h = vi.hoisted<{
   };
   get: Mock;
   post: Mock;
+  getAccountData: Mock;
   logout: Mock;
   tracking: Mock;
 }>(() => ({
@@ -48,6 +49,7 @@ const h = vi.hoisted<{
   },
   get: vi.fn(),
   post: vi.fn(),
+  getAccountData: vi.fn(),
   logout: vi.fn(),
   tracking: vi.fn(),
 }));
@@ -60,6 +62,12 @@ vi.mock("@editor/components/shared/NavigationWarningModal", () => ({
 vi.mock("@editor/auth/UseSession", () => ({ useAuth: () => h.auth }));
 vi.mock("@editor/services/apiClient", () => ({
   default: { get: h.get, post: h.post },
+}));
+vi.mock("@editor/services/accountService", () => ({
+  accountService: {
+    getAccountData: h.getAccountData,
+    getLoginPageData: async () => ({ showDefaultCredentials: true }),
+  },
 }));
 vi.mock("@editor/extensions/accountLogout", () => ({
   useAccountLogout: () => h.logout,
@@ -173,14 +181,11 @@ describe("startup prompts", () => {
     };
     h.get.mockImplementation(async (url: string) => {
       if (url === "/api/v1/config/app-config") return { data: { ...config } };
-      if (url === "/api/v1/proprietary/ui-data/account")
-        return { data: { ...account } };
-      if (url === "/api/v1/proprietary/ui-data/login")
-        return { data: { showDefaultCredentials: true } };
       if (url === "/api/v1/config/login-disclaimer")
         return { data: disclaimer };
       throw new Error(`Unexpected request: ${url}`);
     });
+    h.getAccountData.mockImplementation(async () => ({ ...account }));
     h.post.mockImplementation(async () => {
       config = { ...config, enableAnalytics: false };
     });
@@ -332,11 +337,7 @@ describe("startup prompts", () => {
     h.auth.user = null;
     renderAt("/editor");
     await waitFor(() => expect(h.tracking).toHaveBeenCalled());
-    expect(
-      h.get.mock.calls.some(
-        ([url]) => url === "/api/v1/proprietary/ui-data/account",
-      ),
-    ).toBe(false);
+    expect(h.getAccountData).not.toHaveBeenCalled();
   });
 
   it("does not request MFA setup from an account that has already enabled it", async () => {
@@ -366,21 +367,15 @@ describe("startup prompts", () => {
   });
 
   it("offers a retry when the required account lookup fails", async () => {
-    const get = h.get.getMockImplementation()!;
-    let failed = true;
-    h.get.mockImplementation(async (url: string) => {
-      if (url === "/api/v1/proprietary/ui-data/account" && failed) {
-        throw new Error("Account lookup unavailable");
-      }
-      return get(url);
-    });
+    h.getAccountData.mockRejectedValueOnce(
+      new Error("Account lookup unavailable"),
+    );
     account.changeCredsFlag = true;
     renderAt("/processor");
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Account lookup unavailable",
     );
     expect(h.tracking).not.toHaveBeenCalled();
-    failed = false;
     fireEvent.click(screen.getByRole("button", { name: "common.retry" }));
     expect(
       await screen.findByRole("dialog", { name: "first-login" }),

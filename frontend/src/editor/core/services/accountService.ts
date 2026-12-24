@@ -1,4 +1,5 @@
 import { MfaSetupResponse } from "@editor/responses/Mfa/MfaResponse";
+import { accountsClient } from "@editor/accounts/api/accountsClient";
 import apiClient from "@editor/services/apiClient";
 
 export interface AccountData {
@@ -29,24 +30,32 @@ export const accountService = {
    * This is a public endpoint - doesn't require authentication
    */
   async getLoginPageData(): Promise<LoginPageData> {
-    // Also auto-called by onboarding when a stale stirling_jwt exists; a 401
-    // must never trigger the global login redirect.
-    const response = await apiClient.get<LoginPageData>(
-      "/api/v1/proprietary/ui-data/login",
-      { suppressErrorToast: true, skipAuthRedirect: true },
-    );
-    return response.data;
+    const { setupRequired } = await accountsClient.status();
+    return {
+      showDefaultCredentials: false,
+      firstTimeSetup: setupRequired,
+      enableLogin: true,
+    };
   },
 
   /**
-   * Get current user account data
+   * The signed-in account in the shape the start-up checks read.
+   *
+   * `changeCredsFlag` is always false: AccountGate asks for a new password before the app opens.
    */
   async getAccountData(): Promise<AccountData> {
-    const response = await apiClient.get<AccountData>(
-      "/api/v1/proprietary/ui-data/account",
-      { suppressErrorToast: true },
-    );
-    return response.data;
+    const account = await accountsClient.currentAccount();
+    if (!account) throw new Error("Nobody is signed in");
+    return {
+      username: account.username,
+      role: account.role,
+      settings: "{}",
+      changeCredsFlag: false,
+      oAuth2Login: account.hasPassword === false,
+      saml2Login: false,
+      mfaEnabled: false,
+      mfaRequired: false,
+    };
   },
 
   /**

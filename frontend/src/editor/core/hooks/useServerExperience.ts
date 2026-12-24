@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@editor/auth/UseSession";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 
 const SELF_REPORTED_ADMIN_KEY = "stirling-self-reported-admin";
@@ -60,12 +61,13 @@ function readSelfReportedAdmin(): boolean {
 
 export function useServerExperience(): ServerExperienceValue {
   const { config } = useAppConfig();
+  const { isAdmin } = useAuth();
   const [selfReportedAdmin, setSelfReportedAdminState] = useState<boolean>(
     readSelfReportedAdmin,
   );
 
   const loginEnabled = config?.enableLogin !== false;
-  const configIsAdmin = Boolean(config?.isAdmin);
+  const configIsAdmin = isAdmin ?? Boolean(config?.isAdmin);
   // For no-login servers, treat everyone as a regular user (no effective admin)
   // Commented out the previous self-reported admin path to avoid elevating users.
   // const effectiveIsAdmin = configIsAdmin || (!loginEnabled && selfReportedAdmin);

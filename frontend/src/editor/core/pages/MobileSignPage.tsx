@@ -23,6 +23,7 @@ import {
   type MobileDrawCanvasHandle,
 } from "@editor/components/mobileSign/MobileDrawCanvas";
 import apiClient from "@editor/services/apiClient";
+import { getAuthHeaders } from "@editor/services/apiClientSetup";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
 
 // Use the configured API base (e.g. api.stirling.com), not the page origin.
@@ -203,7 +204,7 @@ export default function MobileSignPage() {
 
       const response = await fetch(
         `${API_BASE}/api/v1/mobile-scanner/upload/${sessionId}`,
-        { method: "POST", body: formData },
+        { method: "POST", headers: await getAuthHeaders(), body: formData },
       );
       if (!response.ok) {
         throw new Error(`Upload failed with status ${response.status}`);

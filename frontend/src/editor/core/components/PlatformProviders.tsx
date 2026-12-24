@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createAppQueryClient } from "@editor/query/queryClient";
+import { AccountSessionProvider } from "@editor/accounts/session/AccountSessionProvider";
 import { ToolRegistryProvider } from "@editor/contexts/ToolRegistryProvider";
 import { PreferencesProvider } from "@editor/contexts/PreferencesContext";
 import { ThemeProvider } from "@editor/components/shared/ThemeProvider";
@@ -42,7 +43,9 @@ export function PlatformProviders({
             {...appConfigProviderProps}
           >
             <ServerDefaultsSync />
-            <ToolRegistryProvider>{children}</ToolRegistryProvider>
+            <AccountSessionProvider>
+              <ToolRegistryProvider>{children}</ToolRegistryProvider>
+            </AccountSessionProvider>
           </AppConfigProvider>
         </QueryClientProvider>
       </ThemeProvider>

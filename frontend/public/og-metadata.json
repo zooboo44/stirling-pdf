@@ -482,7 +482,7 @@
     },
     "/settings/mcp": {
       "image": "/og_images/home.png",
-      "title": "Mcp Settings - Stirling PDF",
+      "title": "MCP Settings - Stirling PDF",
       "description": "A free, private PDF editor you can run on any infrastructure.",
       "noindex": true
     },
@@ -668,7 +668,7 @@
     },
     "/settings/payg": {
       "image": "/og_images/home.png",
-      "title": "Pay As You Go Settings - Stirling PDF",
+      "title": "Payg Settings - Stirling PDF",
       "description": "A free, private PDF editor you can run on any infrastructure.",
       "noindex": true
     },
@@ -699,6 +699,12 @@
     "/settings/storage": {
       "image": "/og_images/home.png",
       "title": "Storage Settings - Stirling PDF",
+      "description": "A free, private PDF editor you can run on any infrastructure.",
+      "noindex": true
+    },
+    "/settings/spaces": {
+      "image": "/og_images/home.png",
+      "title": "Spaces Settings - Stirling PDF",
       "description": "A free, private PDF editor you can run on any infrastructure.",
       "noindex": true
     },
@@ -972,7 +978,8 @@
     "/settings/users": "/settings/users",
     "/settings/billing": "/settings/billing",
     "/settings/audit": "/settings/audit",
-    "/settings/storage": "/settings/storage"
+    "/settings/storage": "/settings/storage",
+    "/settings/spaces": "/settings/spaces"
   },
   "canonicalByPath": {
     "/annotate": "/annotations",

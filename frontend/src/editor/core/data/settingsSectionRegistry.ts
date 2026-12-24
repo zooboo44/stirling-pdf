@@ -56,7 +56,7 @@ export interface SettingsSectionEntry {
   hiddenWhenOfflineLicensed?: boolean;
 }
 
-/** Core (OSS) sections — always present in every build. */
+/** Core (OSS) sections. The account ones exist only while sign-in is on. */
 export const SETTINGS_SECTION_REGISTRY: SettingsSectionEntry[] = [
   {
     key: "general",
@@ -75,6 +75,44 @@ export const SETTINGS_SECTION_REGISTRY: SettingsSectionEntry[] = [
     ],
     groupLabelKey: "settings.preferences.title",
     groupLabelFallback: "Preferences",
+  },
+  {
+    key: "account",
+    labelKey: "accounts.nav.mine",
+    labelFallback: "My account",
+    keywords: ["profile", "email", "password", "api key", "sign out"],
+    groupLabelKey: "accounts.nav.own",
+    groupLabelFallback: "You",
+    requiresLogin: true,
+  },
+  {
+    key: "spaces",
+    labelKey: "accounts.nav.spaces",
+    labelFallback: "Spaces",
+    keywords: ["shared files", "members", "upload", "folder"],
+    groupLabelKey: "accounts.nav.own",
+    groupLabelFallback: "You",
+    requiresLogin: true,
+  },
+  {
+    key: "people",
+    labelKey: "accounts.nav.people",
+    labelFallback: "People",
+    keywords: ["users", "accounts", "roles", "administrator", "reset password"],
+    groupLabelKey: "accounts.nav.server",
+    groupLabelFallback: "This server",
+    requiresLogin: true,
+    adminArea: true,
+  },
+  {
+    key: "audit",
+    labelKey: "accounts.nav.audit",
+    labelFallback: "Audit log",
+    keywords: ["events", "history", "activity", "csv"],
+    groupLabelKey: "accounts.nav.server",
+    groupLabelFallback: "This server",
+    requiresLogin: true,
+    adminArea: true,
   },
   {
     key: "about",

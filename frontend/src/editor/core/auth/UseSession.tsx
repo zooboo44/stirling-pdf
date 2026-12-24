@@ -1,14 +1,17 @@
+import { useMemo } from "react";
+import type { Account } from "@editor/accounts/api/types";
+import { useAccountSession } from "@editor/accounts/session/AccountSessionContext";
+
 export interface AuthContextType {
-  session: null;
+  session: Account | null;
   user: { id?: string; email?: string; [key: string]: unknown } | null;
   /**
    * Human-readable name to show in the UI for the current session.
    * - A real identity (username/email/full_name) when the user is signed in.
    * - A layer-specific placeholder (e.g. "Guest" in SaaS, "User" in
    *   proprietary) for anonymous sessions.
-   * - null only when there is no user object at all (signed-out, or core
-   *   OSS with no auth context) - consumers can fall back to whatever
-   *   makes sense in their build.
+   * - null only when there is no user object at all (signed out, or sign-in
+   *   is off) - consumers can fall back to whatever makes sense there.
    *
    * Each layer derives this from its own native user shape - consumers
    * should treat the resulting string as opaque display text.
@@ -17,8 +20,8 @@ export interface AuthContextType {
   /**
    * Whether the current session is an anonymous / guest one. Each layer
    * derives this from its own native user shape (Supabase `is_anonymous` in
-   * SaaS, the Spring anonymous flag in proprietary). Always `false` in core
-   * OSS, which has no auth context. Consumers use it to gate account-only
+   * SaaS, the Spring anonymous flag in proprietary). Always `false` here:
+   * there are no guest accounts. Consumers use it to gate account-only
    * actions (cloud folders, MCP) without reaching into a layer-specific user.
    */
   isAnonymous: boolean;
@@ -27,28 +30,35 @@ export interface AuthContextType {
   signOut: () => Promise<void>;
   refreshSession: () => Promise<void>;
   /**
-   * Session-level permission flags, provided by layers whose auth knows them
-   * (proprietary's Spring session carries both). Absent in core OSS, which
-   * has no auth context — consumers must treat undefined as "not granted"
-   * and fall back to app-config gates.
+   * Session-level permission flags. Undefined when nobody is signed in or the
+   * session does not carry the flag — consumers must treat undefined as "not
+   * granted" and fall back to app-config gates.
    */
   isAdmin?: boolean;
   portalAccess?: boolean;
 }
 
-/**
- * Core (open-source) auth hook stub.
- * Proprietary/desktop builds override this file via path resolution.
- */
+/** The account session as the rest of the app reads it. Signed out when sign-in is off. */
 export function useAuth(): AuthContextType {
-  return {
-    session: null,
-    user: null,
-    displayName: null,
-    isAnonymous: false,
-    loading: false,
-    error: null,
-    signOut: async () => {},
-    refreshSession: async () => {},
-  };
+  const { state, account, error, signOut, refresh } = useAccountSession();
+  return useMemo(
+    () => ({
+      session: account,
+      user: account
+        ? {
+            id: account.id,
+            username: account.username,
+            email: account.email ?? undefined,
+          }
+        : null,
+      displayName: account ? account.displayName || account.username : null,
+      isAnonymous: false,
+      loading: state === "loading",
+      error,
+      signOut,
+      refreshSession: refresh,
+      isAdmin: account ? account.role === "ADMIN" : undefined,
+    }),
+    [account, error, refresh, signOut, state],
+  );
 }

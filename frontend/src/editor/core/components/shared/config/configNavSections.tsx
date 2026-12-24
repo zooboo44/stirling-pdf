@@ -1,5 +1,7 @@
 import { isValidElement, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
+import { createAccountNavSections } from "@editor/accounts/settings/accountNavSections";
+import { useAuth } from "@editor/auth/UseSession";
 import type { TFunction } from "i18next";
 import PreferencesSection, {
   type PreferencesSectionProps,
@@ -104,9 +106,11 @@ export const useConfigNavSections = (
 ): ConfigNavSection[] => {
   const { t } = useTranslation();
   const feedbackAvailable = useFeedback() !== null;
+  const { user, isAdmin } = useAuth();
 
   const sections: ConfigNavSection[] = [
     createPreferencesNavSection(t),
+    ...(user ? createAccountNavSections(t, isAdmin === true) : []),
     // Reference material: read once and rarely revisited, so it is one page
     // rather than four rows you have to open in turn.
     {

@@ -58,6 +58,7 @@ export const VALID_NAV_KEYS = [
   "billing",
   "audit",
   "storage",
+  "spaces",
 ] as const;
 
 // Derive the type from the array

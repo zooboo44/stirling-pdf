@@ -1,5 +1,13 @@
 /** Editor query keys: ["editor", <resource>, ...params]. */
 export const qk = {
+  accountAudit: (filters: object, page: number, size: number) =>
+    ["editor", "accountAudit", filters, page, size] as const,
+  accountKeys: () => ["editor", "accountKeys"] as const,
+  accountPeople: () => ["editor", "accountPeople"] as const,
+  /** The signed-in account, or null; owned by AccountSessionProvider. */
+  accountSession: () => ["editor", "accountSession"] as const,
+  /** How this server lets people in: first-run setup, passwords, providers. */
+  accountStatus: () => ["editor", "accountStatus"] as const,
   adminSection: (sectionName: string) =>
     ["editor", "adminSection", sectionName] as const,
   /** The admin directory payload: a different endpoint and shape to qk.users(). */
@@ -34,6 +42,8 @@ export const qk = {
   /** The runs feed behind one folder's live sweep wall. */
   processingFolderRuns: (policyId: string) =>
     ["editor", "processingFolderRuns", policyId] as const,
+  spaces: () => ["editor", "spaces"] as const,
+  spaceFiles: (spaceId: string) => ["editor", "spaceFiles", spaceId] as const,
   teamDetails: (teamId: number) => ["editor", "teamDetails", teamId] as const,
   teams: () => ["editor", "teams"] as const,
   toolRecommendations: (context: string, limit: number, completions: number) =>

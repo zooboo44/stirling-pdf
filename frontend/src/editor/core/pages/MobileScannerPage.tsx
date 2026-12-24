@@ -23,6 +23,7 @@ import {
 } from "@editor/utils/documentDetection";
 import { warpPerspective } from "@editor/utils/perspectiveWarp";
 import apiClient from "@editor/services/apiClient";
+import { getAuthHeaders } from "@editor/services/apiClientSetup";
 import { fitThumbs, THUMB_GAP } from "@editor/utils/mobileScannerThumbs";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
 
@@ -725,6 +726,7 @@ export default function MobileScannerPage() {
         `${API_BASE}/api/v1/mobile-scanner/upload/${sessionId}`,
         {
           method: "POST",
+          headers: await getAuthHeaders(),
           body: formData,
         },
       );

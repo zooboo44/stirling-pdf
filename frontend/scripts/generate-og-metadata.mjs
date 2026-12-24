@@ -326,7 +326,8 @@ const humanizeLabel = (s) =>
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\b(Ai|Api|Mcp)\b/g, (acronym) => acronym.toUpperCase());
 
 const pageTitles = {
   // The editor's own URL ("/" only routes, by role).
@@ -347,8 +348,7 @@ const pageTitles = {
 };
 
 for (const key of navKeys)
-  pageTitles[`/settings/${key}`] =
-    `${NAV_KEY_LABELS[key] ?? humanizeLabel(key)} Settings`;
+  pageTitles[`/settings/${key}`] = `${humanizeLabel(key)} Settings`;
 
 // App surfaces, not landing pages: noindex keeps them out of the index and the
 // sitemap. Docs and processor render client-side, so a shell would be thin.

@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
+import { AccountGate } from "@editor/accounts/entry/AccountGate";
 import { AppProviders } from "@editor/components/AppProviders";
 import { PlatformProviders } from "@editor/components/PlatformProviders";
 import { PublicRouteProviders } from "@editor/components/PublicRouteProviders";
@@ -48,7 +49,9 @@ export default function App() {
         <Route
           element={
             <PlatformProviders>
-              <AppFrame />
+              <AccountGate>
+                <AppFrame />
+              </AccountGate>
             </PlatformProviders>
           }
         >
