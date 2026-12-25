@@ -16,7 +16,7 @@ Java forms the core of Stirling-PDF. When adding new features or handling errors
 2. **Use `try-with-resources`** when working with streams or other closable resources to ensure clean-up even on failure.
 3. **Return meaningful HTTP status codes** in controllers by throwing `ResponseStatusException` or using `@ExceptionHandler` methods.
 4. **Log with context** using the project’s logging framework. Include identifiers or IDs that help trace the issue.
-5. **Internationalise messages** by placing user-facing text in `messages_en_US.properties` and referencing them with message keys.
+5. **Internationalise messages** by placing user-facing text in `messages.properties` and referencing them with message keys.
 
 ## JavaScript
 
@@ -28,13 +28,7 @@ On the client side, JavaScript handles form validation and user interactions.
 
 ## HTML & CSS
 
-HTML templates should reserve a space for displaying error messages. Example pattern:
-
-```html
-<div class="error" role="alert" th:text="${errorMessage}"></div>
-```
-
-Use CSS classes (e.g., `.error`) to style the message so it is clearly visible and accessible. Keep the markup simple to ensure screen readers can announce the error correctly.
+Reserve a space for error messages, with `role="alert"` so that screen readers announce them. Use CSS classes (e.g., `.error`) to style the message so it is clearly visible and accessible. Keep the markup simple to ensure screen readers can announce the error correctly.
 
 ## Python
 
@@ -55,12 +49,11 @@ except Exception as err:
 
 ## Internationalisation (i18n)
 
-All user-visible error strings should be defined in the main translation file (`messages_en_US.properties`). Other language files will use the same keys. Refer to messages in code rather than hard-coding text.
+All user-visible error strings should be defined in the main translation file (`app/core/src/main/resources/messages.properties` for the server, `frontend/public/locales/en-US/translation.toml` for the web app). Refer to messages in code rather than hard-coding text.
 
 When creating new messages:
 
-1. Add the English phrase to `messages_en_US.properties`.
-2. Reference the message key in your Java, JavaScript, or Python code.
-3. Update other localisation files as needed.
+1. Add the English phrase to the file above.
+2. Reference its key in the code.
 
 Following these patterns helps keep Stirling-PDF stable, easier to debug, and friendly to users in all supported languages.

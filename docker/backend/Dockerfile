@@ -41,7 +41,7 @@ RUN JPDFIUM_PLATFORM="$([ "$TARGETARCH" = arm64 ] && echo linux-arm64 || echo li
     gradle clean build \
       -PbuildWithFrontend=false \
       -PjpdfiumPlatforms="$JPDFIUM_PLATFORM" \
-      -x spotlessApply -x spotlessCheck -x test -x sonarqube \
+      -x spotlessApply -x spotlessCheck -x test \
       --no-daemon
 
 # Stage 2: Extract Spring Boot Layers

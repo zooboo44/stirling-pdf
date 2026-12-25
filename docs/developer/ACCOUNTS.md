@@ -36,10 +36,17 @@ There is never a limit on the number of accounts, keys, spaces or members.
 - CSRF protection on state-changing cookie requests (`XSRF-TOKEN` cookie, `X-XSRF-TOKEN` header).
   API-key requests are stateless and exempt.
 - Passwords: Spring's delegating encoder, 12 characters minimum, 128 maximum.
-- Lockout follows `security.loginAttemptCount` and `security.loginResetTimeMinutes`.
+- Lockout follows `security.loginAttemptCount` and `security.loginResetTimeMinutes`. Anyone who knows
+  a username can lock its account, so the lock is short. See [Locked out](#locked-out).
+- `accounts/session` and `accounts/setup` take only JSON of at most 16 KB with a `Content-Length`
+  (415, 411, 413), and the CSRF token is read from its header only. Otherwise the server would store
+  a stranger's upload on disk before refusing it.
 - Unknown user, wrong password, disabled and locked accounts all return the same 401 body, and an
   unknown user still costs one hash check.
-- API keys are shown once at creation; only the hash is stored. Header: `X-API-KEY`.
+- API keys are shown once at creation; only the hash is stored. Header: `X-API-KEY`. A key acts as its
+  owner, except that creating keys and changing accounts or linked identities needs a browser session
+  (403 `session_required`). When an administrator resets a password, the account's keys are deleted,
+  and no key works while a new password has to be chosen.
 - Loopback calls (`InternalApiClient`) use a random credential held in memory per account and
   accepted only from a loopback address. It is never persisted or returned by an endpoint.
 - First run: with no accounts and no `security.initialLogin`, the server logs a one-time setup
@@ -48,6 +55,21 @@ There is never a limit on the number of accounts, keys, spaces or members.
 - Everything needs authentication except static assets, the sign-in and setup endpoints, the
   public app config, the health check, and the two endpoints a phone calls after scanning a QR code
   (`mobile-scanner/validate-session/{id}` and `mobile-scanner/upload/{id}`).
+
+### Behind a reverse proxy
+
+`X-Forwarded-*` and `Forwarded` count only when a proxy listed in `security.trustedProxies` sent
+them. The list holds addresses and CIDR ranges. Empty means every loopback and private address, which
+suits a proxy on the same machine, network or Docker host; if other people can reach the server from
+such an address without the proxy, list the proxy alone. `none` trusts nobody. The client address is
+the last one in `X-Forwarded-For` that is not itself a trusted proxy. The proxy must set
+`X-Forwarded-Proto` and `X-Forwarded-Host` itself, or it passes on whatever the client sent.
+
+### Locked out
+
+A lock ends by itself after `security.loginResetTimeMinutes`. Another administrator can end it sooner
+by resetting the password. With nobody left who can sign in, set `security.loginAttemptCount: -1` and
+restart: locks are then ignored. Set it back afterwards.
 
 ### Endpoints (JSON)
 
@@ -69,7 +91,7 @@ There is never a limit on the number of accounts, keys, spaces or members.
 - **SSO** uses `spring-boot-starter-oauth2-client` and the existing `security.oauth2` settings.
   Match on provider + subject only. Never attach a sign-in to an existing local account because
   the username or email matches; an administrator links identities. Honour `autoCreateUser` and
-  `blockRegistration`.
+  `blockRegistration`, and create accounts only for people `allowedEmailDomains` admits.
 - **Audit** listens for `AccountEvent` and records successful and failed sign-ins, account and key
   changes, space changes, and tool requests (path, status, duration). Never record passwords, keys,
   tokens, file contents or form values. CSV cells must be safe to open in a spreadsheet.
@@ -117,9 +139,8 @@ already know exists, but cannot search or list accounts.
 its owner: enabled accounts first, then the highest role, then the longest membership. A space is
 deleted only if nobody else is in it. Files stay in their space when their uploader is deleted.
 
-**Storage.** Contents are kept in `spaces/` under `storage.local.basePath`, whatever
-`storage.provider` says, as `files/<uuid>`; back that folder up together with the database. An upload
-is written to `incoming/`, then moved in the transaction that records it. Every six hours a sweep
+**Storage.** Contents are kept in `spaces/` under `storage.local.basePath`, as
+`files/<uuid>`; back that folder up together with the database. An upload is written to `incoming/`, then moved in the transaction that records it. Every six hours a sweep
 deletes uploads abandoned for a day and moves files that no record refers to into `orphaned/`. They
 are deleted a week later, or moved back if their record reappears.
 
@@ -141,6 +162,12 @@ providers and restart. A provider with incomplete settings is skipped and named 
   signed with RS256. The issuer is contacted at the first sign-in, not at startup.
 - `useAsUsername` names an account when it is created; later changes at the provider do not rename
   it. Spaces become dots. GitHub supplies `email` only for people who made theirs public.
+- `allowedEmailDomains` limits who gets an account by signing in to people whose verified address is
+  in one of the listed domains (GitHub: the public address). Empty admits everyone a private provider
+  signs in, but nobody new from Google or GitHub, where anyone can have an account. `['*']` admits
+  everyone.
+- With `useAsUsername: email`, the provider must send `email_verified: true`. Entra ID and AD FS do
+  not send that claim; use `preferred_username` or `upn` with them.
 - With `autoCreateUser` off or `blockRegistration` on, only linked identities can sign in.
 - `loginMethod: oauth2` turns passwords off. Before setting it, sign in through the provider and make
   that account an administrator, or link an identity to an existing one.
@@ -166,7 +193,8 @@ Two kinds of record go into `audit_records`:
   `none`). Requests refused by security count; requests that match no route do not. A tool started
   as a background job (`async=true`) is recorded when the job is accepted, not when it ends.
 
-Event details must never hold secrets, form values or file names: they are stored as given.
+Event targets and details must never hold secrets, form values or file names: they are stored as
+given. The target of `space.file_*` events is the file's id.
 
 Records are written by one background thread from a bounded queue, so storing them cannot slow down
 or fail a request. They appear a moment later, and a crash loses those still queued; a normal

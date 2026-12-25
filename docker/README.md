@@ -17,6 +17,8 @@ to the log (`docker logs stirling-pdf`); the page asks for it before it creates 
 | ---------- | ---------------------------------------- |
 | `/configs` | Settings, accounts and the audit log     |
 | `/storage` | Files in shared spaces                   |
+| `/customFiles` | Your own logo, texts and shared signatures |
+| `/pipeline` | Watched folders and their results       |
 | `/logs`    | Server logs                              |
 
 Back up `/configs` and `/storage` together: one refers to the other.
@@ -25,7 +27,8 @@ Back up `/configs` and `/storage` together: one refers to the other.
 
 - `embedded/`: images that serve the web app and the API from one container
 - `backend/`: the API alone
-- `frontend/`: the web app alone, behind nginx; set `VITE_API_BASE_URL` to the address of the API
+- `frontend/`: the web app alone, behind nginx; set `VITE_API_BASE_URL` to the address of the API.
+  For single sign-on, also set `security.oauth2.redirectBaseUrl` to the address people open
 - `base/`: the image with Ghostscript, QPDF and the other programs that the others start from
   (they download the copy that the Stirling PDF project publishes; to build your own, pass
   `--build-arg BASE_IMAGE=<your image>`)

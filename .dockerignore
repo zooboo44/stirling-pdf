@@ -38,7 +38,6 @@ frontend/playwright-report/
 .settings.zip
 .classpath
 .project
-.devcontainer/
 *.iml
 *.ipr
 *.iws

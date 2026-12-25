@@ -14,10 +14,14 @@ services:
       - configs:/configs # settings, accounts and the audit log
       - storage:/storage # files in shared spaces
       - logs:/logs
+      - custom-files:/customFiles # your own logo, texts and signatures
+      - pipeline:/pipeline # watched folders and their results
       - tessdata:/usr/share/tessdata
 
 volumes:
   configs:
   storage:
   logs:
+  custom-files:
+  pipeline:
   tessdata:

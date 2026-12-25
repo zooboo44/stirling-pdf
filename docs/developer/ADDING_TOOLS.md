@@ -10,14 +10,14 @@ When adding tools, follow this systematic approach using the established pattern
 
 Create these files in the correct directories:
 ```
-frontend/src/hooks/tools/[toolName]/
+frontend/src/editor/core/hooks/tools/[toolName]/
   ├── use[ToolName]Parameters.ts     # Parameter definitions and validation
   └── use[ToolName]Operation.ts      # Tool operation logic using useToolOperation
 
-frontend/src/components/tools/[toolName]/
+frontend/src/editor/core/components/tools/[toolName]/
   └── [ToolName]Settings.tsx         # Settings UI component (if needed)
 
-frontend/src/tools/
+frontend/src/editor/core/tools/
   └── [ToolName].tsx                 # Main tool component
 ```
 
@@ -27,8 +27,8 @@ Use `useBaseTool` for simplified hook management. This is the recommended approa
 
 **Parameters Hook** (`use[ToolName]Parameters.ts`):
 ```typescript
-import { BaseParameters } from '../../../types/parameters';
-import { useBaseParameters, BaseParametersHook } from '../shared/useBaseParameters';
+import { BaseParameters } from '@editor/types/parameters';
+import { useBaseParameters, BaseParametersHook } from '@editor/hooks/tools/shared/useBaseParameters';
 
 export interface [ToolName]Parameters extends BaseParameters {
   // Define your tool-specific parameters here
@@ -51,8 +51,8 @@ export const use[ToolName]Parameters = (): BaseParametersHook<[ToolName]Paramete
 **Operation Hook** (`use[ToolName]Operation.ts`):
 ```typescript
 import { useTranslation } from 'react-i18next';
-import { ToolType, useToolOperation } from '../shared/useToolOperation';
-import { createStandardErrorHandler } from '../../../utils/toolErrorHandler';
+import { ToolType, useToolOperation } from '@editor/hooks/tools/shared/useToolOperation';
+import { createStandardErrorHandler } from '@editor/utils/toolErrorHandler';
 
 export const build[ToolName]FormData = (parameters: [ToolName]Parameters, file: File): FormData => {
   const formData = new FormData();
@@ -83,11 +83,11 @@ export const use[ToolName]Operation = () => {
 **Main Component** (`[ToolName].tsx`):
 ```typescript
 import { useTranslation } from "react-i18next";
-import { createToolFlow } from "../components/tools/shared/createToolFlow";
-import { use[ToolName]Parameters } from "../hooks/tools/[toolName]/use[ToolName]Parameters";
-import { use[ToolName]Operation } from "../hooks/tools/[toolName]/use[ToolName]Operation";
-import { useBaseTool } from "../hooks/tools/shared/useBaseTool";
-import { BaseToolProps, ToolComponent } from "../types/tool";
+import { createToolFlow } from "@editor/components/tools/shared/createToolFlow";
+import { use[ToolName]Parameters } from "@editor/hooks/tools/[toolName]/use[ToolName]Parameters";
+import { use[ToolName]Operation } from "@editor/hooks/tools/[toolName]/use[ToolName]Operation";
+import { useBaseTool } from "@editor/hooks/tools/shared/useBaseTool";
+import { BaseToolProps, ToolComponent } from "@editor/types/tool";
 
 const [ToolName] = (props: BaseToolProps) => {
   const { t } = useTranslation();
@@ -128,12 +128,12 @@ export default [ToolName] as ToolComponent;
 ## 3. Register Tool in System
 Update these files to register your new tool:
 
-**Tool Registry** (`frontend/src/data/useTranslatedToolRegistry.tsx`):
+**Tool Registry** (`frontend/src/editor/core/data/useTranslatedToolRegistry.tsx`):
 1. Add imports at the top:
 ```typescript
-import [ToolName] from "../tools/[ToolName]";
-import { [toolName]OperationConfig } from "../hooks/tools/[toolName]/use[ToolName]Operation";
-import [ToolName]Settings from "../components/tools/[toolName]/[ToolName]Settings";
+import [ToolName] from "@editor/tools/[ToolName]";
+import { [toolName]OperationConfig } from "@editor/hooks/tools/[toolName]/use[ToolName]Operation";
+import [ToolName]Settings from "@editor/components/tools/[toolName]/[ToolName]Settings";
 import { Icon } from "@editor/ui/Icon";
 ```
 
@@ -156,10 +156,10 @@ import { Icon } from "@editor/ui/Icon";
 ## 4. Add Tooltips (Optional but Recommended)
 Create user-friendly tooltips to help non-technical users understand your tool. **Use simple, clear language - avoid technical jargon:**
 
-**Tooltip Hook** (`frontend/src/components/tooltips/use[ToolName]Tips.ts`):
+**Tooltip Hook** (`frontend/src/editor/core/components/tooltips/use[ToolName]Tips.ts`):
 ```typescript
 import { useTranslation } from 'react-i18next';
-import { TooltipContent } from '../../types/tips';
+import { TooltipContent } from '@editor/types/tips';
 
 export const use[ToolName]Tips = (): TooltipContent => {
   const { t } = useTranslation();
@@ -185,7 +185,7 @@ export const use[ToolName]Tips = (): TooltipContent => {
 
 **Add tooltip to your main component:**
 ```typescript
-import { use[ToolName]Tips } from "../components/tooltips/use[ToolName]Tips";
+import { use[ToolName]Tips } from "@editor/components/tooltips/use[ToolName]Tips";
 
 const [ToolName] = (props: BaseToolProps) => {
   const tips = use[ToolName]Tips();
@@ -207,48 +207,35 @@ Update translation files. **Important: Only update `en-US` files** - other langu
 
 **Required Translation Keys**:
 ```toml
-{
-  "home": {
-    "[toolName]": {
-      "title": "Tool Name",
-      "desc": "Tool description"
-    }
-  },
-  "[toolName]": {
-    "title": "Tool Name",
-    "submit": "Process",
-    "filenamePrefix": "processed",
-    "files": {
-      "placeholder": "Select files to get started"
-    },
-    "steps": {
-      "settings": "Settings"
-    },
-    "options": {
-      "title": "Tool Options",
-      "someOption": "Option Label",
-      "someOption.desc": "Option description",
-      "note": "General information about the tool."
-    },
-    "results": {
-      "title": "Results"
-    },
-    "error": {
-      "failed": "Operation failed"
-    },
-    "tooltip": {
-      "header": {
-        "title": "Tool Overview"
-      },
-      "description": {
-        "title": "What does this tool do?",
-        "text": "Simple explanation in everyday language",
-        "bullet1": "Easy-to-understand benefit 1",
-        "bullet2": "Easy-to-understand benefit 2"
-      }
-    }
-  }
-}
+[home.toolName]
+desc = "Tool description"
+title = "Tool Name"
+
+[toolName]
+filenamePrefix = "processed"
+submit = "Process"
+title = "Tool Name"
+
+[toolName.files]
+placeholder = "Select files to get started"
+
+[toolName.steps]
+settings = "Settings"
+
+[toolName.results]
+title = "Results"
+
+[toolName.error]
+failed = "Operation failed"
+
+[toolName.tooltip.header]
+title = "Tool Overview"
+
+[toolName.tooltip.description]
+bullet1 = "Easy-to-understand benefit 1"
+bullet2 = "Easy-to-understand benefit 2"
+text = "Simple explanation in everyday language"
+title = "What does this tool do?"
 ```
 
 **Translation Notes:**
@@ -279,15 +266,15 @@ Update translation files. **Important: Only update `en-US` files** - other langu
 
 **Pattern 1: Single-File Tools** (Individual processing)
 - Backend processes one file per API call
-- Set `multiFileEndpoint: false`
+- Set `toolType: ToolType.singleFile`
 - Examples: Compress, Rotate
 
 **Pattern 2: Multi-File Tools** (Batch processing)
 - Backend accepts `MultipartFile[]` arrays in single API call
-- Set `multiFileEndpoint: true`
+- Set `toolType: ToolType.multiFile`
 - Examples: Split, Merge, Overlay
 
 **Pattern 3: Complex Tools** (Custom processing)
 - Tools with complex routing logic or non-standard processing
-- Provide `customProcessor` for full control
+- Set `toolType: ToolType.custom` and provide `customProcessor` for full control
 - Examples: Convert, OCR

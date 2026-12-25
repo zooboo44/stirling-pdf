@@ -119,38 +119,39 @@ Without cleanup: browser crashes with memory leaks.
 
 **Pattern 1: Single-File Tools** (Individual processing)
 - Backend processes one file per API call
-- Set `multiFileEndpoint: false`
+- Set `toolType: ToolType.singleFile`
 - Examples: Compress, Rotate
 ```typescript
 return useToolOperation({
   operationType: 'compress',
   endpoint: '/api/v1/misc/compress-pdf',
   buildFormData: (params, file: File) => { /* single file */ },
-  multiFileEndpoint: false,
+  toolType: ToolType.singleFile,
 });
 ```
 
 **Pattern 2: Multi-File Tools** (Batch processing)
 - Backend accepts `MultipartFile[]` arrays in single API call
-- Set `multiFileEndpoint: true`
+- Set `toolType: ToolType.multiFile`
 - Examples: Split, Merge, Overlay
 ```typescript
 return useToolOperation({
   operationType: 'split',
   endpoint: '/api/v1/general/split-pages',
   buildFormData: (params, files: File[]) => { /* all files */ },
-  multiFileEndpoint: true,
+  toolType: ToolType.multiFile,
   filePrefix: 'split_',
 });
 ```
 
 **Pattern 3: Complex Tools** (Custom processing)
 - Tools with complex routing logic or non-standard processing
-- Provide `customProcessor` for full control
+- Set `toolType: ToolType.custom` and provide `customProcessor` for full control
 - Examples: Convert, OCR
 ```typescript
 return useToolOperation({
   operationType: 'convert',
+  toolType: ToolType.custom,
   customProcessor: async (params, files) => { /* custom logic */ },
 });
 ```
@@ -169,7 +170,7 @@ return useToolOperation({
 - **Backend**: Spring Boot application
 - **Frontend**: React-based SPA in `/frontend` directory
   - **File Storage**: IndexedDB for client-side file persistence and thumbnails
-  - **Internationalization**: JSON-based translations (converted from backend .properties)
+  - **Internationalization**: one TOML file per language in `public/locales/`
 - **PDF Processing**: PDFBox for core PDF operations, Stirling Office Convert for conversions, PDF.js for client-side rendering
 - **Security**: Spring Security with optional authentication (`security.enableLogin`); see `docs/developer/ACCOUNTS.md`
 - **Configuration**: YAML-based configuration with environment variable overrides
@@ -182,7 +183,7 @@ return useToolOperation({
 ### Key Components
 - **SPDFApplication.java**: Main application class
 - **ConfigInitializer**: Handles runtime configuration and settings files
-- **Pipeline System**: Automated PDF processing workflows via `PipelineController`
+- **Pipeline System**: Automated PDF processing workflows (`controller/api/pipeline`)
 - **`app/accounts`**: Accounts, sign-in, API keys, SSO, audit log and shared spaces. `app/core` only depends on it at runtime; connect the two through interfaces in `app/common`
 
 ### Frontend Directory Structure
@@ -207,14 +208,13 @@ The frontend is organized with a clear separation of concerns:
   - **`core/services/`**: Business logic services (PDF processing, storage, etc.)
 
 - **`frontend/public/`**: Static assets served directly
-  - `public/locales/`: Translation JSON files
+  - `public/locales/`: Translation TOML files
 
 ### Component Architecture
-- **Static Assets**: CSS, JS, and resources in `src/main/resources/static/` (legacy) + `frontend/public/` (modern)
+- **Static Assets**: `frontend/public/`; the build copies the finished web app into the JAR
 - **Internationalization**:
-  - Backend: `messages_*.properties` files
-  - Frontend: JSON files in `frontend/public/locales/` (converted from .properties)
-  - Conversion Script: `scripts/convert_properties_to_json.py`
+  - Backend: `app/core/src/main/resources/messages.properties`, English only
+  - Frontend: `frontend/public/locales/<language>/translation.toml`
 
 ### Configuration Modes
 - **Ultra-lite**: Basic PDF operations only
@@ -236,8 +236,8 @@ Never sleep in tests (`page.waitForTimeout`, `Thread.sleep`, etc.) - it causes f
 2. **Quality Gate**: format, lint, typecheck and test before opening a PR
 3. **Docker Testing**: `testing/test.sh`
 4. **Translations**:
-   - Backend: Use helper scripts in `/scripts` for multi-language updates
-   - Frontend: Update JSON files in `frontend/public/locales/` or use conversion script
+   - Add the English text to `frontend/public/locales/en-US/translation.toml`
+   - `scripts/translations/` has helpers for the other languages
 5. **Documentation**: API docs auto-generated and available at `/swagger-ui/index.html`
 
 ## Frontend Architecture Status

@@ -77,7 +77,6 @@
     ".cache/",
     ".claude/",
     ".codex/",
-    ".devcontainer/",
     ".git/",
     ".git-blame-ignore-revs",
     ".gitattributes",
