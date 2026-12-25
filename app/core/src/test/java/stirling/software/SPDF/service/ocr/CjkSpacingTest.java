@@ -24,7 +24,7 @@ class CjkSpacingTest {
     void joinsChineseAndJapaneseButKeepsOtherSpaces() {
         assertEquals("本季度的审查发现，客户", CjkSpacing.join("本 季度 的 审查 发 现 ， 客 户"));
         assertEquals("今四半期の調査", CjkSpacing.join("今四半期 の 調査"));
-        assertEquals("Stirling PDF 支持多种", CjkSpacing.join("Stirling PDF 支持 多种"));
+        assertEquals("Pagewright 支持多种", CjkSpacing.join("Pagewright 支持 多种"));
         assertEquals("本季\n度", CjkSpacing.join("本季\n度"));
         assertEquals("이번 분기 검토", CjkSpacing.join("이번 분기 검토"));
         assertEquals("plain  text", CjkSpacing.join("plain  text"));

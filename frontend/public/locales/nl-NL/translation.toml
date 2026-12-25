@@ -44,7 +44,7 @@ loading = "Laden..."
 loginAgreementAccept = "Accepteren"
 loginAgreementDecline = "Weigeren"
 loginAgreementLoadFailed = "De loginovereenkomst kon niet worden geladen."
-loginAgreementProvider = "Deze melding is afkomstig van uw beheerder, niet van Stirling PDF Inc."
+loginAgreementProvider = "Deze melding is afkomstig van uw beheerder, niet van Pagewright."
 loginAgreementRetry = "Opnieuw proberen"
 loginAgreementTitle = "Inlogovereenkomst"
 marginTooltip = "Afstand tussen het paginanummer en de rand van de pagina."
@@ -541,9 +541,9 @@ roman = "Romeins"
 thai = "Thais"
 
 [analytics]
-paragraph1 = "Stirling PDF heeft opt-in analytics om ons te helpen het product te verbeteren. We volgen geen persoonlijke informatie of bestandsinhoud."
-paragraph2 = "Overweeg analyses in te schakelen om Stirling PDF te helpen groeien en ons onze gebruikers beter te laten begrijpen."
-title = "Wilt u Stirling PDF beter maken?"
+paragraph1 = "Pagewright heeft opt-in analytics om ons te helpen het product te verbeteren. We volgen geen persoonlijke informatie of bestandsinhoud."
+paragraph2 = "Overweeg analyses in te schakelen om Pagewright te helpen groeien en ons onze gebruikers beter te laten begrijpen."
+title = "Wilt u Pagewright beter maken?"
 
 [annotate]
 tags = "annoteren,markeren,tekenen,markup,opmerking,notities,beoordelen,redline,feedback,markup-tools,plaknotities,vormen,pijlen,tekstvak,uit de vrije hand"
@@ -1227,7 +1227,7 @@ savedFailed = "Die handtekening kon niet worden gebruikt. Probeer een andere of 
 showLess = "Minder weergeven"
 showMore = "Meer weergeven"
 watermark = "Logo achter handtekening"
-watermarkInfo = "Het logo van uw organisatie als een admin er een heeft geüpload, anders het Stirling PDF-logo, vervaagd achter de handtekening."
+watermarkInfo = "Het logo van uw organisatie als een admin er een heeft geüpload, anders het Pagewright-logo, vervaagd achter de handtekening."
 yourName = "Uw naam"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Een metadataveld met vertalingen"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (vervolg)"
-footer = "Gecontroleerd met Stirling PDF"
+footer = "Gecontroleerd met Pagewright"
 page = "Pagina {{n}}"
 title = "Toegankelijkheidsrapport"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Voorkeuren beheren"
 title = "Hoe we cookies gebruiken"
 
 [cookieBanner.popUp.description]
-1 = "We gebruiken cookies en andere technologieën om Stirling PDF beter voor je te laten werken - zodat we onze tools kunnen verbeteren en functies kunnen blijven bouwen waar je blij van wordt."
+1 = "We gebruiken cookies en andere technologieën om Pagewright beter voor je te laten werken - zodat we onze tools kunnen verbeteren en functies kunnen blijven bouwen waar je blij van wordt."
 2 = "Als je dat liever niet wilt, schakelt klikken op 'Nee bedankt' alleen de essentiële cookies in die nodig zijn om alles soepel te laten werken."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Cookiegebruik"
 title = "Centrum voor toestemmingsvoorkeuren"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Deze cookies helpen ons te begrijpen hoe onze tools worden gebruikt, zodat we ons kunnen richten op het bouwen van functies die onze community het meest waardeert. Wees gerust: Stirling PDF kan en zal nooit de inhoud volgen van de documenten waarmee je werkt."
+description = "Deze cookies helpen ons te begrijpen hoe onze tools worden gebruikt, zodat we ons kunnen richten op het bouwen van functies die onze community het meest waardeert. Wees gerust: Pagewright kan en zal nooit de inhoud volgen van de documenten waarmee je werkt."
 title = "Analyse"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF gebruikt cookies en vergelijkbare technologieën om uw ervaring te verbeteren en te begrijpen hoe onze tools worden gebruikt. Dit helpt ons de prestaties te verbeteren, de functies te ontwikkelen die jij belangrijk vindt en doorlopende ondersteuning te bieden."
-2 = "Stirling PDF kan en zal nooit de inhoud van de documenten die je gebruikt volgen of openen."
+1 = "Pagewright gebruikt cookies en vergelijkbare technologieën om uw ervaring te verbeteren en te begrijpen hoe onze tools worden gebruikt. Dit helpt ons de prestaties te verbeteren, de functies te ontwikkelen die jij belangrijk vindt en doorlopende ondersteuning te bieden."
+2 = "Pagewright kan en zal nooit de inhoud van de documenten die je gebruikt volgen of openen."
 3 = "Uw privacy en vertrouwen staan centraal in wat we doen."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Naam wijzigen"
 title = "Bestandsnaam wijzigen"
 
 [filesPage]
-addedToLibrary = "Toegevoegd aan Stirling-bibliotheek"
-addingToLibrary = "Toevoegen aan Stirling-bibliotheek…"
-addToLibrary = "Toevoegen aan Stirling-bibliotheek…"
+addedToLibrary = "Toegevoegd aan Pagewright-bibliotheek"
+addingToLibrary = "Toevoegen aan Pagewright-bibliotheek…"
+addToLibrary = "Toevoegen aan Pagewright-bibliotheek…"
 addToLibraryFailed = "Sommige bestanden konden niet worden toegevoegd"
 addToWorkspace = "Aan werkruimte toevoegen"
 addToWorkspaceCount = "{{count}} aan werkruimte toevoegen"
-allFiles = "Stirling-bibliotheek"
+allFiles = "Pagewright-bibliotheek"
 back = "Terug"
 backToFolder = "Terug naar {{folder}}"
 backToMyFiles = "Terug naar Bestandsbibliotheek"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Ook {{count}} bestand in de map verwijderen"
 deleteFolderContents_other = "Ook {{count}} bestanden in de map verwijderen"
 deleteFolderContentsWarning = "Bestanden worden permanent verwijderd en kunnen niet worden hersteld."
 deleteFolderError = "Kan de map niet verwijderen. Probeer het opnieuw."
-deleteFolderKeepHint = "Bestanden erin worden verplaatst naar de Stirling-bibliotheek."
+deleteFolderKeepHint = "Bestanden erin worden verplaatst naar de Pagewright-bibliotheek."
 deleteFolderTitle = "Map verwijderen?"
 deselectAll = "Selectie wissen"
 details = "Details"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} bestanden konden niet op de server worden v
 moveTo = "Verplaatsen naar…"
 newFolder = "Nieuwe map"
 newFolderStorageDisabled = "Servermapopslag is niet ingeschakeld."
-newFolderTabUnavailable = "Schakel over naar de Stirling-bibliotheek om mappen te maken."
+newFolderTabUnavailable = "Schakel over naar de Pagewright-bibliotheek om mappen te maken."
 offlineNoFolderEdits = "Serversynchronisatie van mappen niet beschikbaar - mapwijzigingen zijn uitgeschakeld. Controleer aanmelding en opslagconfiguratie."
 open = "Openen"
 openVersionInWorkspace = "Openen in werkruimte"
@@ -2872,7 +2872,7 @@ recentFiles = "Recent"
 refresh = "Vernieuwen"
 refreshNeedsConnection = "Meld je aan om vanaf de server te vernieuwen."
 remove = "Verwijderen"
-removeLocalFolder = "Ontkoppelen van Stirling"
+removeLocalFolder = "Ontkoppelen van Pagewright"
 removeVersion = "Deze versie verwijderen"
 rename = "Naam wijzigen"
 renamed = "Hernoemd"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} items"
 tree = "Mappen"
 unmount = "Ontkoppelen"
 unmountFolderBody = "\"{{name}}\" ontkoppelen? De map en de bestanden blijven op je schijf staan."
-unmountFolderTitle = "Ontkoppelen van Stirling?"
+unmountFolderTitle = "Ontkoppelen van Pagewright?"
 upload = "Uploaden"
 uploadFromMobile = "Uploaden vanaf mobiel"
 versionActions = "Versieacties"
@@ -2934,7 +2934,7 @@ orphaned = "Niet op schijf"
 orphanedHint = "Het origineel op {{path}} is verdwenen. Deze kopie staat alleen hier - bij opslaan wordt om een nieuwe locatie gevraagd."
 unavailable = "Niet beschikbaar"
 unavailableHintOffline = "Het station of de gedeelde locatie waar dit bestand staat, is niet verbonden. Verbind opnieuw om wijzigingen weer op te halen."
-unavailableHintPermission = "Stirling mag deze locatie niet lezen. Geef toegang in Systeeminstellingen om wijzigingen weer op te halen."
+unavailableHintPermission = "Pagewright mag deze locatie niet lezen. Geef toegang in Systeeminstellingen om wijzigingen weer op te halen."
 unavailableHintUnknown = "Dit bestand is momenteel niet bereikbaar. De kopie hier is ongewijzigd."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Mapnaam"
 
 [filesPage.folderOrigin]
 diskHint = "Een map die is gekoppeld vanuit een map op je schijf"
-serverHint = "Een map die is opgeslagen op de Stirling-server"
+serverHint = "Een map die is opgeslagen op de Pagewright-server"
 virtualHint = "Een map die alleen in deze browser bestaat"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Gesynchroniseerd met je account, beschikbaar waar je je ook aanmel
 [filesPage.origin]
 all = "Alle bronnen"
 cloud = "Cloud"
-cloudHint = "Opgeslagen op de Stirling-server"
+cloudHint = "Opgeslagen op de Pagewright-server"
 diskFileHint = "Opgeslagen op je computer"
 diskHint = "Een bestand in de gekoppelde map op je schijf"
 local = "Lokaal"
@@ -3444,7 +3444,7 @@ description = "Toegewezen deelnemers kunnen onafhankelijk en in elke volgorde be
 title = "Ondertekenen in elke volgorde"
 
 [guestBanner]
-title = "U gebruikt Stirling PDF als gast!"
+title = "U gebruikt Pagewright als gast!"
 
 [home.addAttachments]
 desc = "Bekijk, voeg toe, extraheer, wijzig de naam of verwijder ingesloten PDF-bijlagen"
@@ -3629,7 +3629,7 @@ tags = "combineren,samenvoegen,verenigen,merge,PDFs samenvoegen,PDFs combineren,
 title = "Samenvoegen"
 
 [home.mobile]
-brandAlt = "Stirling PDF-logo"
+brandAlt = "Pagewright-logo"
 openFiles = "Bestanden openen"
 swipeHint = "Veeg naar links of rechts om van weergave te wisselen"
 tools = "Tools"
@@ -5290,7 +5290,7 @@ files = "Bestand"
 [quickNav]
 account = "Account"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Snelle navigatie"
 notifications = "Meldingen"
 reader = "Reader"
@@ -5705,7 +5705,7 @@ mm = "Millimeters (mm)"
 yd = "Yards (yd)"
 
 [runLocation]
-title = "Waar wil je Stirling uitvoeren?"
+title = "Waar wil je Pagewright uitvoeren?"
 
 [sanitize]
 desc = "Verwijder mogelijk schadelijke elementen uit PDF-bestanden."
@@ -5851,7 +5851,7 @@ title = "Over"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Meld een probleem of stel een verbetering voor aan het Stirling-team."
+description = "Meld een probleem of stel een verbetering voor aan het Pagewright-team."
 label = "Feedback versturen"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Alles"
 ariaLabel = "Superzoekfunctie"
 filtersAriaLabel = "Zoekfilters"
 hint = "Typ om te zoeken"
-placeholder = "Zoeken in Stirling"
+placeholder = "Zoeken in Pagewright"
 placeholderShort = "Zoeken"
 showLess = "Minder tonen"
 showMore = "Nog {{count}} tonen"
@@ -6580,7 +6580,7 @@ settings = "Instellingen"
 tools = "Tools"
 
 [survey]
-title = "Stirling-PDF-enquête"
+title = "Pagewright-enquête"
 
 [swagger]
 clickHere = "klik hier"
@@ -6822,7 +6822,7 @@ downloads = "Downloads"
 entryLabel = "Samenvatting van handtekeningen"
 filesEvaluated_one = "{{count}} bestand geëvalueerd"
 filesEvaluated_other = "{{count}} bestanden geëvalueerd"
-footer = "Gevalideerd via Stirling PDF"
+footer = "Gevalideerd via Pagewright"
 generatedAt = "Gegenereerd"
 noPdf = "PDF-rapport is beschikbaar na een geslaagde validatie."
 page = "Pagina"
@@ -7038,7 +7038,7 @@ text = "Tekst"
 addFile = "Bestand toevoegen"
 count_one = "{{count}} bestand in dit portfolio"
 count_other = "{{count}} bestanden in dit portfolio"
-import = "Importeren in Stirling"
+import = "Importeren in Pagewright"
 importFailed = "Dit bestand kon niet aan je werkruimte worden toegevoegd."
 memberUnavailable = "Dit bestand kon niet uit het portfolio worden gelezen."
 preview = "Voorbeeld"

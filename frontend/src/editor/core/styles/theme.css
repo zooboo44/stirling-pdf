@@ -877,7 +877,7 @@
 }
 
 /* Wordmark muted variant (empty/placeholder states).
-   Stirling text: 30% opacity in light mode, full opacity in dark. */
+   Pagewright text: 30% opacity in light mode, full opacity in dark. */
 .wordmark__text--muted {
   fill-opacity: 0.3;
 }

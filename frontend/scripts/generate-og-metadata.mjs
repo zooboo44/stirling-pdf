@@ -22,22 +22,22 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-const SITE_NAME = "Stirling PDF";
+const SITE_NAME = "Pagewright";
 // SITE_TITLE is the home page's own title/social headline; SITE_NAME is the
-// suffix every other page carries, so the download count appears once.
-const SITE_TITLE = "Stirling PDF - 30M+ Downloads";
+// suffix every other page carries.
+const SITE_TITLE = "Pagewright - Free, open-source PDF tools";
 const SITE_DESC =
   "A free, private PDF editor you can run on any infrastructure.";
 const DEFAULT_IMAGE_BASENAME = "home";
 
 // Keyword-targeted landing copy for the convert tool's URL aliases. Every
 // /pdf-to-x and /x-to-pdf path routes to the single `convert` tool, so without
-// this they would all share the generic "Convert - Stirling PDF" title and
+// this they would all share the generic "Convert - Pagewright" title and
 // description - duplicate content that ranks for nothing. Each entry gets its
 // own crawlable title/description (prerendered) and a client-side override so
 // the SPA keeps the same title after hydration in English (other locales keep
 // their translated copy). `name` is the keyword phrase; the app suffix
-// (" - Stirling PDF" / the instance name) is added per surface.
+// (" - Pagewright" / the instance name) is added per surface.
 const CONVERT_SEO_PAGES = {
   "/pdf-to-word": {
     name: "PDF to Word Converter",

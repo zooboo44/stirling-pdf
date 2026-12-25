@@ -3,7 +3,7 @@
 #
 # It does NOT modify the production image. The agent jar is bind-mounted in
 # from the host's `build/jacoco/jacocoagent.jar` (produced by `./gradlew
-# copyJacocoAgent`) so the published Stirling-PDF image stays untouched and
+# copyJacocoAgent`) so the published Pagewright image stays untouched and
 # we cannot accidentally ship the agent to end users.
 #
 # Host paths go through PROJECT_ROOT (exported by testing/test.sh) because

@@ -1,5 +1,5 @@
 {
-  "name": "stirling-pdf",
+  "name": "pagewright",
   "version": "1.0.0",
   "scripts": {
     "lint:css:check": "stylelint \"../app/core/src/main/**/*.css\" --config .stylelintrc.json",

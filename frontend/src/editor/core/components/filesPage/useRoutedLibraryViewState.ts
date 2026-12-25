@@ -4,7 +4,7 @@ import { useLibraryViewState } from "@editor/components/filesPage/useLibraryView
 import type { FilesPageTab } from "@editor/contexts/FilesPageContext";
 import type { FolderId } from "@editor/types/folder";
 
-/** Bare /files opens Recents; a folder path only makes sense in Stirling library. */
+/** Bare /files opens Recents; a folder path only makes sense in Pagewright library. */
 function defaultTab(folderId: FolderId | null): FilesPageTab {
   return folderId === null ? "recent" : "all";
 }

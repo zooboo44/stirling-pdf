@@ -3,7 +3,7 @@ services:
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile
-    container_name: Stirling-PDF-Security
+    container_name: Pagewright-Security
     restart: unless-stopped
     deploy:
       resources:
@@ -23,9 +23,9 @@ services:
     environment:
       SECURITY_ENABLELOGIN: "false"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: Stirling-PDF
-      UI_HOMEDESCRIPTION: Demo site for Stirling-PDF Latest with Security
-      UI_APPNAMENAVBAR: Stirling-PDF Latest
+      UI_APPNAME: Pagewright
+      UI_HOMEDESCRIPTION: Demo site for Pagewright Latest with Security
+      UI_APPNAMENAVBAR: Pagewright Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

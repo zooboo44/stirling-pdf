@@ -1,4 +1,4 @@
-# Stirling-PDF backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
+# Pagewright backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
 
 ARG BASE_VERSION=1.2.0@sha256:2e97e233a716a4f32acb14c6af93999d6d9735a4e4b711338a24c8574a8c409f
 ARG BASE_IMAGE=stirlingtools/stirling-pdf-base:${BASE_VERSION}
@@ -104,7 +104,7 @@ ENV VERSION_TAG=$VERSION_TAG \
     SAL_TMP=/tmp/stirling-pdf/libre
 
 # Metadata labels
-LABEL org.opencontainers.image.title="Stirling-PDF Backend" \
+LABEL org.opencontainers.image.title="Pagewright Backend" \
       org.opencontainers.image.description="Backend-only version (no embedded UI) with Tesseract, OCRmyPDF" \
       org.opencontainers.image.source="https://github.com/zooboo44/stirling-pdf" \
       org.opencontainers.image.licenses="MIT" \

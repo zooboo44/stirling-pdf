@@ -18,7 +18,7 @@ import {
  */
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 const INSTANCE_OFFSET = 200;

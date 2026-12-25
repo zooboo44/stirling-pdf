@@ -84,7 +84,7 @@ export function FeedbackTag() {
       style={lift == null ? undefined : { bottom: lift }}
     >
       <button type="button" className={styles.open} onClick={openFeedback}>
-        <Icon name="stirling-mark" size="0.875rem" className={styles.mark} />
+        <Icon name="brand-mark" size="0.875rem" className={styles.mark} />
         {t("feedback.tag.label", "Feedback")}
       </button>
       <button

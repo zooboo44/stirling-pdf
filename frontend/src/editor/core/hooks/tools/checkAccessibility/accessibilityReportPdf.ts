@@ -671,10 +671,7 @@ export async function createAccessibilityReportPdf(
       regular: fonts.regular,
       bold: fonts.bold,
       language,
-      footerText: t(
-        "checkAccessibility.pdf.footer",
-        "Checked with Stirling PDF",
-      ),
+      footerText: t("checkAccessibility.pdf.footer", "Checked with Pagewright"),
       pageLabel: (n) => t("checkAccessibility.pdf.page", "Page {{n}}", { n }),
     });
 

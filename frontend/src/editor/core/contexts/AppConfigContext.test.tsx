@@ -117,7 +117,7 @@ describe("AppConfigContext", () => {
   it("should fetch and provide app config on non-auth pages", async () => {
     const mockConfig = {
       enableLogin: false,
-      appNameNavbar: "Stirling PDF",
+      appNameNavbar: "Pagewright",
       languages: ["en-US", "en-GB"],
     };
 

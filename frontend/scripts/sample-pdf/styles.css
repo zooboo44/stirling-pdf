@@ -1,8 +1,8 @@
-/* Stirling PDF Sample Document Styles */
+/* Pagewright Sample Document Styles */
 
 :root {
   /* Brand Colors */
-  --brand-red: #8e3231;
+  --brand: #17696a;
   --brand-blue: #3b82f6;
 
   /* Category Colors */
@@ -55,7 +55,7 @@ body {
 
 /* Page 1: Hero / Cover */
 .page-1 {
-  background: var(--brand-red);
+  background: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,7 +166,7 @@ body {
 .stat-number {
   font-size: 48px;
   font-weight: 700;
-  color: var(--brand-red);
+  color: var(--brand);
   line-height: 1;
 }
 
@@ -194,7 +194,7 @@ body {
   border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Page 2: What is Stirling PDF */
+/* Page 2: What is Pagewright */
 .page-2 {
   padding: 60px;
 }
@@ -207,9 +207,9 @@ body {
 .page-title {
   font-size: 36px;
   font-weight: 700;
-  color: var(--brand-red);
+  color: var(--brand);
   margin-bottom: 24px;
-  border-bottom: 4px solid var(--brand-red);
+  border-bottom: 4px solid var(--brand);
   padding-bottom: 16px;
 }
 
@@ -235,7 +235,7 @@ body {
 .value-icon {
   width: 48px;
   height: 48px;
-  color: var(--brand-red);
+  color: var(--brand);
   margin-bottom: 8px;
 }
 
@@ -349,13 +349,13 @@ body {
   content: "•";
   position: absolute;
   left: 0;
-  color: var(--brand-red);
+  color: var(--brand);
   font-weight: bold;
 }
 
 .additional-features {
   background: white;
-  border: 2px solid var(--brand-red);
+  border: 2px solid var(--brand);
   padding: 24px;
   border-radius: 12px;
   margin-top: 24px;
@@ -371,7 +371,7 @@ body {
 .additional-features-icon {
   width: 40px;
   height: 40px;
-  color: var(--brand-red);
+  color: var(--brand);
   flex-shrink: 0;
 }
 
@@ -412,7 +412,7 @@ body {
   content: "•";
   position: absolute;
   left: 0;
-  color: var(--brand-red);
+  color: var(--brand);
   font-weight: bold;
   font-size: 18px;
 }

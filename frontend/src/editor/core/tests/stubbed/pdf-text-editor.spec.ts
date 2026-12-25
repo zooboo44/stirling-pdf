@@ -30,7 +30,7 @@ const PARAGRAPH_PDF = path.join(
   import.meta.dirname,
   "../test-fixtures/paragraph-sample.pdf",
 );
-// The same Sample.pdf that ships in `frontend/public/samples/`.
+// A three-page brochure.
 const USER_SAMPLE_PDF = path.join(
   import.meta.dirname,
   "../test-fixtures/user-sample.pdf",

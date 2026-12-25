@@ -44,7 +44,7 @@ loading = "Yüklənir..."
 loginAgreementAccept = "Qəbul et"
 loginAgreementDecline = "İmtina et"
 loginAgreementLoadFailed = "Giriş razılaşması yüklənə bilmədi."
-loginAgreementProvider = "Bu bildiriş Stirling PDF Inc. tərəfindən deyil, administratorunuz tərəfindən təqdim edilib."
+loginAgreementProvider = "Bu bildiriş Pagewright tərəfindən deyil, administratorunuz tərəfindən təqdim edilib."
 loginAgreementRetry = "Yenidən cəhd et"
 loginAgreementTitle = "Giriş razılaşması"
 marginTooltip = "Səhifə nömrəsi ilə səhifənin kənarı arasındakı məsafə."
@@ -541,9 +541,9 @@ roman = "Roma"
 thai = "Tay"
 
 [analytics]
-paragraph1 = "Stirling PDF məhsulu yaxşılaşdırmaq üçün opt-in analitikaya malikdir. Heç bir şəxsi məlumatı və ya fayl məzmununu izləmirik."
+paragraph1 = "Pagewright məhsulu yaxşılaşdırmaq üçün opt-in analitikaya malikdir. Heç bir şəxsi məlumatı və ya fayl məzmununu izləmirik."
 paragraph2 = "Zəhmət olmasa, Stringling-PDF-ə inkişaf etməkdə və istifadəçilərimizi daha yaxşı anlamaqda yardım etmək üçün analitikanı aktivləşdirməyi nəzərə alın."
-title = "Stirling PDF-i daha yaxşı etməyimizə kömək etmək istəyirsiniz?"
+title = "Pagewright-i daha yaxşı etməyimizə kömək etmək istəyirsiniz?"
 
 [annotate]
 tags = "annotasiya,vurğula,çək,işarələmə,şərh,qeydlər,nəzərdən keçir,redline,geribildirim,işarələmə alətləri,yapışqan qeydlər,fiqurlar,oxlar,mətn qutusu,sərbəst əl"
@@ -1227,7 +1227,7 @@ savedFailed = "Bu imzadan istifadə etmək mümkün olmadı. Başqasını sınay
 showLess = "Daha az göstər"
 showMore = "Daha çox göstər"
 watermark = "İmzanın arxasında loqo"
-watermarkInfo = "Admin yükləyibsə təşkilatınızın loqosu, əks halda Stirling PDF loqosu, imzanın arxasında solğun göstərilir."
+watermarkInfo = "Admin yükləyibsə təşkilatınızın loqosu, əks halda Pagewright loqosu, imzanın arxasında solğun göstərilir."
 yourName = "Adınız"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Tərcüməli metaməlumat qeydi"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (davamı)"
-footer = "Stirling PDF ilə yoxlanılıb"
+footer = "Pagewright ilə yoxlanılıb"
 page = "Səhifə {{n}}"
 title = "Əlçatanlıq hesabatı"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Seçimləri idarə et"
 title = "Çərəzlərdən necə istifadə edirik"
 
 [cookieBanner.popUp.description]
-1 = "Stirling PDF-in sizin üçün daha yaxşı işləməsi üçün cookies və digər texnologiyalardan istifadə edirik - alətlərimizi təkmilləşdirməyə və sevəcəyiniz funksiyaları yaratmağa kömək edir."
+1 = "Pagewright-in sizin üçün daha yaxşı işləməsi üçün cookies və digər texnologiyalardan istifadə edirik - alətlərimizi təkmilləşdirməyə və sevəcəyiniz funksiyaları yaratmağa kömək edir."
 2 = "İstəmirsinizsə, 'No Thanks' klikləmək yalnız işlərin rəvan davam etməsi üçün lazım olan əsas cookies-i aktiv edəcək."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Kukilərdən istifadə"
 title = "Razılıq Seçimləri Mərkəzi"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Bu cookies alətlərimizin necə istifadə olunduğunu anlamağımıza kömək edir ki, icmamızın ən çox dəyər verdiyi funksiyaları yaratmağa fokuslanaq. Əmin olun - Stirling PDF işlədiyiniz sənədlərin məzmununu izləyə bilməz və heç vaxt izləməyəcək."
+description = "Bu cookies alətlərimizin necə istifadə olunduğunu anlamağımıza kömək edir ki, icmamızın ən çox dəyər verdiyi funksiyaları yaratmağa fokuslanaq. Əmin olun - Pagewright işlədiyiniz sənədlərin məzmununu izləyə bilməz və heç vaxt izləməyəcək."
 title = "Analitika"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF təcrübənizi yaxşılaşdırmaq və alətlərimizin necə istifadə olunduğunu anlamaq üçün kukilər və oxşar texnologiyalardan istifadə edir. Bu, performansı yaxşılaşdırmağa, sizin üçün vacib funksiyaları inkişaf etdirməyə və istifadəçilərimizə davamlı dəstək göstərməyə kömək edir."
-2 = "Stirling PDF istifadə etdiyiniz sənədlərin məzmununu izləyə və ya ona daxil ola bilməz - və heç vaxt etməyəcək."
+1 = "Pagewright təcrübənizi yaxşılaşdırmaq və alətlərimizin necə istifadə olunduğunu anlamaq üçün kukilər və oxşar texnologiyalardan istifadə edir. Bu, performansı yaxşılaşdırmağa, sizin üçün vacib funksiyaları inkişaf etdirməyə və istifadəçilərimizə davamlı dəstək göstərməyə kömək edir."
+2 = "Pagewright istifadə etdiyiniz sənədlərin məzmununu izləyə və ya ona daxil ola bilməz - və heç vaxt etməyəcək."
 3 = "Məxfilik və etimadınız gördüyümüz işin mərkəzindədir."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Adını dəyiş"
 title = "Faylın adını dəyiş"
 
 [filesPage]
-addedToLibrary = "Stirling kitabxanasına əlavə edildi"
-addingToLibrary = "Stirling kitabxanasına əlavə edilir…"
-addToLibrary = "Stirling kitabxanasına əlavə et…"
+addedToLibrary = "Pagewright kitabxanasına əlavə edildi"
+addingToLibrary = "Pagewright kitabxanasına əlavə edilir…"
+addToLibrary = "Pagewright kitabxanasına əlavə et…"
 addToLibraryFailed = "Bəzi fayllar əlavə edilə bilmədi"
 addToWorkspace = "İş sahəsinə əlavə et"
 addToWorkspaceCount = "{{count}} faylı iş sahəsinə əlavə et"
-allFiles = "Stirling kitabxanası"
+allFiles = "Pagewright kitabxanası"
 back = "Geri"
 backToFolder = "{{folder}} qovluğuna geri"
 backToMyFiles = "Fayl kitabxanasına qayıt"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Qovluğun içindəki {{count}} faylı da sil"
 deleteFolderContents_other = "Qovluğun içindəki {{count}} faylı da sil"
 deleteFolderContentsWarning = "Fayllar qalıcı olaraq silinəcək və bərpa edilə bilməyəcək."
 deleteFolderError = "Qovluğu silmək mümkün olmadı. Yenidən cəhd edin."
-deleteFolderKeepHint = "İçindəki fayllar Stirling kitabxanasına köçürüləcək."
+deleteFolderKeepHint = "İçindəki fayllar Pagewright kitabxanasına köçürüləcək."
 deleteFolderTitle = "Qovluq silinsin?"
 deselectAll = "Seçimi təmizlə"
 details = "Təfərrüatlar"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} fayl serverdə köçürülə bilmədi (icaz
 moveTo = "Köçür…"
 newFolder = "Yeni qovluq"
 newFolderStorageDisabled = "Server qovluq yaddaşı aktiv deyil."
-newFolderTabUnavailable = "Qovluqlar yaratmaq üçün Stirling kitabxanasına keçin."
+newFolderTabUnavailable = "Qovluqlar yaratmaq üçün Pagewright kitabxanasına keçin."
 offlineNoFolderEdits = "Server qovluq sinxronu əlçatan deyil - qovluq dəyişiklikləri söndürülüb. Daxilolmanı və saxlama konfiqurasiyasını yoxlayın."
 open = "Aç"
 openVersionInWorkspace = "İş sahəsində aç"
@@ -2872,7 +2872,7 @@ recentFiles = "Son istifadə olunanlar"
 refresh = "Yenilə"
 refreshNeedsConnection = "Serverdən yeniləmək üçün daxil olun."
 remove = "Sil"
-removeLocalFolder = "Stirling-dən ayır"
+removeLocalFolder = "Pagewright-dən ayır"
 removeVersion = "Bu versiyanı sil"
 rename = "Yenidən adlandır"
 renamed = "Adı dəyişdirildi"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} element"
 tree = "Qovluqlar"
 unmount = "Ayır"
 unmountFolderBody = "\"{{name}}\" ayrılsın? Qovluq və faylları diskinizdə qalacaq."
-unmountFolderTitle = "Stirling-dən ayrılsın?"
+unmountFolderTitle = "Pagewright-dən ayrılsın?"
 upload = "Yüklə"
 uploadFromMobile = "Mobil cihazdan yüklə"
 versionActions = "Versiya əməliyyatları"
@@ -2934,7 +2934,7 @@ orphaned = "Diskdə deyil"
 orphanedHint = "{{path}} ünvanındakı orijinal artıq yoxdur. Bu nüsxə yalnız buradadır - onu saxlamaq yeni yer soruşacaq."
 unavailable = "Əlçatan deyil"
 unavailableHintOffline = "Bu faylın yerləşdiyi disk və ya paylaşım qoşulmayıb. Dəyişiklikləri yenidən almaq üçün onu yenidən qoşun."
-unavailableHintPermission = "Stirling-in bu yeri oxumağa icazəsi yoxdur. Dəyişiklikləri yenidən almaq üçün System Settings-də giriş icazəsi verin."
+unavailableHintPermission = "Pagewright-in bu yeri oxumağa icazəsi yoxdur. Dəyişiklikləri yenidən almaq üçün System Settings-də giriş icazəsi verin."
 unavailableHintUnknown = "Bu fayla hazırda çatmaq mümkün deyil. Buradakı nüsxə dəyişməyib."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Qovluq adı"
 
 [filesPage.folderOrigin]
 diskHint = "Diskinizdəki kataloqdan qoşulmuş qovluq"
-serverHint = "Stirling serverində saxlanılan qovluq"
+serverHint = "Pagewright serverində saxlanılan qovluq"
 virtualHint = "Yalnız bu brauzerdə mövcud olan qovluq"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Hesabınızla sinxronlaşdırılır, daxil olduğunuz hər yerdə 
 [filesPage.origin]
 all = "Bütün mənbələr"
 cloud = "Bulud"
-cloudHint = "Stirling serverində saxlanılır"
+cloudHint = "Pagewright serverində saxlanılır"
 diskFileHint = "Kompüterinizdə saxlanılır"
 diskHint = "Diskinizdə qoşulmuş qovluqdakı fayl"
 local = "Lokal"
@@ -3444,7 +3444,7 @@ description = "Təyin edilmiş iştirakçılar istənilən ardıcıllıqla müst
 title = "İstənilən ardıcıllıqla imzalama"
 
 [guestBanner]
-title = "Siz Stirling PDF-i qonaq kimi istifadə edirsiniz!"
+title = "Siz Pagewright-i qonaq kimi istifadə edirsiniz!"
 
 [home.addAttachments]
 desc = "Daxili PDF qoşmalarına baxın, əlavə edin, çıxarın, adını dəyişin və ya silin"
@@ -3629,7 +3629,7 @@ tags = "birləşdir,qovuşdur,vahid et,birləşdir,PDF-ləri birləşdir,PDF-lə
 title = "Birləşdir"
 
 [home.mobile]
-brandAlt = "Stirling PDF loqosu"
+brandAlt = "Pagewright loqosu"
 openFiles = "Faylları aç"
 swipeHint = "Görünüşləri dəyişmək üçün sola və ya sağa sürüşdürün"
 tools = "Alətlər"
@@ -3663,7 +3663,7 @@ tags = "təşkil et,yenidən düz,yenidən sırala,səhifələri düz,çeşidlə
 title = "Səhifələri Sırala"
 
 [home.pdfTextEditor]
-desc = "Qruplaşdırılmış mətn redaktəsi və PDF yenidən yaradılması ilə Stirling PDF JSON ixraclarını nəzərdən keçirin və redaktə edin"
+desc = "Qruplaşdırılmış mətn redaktəsi və PDF yenidən yaradılması ilə Pagewright JSON ixraclarını nəzərdən keçirin və redaktə edin"
 tags = "mətni redaktə et,mətni dəyiş,mətni dəyişdir,məzmunu redaktə et,mətni yenilə,yenidən yaz,düzəlt,dəyişiklik et,düzəliş,revizə et,mətn redaktoru,məzmun redaktoru"
 title = "PDF Mətn Redaktoru"
 
@@ -5290,7 +5290,7 @@ files = "Fayllar"
 [quickNav]
 account = "Hesab"
 editor = "Redaktor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Sürətli naviqasiya"
 notifications = "Bildirişlər"
 reader = "Oxuyucu"
@@ -5705,7 +5705,7 @@ mm = "Millimetr (mm)"
 yd = "Yard (yd)"
 
 [runLocation]
-title = "Stirling-i harada işlətmək istəyirsiniz?"
+title = "Pagewright-i harada işlətmək istəyirsiniz?"
 
 [sanitize]
 desc = "PDF fayllarından potensial zərərli elementləri silin."
@@ -5851,7 +5851,7 @@ title = "Haqqında"
 label = "Geri bildiriş"
 
 [settings.feedback.send]
-description = "Stirling komandası üçün problem bildirin və ya təkmilləşdirmə təklif edin."
+description = "Pagewright komandası üçün problem bildirin və ya təkmilləşdirmə təklif edin."
 label = "Geri bildiriş göndərin"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Hamısı"
 ariaLabel = "Super axtarış"
 filtersAriaLabel = "Axtarış filtrləri"
 hint = "Axtarmaq üçün yazın"
-placeholder = "Stirling-də axtar"
+placeholder = "Pagewright-də axtar"
 placeholderShort = "Axtar"
 showLess = "Daha az göstər"
 showMore = "Daha {{count}} göstər"
@@ -6580,7 +6580,7 @@ settings = "Parametrlər"
 tools = "Alətlər"
 
 [survey]
-title = "Stirling-PDF Sorğusu"
+title = "Pagewright Sorğusu"
 
 [swagger]
 clickHere = "buraya klikləyin"
@@ -6822,7 +6822,7 @@ downloads = "Yükləmələr"
 entryLabel = "İmza xülasəsi"
 filesEvaluated_one = "{{count}} fayl qiymətləndirildi"
 filesEvaluated_other = "{{count}} fayl qiymətləndirildi"
-footer = "Stirling PDF vasitəsilə təsdiqlənib"
+footer = "Pagewright vasitəsilə təsdiqlənib"
 generatedAt = "Yaradılma vaxtı"
 noPdf = "PDF hesabatı uğurlu doğrulamadan sonra əlçatan olacaq."
 page = "Səhifə"
@@ -7038,7 +7038,7 @@ text = "Mətn"
 addFile = "Fayl əlavə et"
 count_one = "Bu portfeldə {{count}} fayl"
 count_other = "Bu portfeldə {{count}} fayl"
-import = "Stirling-ə idxal et"
+import = "Pagewright-ə idxal et"
 importFailed = "Bu fayl iş sahənizə əlavə edilə bilmədi."
 memberUnavailable = "Bu fayl portfeldən oxuna bilmədi."
 preview = "Önizləmə"

@@ -695,7 +695,7 @@ test.describe("Viewer side panels", () => {
 
       await page
         .locator(".attachment-item", { hasText: "cover-letter.pdf" })
-        .getByRole("button", { name: "Import into Stirling" })
+        .getByRole("button", { name: "Import into Pagewright" })
         .click();
       await expect(fileRows(page, "cover-letter.pdf")).toHaveCount(1, {
         timeout: 15_000,

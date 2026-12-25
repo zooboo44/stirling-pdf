@@ -44,7 +44,7 @@ loading = "Načítava sa..."
 loginAgreementAccept = "Prijať"
 loginAgreementDecline = "Odmietnuť"
 loginAgreementLoadFailed = "Dohodu o prihlásení sa nepodarilo načítať."
-loginAgreementProvider = "Toto oznámenie poskytol váš administrátor, nie Stirling PDF Inc."
+loginAgreementProvider = "Toto oznámenie poskytol váš administrátor, nie Pagewright."
 loginAgreementRetry = "Skúsiť znova"
 loginAgreementTitle = "Dohoda pri prihlásení"
 marginTooltip = "Vzdialenosť medzi číslom strany a okrajom strany."
@@ -541,9 +541,9 @@ roman = "Latinka"
 thai = "Thajské"
 
 [analytics]
-paragraph1 = "Stirling PDF má voliteľnú analytiku, ktorá nám pomáha zlepšovať produkt. Nesledujeme žiadne osobné informácie ani obsah súborov."
-paragraph2 = "Zvážte, prosím, povolenie analytiky, aby mohol Stirling-PDF rásť a aby sme lepšie porozumeli našim používateľom."
-title = "Chcete pomôcť zlepšiť Stirling PDF?"
+paragraph1 = "Pagewright má voliteľnú analytiku, ktorá nám pomáha zlepšovať produkt. Nesledujeme žiadne osobné informácie ani obsah súborov."
+paragraph2 = "Zvážte, prosím, povolenie analytiky, aby mohol Pagewright rásť a aby sme lepšie porozumeli našim používateľom."
+title = "Chcete pomôcť zlepšiť Pagewright?"
 
 [annotate]
 tags = "anotovať,zvýrazniť,kresliť,označenie,komentár,poznámky,revízia,redline,spätná väzba,nástroje označovania,lepiace poznámky,tvary,šípky,textové pole,voľnou rukou"
@@ -1227,7 +1227,7 @@ savedFailed = "Tento podpis sa nedal použiť. Skúste iný alebo pridajte nový
 showLess = "Zobraziť menej"
 showMore = "Zobraziť viac"
 watermark = "Logo za podpisom"
-watermarkInfo = "Logo vašej organizácie, ak ho správca nahral, inak logo Stirling PDF, bledo za podpisom."
+watermarkInfo = "Logo vašej organizácie, ak ho správca nahral, inak logo Pagewright, bledo za podpisom."
 yourName = "Vaše meno"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Položka metadát s prekladmi"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (pokračovanie)"
-footer = "Skontrolované pomocou Stirling PDF"
+footer = "Skontrolované pomocou Pagewright"
 page = "Strana {{n}}"
 title = "Správa o prístupnosti"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Spravovať nastavenia"
 title = "Ako používame súbory cookie"
 
 [cookieBanner.popUp.description]
-1 = "Používame cookies a ďalšie technológie, aby Stirling PDF fungoval pre vás lepšie - pomáha nám to zlepšovať naše nástroje a ďalej budovať funkcie, ktoré si obľúbite."
+1 = "Používame cookies a ďalšie technológie, aby Pagewright fungoval pre vás lepšie - pomáha nám to zlepšovať naše nástroje a ďalej budovať funkcie, ktoré si obľúbite."
 2 = "Ak nechcete, kliknutím na „No Thanks“ povolíte iba nevyhnutné cookies potrebné na hladké fungovanie."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Používanie súborov cookie"
 title = "Centrum nastavení súhlasu"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Tieto cookies nám pomáhajú pochopiť, ako sa naše nástroje používajú, aby sme sa mohli sústrediť na tvorbu funkcií, ktoré si naša komunita cení najviac. Buďte si istí - Stirling PDF nemôže a nikdy nebude sledovať obsah dokumentov, s ktorými pracujete."
+description = "Tieto cookies nám pomáhajú pochopiť, ako sa naše nástroje používajú, aby sme sa mohli sústrediť na tvorbu funkcií, ktoré si naša komunita cení najviac. Buďte si istí - Pagewright nemôže a nikdy nebude sledovať obsah dokumentov, s ktorými pracujete."
 title = "Analytika"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF používa súbory cookie a podobné technológie na zlepšenie vašej skúsenosti a pochopenie toho, ako sa naše nástroje používajú. Pomáha nám to zlepšovať výkon, vyvíjať funkcie, na ktorých vám záleží, a poskytovať priebežnú podporu používateľom."
-2 = "Stirling PDF nemôže - a nikdy nebude - sledovať ani pristupovať k obsahu dokumentov, ktoré používate."
+1 = "Pagewright používa súbory cookie a podobné technológie na zlepšenie vašej skúsenosti a pochopenie toho, ako sa naše nástroje používajú. Pomáha nám to zlepšovať výkon, vyvíjať funkcie, na ktorých vám záleží, a poskytovať priebežnú podporu používateľom."
+2 = "Pagewright nemôže - a nikdy nebude - sledovať ani pristupovať k obsahu dokumentov, ktoré používate."
 3 = "Vaše súkromie a dôvera sú základom toho, čo robíme."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Premenovať"
 title = "Premenovať súbor"
 
 [filesPage]
-addedToLibrary = "Pridané do knižnice Stirling"
-addingToLibrary = "Pridáva sa do knižnice Stirling…"
-addToLibrary = "Pridať do knižnice Stirling…"
+addedToLibrary = "Pridané do knižnice Pagewright"
+addingToLibrary = "Pridáva sa do knižnice Pagewright…"
+addToLibrary = "Pridať do knižnice Pagewright…"
 addToLibraryFailed = "Niektoré súbory sa nepodarilo pridať"
 addToWorkspace = "Pridať do pracovného priestoru"
 addToWorkspaceCount = "Pridať {{count}} do pracovného priestoru"
-allFiles = "Knižnica Stirling"
+allFiles = "Knižnica Pagewright"
 back = "Späť"
 backToFolder = "Späť do {{folder}}"
 backToMyFiles = "Späť do knižnice súborov"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Odstrániť aj {{count}} súbor v priečinku"
 deleteFolderContents_other = "Odstrániť aj {{count}} súborov v priečinku"
 deleteFolderContentsWarning = "Súbory budú natrvalo odstránené a nemožno ich obnoviť."
 deleteFolderError = "Priečinok sa nepodarilo odstrániť. Skúste znova."
-deleteFolderKeepHint = "Súbory vnútri budú presunuté do knižnice Stirling."
+deleteFolderKeepHint = "Súbory vnútri budú presunuté do knižnice Pagewright."
 deleteFolderTitle = "Odstrániť priečinok?"
 deselectAll = "Zrušiť výber"
 details = "Podrobnosti"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} súborov sa nepodarilo presunúť na server
 moveTo = "Presunúť do…"
 newFolder = "Nový priečinok"
 newFolderStorageDisabled = "Úložisko priečinkov na serveri nie je povolené."
-newFolderTabUnavailable = "Prepnite na knižnicu Stirling a vytvorte priečinky."
+newFolderTabUnavailable = "Prepnite na knižnicu Pagewright a vytvorte priečinky."
 offlineNoFolderEdits = "Synchronizácia priečinkov so serverom nie je k dispozícii - zmeny priečinkov sú zakázané. Skontrolujte prihlásenie a konfiguráciu úložiska."
 open = "Otvoriť"
 openVersionInWorkspace = "Otvoriť v pracovnom priestore"
@@ -2872,7 +2872,7 @@ recentFiles = "Nedávne"
 refresh = "Obnoviť"
 refreshNeedsConnection = "Prihláste sa, aby ste obnovili údaje zo servera."
 remove = "Odstrániť"
-removeLocalFolder = "Odpojiť zo Stirling"
+removeLocalFolder = "Odpojiť zo Pagewright"
 removeVersion = "Odstrániť túto verziu"
 rename = "Premenovať"
 renamed = "Premenované"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} položiek"
 tree = "Priečinky"
 unmount = "Odpojiť"
 unmountFolderBody = "Odpojiť \"{{name}}\"? Priečinok a jeho súbory zostanú na vašom disku."
-unmountFolderTitle = "Odpojiť zo Stirling?"
+unmountFolderTitle = "Odpojiť zo Pagewright?"
 upload = "Nahrať"
 uploadFromMobile = "Nahrať z mobilu"
 versionActions = "Akcie verzie"
@@ -2934,7 +2934,7 @@ orphaned = "Nie je na disku"
 orphanedHint = "Pôvodný súbor v {{path}} už neexistuje. Táto kópia je iba tu – pri ukladaní sa zobrazí výzva na nové umiestnenie."
 unavailable = "Nedostupné"
 unavailableHintOffline = "Disk alebo zdieľanie, na ktorom je tento súbor, nie je pripojené. Znova ho pripojte, aby sa zmeny opäť načítali."
-unavailableHintPermission = "Stirling nemá povolené čítať toto umiestnenie. Udeľte prístup v Nastaveniach systému, aby sa zmeny opäť načítali."
+unavailableHintPermission = "Pagewright nemá povolené čítať toto umiestnenie. Udeľte prístup v Nastaveniach systému, aby sa zmeny opäť načítali."
 unavailableHintUnknown = "Tento súbor momentálne nie je dostupný. Kópia tu zostala nezmenená."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Názov priečinka"
 
 [filesPage.folderOrigin]
 diskHint = "Priečinok pripojený z adresára na vašom disku"
-serverHint = "Priečinok uložený na serveri Stirling"
+serverHint = "Priečinok uložený na serveri Pagewright"
 virtualHint = "Priečinok, ktorý existuje iba v tomto prehliadači"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Synchronizované s vaším účtom, dostupné všade, kde sa prihl
 [filesPage.origin]
 all = "Všetky zdroje"
 cloud = "Cloud"
-cloudHint = "Uložené na serveri Stirling"
+cloudHint = "Uložené na serveri Pagewright"
 diskFileHint = "Uložené vo vašom počítači"
 diskHint = "Súbor v pripojenom priečinku na vašom disku"
 local = "Lokálne"
@@ -3444,7 +3444,7 @@ description = "Priradení účastníci môžu dokument nezávisle skontrolovať 
 title = "Podpisovanie v ľubovoľnom poradí"
 
 [guestBanner]
-title = "Používate Stirling PDF ako hosť!"
+title = "Používate Pagewright ako hosť!"
 
 [home.addAttachments]
 desc = "Zobrazujte, pridávajte, extrahujte, premenúvajte alebo odstraňujte vložené PDF prílohy"
@@ -3629,7 +3629,7 @@ tags = "kombinovať,spojiť,zjednotiť,zlúčiť,zlúčiť PDF,kombinovať PDF,s
 title = "Zlúčiť"
 
 [home.mobile]
-brandAlt = "Logo Stirling PDF"
+brandAlt = "Logo Pagewright"
 openFiles = "Otvoriť súbory"
 swipeHint = "Potiahnite doľava alebo doprava na prepnutie zobrazení"
 tools = "Nástroje"
@@ -3663,7 +3663,7 @@ tags = "organizovať,preskupiť,zmeniť poradie,usporiadať stránky,triediť,pr
 title = "Organizovať"
 
 [home.pdfTextEditor]
-desc = "Kontrolujte a upravujte Stirling PDF JSON exporty so skupinovými úpravami textu a opätovným vytvorením PDF"
+desc = "Kontrolujte a upravujte Pagewright JSON exporty so skupinovými úpravami textu a opätovným vytvorením PDF"
 tags = "upraviť text,zmeniť text,zmeniť text,upraviť obsah,aktualizovať text,prepísať,opraviť,doplniť,redline,revidovať,textový editor,editor obsahu"
 title = "Editor textu PDF"
 
@@ -5290,7 +5290,7 @@ files = "Súbory"
 [quickNav]
 account = "Účet"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Rýchla navigácia"
 notifications = "Oznámenia"
 reader = "Čítačka"
@@ -5705,7 +5705,7 @@ mm = "Milimetre (mm)"
 yd = "Yardy (yd)"
 
 [runLocation]
-title = "Kde chcete spustiť Stirling?"
+title = "Kde chcete spustiť Pagewright?"
 
 [sanitize]
 desc = "Odstráňte potenciálne škodlivé prvky zo súborov PDF."
@@ -5851,7 +5851,7 @@ title = "O aplikácii"
 label = "Spätná väzba"
 
 [settings.feedback.send]
-description = "Nahláste problém alebo navrhnite zlepšenie tímu Stirling."
+description = "Nahláste problém alebo navrhnite zlepšenie tímu Pagewright."
 label = "Odoslať spätnú väzbu"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Všetko"
 ariaLabel = "Super vyhľadávanie"
 filtersAriaLabel = "Filtre vyhľadávania"
 hint = "Píšte a vyhľadávajte"
-placeholder = "Vyhľadať v Stirling"
+placeholder = "Vyhľadať v Pagewright"
 placeholderShort = "Hľadať"
 showLess = "Zobraziť menej"
 showMore = "Zobraziť ďalších {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Nastavenia"
 tools = "Nástroje"
 
 [survey]
-title = "Prieskum Stirling-PDF"
+title = "Prieskum Pagewright"
 
 [swagger]
 clickHere = "kliknite sem"
@@ -6822,7 +6822,7 @@ downloads = "Sťahovania"
 entryLabel = "Súhrn podpisu"
 filesEvaluated_one = "{{count}} súbor vyhodnotený"
 filesEvaluated_other = "{{count}} súborov vyhodnotených"
-footer = "Overené cez Stirling PDF"
+footer = "Overené cez Pagewright"
 generatedAt = "Vygenerované"
 noPdf = "PDF správa bude dostupná po úspešnom overení."
 page = "Strana"
@@ -7038,7 +7038,7 @@ text = "Text"
 addFile = "Pridať súbor"
 count_one = "{{count}} súbor v tomto portfóliu"
 count_other = "{{count}} súborov v tomto portfóliu"
-import = "Importovať do Stirling"
+import = "Importovať do Pagewright"
 importFailed = "Tento súbor sa nepodarilo pridať do vášho pracovného priestoru."
 memberUnavailable = "Tento súbor sa nepodarilo načítať z portfólia."
 preview = "Náhľad"

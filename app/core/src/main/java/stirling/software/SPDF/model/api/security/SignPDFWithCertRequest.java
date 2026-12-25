@@ -178,7 +178,7 @@ public class SignPDFWithCertRequest extends PDFFile {
     @Schema(
             description =
                     "Draw the signature logo faded behind the whole visible signature: the"
-                            + " organisation's when an admin has uploaded one, else the Stirling"
+                            + " organisation's when an admin has uploaded one, else the Pagewright"
                             + " PDF logo. Defaults to showLogo.")
     private Boolean showWatermark;
 

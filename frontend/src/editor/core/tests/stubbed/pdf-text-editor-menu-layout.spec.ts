@@ -17,7 +17,7 @@ import { waitForEditorReady } from "@editor/tests/stubbed/editorReady";
  */
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 async function open(page: Page, firstPage = 0): Promise<void> {

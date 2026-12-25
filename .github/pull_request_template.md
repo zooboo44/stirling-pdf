@@ -17,8 +17,8 @@ Closes #(issue_number)
 ### General
 
 - [ ] I have read the [Contribution Guidelines](https://github.com/zooboo44/stirling-pdf/blob/main/.github/CONTRIBUTING.md)
-- [ ] I have read the [Stirling-PDF Developer Guide](https://github.com/zooboo44/stirling-pdf/blob/main/docs/developer/DeveloperGuide.md) (if applicable)
-- [ ] I have read the [How to add new languages to Stirling-PDF](https://github.com/zooboo44/stirling-pdf/blob/main/docs/developer/HowToAddNewLanguage.md) (if applicable)
+- [ ] I have read the [Pagewright Developer Guide](https://github.com/zooboo44/stirling-pdf/blob/main/docs/developer/DeveloperGuide.md) (if applicable)
+- [ ] I have read the [How to add new languages to Pagewright](https://github.com/zooboo44/stirling-pdf/blob/main/docs/developer/HowToAddNewLanguage.md) (if applicable)
 - [ ] I have performed a self-review of my own code
 - [ ] Every comment I added says something the code does not ([guide](https://github.com/zooboo44/stirling-pdf/blob/main/docs/developer/CODE_COMMENTS.md))
 - [ ] My changes generate no new warnings

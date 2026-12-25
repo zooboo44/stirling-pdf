@@ -17,13 +17,12 @@ describe("useLogoAssets - Logo Asset Files", () => {
   // All asset files that useLogoAssets references
   const requiredAssets = [
     "logo-tooltip.svg",
-    "Firstpage.png",
     "favicon.ico",
     "logo192.png",
     "logo512.png",
-    "StirlingPDFLogoWhiteText.svg",
-    "StirlingPDFLogoBlackText.svg",
-    "StirlingPDFLogoGreyText.svg",
+    "wordmark-white.svg",
+    "wordmark-black.svg",
+    "wordmark-grey.svg",
   ];
 
   test("logo folder should exist", () => {

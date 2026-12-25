@@ -17,7 +17,7 @@ export function EntryLayout({
   return (
     <main className="accounts-entry">
       <div className="accounts-entry__panel">
-        <Wordmark className="accounts-entry__mark" alt="Stirling PDF" />
+        <Wordmark className="accounts-entry__mark" alt="Pagewright" />
         <header className="accounts-entry__header">
           <h1 className="accounts-entry__title">{title}</h1>
           {intro && <p className="accounts-text">{intro}</p>}

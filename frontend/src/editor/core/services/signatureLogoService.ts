@@ -13,7 +13,7 @@ const listeners = new Set<() => void>();
 
 /**
  * The logo the server draws faded behind visible certificate signatures: the organisation's or
- * the bundled Stirling PDF one, or null when it cannot be fetched. Fetched once per session from
+ * the bundled Pagewright one, or null when it cannot be fetched. Fetched once per session from
  * the backend that signs, though a failed fetch is retried on the next call;
  * {@link forgetSignatureLogo} makes the next call fetch again.
  */

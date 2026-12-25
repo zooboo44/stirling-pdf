@@ -60,7 +60,7 @@ export const startReportPage = ({
   });
 
   page.drawText(
-    t("validateSignature.report.footer", "Validated via Stirling PDF"),
+    t("validateSignature.report.footer", "Validated via Pagewright"),
     {
       x: marginX,
       y: marginY / 2,

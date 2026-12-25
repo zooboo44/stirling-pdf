@@ -25,7 +25,7 @@ import path from "path";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 /** Every character of this is already in the fixture paragraph. */

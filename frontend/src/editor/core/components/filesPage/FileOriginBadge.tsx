@@ -52,7 +52,7 @@ export function FileOriginBadge({
           style: styles.cloud,
           tooltip: t(
             "filesPage.origin.cloudHint",
-            "Stored on the Stirling server",
+            "Stored on the Pagewright server",
           ),
         };
       case "local":

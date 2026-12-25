@@ -7,7 +7,7 @@ import type { EditorTestWindow } from "@editor/tests/stubbed/editorTestTypes";
 /** Regression coverage for three user-reported issues: 1. */
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 // Align / distribute / z-order now live inside the toolbar's "Arrange" menu.

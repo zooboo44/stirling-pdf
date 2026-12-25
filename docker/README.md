@@ -9,7 +9,7 @@ docker compose -f docker/compose/docker-compose.ultra-lite.yml up --build -d  # 
 ```
 
 The app is on http://localhost:8080. Sign-in is on by default. The first start writes a setup code
-to the log (`docker logs stirling-pdf`); the page asks for it before it creates the administrator.
+to the log (`docker logs pagewright`); the page asks for it before it creates the administrator.
 
 ## What to keep
 

@@ -44,7 +44,7 @@ loading = "กำลังโหลด..."
 loginAgreementAccept = "ยอมรับ"
 loginAgreementDecline = "ปฏิเสธ"
 loginAgreementLoadFailed = "ไม่สามารถโหลดข้อตกลงการเข้าสู่ระบบได้"
-loginAgreementProvider = "ประกาศนี้จัดทำโดยผู้ดูแลระบบของคุณ ไม่ใช่ Stirling PDF Inc."
+loginAgreementProvider = "ประกาศนี้จัดทำโดยผู้ดูแลระบบของคุณ ไม่ใช่ Pagewright."
 loginAgreementRetry = "ลองอีกครั้ง"
 loginAgreementTitle = "ข้อตกลงการเข้าสู่ระบบ"
 marginTooltip = "ระยะห่างระหว่างหมายเลขหน้ากับขอบกระดาษ"
@@ -541,9 +541,9 @@ roman = "โรมัน"
 thai = "ไทย"
 
 [analytics]
-paragraph1 = "Stirling PDF มี analytics แบบ opt-in เพื่อช่วยให้เราปรับปรุงผลิตภัณฑ์ เราไม่ติดตามข้อมูลส่วนบุคคลหรือเนื้อหาไฟล์ใด ๆ"
-paragraph2 = "โปรดพิจารณาการเปิดใช้งานการวิเคราะห์เพื่อช่วยให้ Stirling-PDF เจริญเติบโตและทำให้เราเข้าใจผู้ใช้งานมากขึ้น"
-title = "คุณต้องการช่วยทำให้ Stirling PDF ดีขึ้นหรือไม่?"
+paragraph1 = "Pagewright มี analytics แบบ opt-in เพื่อช่วยให้เราปรับปรุงผลิตภัณฑ์ เราไม่ติดตามข้อมูลส่วนบุคคลหรือเนื้อหาไฟล์ใด ๆ"
+paragraph2 = "โปรดพิจารณาการเปิดใช้งานการวิเคราะห์เพื่อช่วยให้ Pagewright เจริญเติบโตและทำให้เราเข้าใจผู้ใช้งานมากขึ้น"
+title = "คุณต้องการช่วยทำให้ Pagewright ดีขึ้นหรือไม่?"
 
 [annotate]
 tags = "คำอธิบายประกอบ,ไฮไลต์,วาด,มาร์กอัป,ความคิดเห็น,บันทึก,ตรวจทาน,redline,feedback,เครื่องมือมาร์กอัป,โน้ตติด,รูปร่าง,ลูกศร,กล่องข้อความ,วาดอิสระ"
@@ -1227,7 +1227,7 @@ savedFailed = "ไม่สามารถใช้ลายเซ็นนั�
 showLess = "แสดงน้อยลง"
 showMore = "แสดงเพิ่มเติม"
 watermark = "โลโก้ด้านหลังลายเซ็น"
-watermarkInfo = "โลโก้องค์กรของคุณหากผู้ดูแลระบบได้อัปโหลดไว้ มิฉะนั้นจะเป็นโลโก้ Stirling PDF ที่จางอยู่ด้านหลังลายเซ็น"
+watermarkInfo = "โลโก้องค์กรของคุณหากผู้ดูแลระบบได้อัปโหลดไว้ มิฉะนั้นจะเป็นโลโก้ Pagewright ที่จางอยู่ด้านหลังลายเซ็น"
 yourName = "ชื่อของคุณ"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "รายการข้อมูลเมตาที่�
 
 [checkAccessibility.pdf]
 continued = "{{name}} (ต่อ)"
-footer = "ตรวจสอบด้วย Stirling PDF"
+footer = "ตรวจสอบด้วย Pagewright"
 page = "หน้า {{n}}"
 title = "รายงานการช่วยการเข้าถึง"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "จัดการการตั้งค่า"
 title = "เราใช้คุกกี้อย่างไร"
 
 [cookieBanner.popUp.description]
-1 = "เราใช้ cookies และเทคโนโลยีอื่น ๆ เพื่อให้ Stirling PDF ทำงานได้ดีขึ้นสำหรับคุณ—ช่วยให้เราปรับปรุงเครื่องมือและสร้างฟีเจอร์ที่คุณจะชื่นชอบต่อไป"
+1 = "เราใช้ cookies และเทคโนโลยีอื่น ๆ เพื่อให้ Pagewright ทำงานได้ดีขึ้นสำหรับคุณ—ช่วยให้เราปรับปรุงเครื่องมือและสร้างฟีเจอร์ที่คุณจะชื่นชอบต่อไป"
 2 = "หากคุณไม่ต้องการ การคลิก 'No Thanks' จะเปิดใช้เฉพาะ cookies ที่จำเป็นเพื่อให้ระบบทำงานได้อย่างราบรื่น"
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "การใช้คุกกี้"
 title = "ศูนย์การตั้งค่าความยินยอม"
 
 [cookieBanner.preferencesModal.analytics]
-description = "cookies เหล่านี้ช่วยให้เราเข้าใจว่าเครื่องมือของเราถูกใช้งานอย่างไร เพื่อให้เรามุ่งเน้นการสร้างฟีเจอร์ที่ชุมชนของเราให้คุณค่ามากที่สุด โปรดมั่นใจว่า Stirling PDF ไม่สามารถและจะไม่มีวันติดตามเนื้อหาของเอกสารที่คุณทำงานด้วย"
+description = "cookies เหล่านี้ช่วยให้เราเข้าใจว่าเครื่องมือของเราถูกใช้งานอย่างไร เพื่อให้เรามุ่งเน้นการสร้างฟีเจอร์ที่ชุมชนของเราให้คุณค่ามากที่สุด โปรดมั่นใจว่า Pagewright ไม่สามารถและจะไม่มีวันติดตามเนื้อหาของเอกสารที่คุณทำงานด้วย"
 title = "การวิเคราะห์"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF ใช้คุกกี้และเทคโนโลยีที่คล้ายกันเพื่อยกระดับประสบการณ์ของคุณและเข้าใจการใช้งานเครื่องมือของเรา ซึ่งช่วยให้เราปรับปรุงประสิทธิภาพ พัฒนาฟีเจอร์ที่คุณให้ความสำคัญ และสนับสนุนผู้ใช้อย่างต่อเนื่อง"
-2 = "Stirling PDF ไม่สามารถและจะไม่มีวันติดตามหรือเข้าถึงเนื้อหาของเอกสารที่คุณใช้"
+1 = "Pagewright ใช้คุกกี้และเทคโนโลยีที่คล้ายกันเพื่อยกระดับประสบการณ์ของคุณและเข้าใจการใช้งานเครื่องมือของเรา ซึ่งช่วยให้เราปรับปรุงประสิทธิภาพ พัฒนาฟีเจอร์ที่คุณให้ความสำคัญ และสนับสนุนผู้ใช้อย่างต่อเนื่อง"
+2 = "Pagewright ไม่สามารถและจะไม่มีวันติดตามหรือเข้าถึงเนื้อหาของเอกสารที่คุณใช้"
 3 = "ความเป็นส่วนตัวและความไว้วางใจของคุณคือหัวใจสำคัญของงานที่เราทำ"
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "เปลี่ยนชื่อ"
 title = "เปลี่ยนชื่อไฟล์"
 
 [filesPage]
-addedToLibrary = "เพิ่มไปยังไลบรารี Stirling แล้ว"
-addingToLibrary = "กำลังเพิ่มไปยังไลบรารี Stirling…"
-addToLibrary = "เพิ่มไปยังไลบรารี Stirling…"
+addedToLibrary = "เพิ่มไปยังไลบรารี Pagewright แล้ว"
+addingToLibrary = "กำลังเพิ่มไปยังไลบรารี Pagewright…"
+addToLibrary = "เพิ่มไปยังไลบรารี Pagewright…"
 addToLibraryFailed = "ไม่สามารถเพิ่มบางไฟล์ได้"
 addToWorkspace = "เพิ่มไปยังพื้นที่ทำงาน"
 addToWorkspaceCount = "เพิ่ม {{count}} ไปยังพื้นที่ทำงาน"
-allFiles = "คลัง Stirling"
+allFiles = "คลัง Pagewright"
 back = "ย้อนกลับ"
 backToFolder = "ย้อนกลับไปยัง {{folder}}"
 backToMyFiles = "กลับไปที่คลังไฟล์"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "ลบไฟล์ {{count}} ไฟล์ภาย�
 deleteFolderContents_other = "ลบไฟล์ {{count}} ไฟล์ภายในโฟลเดอร์ด้วย"
 deleteFolderContentsWarning = "ไฟล์จะถูกลบอย่างถาวรและไม่สามารถกู้คืนได้."
 deleteFolderError = "ไม่สามารถลบโฟลเดอร์ได้ โปรดลองอีกครั้ง."
-deleteFolderKeepHint = "ไฟล์ภายในจะถูกย้ายไปยังคลัง Stirling"
+deleteFolderKeepHint = "ไฟล์ภายในจะถูกย้ายไปยังคลัง Pagewright"
 deleteFolderTitle = "ลบโฟลเดอร์?"
 deselectAll = "ล้างการเลือก"
 details = "รายละเอียด"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "ไม่สามารถย้ายไฟล์ {
 moveTo = "ย้ายไปยัง…"
 newFolder = "โฟลเดอร์ใหม่"
 newFolderStorageDisabled = "ไม่ได้เปิดใช้พื้นที่จัดเก็บโฟลเดอร์บนเซิร์ฟเวอร์"
-newFolderTabUnavailable = "สลับไปยังคลัง Stirling เพื่อสร้างโฟลเดอร์"
+newFolderTabUnavailable = "สลับไปยังคลัง Pagewright เพื่อสร้างโฟลเดอร์"
 offlineNoFolderEdits = "ซิงก์โฟลเดอร์กับเซิร์ฟเวอร์ไม่พร้อมใช้งาน - ปิดการเปลี่ยนแปลงโฟลเดอร์ ตรวจสอบการลงชื่อเข้าใช้และการกำหนดค่าที่จัดเก็บ."
 open = "เปิด"
 openVersionInWorkspace = "เปิดในพื้นที่ทำงาน"
@@ -2872,7 +2872,7 @@ recentFiles = "ล่าสุด"
 refresh = "รีเฟรช"
 refreshNeedsConnection = "ลงชื่อเข้าใช้เพื่อรีเฟรชจากเซิร์ฟเวอร์"
 remove = "ลบ"
-removeLocalFolder = "ยกเลิกการเมานต์จาก Stirling"
+removeLocalFolder = "ยกเลิกการเมานต์จาก Pagewright"
 removeVersion = "เอาเวอร์ชันนี้ออก"
 rename = "เปลี่ยนชื่อ"
 renamed = "เปลี่ยนชื่อแล้ว"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} รายการ"
 tree = "โฟลเดอร์"
 unmount = "ยกเลิกการเมานต์"
 unmountFolderBody = "ยกเลิกการเมานต์ \"{{name}}\" หรือไม่? โฟลเดอร์และไฟล์จะยังคงอยู่บนดิสก์ของคุณ"
-unmountFolderTitle = "ยกเลิกการเมานต์จาก Stirling หรือไม่?"
+unmountFolderTitle = "ยกเลิกการเมานต์จาก Pagewright หรือไม่?"
 upload = "อัปโหลด"
 uploadFromMobile = "อัปโหลดจากมือถือ"
 versionActions = "การดำเนินการเวอร์ชัน"
@@ -2934,7 +2934,7 @@ orphaned = "ไม่อยู่บนดิสก์"
 orphanedHint = "ต้นฉบับที่ {{path}} หายไปแล้ว สำเนานี้อยู่ที่นี่เท่านั้น - การบันทึกจะขอตำแหน่งใหม่"
 unavailable = "ไม่พร้อมใช้งาน"
 unavailableHintOffline = "ไดรฟ์หรือแชร์ที่ไฟล์นี้อยู่ไม่ได้เชื่อมต่ออยู่ เชื่อมต่อใหม่เพื่อรับการเปลี่ยนแปลงอีกครั้ง"
-unavailableHintPermission = "Stirling ไม่ได้รับอนุญาตให้อ่านตำแหน่งนี้ ให้สิทธิ์การเข้าถึงในการตั้งค่าระบบเพื่อรับการเปลี่ยนแปลงอีกครั้ง"
+unavailableHintPermission = "Pagewright ไม่ได้รับอนุญาตให้อ่านตำแหน่งนี้ ให้สิทธิ์การเข้าถึงในการตั้งค่าระบบเพื่อรับการเปลี่ยนแปลงอีกครั้ง"
 unavailableHintUnknown = "ไม่สามารถเข้าถึงไฟล์นี้ได้ในขณะนี้ สำเนาที่นี่ไม่มีการเปลี่ยนแปลง"
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "ชื่อโฟลเดอร์"
 
 [filesPage.folderOrigin]
 diskHint = "โฟลเดอร์ที่เมานต์จากไดเรกทอรีบนดิสก์ของคุณ"
-serverHint = "โฟลเดอร์ที่จัดเก็บบนเซิร์ฟเวอร์ Stirling"
+serverHint = "โฟลเดอร์ที่จัดเก็บบนเซิร์ฟเวอร์ Pagewright"
 virtualHint = "โฟลเดอร์ที่อยู่เฉพาะในเบราว์เซอร์นี้"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "ซิงค์กับบัญชีของคุณ ใช�
 [filesPage.origin]
 all = "ทุกแหล่งที่มา"
 cloud = "คลาวด์"
-cloudHint = "เก็บไว้บนเซิร์ฟเวอร์ของ Stirling"
+cloudHint = "เก็บไว้บนเซิร์ฟเวอร์ของ Pagewright"
 diskFileHint = "จัดเก็บบนคอมพิวเตอร์ของคุณ"
 diskHint = "ไฟล์ในโฟลเดอร์ที่เมานต์บนดิสก์ของคุณ"
 local = "ในเครื่อง"
@@ -3444,7 +3444,7 @@ description = "ผู้เข้าร่วมที่ได้รับม�
 title = "การลงนามตามลำดับใดก็ได้"
 
 [guestBanner]
-title = "คุณกำลังใช้ Stirling PDF ในฐานะผู้เยี่ยมชม!"
+title = "คุณกำลังใช้ Pagewright ในฐานะผู้เยี่ยมชม!"
 
 [home.addAttachments]
 desc = "ดู เพิ่ม แยก เปลี่ยนชื่อ หรือลบไฟล์แนบ PDF ที่ฝังไว้"
@@ -3629,7 +3629,7 @@ tags = "รวม,เชื่อม,รวมเป็นหนึ่ง,merge,
 title = "รวมไฟล์ PDF"
 
 [home.mobile]
-brandAlt = "โลโก้ Stirling PDF"
+brandAlt = "โลโก้ Pagewright"
 openFiles = "เปิดไฟล์"
 swipeHint = "ปัดซ้ายหรือขวาเพื่อสลับมุมมอง"
 tools = "เครื่องมือ"
@@ -3663,7 +3663,7 @@ tags = "จัดระเบียบ,จัดเรียงใหม่,เ�
 title = "จัดระเบียบ"
 
 [home.pdfTextEditor]
-desc = "ตรวจทานและแก้ไขไฟล์ JSON ที่ส่งออกจาก Stirling PDF ด้วยการแก้ไขข้อความแบบกลุ่มและการสร้าง PDF ใหม่"
+desc = "ตรวจทานและแก้ไขไฟล์ JSON ที่ส่งออกจาก Pagewright ด้วยการแก้ไขข้อความแบบกลุ่มและการสร้าง PDF ใหม่"
 tags = "แก้ไขข้อความ,ปรับเปลี่ยนข้อความ,เปลี่ยนข้อความ,แก้ไขเนื้อหา,อัปเดตข้อความ,เขียนใหม่,แก้ไขให้ถูกต้อง,แก้ไขเพิ่มเติม,redline,ปรับปรุง,ตัวแก้ไขข้อความ,ตัวแก้ไขเนื้อหา"
 title = "แก้ไขข้อความ PDF"
 
@@ -5290,7 +5290,7 @@ files = "ไฟล์"
 [quickNav]
 account = "บัญชี"
 editor = "ตัวแก้ไข"
-home = "Stirling"
+home = "Pagewright"
 landmark = "การนำทางด่วน"
 notifications = "การแจ้งเตือน"
 reader = "ตัวอ่าน"
@@ -5705,7 +5705,7 @@ mm = "มิลลิเมตร (mm)"
 yd = "หลา (yd)"
 
 [runLocation]
-title = "คุณต้องการเรียกใช้ Stirling ที่ไหน"
+title = "คุณต้องการเรียกใช้ Pagewright ที่ไหน"
 
 [sanitize]
 desc = "ลบองค์ประกอบที่อาจเป็นอันตรายออกจากไฟล์ PDF"
@@ -5851,7 +5851,7 @@ title = "เกี่ยวกับ"
 label = "ข้อเสนอแนะ"
 
 [settings.feedback.send]
-description = "รายงานปัญหาหรือแนะนำการปรับปรุงให้ทีม Stirling"
+description = "รายงานปัญหาหรือแนะนำการปรับปรุงให้ทีม Pagewright"
 label = "ส่งข้อเสนอแนะ"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "ทั้งหมด"
 ariaLabel = "การค้นหาแบบครอบคลุม"
 filtersAriaLabel = "ตัวกรองการค้นหา"
 hint = "พิมพ์เพื่อค้นหา"
-placeholder = "ค้นหา Stirling"
+placeholder = "ค้นหา Pagewright"
 placeholderShort = "ค้นหา"
 showLess = "แสดงน้อยลง"
 showMore = "แสดงเพิ่มอีก {{count}} รายการ"
@@ -6580,7 +6580,7 @@ settings = "การตั้งค่า"
 tools = "เครื่องมือ"
 
 [survey]
-title = "แบบสำรวจ Stirling-PDF"
+title = "แบบสำรวจ Pagewright"
 
 [swagger]
 clickHere = "คลิกที่นี่"
@@ -6822,7 +6822,7 @@ downloads = "ดาวน์โหลด"
 entryLabel = "สรุปลายเซ็น"
 filesEvaluated_one = "ประเมินแล้ว {{count}} ไฟล์"
 filesEvaluated_other = "ประเมินแล้ว {{count}} ไฟล์"
-footer = "ตรวจสอบโดย Stirling PDF"
+footer = "ตรวจสอบโดย Pagewright"
 generatedAt = "สร้างเมื่อ"
 noPdf = "รายงาน PDF จะพร้อมหลังจากตรวจสอบสำเร็จ"
 page = "หน้า"
@@ -7038,7 +7038,7 @@ text = "ข้อความ"
 addFile = "เพิ่มไฟล์"
 count_one = "{{count}} ไฟล์ใน portfolio นี้"
 count_other = "{{count}} ไฟล์ใน portfolio นี้"
-import = "นำเข้าสู่ Stirling"
+import = "นำเข้าสู่ Pagewright"
 importFailed = "ไม่สามารถเพิ่มไฟล์นี้ไปยังพื้นที่ทำงานของคุณได้"
 memberUnavailable = "ไม่สามารถอ่านไฟล์นี้จาก portfolio ได้"
 preview = "ดูตัวอย่าง"

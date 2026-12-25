@@ -15,7 +15,7 @@ local.properties
 .project
 version.properties
 
-#### Stirling-PDF Files ###
+#### Pagewright Files ###
 pipeline/watchedFolders/
 pipeline/finishedFolders/
 customFiles/

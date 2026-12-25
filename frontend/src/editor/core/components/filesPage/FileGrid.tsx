@@ -1112,7 +1112,7 @@ function FileActionsMenu({
                   : undefined
               }
             >
-              {t("filesPage.addToLibrary", "Add to Stirling library…")}
+              {t("filesPage.addToLibrary", "Add to Pagewright library…")}
             </Menu.Item>
           </Tooltip>
         )}

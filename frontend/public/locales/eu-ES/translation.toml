@@ -44,7 +44,7 @@ loading = "Kargatzen..."
 loginAgreementAccept = "Onartu"
 loginAgreementDecline = "Ukatu"
 loginAgreementLoadFailed = "Ezin izan da saioa hasteko hitzarmena kargatu."
-loginAgreementProvider = "Ohar hau zure administratzaileak eman du, ez Stirling PDF Inc.-ek."
+loginAgreementProvider = "Ohar hau zure administratzaileak eman du, ez Pagewright-ek."
 loginAgreementRetry = "Saiatu berriro"
 loginAgreementTitle = "Saio-hasierako hitzarmena"
 marginTooltip = "Orri-zenbakiaren eta orrialdearen ertzen arteko distantzia."
@@ -541,9 +541,9 @@ roman = "Erromatarra"
 thai = "Thailandiera"
 
 [analytics]
-paragraph1 = "Stirling PDF-ek aukerazko analitika du produktua hobetzen laguntzeko. Ez dugu informazio pertsonalik edo fitxategien edukirik jarraitzen."
-paragraph2 = "Mesedez, kontuan hartu analitikak gaitzea Stirling-PDF hazten laguntzeko eta gure erabiltzaileak hobeto ulertzeko."
-title = "Stirling PDF hobetzen lagundu nahi duzu?"
+paragraph1 = "Pagewright-ek aukerazko analitika du produktua hobetzen laguntzeko. Ez dugu informazio pertsonalik edo fitxategien edukirik jarraitzen."
+paragraph2 = "Mesedez, kontuan hartu analitikak gaitzea Pagewright hazten laguntzeko eta gure erabiltzaileak hobeto ulertzeko."
+title = "Pagewright hobetzen lagundu nahi duzu?"
 
 [annotate]
 tags = "oharrak gehitu,nabarmendu,marraztu,markatu,iruzkina,oharrak,berrikusi,redline,feedback,markatze-tresnak,ohar itsaskorrak,formak,geziak,testu-koadroa,esku hutsez"
@@ -1227,7 +1227,7 @@ savedFailed = "Sinadura hori ezin izan da erabili. Saiatu beste batekin edo gehi
 showLess = "Erakutsi gutxiago"
 showMore = "Erakutsi gehiago"
 watermark = "Sinaduraren atzean logotipoa"
-watermarkInfo = "Zure erakundearen logotipoa (administratzaile batek igo badu), bestela Stirling PDF logotipoa, sinaduraren atzean lausotuta."
+watermarkInfo = "Zure erakundearen logotipoa (administratzaile batek igo badu), bestela Pagewright logotipoa, sinaduraren atzean lausotuta."
 yourName = "Zure izena"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Itzulpenak dituen metadatu-sarrera bat"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (jarraipena)"
-footer = "Stirling PDF-rekin egiaztatua"
+footer = "Pagewright-rekin egiaztatua"
 page = "{{n}} orria"
 title = "Irisgarritasun txostena"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Kudeatu hobespenak"
 title = "Cookieak nola erabiltzen ditugu"
 
 [cookieBanner.popUp.description]
-1 = "Cookieak eta beste teknologia batzuk erabiltzen ditugu Stirling PDF zuretzat hobeto funtziona dezan, gure tresnak hobetzen eta gustatuko zaizkizun eginbideak eraikitzen jarraitzen lagunduz."
+1 = "Cookieak eta beste teknologia batzuk erabiltzen ditugu Pagewright zuretzat hobeto funtziona dezan, gure tresnak hobetzen eta gustatuko zaizkizun eginbideak eraikitzen jarraitzen lagunduz."
 2 = "Nahiago ez baduzu, 'Ez, eskerrik asko' sakatzeak gauzak ondo funtzionatzen mantentzeko beharrezko cookieak bakarrik gaituko ditu."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Cookieen erabilera"
 title = "Baimen-hobespenen zentroa"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Cookie hauek gure tresnak nola erabiltzen diren ulertzen laguntzen digute, gure komunitateak gehien baloratzen dituen eginbideak eraikitzen zentratzeko. Lasai: Stirling PDF-ek ezin du eta ez du inoiz jarraituko lantzen dituzun dokumentuen edukia."
+description = "Cookie hauek gure tresnak nola erabiltzen diren ulertzen laguntzen digute, gure komunitateak gehien baloratzen dituen eginbideak eraikitzen zentratzeko. Lasai: Pagewright-ek ezin du eta ez du inoiz jarraituko lantzen dituzun dokumentuen edukia."
 title = "Analitika"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDFk cookieak eta antzeko teknologiak erabiltzen ditu zure esperientzia hobetzeko eta gure tresnak nola erabiltzen diren ulertzeko. Honek errendimendua hobetzen eta axola zaizkizun ezaugarriak garatzen laguntzen digu, eta erabiltzaileei etengabeko laguntza ematen die."
-2 = "Stirling PDF-ek ezin du, eta ez du inoiz, erabiltzen dituzun dokumentuen edukia jarraitu edo atzitu."
+1 = "Pagewrightk cookieak eta antzeko teknologiak erabiltzen ditu zure esperientzia hobetzeko eta gure tresnak nola erabiltzen diren ulertzeko. Honek errendimendua hobetzen eta axola zaizkizun ezaugarriak garatzen laguntzen digu, eta erabiltzaileei etengabeko laguntza ematen die."
+2 = "Pagewright-ek ezin du, eta ez du inoiz, erabiltzen dituzun dokumentuen edukia jarraitu edo atzitu."
 3 = "Zure pribatutasuna eta konfiantza gure lanaren muinean daude."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Berrizendatu"
 title = "Berrizendatu fitxategia"
 
 [filesPage]
-addedToLibrary = "Stirling liburutegian gehituta"
-addingToLibrary = "Stirling liburutegian gehitzen…"
-addToLibrary = "Gehitu Stirling liburutegian…"
+addedToLibrary = "Pagewright liburutegian gehituta"
+addingToLibrary = "Pagewright liburutegian gehitzen…"
+addToLibrary = "Gehitu Pagewright liburutegian…"
 addToLibraryFailed = "Fitxategi batzuk ezin izan dira gehitu"
 addToWorkspace = "Gehitu lan-eremura"
 addToWorkspaceCount = "Gehitu {{count}} lan-eremura"
-allFiles = "Stirling liburutegia"
+allFiles = "Pagewright liburutegia"
 back = "Atzera"
 backToFolder = "Itzuli hona: {{folder}}"
 backToMyFiles = "Itzuli fitxategi-liburutegira"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Ezabatu baita karpetaren barruko {{count}} fitxategi
 deleteFolderContents_other = "Ezabatu baita karpetaren barruko {{count}} fitxategiak ere"
 deleteFolderContentsWarning = "Fitxategiak betiko ezabatuko dira eta ezin izango dira berreskuratu."
 deleteFolderError = "Ezin izan da karpeta ezabatu. Saiatu berriro."
-deleteFolderKeepHint = "Barruko fitxategiak Stirling liburutegira eramango dira."
+deleteFolderKeepHint = "Barruko fitxategiak Pagewright liburutegira eramango dira."
 deleteFolderTitle = "Karpeta ezabatu?"
 deselectAll = "Garbitu hautapena"
 details = "Xehetasunak"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} fitxategi ezin izan dira zerbitzarian mugit
 moveTo = "Eraman hona…"
 newFolder = "Karpeta berria"
 newFolderStorageDisabled = "Zerbitzariko karpeta-biltegiratzea ez dago gaituta."
-newFolderTabUnavailable = "Aldatu Stirling liburutegira karpetak sortzeko."
+newFolderTabUnavailable = "Aldatu Pagewright liburutegira karpetak sortzeko."
 offlineNoFolderEdits = "Zerbitzariaren karpeten sinkronizazioa ez dago erabilgarri - karpeten aldaketak desgaituta daude. Egiaztatu saio-hasiera eta biltegiratzearen konfigurazioa."
 open = "Ireki"
 openVersionInWorkspace = "Ireki lan-eremuan"
@@ -2872,7 +2872,7 @@ recentFiles = "Azkenak"
 refresh = "Freskatu"
 refreshNeedsConnection = "Hasi saioa zerbitzaritik freskatzeko."
 remove = "Ezabatu"
-removeLocalFolder = "Desmuntatu Stirlingetik"
+removeLocalFolder = "Desmuntatu Pagewrightetik"
 removeVersion = "Kendu bertsio hau"
 rename = "Aldatu izena"
 renamed = "Berrizendatua"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elementu"
 tree = "Karpetak"
 unmount = "Desmuntatu"
 unmountFolderBody = "Desmuntatu \"{{name}}\"? Karpeta eta bere fitxategiak zure diskoan geratuko dira."
-unmountFolderTitle = "Desmuntatu Stirlingetik?"
+unmountFolderTitle = "Desmuntatu Pagewrightetik?"
 upload = "Igo"
 uploadFromMobile = "Igo mugikorretik"
 versionActions = "Bertsio-ekintzak"
@@ -2934,7 +2934,7 @@ orphaned = "Ez dago diskoan"
 orphanedHint = "Jatorrizkoa {{path}} kokapenean desagertu da. Kopia hau hemen bakarrik dago; gordetzean kokapen berri bat eskatuko da."
 unavailable = "Ez erabilgarri"
 unavailableHintOffline = "Fitxategi hau dagoen unitatea edo partekatzea ez dago konektatuta. Konektatu berriro aldaketak berriz jasotzeko."
-unavailableHintPermission = "Stirlingek ez du baimenik kokapen hau irakurtzeko. Eman sarbidea Sistemaren ezarpenetan aldaketak berriz jasotzeko."
+unavailableHintPermission = "Pagewrightek ez du baimenik kokapen hau irakurtzeko. Eman sarbidea Sistemaren ezarpenetan aldaketak berriz jasotzeko."
 unavailableHintUnknown = "Fitxategi hau ezin da une honetan atzitu. Hemengo kopia ez da aldatu."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Karpetaren izena"
 
 [filesPage.folderOrigin]
 diskHint = "Zure diskoko direktorio batetik muntatutako karpeta"
-serverHint = "Stirling zerbitzarian gordetako karpeta"
+serverHint = "Pagewright zerbitzarian gordetako karpeta"
 virtualHint = "Arakatzaile honetan bakarrik dagoen karpeta"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Zure kontuarekin sinkronizatuta, saioa hasten duzun edonon erabilg
 [filesPage.origin]
 all = "Jatorri guztiak"
 cloud = "Hodeia"
-cloudHint = "Stirling zerbitzarian gordeta"
+cloudHint = "Pagewright zerbitzarian gordeta"
 diskFileHint = "Zure ordenagailuan gordeta"
 diskHint = "Zure diskoko muntatutako karpetako fitxategia"
 local = "Tokikoa"
@@ -3444,7 +3444,7 @@ description = "Esleitutako parte-hartzaileek modu independentean berrikusi eta s
 title = "Edozein ordenatan sinatzea"
 
 [guestBanner]
-title = "Stirling PDF gonbidatu gisa erabiltzen ari zara!"
+title = "Pagewright gonbidatu gisa erabiltzen ari zara!"
 
 [home.addAttachments]
 desc = "Ikusi, gehitu, atera, berrizendatu edo ezabatu PDF eranskin txertatuak"
@@ -3629,7 +3629,7 @@ tags = "konbinatu,elkartu,batu,bateratu,bateratu PDFak,konbinatu PDFak,elkartu P
 title = "Elkartu"
 
 [home.mobile]
-brandAlt = "Stirling PDF logotipoa"
+brandAlt = "Pagewright logotipoa"
 openFiles = "Ireki fitxategiak"
 swipeHint = "Egin hatz-keinua ezkerrera edo eskuinera ikuspegiak aldatzeko"
 tools = "Tresnak"
@@ -3663,7 +3663,7 @@ tags = "antolatu,berrantolatu,berordenatu,antolatu orriak,ordenatu,mugitu orriak
 title = "Antolatzailea"
 
 [home.pdfTextEditor]
-desc = "Berrikusi eta editatu Stirling PDF JSON esportazioak taldekatutako testu-edizioarekin eta PDF birsorkuntzarekin"
+desc = "Berrikusi eta editatu Pagewright JSON esportazioak taldekatutako testu-edizioarekin eta PDF birsorkuntzarekin"
 tags = "editatu testua,aldatu testua,aldatu testua,editatu edukia,eguneratu testua,berridatzi,zuzendu,emendatu,redline,berrikusi,testu-editorea,eduki-editorea"
 title = "PDF testu-editorea"
 
@@ -5290,7 +5290,7 @@ files = "Fitx."
 [quickNav]
 account = "Kontua"
 editor = "Editorea"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Nabigazio azkarra"
 notifications = "Jakinarazpenak"
 reader = "Irakurgailua"
@@ -5705,7 +5705,7 @@ mm = "Milimetroak (mm)"
 yd = "Yardak (yd)"
 
 [runLocation]
-title = "Non exekutatu nahi duzu Stirling?"
+title = "Non exekutatu nahi duzu Pagewright?"
 
 [sanitize]
 desc = "Kaltegarriak izan daitezkeen elementuak kendu PDF fitxategietatik."
@@ -5851,7 +5851,7 @@ title = "Honi buruz"
 label = "Iritzia"
 
 [settings.feedback.send]
-description = "Eman arazo baten berri edo proposatu hobekuntza bat Stirling taldeari."
+description = "Eman arazo baten berri edo proposatu hobekuntza bat Pagewright taldeari."
 label = "Bidali iritzia"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Guztiak"
 ariaLabel = "Super bilaketa"
 filtersAriaLabel = "Bilaketa-iragazkiak"
 hint = "Idatzi bilatzeko"
-placeholder = "Bilatu Stirling"
+placeholder = "Bilatu Pagewright"
 placeholderShort = "Bilatu"
 showLess = "Erakutsi gutxiago"
 showMore = "Erakutsi beste {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Ezarpenak"
 tools = "Tresnak"
 
 [survey]
-title = "Stirling-PDF inkesta"
+title = "Pagewright inkesta"
 
 [swagger]
 clickHere = "egin klik hemen"
@@ -6822,7 +6822,7 @@ downloads = "Deskargak"
 entryLabel = "Sinaduraren laburpena"
 filesEvaluated_one = "{{count}} fitxategi ebaluatu da"
 filesEvaluated_other = "{{count}} fitxategi ebaluatu dira"
-footer = "Balidatua Stirling PDF bidez"
+footer = "Balidatua Pagewright bidez"
 generatedAt = "Sortuta"
 noPdf = "PDF txostena erabilgarri egongo da balidazio arrakastatsu baten ostean."
 page = "Orria"
@@ -7038,7 +7038,7 @@ text = "Testua"
 addFile = "Gehitu fitxategia"
 count_one = "{{count}} fitxategi portfolio honetan"
 count_other = "{{count}} fitxategi portfolio honetan"
-import = "Inportatu Stirling-era"
+import = "Inportatu Pagewright-era"
 importFailed = "Ezin izan da fitxategi hau zure lan-eremura gehitu."
 memberUnavailable = "Ezin izan da fitxategi hau portfoliotik irakurri."
 preview = "Aurrebista"

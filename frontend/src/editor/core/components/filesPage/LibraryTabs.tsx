@@ -25,7 +25,7 @@ export function LibraryTabs({
     { id: "recent", label: t("filesPage.recentFiles", "Recents") },
     {
       id: "all",
-      label: t("filesPage.allFiles", "Stirling library"),
+      label: t("filesPage.allFiles", "Pagewright library"),
     },
   ];
   return (

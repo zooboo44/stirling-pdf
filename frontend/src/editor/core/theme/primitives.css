@@ -70,13 +70,13 @@
   --p-red-600: #dc2626;
   --p-red-700: #b91c1c;
 
-  /* Brand-red + ai-accent scales, consumed by core/ui/accents.css. */
-  --p-brand-red-200: #d9a8a8;
-  --p-brand-red-300: #d98a8a;
-  --p-brand-red-400: #ad7373;
-  --p-brand-red-650: #8e3131;
-  --p-brand-red-700: #7a2929;
-  --p-brand-red-900: #5a2424;
+  /* Brand + ai-accent scales, consumed by core/ui/accents.css. */
+  --p-brand-200: #a8d0cc;
+  --p-brand-300: #7fc4bd;
+  --p-brand-400: #7fb8b2;
+  --p-brand-650: #17696a;
+  --p-brand-700: #115456;
+  --p-brand-900: #12403f;
   --p-cyan-400: #22d3ee;
   --p-indigo-200: #c7d2fe;
   --p-indigo-300: #a5b4fc;
@@ -98,9 +98,9 @@
   --p-gray-b0: #b0b0b0;
   --p-gray-mid: #808080;
 
-  /* Brand red (login/auth CTAs) — base + hover, complementing the -200..-900 scale above. */
-  --p-brand-red: #af3434;
-  --p-brand-red-600: #9a2e2e;
+  /* Brand (login/auth CTAs) — base + hover, complementing the -200..-900 scale above. */
+  --p-brand: #1b7879;
+  --p-brand-600: #176b6c;
 
   /* Highlight flash (compare / show-JS / signature-report animations). */
   --p-flash-yellow: #ffeb3b;

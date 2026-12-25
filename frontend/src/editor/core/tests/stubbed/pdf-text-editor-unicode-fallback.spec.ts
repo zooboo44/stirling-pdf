@@ -17,7 +17,7 @@ test.use({ autoGoto: false });
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 // Scripts the bundled Noto Sans covers - these survive a round-trip.

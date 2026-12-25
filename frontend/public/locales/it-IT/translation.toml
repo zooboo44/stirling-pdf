@@ -44,7 +44,7 @@ loading = "Caricamento..."
 loginAgreementAccept = "Accetta"
 loginAgreementDecline = "Rifiuta"
 loginAgreementLoadFailed = "Non è stato possibile caricare l'accordo di accesso."
-loginAgreementProvider = "Questo avviso è fornito dal tuo amministratore, non da Stirling PDF Inc."
+loginAgreementProvider = "Questo avviso è fornito dal tuo amministratore, non da Pagewright."
 loginAgreementRetry = "Riprova"
 loginAgreementTitle = "Accordo di accesso"
 marginTooltip = "Distanza tra il numero di pagina e il bordo della pagina."
@@ -541,9 +541,9 @@ roman = "Romano"
 thai = "Thailandese"
 
 [analytics]
-paragraph1 = "Stirling PDF dispone di analytics opt-in per aiutarci a migliorare il prodotto. Non tracciamo informazioni personali né contenuti dei file."
-paragraph2 = "Si prega di prendere in considerazione l'attivazione dell'analytics per aiutare Stirling-PDF a crescere e consentirci di comprendere meglio i nostri utenti."
-title = "Vuoi aiutarci a migliorare Stirling PDF?"
+paragraph1 = "Pagewright dispone di analytics opt-in per aiutarci a migliorare il prodotto. Non tracciamo informazioni personali né contenuti dei file."
+paragraph2 = "Si prega di prendere in considerazione l'attivazione dell'analytics per aiutare Pagewright a crescere e consentirci di comprendere meglio i nostri utenti."
+title = "Vuoi aiutarci a migliorare Pagewright?"
 
 [annotate]
 tags = "annota,evidenzia,disegna,markup,commento,note,recensione,linea rossa,feedback,strumenti di markup,note adesive,forme,frecce,casella di testo,mano libera"
@@ -1227,7 +1227,7 @@ savedFailed = "Impossibile utilizzare quella firma. Prova un'altra o aggiungine 
 showLess = "Mostra meno"
 showMore = "Mostra di più"
 watermark = "Logo dietro la firma"
-watermarkInfo = "Il logo della tua organizzazione se un amministratore lo ha caricato, altrimenti il logo di Stirling PDF, in trasparenza dietro la firma."
+watermarkInfo = "Il logo della tua organizzazione se un amministratore lo ha caricato, altrimenti il logo di Pagewright, in trasparenza dietro la firma."
 yourName = "Il tuo nome"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Una voce di metadati con traduzioni"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continua)"
-footer = "Verificato con Stirling PDF"
+footer = "Verificato con Pagewright"
 page = "Pagina {{n}}"
 title = "Rapporto di accessibilità"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Gestisci preferenze"
 title = "Come utilizziamo i cookie"
 
 [cookieBanner.popUp.description]
-1 = "Utilizziamo cookie e altre tecnologie per far funzionare meglio Stirling PDF per te, aiutandoci a migliorare i nostri strumenti e a continuare a creare funzionalità che apprezzerai."
+1 = "Utilizziamo cookie e altre tecnologie per far funzionare meglio Pagewright per te, aiutandoci a migliorare i nostri strumenti e a continuare a creare funzionalità che apprezzerai."
 2 = "Se preferisci di no, facendo clic su 'No grazie' verranno abilitati solo i cookie essenziali necessari per mantenere tutto in funzione correttamente."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Utilizzo dei cookie"
 title = "Gestore delle preferenze per il consenso"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Questi cookie ci aiutano a capire come vengono utilizzati i nostri strumenti, così possiamo concentrarci sulla creazione delle funzionalità più apprezzate dalla nostra community. Stai tranquillo: Stirling PDF non può e non traccerà mai il contenuto dei documenti con cui lavori."
+description = "Questi cookie ci aiutano a capire come vengono utilizzati i nostri strumenti, così possiamo concentrarci sulla creazione delle funzionalità più apprezzate dalla nostra community. Stai tranquillo: Pagewright non può e non traccerà mai il contenuto dei documenti con cui lavori."
 title = "Analitics"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF utilizza cookie e tecnologie simili per migliorare la tua esperienza e comprendere come vengono utilizzati i nostri strumenti. Questo ci aiuta a migliorare le prestazioni, a sviluppare le funzionalità che ti interessano e a fornire supporto continuo ai nostri utenti."
-2 = "Stirling PDF non può, e non lo farà mai, tracciare o accedere al contenuto dei documenti che usi."
+1 = "Pagewright utilizza cookie e tecnologie simili per migliorare la tua esperienza e comprendere come vengono utilizzati i nostri strumenti. Questo ci aiuta a migliorare le prestazioni, a sviluppare le funzionalità che ti interessano e a fornire supporto continuo ai nostri utenti."
+2 = "Pagewright non può, e non lo farà mai, tracciare o accedere al contenuto dei documenti che usi."
 3 = "La tua privacy e la tua fiducia sono al centro del nostro operato."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Rinomina"
 title = "Rinomina file"
 
 [filesPage]
-addedToLibrary = "Aggiunto alla libreria Stirling"
-addingToLibrary = "Aggiunta alla libreria Stirling…"
-addToLibrary = "Aggiungi alla libreria Stirling…"
+addedToLibrary = "Aggiunto alla libreria Pagewright"
+addingToLibrary = "Aggiunta alla libreria Pagewright…"
+addToLibrary = "Aggiungi alla libreria Pagewright…"
 addToLibraryFailed = "Alcuni file non sono stati aggiunti"
 addToWorkspace = "Aggiungi allo spazio di lavoro"
 addToWorkspaceCount = "Aggiungi {{count}} allo spazio di lavoro"
-allFiles = "Libreria Stirling"
+allFiles = "Libreria Pagewright"
 back = "Indietro"
 backToFolder = "Torna a {{folder}}"
 backToMyFiles = "Torna alla libreria file"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Elimina anche il file contenuto all'interno della ca
 deleteFolderContents_other = "Elimina anche i {{count}} file contenuti all'interno della cartella"
 deleteFolderContentsWarning = "I file verranno rimossi definitivamente e non potranno essere recuperati."
 deleteFolderError = "Impossibile eliminare la cartella. Riprova."
-deleteFolderKeepHint = "I file contenuti verranno spostati nella libreria Stirling."
+deleteFolderKeepHint = "I file contenuti verranno spostati nella libreria Pagewright."
 deleteFolderTitle = "Eliminare la cartella?"
 deselectAll = "Cancella selezione"
 details = "Dettagli"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "Impossibile spostare {{count}} file sul server (autor
 moveTo = "Sposta in…"
 newFolder = "Nuova cartella"
 newFolderStorageDisabled = "L'archiviazione cartelle del server non è abilitata."
-newFolderTabUnavailable = "Passa alla libreria Stirling per creare cartelle."
+newFolderTabUnavailable = "Passa alla libreria Pagewright per creare cartelle."
 offlineNoFolderEdits = "Sincronizzazione cartelle del server non disponibile: le modifiche alle cartelle sono disabilitate. Verifica l'accesso e la configurazione dell'archiviazione."
 open = "Apri"
 openVersionInWorkspace = "Apri nello spazio di lavoro"
@@ -2872,7 +2872,7 @@ recentFiles = "Recenti"
 refresh = "Aggiorna"
 refreshNeedsConnection = "Accedi per aggiornare dal server."
 remove = "Elimina"
-removeLocalFolder = "Smonta da Stirling"
+removeLocalFolder = "Smonta da Pagewright"
 removeVersion = "Rimuovi questa versione"
 rename = "Rinomina"
 renamed = "Rinominato"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elementi"
 tree = "Cartelle"
 unmount = "Smonta"
 unmountFolderBody = "Smontare \"{{name}}\"? La cartella e i suoi file rimangono sul tuo disco."
-unmountFolderTitle = "Smontare da Stirling?"
+unmountFolderTitle = "Smontare da Pagewright?"
 upload = "Carica"
 uploadFromMobile = "Carica da dispositivo mobile"
 versionActions = "Azioni versione"
@@ -2934,7 +2934,7 @@ orphaned = "Non sul disco"
 orphanedHint = "L'originale in {{path}} non c'è più. Questa copia è solo qui: salvandola verrà richiesta una nuova posizione."
 unavailable = "Non disponibile"
 unavailableHintOffline = "L'unità o la condivisione su cui si trova questo file non è collegata. Ricollegala per recuperare di nuovo le modifiche."
-unavailableHintPermission = "Stirling non è autorizzato a leggere questa posizione. Concedi l'accesso nelle Impostazioni di sistema per recuperare di nuovo le modifiche."
+unavailableHintPermission = "Pagewright non è autorizzato a leggere questa posizione. Concedi l'accesso nelle Impostazioni di sistema per recuperare di nuovo le modifiche."
 unavailableHintUnknown = "Questo file non è raggiungibile al momento. La copia qui è invariata."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Nome cartella"
 
 [filesPage.folderOrigin]
 diskHint = "Una cartella montata da una directory sul tuo disco"
-serverHint = "Una cartella archiviata sul server Stirling"
+serverHint = "Una cartella archiviata sul server Pagewright"
 virtualHint = "Una cartella che esiste solo in questo browser"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sincronizzata con il tuo account, disponibile ovunque accedi."
 [filesPage.origin]
 all = "Tutte le origini"
 cloud = "Cloud"
-cloudHint = "Archiviato sul server Stirling"
+cloudHint = "Archiviato sul server Pagewright"
 diskFileHint = "Archiviato sul tuo computer"
 diskHint = "Un file nella cartella montata sul tuo disco"
 local = "Locale"
@@ -3444,7 +3444,7 @@ description = "I partecipanti assegnati possono rivedere e firmare in modo indip
 title = "Firma in qualsiasi ordine"
 
 [guestBanner]
-title = "Stai usando Stirling PDF come ospite!"
+title = "Stai usando Pagewright come ospite!"
 
 [home.addAttachments]
 desc = "Visualizza, aggiungi, estrai, rinomina o elimina allegati PDF incorporati"
@@ -3629,7 +3629,7 @@ tags = "combina,unisci,unifica,unisci,unisci PDF,combina PDF,unisci PDF,concaten
 title = "Unisci"
 
 [home.mobile]
-brandAlt = "Logo Stirling PDF"
+brandAlt = "Logo Pagewright"
 openFiles = "Apri file"
 swipeHint = "Scorri a sinistra o a destra per cambiare vista"
 tools = "Strumenti"
@@ -5290,7 +5290,7 @@ files = "File"
 [quickNav]
 account = "Account"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Navigazione rapida"
 notifications = "Notifiche"
 reader = "Lettore"
@@ -5705,7 +5705,7 @@ mm = "Millimetri (mm)"
 yd = "Iarde (yd)"
 
 [runLocation]
-title = "Dove vuoi eseguire Stirling?"
+title = "Dove vuoi eseguire Pagewright?"
 
 [sanitize]
 desc = "Rimuovi elementi potenzialmente dannosi dai PDF."
@@ -5851,7 +5851,7 @@ title = "Informazioni"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Segnala un problema o suggerisci un miglioramento al team di Stirling."
+description = "Segnala un problema o suggerisci un miglioramento al team di Pagewright."
 label = "Invia feedback"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Tutti"
 ariaLabel = "Super ricerca"
 filtersAriaLabel = "Filtri di ricerca"
 hint = "Digita per cercare"
-placeholder = "Cerca in Stirling"
+placeholder = "Cerca in Pagewright"
 placeholderShort = "Cerca"
 showLess = "Mostra meno"
 showMore = "Mostra altri {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Impostazioni"
 tools = "Strumenti"
 
 [survey]
-title = "Sondaggio su Stirling-PDF"
+title = "Sondaggio su Pagewright"
 
 [swagger]
 clickHere = "fai clic qui"
@@ -6822,7 +6822,7 @@ downloads = "Download"
 entryLabel = "Riepilogo firma"
 filesEvaluated_one = "{{count}} file valutato"
 filesEvaluated_other = "{{count}} file valutati"
-footer = "Validato tramite Stirling PDF"
+footer = "Validato tramite Pagewright"
 generatedAt = "Generato"
 noPdf = "Il report PDF sarà disponibile dopo una validazione riuscita."
 page = "Pagina"
@@ -7038,7 +7038,7 @@ text = "Testo"
 addFile = "Aggiungi file"
 count_one = "{{count}} file in questo portfolio"
 count_other = "{{count}} file in questo portfolio"
-import = "Importa in Stirling"
+import = "Importa in Pagewright"
 importFailed = "Questo file non può essere aggiunto al tuo spazio di lavoro."
 memberUnavailable = "Questo file non può essere letto dal portfolio."
 preview = "Anteprima"

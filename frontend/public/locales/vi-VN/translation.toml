@@ -44,7 +44,7 @@ loading = "Đang tải..."
 loginAgreementAccept = "Chấp nhận"
 loginAgreementDecline = "Từ chối"
 loginAgreementLoadFailed = "Không thể tải thỏa thuận đăng nhập."
-loginAgreementProvider = "Thông báo này do quản trị viên của bạn cung cấp, không phải Stirling PDF Inc."
+loginAgreementProvider = "Thông báo này do quản trị viên của bạn cung cấp, không phải Pagewright."
 loginAgreementRetry = "Thử lại"
 loginAgreementTitle = "Thỏa thuận đăng nhập"
 marginTooltip = "Khoảng cách giữa số trang và mép trang."
@@ -541,9 +541,9 @@ roman = "Chữ La Mã"
 thai = "Tiếng Thái"
 
 [analytics]
-paragraph1 = "Stirling PDF có phân tích opt-in để giúp chúng tôi cải thiện sản phẩm. Chúng tôi không theo dõi bất kỳ thông tin cá nhân hoặc nội dung tệp nào."
-paragraph2 = "Vui lòng cân nhắc bật phân tích để giúp Stirling-PDF phát triển và cho phép chúng tôi hiểu người dùng tốt hơn."
-title = "Bạn có muốn giúp Stirling PDF tốt hơn không?"
+paragraph1 = "Pagewright có phân tích opt-in để giúp chúng tôi cải thiện sản phẩm. Chúng tôi không theo dõi bất kỳ thông tin cá nhân hoặc nội dung tệp nào."
+paragraph2 = "Vui lòng cân nhắc bật phân tích để giúp Pagewright phát triển và cho phép chúng tôi hiểu người dùng tốt hơn."
+title = "Bạn có muốn giúp Pagewright tốt hơn không?"
 
 [annotate]
 tags = "chú thích,tô sáng,vẽ,đánh dấu,bình luận,ghi chú,đánh giá,redline,phản hồi,công cụ đánh dấu,ghi chú dán,hình dạng,mũi tên,hộp văn bản,vẽ tay"
@@ -1227,7 +1227,7 @@ savedFailed = "Không thể dùng chữ ký đó. Hãy thử cái khác hoặc t
 showLess = "Thu gọn"
 showMore = "Xem thêm"
 watermark = "Logo phía sau chữ ký"
-watermarkInfo = "Logo của tổ chức bạn nếu quản trị viên đã tải lên, nếu không sẽ là logo Stirling PDF, mờ phía sau chữ ký."
+watermarkInfo = "Logo của tổ chức bạn nếu quản trị viên đã tải lên, nếu không sẽ là logo Pagewright, mờ phía sau chữ ký."
 yourName = "Tên của bạn"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Một mục siêu dữ liệu có bản dịch"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (tiếp tục)"
-footer = "Được kiểm tra bằng Stirling PDF"
+footer = "Được kiểm tra bằng Pagewright"
 page = "Trang {{n}}"
 title = "Báo cáo khả năng truy cập"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Quản lý tùy chọn"
 title = "Cách chúng tôi sử dụng Cookie"
 
 [cookieBanner.popUp.description]
-1 = "Chúng tôi dùng cookies và các công nghệ khác để Stirling PDF hoạt động tốt hơn cho bạn - giúp chúng tôi cải thiện công cụ và tiếp tục xây dựng các tính năng bạn sẽ thích."
+1 = "Chúng tôi dùng cookies và các công nghệ khác để Pagewright hoạt động tốt hơn cho bạn - giúp chúng tôi cải thiện công cụ và tiếp tục xây dựng các tính năng bạn sẽ thích."
 2 = "Nếu bạn không muốn, nhấp 'Không, cảm ơn' sẽ chỉ bật các cookies thiết yếu cần thiết để mọi thứ chạy trơn tru."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Cách sử dụng cookie"
 title = "Trung tâm tùy chọn đồng ý"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Những cookies này giúp chúng tôi hiểu cách các công cụ được sử dụng, để có thể tập trung xây dựng những tính năng mà cộng đồng coi trọng nhất. Hãy yên tâm - Stirling PDF không thể và sẽ không bao giờ theo dõi nội dung tài liệu bạn làm việc."
+description = "Những cookies này giúp chúng tôi hiểu cách các công cụ được sử dụng, để có thể tập trung xây dựng những tính năng mà cộng đồng coi trọng nhất. Hãy yên tâm - Pagewright không thể và sẽ không bao giờ theo dõi nội dung tài liệu bạn làm việc."
 title = "Phân tích"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF sử dụng cookie và các công nghệ tương tự để nâng cao trải nghiệm của bạn và hiểu cách các công cụ được sử dụng. Điều này giúp chúng tôi cải thiện hiệu năng, phát triển các tính năng bạn quan tâm và hỗ trợ người dùng lâu dài."
-2 = "Stirling PDF không thể - và sẽ không bao giờ - theo dõi hoặc truy cập nội dung tài liệu bạn sử dụng."
+1 = "Pagewright sử dụng cookie và các công nghệ tương tự để nâng cao trải nghiệm của bạn và hiểu cách các công cụ được sử dụng. Điều này giúp chúng tôi cải thiện hiệu năng, phát triển các tính năng bạn quan tâm và hỗ trợ người dùng lâu dài."
+2 = "Pagewright không thể - và sẽ không bao giờ - theo dõi hoặc truy cập nội dung tài liệu bạn sử dụng."
 3 = "Quyền riêng tư và sự tin tưởng của bạn là cốt lõi trong những gì chúng tôi làm."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Đổi tên"
 title = "Đổi tên tệp"
 
 [filesPage]
-addedToLibrary = "Đã thêm vào thư viện Stirling"
-addingToLibrary = "Đang thêm vào thư viện Stirling…"
-addToLibrary = "Thêm vào thư viện Stirling…"
+addedToLibrary = "Đã thêm vào thư viện Pagewright"
+addingToLibrary = "Đang thêm vào thư viện Pagewright…"
+addToLibrary = "Thêm vào thư viện Pagewright…"
 addToLibraryFailed = "Không thể thêm một số tệp"
 addToWorkspace = "Thêm vào không gian làm việc"
 addToWorkspaceCount = "Thêm {{count}} vào không gian làm việc"
-allFiles = "Thư viện Stirling"
+allFiles = "Thư viện Pagewright"
 back = "Quay lại"
 backToFolder = "Quay lại {{folder}}"
 backToMyFiles = "Quay lại Thư viện tệp"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Đồng thời xóa {{count}} tệp bên trong thư 
 deleteFolderContents_other = "Đồng thời xóa {{count}} tệp bên trong thư mục"
 deleteFolderContentsWarning = "Các tệp sẽ bị xóa vĩnh viễn và không thể phục hồi."
 deleteFolderError = "Không thể xóa thư mục. Hãy thử lại."
-deleteFolderKeepHint = "Các tệp bên trong sẽ được chuyển vào thư viện Stirling."
+deleteFolderKeepHint = "Các tệp bên trong sẽ được chuyển vào thư viện Pagewright."
 deleteFolderTitle = "Xóa thư mục?"
 deselectAll = "Bỏ chọn"
 details = "Chi tiết"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "Không thể di chuyển {{count}} tệp trên server
 moveTo = "Di chuyển đến…"
 newFolder = "Thư mục mới"
 newFolderStorageDisabled = "Lưu trữ thư mục trên server chưa được bật."
-newFolderTabUnavailable = "Chuyển sang thư viện Stirling để tạo thư mục."
+newFolderTabUnavailable = "Chuyển sang thư viện Pagewright để tạo thư mục."
 offlineNoFolderEdits = "Đồng bộ thư mục trên máy chủ không khả dụng - thay đổi thư mục bị vô hiệu. Kiểm tra đăng nhập và cấu hình lưu trữ."
 open = "Mở"
 openVersionInWorkspace = "Mở trong không gian làm việc"
@@ -2872,7 +2872,7 @@ recentFiles = "Gần đây"
 refresh = "Làm mới"
 refreshNeedsConnection = "Đăng nhập để làm mới từ máy chủ."
 remove = "Xóa"
-removeLocalFolder = "Ngắt gắn kết khỏi Stirling"
+removeLocalFolder = "Ngắt gắn kết khỏi Pagewright"
 removeVersion = "Xóa phiên bản này"
 rename = "Đổi tên"
 renamed = "Đã đổi tên"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} mục"
 tree = "Thư mục"
 unmount = "Ngắt gắn kết"
 unmountFolderBody = "Ngắt gắn kết \"{{name}}\"? Thư mục và các tệp của nó vẫn nằm trên ổ đĩa của bạn."
-unmountFolderTitle = "Ngắt gắn kết khỏi Stirling?"
+unmountFolderTitle = "Ngắt gắn kết khỏi Pagewright?"
 upload = "Tải lên"
 uploadFromMobile = "Tải lên từ Di động"
 versionActions = "Hành động phiên bản"
@@ -2934,7 +2934,7 @@ orphaned = "Không có trên ổ đĩa"
 orphanedHint = "Bản gốc tại {{path}} đã không còn. Bản sao này chỉ ở đây - khi lưu, bạn sẽ được yêu cầu chọn vị trí mới."
 unavailable = "Không khả dụng"
 unavailableHintOffline = "Ổ đĩa hoặc chia sẻ chứa tệp này chưa được kết nối. Kết nối lại để nhận các thay đổi."
-unavailableHintPermission = "Stirling không được phép đọc vị trí này. Cấp quyền truy cập trong Cài đặt hệ thống để nhận các thay đổi."
+unavailableHintPermission = "Pagewright không được phép đọc vị trí này. Cấp quyền truy cập trong Cài đặt hệ thống để nhận các thay đổi."
 unavailableHintUnknown = "Hiện không thể truy cập tệp này. Bản sao ở đây không thay đổi."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Tên thư mục"
 
 [filesPage.folderOrigin]
 diskHint = "Thư mục được gắn kết từ một thư mục trên ổ đĩa của bạn"
-serverHint = "Thư mục được lưu trữ trên máy chủ Stirling"
+serverHint = "Thư mục được lưu trữ trên máy chủ Pagewright"
 virtualHint = "Thư mục chỉ tồn tại trong trình duyệt này"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Được đồng bộ với tài khoản của bạn, khả dụng
 [filesPage.origin]
 all = "Tất cả nguồn"
 cloud = "Đám mây"
-cloudHint = "Lưu trên máy chủ Stirling"
+cloudHint = "Lưu trên máy chủ Pagewright"
 diskFileHint = "Được lưu trữ trên máy tính của bạn"
 diskHint = "Tệp trong thư mục đã gắn kết trên ổ đĩa của bạn"
 local = "Cục bộ"
@@ -3444,7 +3444,7 @@ description = "Người tham gia được chỉ định có thể xem lại và 
 title = "Ký theo bất kỳ thứ tự nào"
 
 [guestBanner]
-title = "Bạn đang dùng Stirling PDF với tư cách khách!"
+title = "Bạn đang dùng Pagewright với tư cách khách!"
 
 [home.addAttachments]
 desc = "Xem, thêm, trích xuất, đổi tên hoặc xóa tệp đính kèm PDF được nhúng"
@@ -3629,7 +3629,7 @@ tags = "kết hợp,nối,hợp nhất,gộp,gộp PDF,kết hợp PDF,nối PDF
 title = "Ghép nối"
 
 [home.mobile]
-brandAlt = "Logo Stirling PDF"
+brandAlt = "Logo Pagewright"
 openFiles = "Mở tệp"
 swipeHint = "Vuốt sang trái hoặc phải để chuyển chế độ xem"
 tools = "Công cụ"
@@ -3663,7 +3663,7 @@ tags = "sắp xếp,sắp xếp lại,đổi thứ tự,sắp xếp trang,phân 
 title = "Sắp xếp"
 
 [home.pdfTextEditor]
-desc = "Xem và chỉnh sửa xuất JSON của Stirling PDF với chỉnh sửa văn bản theo nhóm và tái tạo PDF"
+desc = "Xem và chỉnh sửa xuất JSON của Pagewright với chỉnh sửa văn bản theo nhóm và tái tạo PDF"
 tags = "chỉnh sửa văn bản,sửa văn bản,thay đổi văn bản,chỉnh sửa nội dung,cập nhật văn bản,viết lại,sửa lỗi,sửa đổi,redline,duyệt lại,trình chỉnh sửa văn bản,trình chỉnh sửa nội dung"
 title = "Trình chỉnh sửa văn bản PDF"
 
@@ -5290,7 +5290,7 @@ files = "Tệp"
 [quickNav]
 account = "Tài khoản"
 editor = "Trình chỉnh sửa"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Điều hướng nhanh"
 notifications = "Thông báo"
 reader = "Trình đọc"
@@ -5705,7 +5705,7 @@ mm = "Milimét (mm)"
 yd = "Yards (yd)"
 
 [runLocation]
-title = "Bạn muốn chạy Stirling ở đâu?"
+title = "Bạn muốn chạy Pagewright ở đâu?"
 
 [sanitize]
 desc = "Loại bỏ các thành phần có thể gây hại khỏi tệp PDF."
@@ -5851,7 +5851,7 @@ title = "Giới thiệu"
 label = "Phản hồi"
 
 [settings.feedback.send]
-description = "Báo lỗi hoặc đề xuất cải tiến cho nhóm Stirling."
+description = "Báo lỗi hoặc đề xuất cải tiến cho nhóm Pagewright."
 label = "Gửi phản hồi"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Tất cả"
 ariaLabel = "Tìm kiếm siêu tốc"
 filtersAriaLabel = "Bộ lọc tìm kiếm"
 hint = "Nhập để tìm kiếm"
-placeholder = "Tìm kiếm Stirling"
+placeholder = "Tìm kiếm Pagewright"
 placeholderShort = "Tìm kiếm"
 showLess = "Hiển thị ít hơn"
 showMore = "Hiển thị thêm {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Cài đặt"
 tools = "Công cụ"
 
 [survey]
-title = "Khảo sát Stirling-PDF"
+title = "Khảo sát Pagewright"
 
 [swagger]
 clickHere = "nhấp vào đây"
@@ -6822,7 +6822,7 @@ downloads = "Tải xuống"
 entryLabel = "Tóm tắt chữ ký"
 filesEvaluated_one = "{{count}} tệp đã được đánh giá"
 filesEvaluated_other = "{{count}} tệp đã được đánh giá"
-footer = "Xác thực qua Stirling PDF"
+footer = "Xác thực qua Pagewright"
 generatedAt = "Đã tạo"
 noPdf = "Báo cáo PDF sẽ khả dụng sau khi xác thực thành công."
 page = "Trang"
@@ -7038,7 +7038,7 @@ text = "Văn bản"
 addFile = "Thêm tệp"
 count_one = "{{count}} tệp trong Portfolio này"
 count_other = "{{count}} tệp trong Portfolio này"
-import = "Nhập vào Stirling"
+import = "Nhập vào Pagewright"
 importFailed = "Không thể thêm tệp này vào không gian làm việc của bạn."
 memberUnavailable = "Không thể đọc tệp này từ Portfolio."
 preview = "Xem trước"

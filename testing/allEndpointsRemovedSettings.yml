@@ -67,7 +67,7 @@ premium:
     customMetadata:
       autoUpdateMetadata: false # set to 'true' to write the author and creator below into every PDF the app produces
       author: username # 'username' stands for whoever is signed in
-      creator: Stirling-PDF
+      creator: Pagewright
     googleDrive:
       enabled: false # Enable Google Drive file picker integration
       clientId: "" # Google OAuth 2.0 client ID (obtain from Google Cloud Console)
@@ -120,7 +120,7 @@ system:
   enableAnalytics: false # Master toggle for analytics: set to 'true' to enable all analytics, 'false' to disable all analytics, or leave as 'null' to prompt admin on first launch
   setupCompleted: false # 'true' once an admin has finished or skipped the first-run setup wizard. An existing settings file without this key is marked 'true' on upgrade, so the wizard only appears on new servers
   enableEasterEggs: true # Set to 'false' to remove the app's hidden novelty features
-  enableFeedback: false # Set to 'false' to disable ability to send feedback to Stirling from the app
+  enableFeedback: false # Set to 'false' to disable ability to send feedback to Pagewright from the app
   logFormat: text # 'text' for readable logs, or 'json' for one JSON object per line (Elastic Common Schema) on the console and in logs/info.log. Takes effect on restart
   enablePosthog: false # Enable PostHog analytics (open-source product analytics): set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
   enableUrlToPDF: false # Set to 'true' to enable URL to PDF, INTERNAL ONLY, known security issues, should not be used externally
@@ -179,7 +179,7 @@ autoPipeline:
     allowedExtensions: [] # Optional extension allow-list (case-insensitive, without the leading dot). Empty list = accept all extensions. Example: ["pdf", "tiff"]
 
 ui:
-  appNameNavbar: "" # custom app/brand name. NOTE: no longer shown in the navbar (the navbar renders the logo). It is used as the browser tab title. Empty falls back to "Stirling PDF"
+  appNameNavbar: "" # custom app/brand name. NOTE: no longer shown in the navbar (the navbar renders the logo). It is used as the browser tab title. Empty falls back to "Pagewright"
   languages: [] # If empty, all languages are enabled. To restrict to specific languages, use a whitelist like ["de_DE", "pl_PL", "sv_SE"]. Empty list or not restricting any languages will enable all available languages.
   defaultToolPanelMode: sidebar # Default user preference: open the tool picker in 'sidebar' or 'fullscreen' mode
   defaultStartupView: tools # Default user preference: first view on launch. Options: 'tools', 'read', or 'automate'

@@ -44,7 +44,7 @@ loading = "Se încarcă..."
 loginAgreementAccept = "Acceptați"
 loginAgreementDecline = "Refuzați"
 loginAgreementLoadFailed = "Acordul de autentificare nu a putut fi încărcat."
-loginAgreementProvider = "Această notificare este furnizată de administratorul dvs., nu de Stirling PDF Inc."
+loginAgreementProvider = "Această notificare este furnizată de administratorul dvs., nu de Pagewright."
 loginAgreementRetry = "Reîncercați"
 loginAgreementTitle = "Acord de autentificare"
 marginTooltip = "Distanța dintre numărul paginii și marginea paginii."
@@ -541,9 +541,9 @@ roman = "Latin"
 thai = "Thailandeză"
 
 [analytics]
-paragraph1 = "Stirling PDF are analytics opțional pentru a ne ajuta să îmbunătățim produsul. Nu urmărim informații personale sau conținutul fișierelor."
-paragraph2 = "Vă rugăm să luați în considerare activarea analizelor pentru a ajuta Stirling-PDF să crească și pentru a ne permite să ne înțelegem mai bine utilizatorii."
-title = "Doriți să ajutați la îmbunătățirea Stirling PDF?"
+paragraph1 = "Pagewright are analytics opțional pentru a ne ajuta să îmbunătățim produsul. Nu urmărim informații personale sau conținutul fișierelor."
+paragraph2 = "Vă rugăm să luați în considerare activarea analizelor pentru a ajuta Pagewright să crească și pentru a ne permite să ne înțelegem mai bine utilizatorii."
+title = "Doriți să ajutați la îmbunătățirea Pagewright?"
 
 [annotate]
 tags = "adnotează,evidențiază,desenează,marcaj,comentariu,notițe,revizuire,redline,feedback,instrumente marcaj,notițe lipicioase,forme,săgeți,casetă text,mână liberă"
@@ -1227,7 +1227,7 @@ savedFailed = "Această semnătură nu a putut fi folosită. Încercați alta sa
 showLess = "Afișați mai puțin"
 showMore = "Afișați mai mult"
 watermark = "Logo în spatele semnăturii"
-watermarkInfo = "Logo-ul organizației dvs., dacă un administrator a încărcat unul, altfel logo-ul Stirling PDF, estompat în spatele semnăturii."
+watermarkInfo = "Logo-ul organizației dvs., dacă un administrator a încărcat unul, altfel logo-ul Pagewright, estompat în spatele semnăturii."
 yourName = "Numele dvs."
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "O intrare de metadate cu traduceri"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continuare)"
-footer = "Verificat cu Stirling PDF"
+footer = "Verificat cu Pagewright"
 page = "Pagina {{n}}"
 title = "Raport de accesibilitate"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Gestionați preferințele"
 title = "Cum folosim cookie-urile"
 
 [cookieBanner.popUp.description]
-1 = "Folosim cookie-uri și alte tehnologii pentru ca Stirling PDF să funcționeze mai bine pentru dvs. - ajutându-ne să ne îmbunătățim instrumentele și să continuăm să construim funcții care vă vor plăcea."
+1 = "Folosim cookie-uri și alte tehnologii pentru ca Pagewright să funcționeze mai bine pentru dvs. - ajutându-ne să ne îmbunătățim instrumentele și să continuăm să construim funcții care vă vor plăcea."
 2 = "Dacă preferați să nu, făcând clic pe „Nu, mulțumesc” vor fi activate doar cookie-urile esențiale necesare pentru funcționarea fără probleme."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Utilizarea cookie-urilor"
 title = "Centrul preferințelor de consimțământ"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Aceste cookie-uri ne ajută să înțelegem cum sunt folosite instrumentele noastre, pentru a ne concentra pe construirea funcțiilor pe care comunitatea noastră le apreciază cel mai mult. Fiți sigur - Stirling PDF nu poate și nu va urmări niciodată conținutul documentelor cu care lucrați."
+description = "Aceste cookie-uri ne ajută să înțelegem cum sunt folosite instrumentele noastre, pentru a ne concentra pe construirea funcțiilor pe care comunitatea noastră le apreciază cel mai mult. Fiți sigur - Pagewright nu poate și nu va urmări niciodată conținutul documentelor cu care lucrați."
 title = "Analiză"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF folosește cookie-uri și tehnologii similare pentru a vă îmbunătăți experiența și a înțelege cum sunt folosite instrumentele noastre. Aceasta ne ajută să îmbunătățim performanța, să dezvoltăm funcțiile care vă interesează și să oferim suport constant utilizatorilor noștri."
-2 = "Stirling PDF nu poate - și nu va putea niciodată - să urmărească sau să acceseze conținutul documentelor pe care le folosiți."
+1 = "Pagewright folosește cookie-uri și tehnologii similare pentru a vă îmbunătăți experiența și a înțelege cum sunt folosite instrumentele noastre. Aceasta ne ajută să îmbunătățim performanța, să dezvoltăm funcțiile care vă interesează și să oferim suport constant utilizatorilor noștri."
+2 = "Pagewright nu poate - și nu va putea niciodată - să urmărească sau să acceseze conținutul documentelor pe care le folosiți."
 3 = "Confidențialitatea și încrederea dvs. sunt în centrul a tot ceea ce facem."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Redenumește"
 title = "Redenumește fișierul"
 
 [filesPage]
-addedToLibrary = "Adăugat în biblioteca Stirling"
-addingToLibrary = "Se adaugă în biblioteca Stirling…"
-addToLibrary = "Adaugă în biblioteca Stirling…"
+addedToLibrary = "Adăugat în biblioteca Pagewright"
+addingToLibrary = "Se adaugă în biblioteca Pagewright…"
+addToLibrary = "Adaugă în biblioteca Pagewright…"
 addToLibraryFailed = "Unele fișiere nu au putut fi adăugate"
 addToWorkspace = "Adăugați la spațiul de lucru"
 addToWorkspaceCount = "Adăugați {{count}} la spațiul de lucru"
-allFiles = "Biblioteca Stirling"
+allFiles = "Biblioteca Pagewright"
 back = "Înapoi"
 backToFolder = "Înapoi la {{folder}}"
 backToMyFiles = "Înapoi la biblioteca de fișiere"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Ștergeți și {{count}} fișier din dosar"
 deleteFolderContents_other = "Ștergeți și {{count}} fișiere din dosar"
 deleteFolderContentsWarning = "Fișierele vor fi eliminate definitiv și nu pot fi recuperate."
 deleteFolderError = "Nu s-a putut șterge folderul. Încercați din nou."
-deleteFolderKeepHint = "Fișierele din interior vor fi mutate în biblioteca Stirling."
+deleteFolderKeepHint = "Fișierele din interior vor fi mutate în biblioteca Pagewright."
 deleteFolderTitle = "Ștergeți folderul?"
 deselectAll = "Goliți selecția"
 details = "Detalii"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} fișiere nu au putut fi mutate pe server (f
 moveTo = "Mută în…"
 newFolder = "Folder nou"
 newFolderStorageDisabled = "Stocarea dosarelor pe server nu este activată."
-newFolderTabUnavailable = "Comutați la biblioteca Stirling pentru a crea dosare."
+newFolderTabUnavailable = "Comutați la biblioteca Pagewright pentru a crea dosare."
 offlineNoFolderEdits = "Sincronizarea folderelor cu serverul nu este disponibilă - modificările folderelor sunt dezactivate. Verificați autentificarea și configurația stocării."
 open = "Deschideți"
 openVersionInWorkspace = "Deschideți în spațiul de lucru"
@@ -2872,7 +2872,7 @@ recentFiles = "Recente"
 refresh = "Reîmprospătează"
 refreshNeedsConnection = "Autentifică-te pentru a reîmprospăta de pe server."
 remove = "Ștergeți"
-removeLocalFolder = "Demontează din Stirling"
+removeLocalFolder = "Demontează din Pagewright"
 removeVersion = "Eliminați această versiune"
 rename = "Redenumiți"
 renamed = "Redenumit"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elemente"
 tree = "Foldere"
 unmount = "Demontează"
 unmountFolderBody = "Demontezi „{{name}}”? Folderul și fișierele sale rămân pe discul tău."
-unmountFolderTitle = "Demontezi din Stirling?"
+unmountFolderTitle = "Demontezi din Pagewright?"
 upload = "Încărcați"
 uploadFromMobile = "Încărcați de pe mobil"
 versionActions = "Acțiuni versiune"
@@ -2934,7 +2934,7 @@ orphaned = "Nu este pe disc"
 orphanedHint = "Originalul de la {{path}} a dispărut. Această copie este doar aici - salvarea ei va cere o locație nouă."
 unavailable = "Indisponibil"
 unavailableHintOffline = "Unitatea sau partajarea pe care se află acest fișier nu este conectată. Reconecteaz-o pentru a prelua din nou modificările."
-unavailableHintPermission = "Stirling nu are permisiunea de a citi această locație. Acordă acces în Setările sistemului pentru a prelua din nou modificările."
+unavailableHintPermission = "Pagewright nu are permisiunea de a citi această locație. Acordă acces în Setările sistemului pentru a prelua din nou modificările."
 unavailableHintUnknown = "Acest fișier nu poate fi accesat acum. Copia de aici este neschimbată."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Numele folderului"
 
 [filesPage.folderOrigin]
 diskHint = "Un folder montat dintr-un director de pe discul tău"
-serverHint = "Un folder stocat pe serverul Stirling"
+serverHint = "Un folder stocat pe serverul Pagewright"
 virtualHint = "Un folder care există doar în acest browser"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sincronizat cu contul tău, disponibil oriunde te autentifici."
 [filesPage.origin]
 all = "Toate sursele"
 cloud = "Cloud"
-cloudHint = "Stocat pe serverul Stirling"
+cloudHint = "Stocat pe serverul Pagewright"
 diskFileHint = "Stocat pe computerul tău"
 diskHint = "Un fișier din folderul montat de pe discul tău"
 local = "Local"
@@ -3444,7 +3444,7 @@ description = "Participanții alocați pot revizui și semna independent, în or
 title = "Semnare în orice ordine"
 
 [guestBanner]
-title = "Folosiți Stirling PDF ca invitat!"
+title = "Folosiți Pagewright ca invitat!"
 
 [home.addAttachments]
 desc = "Vizualizează, adaugă, extrage, redenumește sau șterge atașamente PDF încorporate"
@@ -3629,7 +3629,7 @@ tags = "combinare,alăturare,unire,îmbinare,îmbinare PDF-uri,combinare PDF-uri
 title = "Unifică"
 
 [home.mobile]
-brandAlt = "Logo Stirling PDF"
+brandAlt = "Logo Pagewright"
 openFiles = "Deschideți fișiere"
 swipeHint = "Glisați la stânga sau la dreapta pentru a schimba vizualizările"
 tools = "Instrumente"
@@ -3663,7 +3663,7 @@ tags = "organizare,rearanjare,reordonare,aranjare pagini,sortare,mutare pagini,�
 title = "Organizează"
 
 [home.pdfTextEditor]
-desc = "Revizuiește și editează exporturile JSON Stirling PDF cu editare de text grupată și regenerare PDF"
+desc = "Revizuiește și editează exporturile JSON Pagewright cu editare de text grupată și regenerare PDF"
 tags = "editează text,modifică text,schimbă text,editează conținut,actualizează text,rescrie,corectează,amendează,redline,revizuiește,editor text,editor conținut"
 title = "Editor text PDF"
 
@@ -5290,7 +5290,7 @@ files = "Fișiere"
 [quickNav]
 account = "Cont"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Navigare rapidă"
 notifications = "Notificări"
 reader = "Cititor"
@@ -5705,7 +5705,7 @@ mm = "Milimetri (mm)"
 yd = "Yarzi (yd)"
 
 [runLocation]
-title = "Unde doriți să rulați Stirling?"
+title = "Unde doriți să rulați Pagewright?"
 
 [sanitize]
 desc = "Eliminați elementele potențial dăunătoare din fișierele PDF."
@@ -5851,7 +5851,7 @@ title = "Despre"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Raportați o problemă sau sugerați o îmbunătățire echipei Stirling."
+description = "Raportați o problemă sau sugerați o îmbunătățire echipei Pagewright."
 label = "Trimite feedback"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Toate"
 ariaLabel = "Super căutare"
 filtersAriaLabel = "Filtre de căutare"
 hint = "Tastează pentru a căuta"
-placeholder = "Caută în Stirling"
+placeholder = "Caută în Pagewright"
 placeholderShort = "Caută"
 showLess = "Arată mai puțin"
 showMore = "Arată încă {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Setări"
 tools = "Instrumente"
 
 [survey]
-title = "Sondaj Stirling-PDF"
+title = "Sondaj Pagewright"
 
 [swagger]
 clickHere = "faceți clic aici"
@@ -6822,7 +6822,7 @@ downloads = "Descărcări"
 entryLabel = "Rezumat semnătură"
 filesEvaluated_one = "{{count}} fișier evaluat"
 filesEvaluated_other = "{{count}} fișiere evaluate"
-footer = "Validat prin Stirling PDF"
+footer = "Validat prin Pagewright"
 generatedAt = "Generat"
 noPdf = "Raportul PDF va fi disponibil după o validare reușită."
 page = "Pagină"
@@ -7038,7 +7038,7 @@ text = "Text"
 addFile = "Adaugă fișier"
 count_one = "{{count}} fișier în acest portofoliu"
 count_other = "{{count}} fișiere în acest portofoliu"
-import = "Importă în Stirling"
+import = "Importă în Pagewright"
 importFailed = "Acest fișier nu a putut fi adăugat în spațiul dvs. de lucru."
 memberUnavailable = "Acest fișier nu a putut fi citit din portofoliu."
 preview = "Previzualizare"

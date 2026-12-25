@@ -68,9 +68,9 @@ html[data-app-theme="light"] {
   --c-page-colour-sepia: var(--p-page-sepia);
   /* Highlight/flash (search hits, compare jump-to) — same in both themes. */
   --c-highlight: var(--p-flash-yellow);
-  /* Stirling brand red (auth CTAs) — a fixed brand colour, same in both themes. */
-  --c-brand: var(--p-brand-red);
-  --c-brand-hover: var(--p-brand-red-600);
+  /* Brand teal (auth CTAs) — a fixed brand colour, same in both themes. */
+  --c-brand: var(--p-brand);
+  --c-brand-hover: var(--p-brand-600);
 
   --c-primary-tint: color-mix(in srgb, var(--c-primary) 14%, var(--c-surface));
   --c-primary-border: color-mix(
@@ -95,8 +95,8 @@ html[data-app-theme="light"] {
      marks, vendor colours, categorical avatar dots, static illustrations,
      and the multi-hue gradients on feature/upgrade/onboarding surfaces.
      Named here so components reference a --c-* token, never a raw --p-*. */
-  --c-brand-mark: var(--p-brand-red-650);
-  --c-brand-mark-soft: var(--p-brand-red-400); /* Stirling logo mark fill */
+  --c-brand-mark: var(--p-brand-650);
+  --c-brand-mark-soft: var(--p-brand-400); /* Pagewright logo mark fill */
   --c-accent-stripe: var(--p-periwinkle-500); /* Stripe "connect" CTA */
 
   /* Feature-accent hues (fixed) used as stops in multi-hue gradients. */
@@ -118,7 +118,7 @@ html[data-app-theme="light"] {
   --c-avatar-5: var(--p-amber-500);
   --c-avatar-6: var(--p-cyan-500);
 
-  /* Connection picker: muted categorical marks + brand-red accent. */
+  /* Connection picker: muted categorical marks + brand accent. */
   --c-conn-accent: var(--p-art-red-muted);
   --c-conn-storage: var(--p-art-blue-muted);
   --c-conn-signing: var(--p-art-green-muted);

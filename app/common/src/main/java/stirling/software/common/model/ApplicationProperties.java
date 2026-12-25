@@ -518,11 +518,11 @@ public class ApplicationProperties {
     }
 
     /**
-     * HTTP timeouts for loopback calls to internal Stirling API endpoints, used by the AI workflow
-     * executor and the pipeline processor. A bounded read timeout prevents a hung tool (e.g. an
-     * infinite loop in a PDF processing service) from stalling the entire chat workflow forever.
-     * Tools that legitimately need longer than the read timeout should be invoked through the async
-     * job executor instead of synchronously.
+     * HTTP timeouts for loopback calls to internal Pagewright API endpoints, used by the AI
+     * workflow executor and the pipeline processor. A bounded read timeout prevents a hung tool
+     * (e.g. an infinite loop in a PDF processing service) from stalling the entire chat workflow
+     * forever. Tools that legitimately need longer than the read timeout should be invoked through
+     * the async job executor instead of synchronously.
      */
     @Data
     public static class InternalApi {
@@ -769,9 +769,8 @@ public class ApplicationProperties {
 
         @Data
         public static class ServerCertificate {
-            private boolean enabled =
-                    true; // Enable server-side "Sign with Stirling-PDF" certificate
-            private String organizationName = "Stirling PDF Inc";
+            private boolean enabled = true; // Enable server-side "Sign with Pagewright" certificate
+            private String organizationName = "Pagewright";
             private int validity = 365; // Certificate validity in days
             private boolean regenerateOnStartup =
                     false; // Generate a new certificate on each startup
@@ -1090,13 +1089,11 @@ public class ApplicationProperties {
                 private String producer;
 
                 public String getCreator() {
-                    return creator == null || creator.trim().isEmpty() ? "Stirling-PDF" : creator;
+                    return creator == null || creator.trim().isEmpty() ? "Pagewright" : creator;
                 }
 
                 public String getProducer() {
-                    return producer == null || producer.trim().isEmpty()
-                            ? "Stirling-PDF"
-                            : producer;
+                    return producer == null || producer.trim().isEmpty() ? "Pagewright" : producer;
                 }
             }
         }

@@ -2,7 +2,7 @@ import type { BrowserContext, Page, Route } from "@playwright/test";
 import type { Account } from "@editor/accounts/api/types";
 
 /**
- * Shared Playwright API stubs for Stirling-PDF E2E tests.
+ * Shared Playwright API stubs for Pagewright E2E tests.
  *
  * Import `mockAppApis(page)` from this module in any spec that doesn't need
  * a real backend. The helper installs `page.route()` handlers for the

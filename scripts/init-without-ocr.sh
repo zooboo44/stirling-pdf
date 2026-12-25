@@ -1,5 +1,5 @@
 #!/bin/bash
-# This script initializes Stirling PDF without OCR features.
+# This script initializes Pagewright without OCR features.
 set -euo pipefail
 
 log() {
@@ -613,7 +613,7 @@ case "${JAVA_TOOL_OPTIONS}" in
   *) export JAVA_TOOL_OPTIONS="-Djava.awt.headless=true ${JAVA_TOOL_OPTIONS}" ;;
 esac
 # The JVM echoes JAVA_TOOL_OPTIONS itself ("Picked up ..."), so only log what it cannot
-log "Running Stirling PDF ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
+log "Running Pagewright ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
 
 # ---------- UMASK ----------
 # Set default permissions mask.
@@ -714,8 +714,8 @@ for private_dir in /tmp/stirling-pdf "$STIRLING_FILE_STORE"; do
 done
 
 # ---------- Java ----------
-# Start Stirling PDF Java application.
-log "Starting Stirling PDF"
+# Start Pagewright Java application.
+log "Starting Pagewright"
 JAVA_CMD=(
   java
   -Dfile.encoding=UTF-8
@@ -885,10 +885,10 @@ if [ -n "$ENGINE_PID" ] && kill -0 "$ENGINE_PID" 2>/dev/null; then
   wait "$ENGINE_PID" 2>/dev/null || true
 fi
 case "$exit_code" in
-  0)   log "Stirling PDF exited normally." ;;
-  137) log "Stirling PDF was OOM-killed (exit 137). Check container memory limits." ;;
-  143) log "Stirling PDF terminated by SIGTERM (normal orchestrator shutdown)." ;;
-  *)   log "Stirling PDF exited with code ${exit_code}." ;;
+  0)   log "Pagewright exited normally." ;;
+  137) log "Pagewright was OOM-killed (exit 137). Check container memory limits." ;;
+  143) log "Pagewright terminated by SIGTERM (normal orchestrator shutdown)." ;;
+  *)   log "Pagewright exited with code ${exit_code}." ;;
 esac
 # Propagate exit code so orchestrators can detect crashes vs clean shutdowns
 exit "${exit_code}"

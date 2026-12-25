@@ -1,6 +1,6 @@
-# Self-hosted PDF tools
+# <img src="docs/logo.svg" width="32" alt=""> Pagewright
 
-A web app and server for working with PDFs, with accounts for as many people as you like. It is
+Self-hosted PDF tools: a web app and server for working with PDFs, with accounts for as many people as you like. It is
 free, open source and MIT licensed: no licence keys, user limits, usage limits or paid tier.
 
 This is an independent fork of the MIT-licensed part of
@@ -31,7 +31,7 @@ There are no ready-made downloads or images yet, so both ways build from source.
 git clone https://github.com/zooboo44/stirling-pdf.git
 cd stirling-pdf
 docker compose -f docker/compose/docker-compose.yml up --build -d
-docker logs stirling-pdf
+docker logs pagewright
 ```
 
 The image includes the programs that OCR and Office conversion need. [More about Docker](docker/README.md).

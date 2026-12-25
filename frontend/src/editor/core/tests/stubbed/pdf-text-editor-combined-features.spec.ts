@@ -11,7 +11,7 @@ import type {
 // interaction with the 12 bug fixes.
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 const PNG = path.join(import.meta.dirname, "../test-fixtures/sample.png");
 

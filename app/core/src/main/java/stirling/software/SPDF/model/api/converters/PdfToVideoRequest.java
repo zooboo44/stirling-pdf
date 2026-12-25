@@ -47,6 +47,6 @@ public class PdfToVideoRequest extends PDFFile {
 
     @Schema(
             description = "Watermark text to overlay on the video. Omit for no watermark.",
-            example = "Stirling Software")
+            example = "Pagewright Software")
     private String watermarkText;
 }

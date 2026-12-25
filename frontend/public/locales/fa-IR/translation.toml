@@ -44,7 +44,7 @@ loading = "در حال بارگذاری..."
 loginAgreementAccept = "پذیرفتن"
 loginAgreementDecline = "رد کردن"
 loginAgreementLoadFailed = "توافق ورود بارگیری نشد."
-loginAgreementProvider = "این اطلاعیه توسط مدیر سیستم شما ارائه شده است، نه Stirling PDF Inc."
+loginAgreementProvider = "این اطلاعیه توسط مدیر سیستم شما ارائه شده است، نه Pagewright."
 loginAgreementRetry = "تلاش دوباره"
 loginAgreementTitle = "توافق‌نامهٔ ورود"
 marginTooltip = "فاصله بین شماره صفحه و لبه صفحه."
@@ -541,9 +541,9 @@ roman = "رومی"
 thai = "تایلندی"
 
 [analytics]
-paragraph1 = "Stirling PDF تحلیل‌های opt-in دارد تا به ما در بهبود محصول کمک کند. ما هیچ اطلاعات شخصی یا محتوای فایل‌ها را ردیابی نمی‌کنیم."
-paragraph2 = "لطفاً در نظر بگیرید که تحلیل‌ها را فعال کنید تا به رشد Stirling PDF کمک کرده و ما را در درک بهتر کاربران یاری کنید."
-title = "می‌خواهید به بهتر شدن Stirling PDF کمک کنید؟"
+paragraph1 = "Pagewright تحلیل‌های opt-in دارد تا به ما در بهبود محصول کمک کند. ما هیچ اطلاعات شخصی یا محتوای فایل‌ها را ردیابی نمی‌کنیم."
+paragraph2 = "لطفاً در نظر بگیرید که تحلیل‌ها را فعال کنید تا به رشد Pagewright کمک کرده و ما را در درک بهتر کاربران یاری کنید."
+title = "می‌خواهید به بهتر شدن Pagewright کمک کنید؟"
 
 [annotate]
 tags = "حاشیه‌نویسی,هایلایت,رسم,نشانه‌گذاری,نظر,یادداشت‌ها,بازبینی,خط قرمز,بازخورد,ابزارهای نشانه‌گذاری,یادداشت چسبان,شکل‌ها,فلش‌ها,کادر متن,دست‌آزاد"
@@ -1227,7 +1227,7 @@ savedFailed = "آن امضا قابل استفاده نبود. مورد دیگر
 showLess = "نمایش کمتر"
 showMore = "نمایش بیشتر"
 watermark = "لوگو پشت امضا"
-watermarkInfo = "لوگوی سازمان شما اگر مدیری آن را بارگذاری کرده باشد؛ در غیر این صورت لوگوی Stirling PDF، به‌صورت کمرنگ پشت امضا."
+watermarkInfo = "لوگوی سازمان شما اگر مدیری آن را بارگذاری کرده باشد؛ در غیر این صورت لوگوی Pagewright، به‌صورت کمرنگ پشت امضا."
 yourName = "نام شما"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "یک ورودی فراداده با ترجمه‌ها"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (ادامه)"
-footer = "بررسی‌شده با Stirling PDF"
+footer = "بررسی‌شده با Pagewright"
 page = "صفحه {{n}}"
 title = "گزارش دسترس‌پذیری"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "مدیریت تنظیمات"
 title = "چگونه از کوکی‌ها استفاده می‌کنیم"
 
 [cookieBanner.popUp.description]
-1 = "ما از cookies و فناوری‌های دیگر استفاده می‌کنیم تا Stirling PDF برای شما بهتر کار کند-به ما کمک می‌کند ابزارهایمان را بهبود دهیم و قابلیت‌هایی بسازیم که دوست خواهید داشت."
+1 = "ما از cookies و فناوری‌های دیگر استفاده می‌کنیم تا Pagewright برای شما بهتر کار کند-به ما کمک می‌کند ابزارهایمان را بهبود دهیم و قابلیت‌هایی بسازیم که دوست خواهید داشت."
 2 = "اگر ترجیح می‌دهید این‌طور نباشد، کلیک روی 'No Thanks' فقط cookies ضروری را که برای اجرای روان لازم‌اند فعال می‌کند."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "کاربرد کوکی"
 title = "مرکز تنظیمات رضایت"
 
 [cookieBanner.preferencesModal.analytics]
-description = "این cookies به ما کمک می‌کنند بفهمیم ابزارهای ما چگونه استفاده می‌شوند، تا بتوانیم روی ساخت قابلیت‌هایی تمرکز کنیم که جامعه ما بیشترین ارزش را برایشان قائل است. مطمئن باشید-Stirling PDF نمی‌تواند و هرگز محتوای اسنادی را که با آن‌ها کار می‌کنید ردیابی نخواهد کرد."
+description = "این cookies به ما کمک می‌کنند بفهمیم ابزارهای ما چگونه استفاده می‌شوند، تا بتوانیم روی ساخت قابلیت‌هایی تمرکز کنیم که جامعه ما بیشترین ارزش را برایشان قائل است. مطمئن باشید-Pagewright نمی‌تواند و هرگز محتوای اسنادی را که با آن‌ها کار می‌کنید ردیابی نخواهد کرد."
 title = "تحلیل‌ها"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF از کوکی‌ها و فناوری‌های مشابه برای بهبود تجربه شما و درک چگونگی استفاده از ابزارهای ما استفاده می‌کند. این به ما کمک می‌کند عملکرد را بهبود دهیم، قابلیت‌های مورد علاقه شما را توسعه دهیم و به کاربران خود پشتیبانی مستمر ارائه کنیم."
-2 = "Stirling PDF نمی‌تواند-و هرگز نخواهد توانست-محتوای اسنادی را که استفاده می‌کنید ردیابی کند یا به آن دسترسی داشته باشد."
+1 = "Pagewright از کوکی‌ها و فناوری‌های مشابه برای بهبود تجربه شما و درک چگونگی استفاده از ابزارهای ما استفاده می‌کند. این به ما کمک می‌کند عملکرد را بهبود دهیم، قابلیت‌های مورد علاقه شما را توسعه دهیم و به کاربران خود پشتیبانی مستمر ارائه کنیم."
+2 = "Pagewright نمی‌تواند-و هرگز نخواهد توانست-محتوای اسنادی را که استفاده می‌کنید ردیابی کند یا به آن دسترسی داشته باشد."
 3 = "حریم خصوصی و اعتماد شما در قلب کار ماست."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "تغییر نام"
 title = "تغییر نام فایل"
 
 [filesPage]
-addedToLibrary = "به کتابخانه Stirling اضافه شد"
-addingToLibrary = "در حال افزودن به کتابخانه Stirling…"
-addToLibrary = "افزودن به کتابخانه Stirling…"
+addedToLibrary = "به کتابخانه Pagewright اضافه شد"
+addingToLibrary = "در حال افزودن به کتابخانه Pagewright…"
+addToLibrary = "افزودن به کتابخانه Pagewright…"
 addToLibraryFailed = "برخی فایل‌ها اضافه نشدند"
 addToWorkspace = "افزودن به فضای کاری"
 addToWorkspaceCount = "افزودن {{count}} مورد به فضای کاری"
-allFiles = "کتابخانه Stirling"
+allFiles = "کتابخانه Pagewright"
 back = "بازگشت"
 backToFolder = "بازگشت به {{folder}}"
 backToMyFiles = "بازگشت به کتابخانه فایل"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "همچنین {{count}} فایل داخل پوشه ح
 deleteFolderContents_other = "همچنین {{count}} فایل داخل پوشه حذف شوند"
 deleteFolderContentsWarning = "فایل‌ها به‌طور دائمی حذف می‌شوند و قابل بازیابی نیستند."
 deleteFolderError = "حذف پوشه امکان‌پذیر نبود. دوباره امتحان کنید."
-deleteFolderKeepHint = "فایل‌های داخل به کتابخانه Stirling منتقل می‌شوند."
+deleteFolderKeepHint = "فایل‌های داخل به کتابخانه Pagewright منتقل می‌شوند."
 deleteFolderTitle = "حذف پوشه؟"
 deselectAll = "لغو انتخاب همه"
 details = "جزئیات"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} فایل روی سرور منتقل نشد�
 moveTo = "انتقال به…"
 newFolder = "پوشهٔ جدید"
 newFolderStorageDisabled = "ذخیره‌سازی پوشه سرور فعال نیست."
-newFolderTabUnavailable = "برای ایجاد پوشه‌ها به کتابخانه Stirling بروید."
+newFolderTabUnavailable = "برای ایجاد پوشه‌ها به کتابخانه Pagewright بروید."
 offlineNoFolderEdits = "همگام‌سازی پوشهٔ سرور در دسترس نیست - تغییرات پوشه غیرفعال است. ورود و پیکربندی ذخیره‌سازی را بررسی کنید."
 open = "باز کردن"
 openVersionInWorkspace = "باز کردن در فضای کاری"
@@ -2872,7 +2872,7 @@ recentFiles = "موارد اخیر"
 refresh = "تازه‌سازی"
 refreshNeedsConnection = "برای تازه‌سازی از سرور وارد شوید."
 remove = "حذف"
-removeLocalFolder = "برداشتن اتصال از Stirling"
+removeLocalFolder = "برداشتن اتصال از Pagewright"
 removeVersion = "حذف این نسخه"
 rename = "تغییر نام"
 renamed = "تغییر نام داده شد"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} مورد"
 tree = "پوشه‌ها"
 unmount = "برداشتن اتصال"
 unmountFolderBody = "اتصال \"{{name}}\" برداشته شود؟ پوشه و فایل‌های آن روی دیسک شما باقی می‌مانند."
-unmountFolderTitle = "اتصال از Stirling برداشته شود؟"
+unmountFolderTitle = "اتصال از Pagewright برداشته شود؟"
 upload = "بارگذاری"
 uploadFromMobile = "بارگذاری از موبایل"
 versionActions = "اقدامات نسخه"
@@ -2934,7 +2934,7 @@ orphaned = "روی دیسک نیست"
 orphanedHint = "نسخه اصلی در {{path}} از بین رفته است. این کپی فقط اینجا است - ذخیره کردن آن مکان جدیدی درخواست می‌کند."
 unavailable = "در دسترس نیست"
 unavailableHintOffline = "درایو یا اشتراکی که این فایل روی آن قرار دارد متصل نیست. برای دریافت دوباره تغییرات، آن را دوباره متصل کنید."
-unavailableHintPermission = "Stirling اجازه خواندن این مکان را ندارد. برای دریافت دوباره تغییرات، در تنظیمات سیستم دسترسی بدهید."
+unavailableHintPermission = "Pagewright اجازه خواندن این مکان را ندارد. برای دریافت دوباره تغییرات، در تنظیمات سیستم دسترسی بدهید."
 unavailableHintUnknown = "در حال حاضر دسترسی به این فایل ممکن نیست. کپی اینجا بدون تغییر است."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "نام پوشه"
 
 [filesPage.folderOrigin]
 diskHint = "پوشه‌ای که از یک پوشه روی دیسک شما متصل شده است"
-serverHint = "پوشه‌ای که روی سرور Stirling ذخیره شده است"
+serverHint = "پوشه‌ای که روی سرور Pagewright ذخیره شده است"
 virtualHint = "پوشه‌ای که فقط در این مرورگر وجود دارد"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "با حساب شما همگام‌سازی می‌شود و هرج
 [filesPage.origin]
 all = "همهٔ منابع"
 cloud = "ابری"
-cloudHint = "روی سرور Stirling ذخیره شده است"
+cloudHint = "روی سرور Pagewright ذخیره شده است"
 diskFileHint = "ذخیره‌شده روی رایانه شما"
 diskHint = "فایلی در پوشه متصل‌شده روی دیسک شما"
 local = "محلی"
@@ -3444,7 +3444,7 @@ description = "شرکت‌کنندگان اختصاص‌داده‌شده می�
 title = "امضا با هر ترتیبی"
 
 [guestBanner]
-title = "شما در حال استفاده از Stirling PDF به‌صورت مهمان هستید!"
+title = "شما در حال استفاده از Pagewright به‌صورت مهمان هستید!"
 
 [home.addAttachments]
 desc = "مشاهده، افزودن، استخراج، تغییر نام یا حذف پیوست‌های تعبیه‌شده PDF"
@@ -3629,7 +3629,7 @@ tags = "ترکیب،پیوستن،یکی کردن،ادغام،ادغام PDFه�
 title = "ترکیب"
 
 [home.mobile]
-brandAlt = "لوگوی Stirling PDF"
+brandAlt = "لوگوی Pagewright"
 openFiles = "باز کردن فایل‌ها"
 swipeHint = "برای تغییر نما به چپ یا راست بکشید"
 tools = "ابزارها"
@@ -3663,7 +3663,7 @@ tags = "سازمان‌دهی،بازچینی،تغییر ترتیب،مرتب�
 title = "سازماندهی"
 
 [home.pdfTextEditor]
-desc = "بازبینی و ویرایش خروجی‌های JSON Stirling PDF با ویرایش گروهی متن و بازتولید PDF"
+desc = "بازبینی و ویرایش خروجی‌های JSON Pagewright با ویرایش گروهی متن و بازتولید PDF"
 tags = "ویرایش متن،تغییر متن،تغییر دادن متن،ویرایش محتوا،به‌روزرسانی متن،بازنویسی،اصلاح،اصلاح کردن،خط قرمز،بازبینی،ویرایشگر متن،ویرایشگر محتوا"
 title = "ویرایشگر متن PDF"
 
@@ -5290,7 +5290,7 @@ files = "فایل‌ها"
 [quickNav]
 account = "حساب"
 editor = "ویرایشگر"
-home = "Stirling"
+home = "Pagewright"
 landmark = "ناوبری سریع"
 notifications = "اعلان‌ها"
 reader = "خواننده"
@@ -5705,7 +5705,7 @@ mm = "میلی‌متر (mm)"
 yd = "یارد (yd)"
 
 [runLocation]
-title = "می‌خواهید Stirling را کجا اجرا کنید؟"
+title = "می‌خواهید Pagewright را کجا اجرا کنید؟"
 
 [sanitize]
 desc = "حذف عناصر بالقوه مضر از فایل‌های PDF."
@@ -5851,7 +5851,7 @@ title = "درباره"
 label = "بازخورد"
 
 [settings.feedback.send]
-description = "مشکلی را گزارش کنید یا پیشنهادی برای بهبود به تیم Stirling بدهید."
+description = "مشکلی را گزارش کنید یا پیشنهادی برای بهبود به تیم Pagewright بدهید."
 label = "ارسال بازخورد"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "همه"
 ariaLabel = "جستجوی فراگیر"
 filtersAriaLabel = "فیلترهای جستجو"
 hint = "برای جستجو تایپ کنید"
-placeholder = "جستجوی Stirling"
+placeholder = "جستجوی Pagewright"
 placeholderShort = "جستجو"
 showLess = "نمایش کمتر"
 showMore = "نمایش {{count}} مورد دیگر"
@@ -6580,7 +6580,7 @@ settings = "تنظیمات"
 tools = "ابزارها"
 
 [survey]
-title = "نظرسنجی Stirling-PDF"
+title = "نظرسنجی Pagewright"
 
 [swagger]
 clickHere = "اینجا کلیک کنید"
@@ -6822,7 +6822,7 @@ downloads = "دانلودها"
 entryLabel = "خلاصه امضا"
 filesEvaluated_one = "{{count}} فایل ارزیابی شد"
 filesEvaluated_other = "{{count}} فایل ارزیابی شدند"
-footer = "اعتبارسنجی‌شده توسط Stirling PDF"
+footer = "اعتبارسنجی‌شده توسط Pagewright"
 generatedAt = "تولید شده"
 noPdf = "گزارش PDF پس از اعتبارسنجی موفق در دسترس خواهد بود."
 page = "صفحه"
@@ -7038,7 +7038,7 @@ text = "متن"
 addFile = "افزودن فایل"
 count_one = "{{count}} فایل در این portfolio"
 count_other = "{{count}} فایل در این portfolio"
-import = "وارد کردن به Stirling"
+import = "وارد کردن به Pagewright"
 importFailed = "این فایل به فضای کاری شما اضافه نشد."
 memberUnavailable = "این فایل از portfolio خوانده نشد."
 preview = "پیش‌نمایش"

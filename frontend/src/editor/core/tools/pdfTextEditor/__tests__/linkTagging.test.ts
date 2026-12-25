@@ -294,14 +294,14 @@ describe("tagging links", () => {
 
   test("keeps the description a link already has", async () => {
     const doc = await open(
-      untaggedPdf(linkAnnotation(" /Contents (Stirling PDF home)")),
+      untaggedPdf(linkAnnotation(" /Contents (Pagewright home)")),
     );
     new HistoryStack().execute(
       new TagPageContentCommand({ pageIndex: 0 }),
       doc,
     );
     const pdf = await saved(doc);
-    expect(contents(pdf)).toBe("Stirling PDF home");
+    expect(contents(pdf)).toBe("Pagewright home");
     expect(holder(pdf)).not.toBeNull();
   });
 
@@ -419,11 +419,11 @@ describe("describing links", () => {
       new SetLinkContentsCommand({
         pageIndex: 0,
         annotations: [LINK],
-        contents: "Stirling PDF home page",
+        contents: "Pagewright home page",
       }),
       doc,
     );
-    expect(contents(await saved(doc))).toBe("Stirling PDF home page");
+    expect(contents(await saved(doc))).toBe("Pagewright home page");
     history.undo(doc);
     expect(linkTag(doc)?.link?.description).toBe("stirlingpdf.com");
   });

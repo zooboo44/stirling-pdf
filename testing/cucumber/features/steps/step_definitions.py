@@ -523,9 +523,9 @@ def step_pdf_has_bookmarks(context):
     context.files[context.param_name] = open(context.file_name, "rb")
 
 
-@given("the pdf has a Stirling-PDF QR code split marker on page {page_num:d}")
+@given("the pdf has a Pagewright QR code split marker on page {page_num:d}")
 def step_pdf_has_qr_split_marker(context, page_num):
-    """Replace page page_num (1-indexed) with a page containing a Stirling-PDF QR code."""
+    """Replace page page_num (1-indexed) with a page containing a Pagewright QR code."""
     try:
         import qrcode as _qrcode
     except ImportError:

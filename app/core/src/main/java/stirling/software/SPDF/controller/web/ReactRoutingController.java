@@ -445,10 +445,10 @@ public class ReactRoutingController {
                   <head>
                     <meta charset="utf-8" />
                     <base href="%s" />
-                    <title>Stirling PDF</title>
+                    <title>Pagewright</title>
                   </head>
                   <body>
-                    <p>Stirling PDF is running, but its web app was not included in this build.</p>
+                    <p>Pagewright is running, but its web app was not included in this build.</p>
                   </body>
                 </html>
                 """

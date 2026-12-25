@@ -184,7 +184,7 @@ public class SPDFApplication {
             serverPortStatic = port;
         }
         // Log the actual runtime port for Tauri to parse
-        log.info("Stirling-PDF running on port: {}", serverPortStatic);
+        log.info("Pagewright running on port: {}", serverPortStatic);
     }
 
     private static void printStartupLogs() {

@@ -44,7 +44,7 @@ loading = "འཇུག་བཞིན་པ།"
 loginAgreementAccept = "དང་ལེན"
 loginAgreementDecline = "དང་ལེན་མེད"
 loginAgreementLoadFailed = "Login གྲོས་མཐུན་འཇུག་མ་ཐུབ།"
-loginAgreementProvider = "བརྡ་འཕྲིན་འདི་ནི་ཁྱེད་ཀྱི་དོ་དམ་པས་སྤྲོད་པ་ཡིན་པ་ལས Stirling PDF Inc. མིན།"
+loginAgreementProvider = "བརྡ་འཕྲིན་འདི་ནི་ཁྱེད་ཀྱི་དོ་དམ་པས་སྤྲོད་པ་ཡིན་པ་ལས Pagewright མིན།"
 loginAgreementRetry = "ཡང་བསྐྱར་ཚོད་ལྟ།"
 loginAgreementTitle = "ཐོ་འགོད་གྲོས་ཆིངས"
 marginTooltip = "ཤོག་ངོས་ཨང་གྲངས་དང་ཤོག་ངོས་ཀྱི་མཐའ་མཚམས་བར་ཐག་རིང་།"
@@ -1227,7 +1227,7 @@ savedFailed = "མཇུག་རྟགས་དེ་སྤྱོད་མ་�
 showLess = "ཉུང་བ་མངོན"
 showMore = "མང་བ་མངོན"
 watermark = "མཇུག་རྟགས་རྒྱབ་ལུས་ Logo"
-watermarkInfo = "བདག་སྐྱོང་མཁན་གྱིས་ཚོགས་སྡེའི Logo ཡར་འཇུག་བྱས་ཡོད་ན་དེ་མངོན་པར། མེད་ན Stirling PDF logo དེ་མཇུག་རྟགས་རྒྱབ་ལུས་སུ་དྭངས་པོར་སྟོན།"
+watermarkInfo = "བདག་སྐྱོང་མཁན་གྱིས་ཚོགས་སྡེའི Logo ཡར་འཇུག་བྱས་ཡོད་ན་དེ་མངོན་པར། མེད་ན Pagewright logo དེ་མཇུག་རྟགས་རྒྱབ་ལུས་སུ་དྭངས་པོར་སྟོན།"
 yourName = "ཁྱེད་ཀྱི་མིང་"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "སྐད་བསྒྱུར་ཡོད་པའི་�
 
 [checkAccessibility.pdf]
 continued = "{{name}} (འཕྲོ་མཐུད)"
-footer = "Stirling PDF ཡིས་ཞིབ་བཤེར་བྱས"
+footer = "Pagewright ཡིས་ཞིབ་བཤེར་བྱས"
 page = "ཤོག་ངོས {{n}}"
 title = "འཇུག་སྤྱོད་སླ་བའི་སྙན་ཞུ"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "འདོད་མོས་དོ་དམ་བྱེད�
 title = "ང་ཚོས་ཀུ་ཀིས་ཇི་ལྟར་སྤྱོད་སྟངས།"
 
 [cookieBanner.popUp.description]
-1 = "Stirling PDF ཁྱེད་ལ་ལེགས་པར་འཁོར་སྤྱོད་ཡོང་ཕྱིར་ང་ཚོས cookies དང་ལག་རྩལ་གཞན་སྤྱོད། དེས་ང་ཚོའི་ལག་ཆ་ལེགས་བཅོས་དང་ཁྱེད་ཀྱིས་དགའ་བའི་ནུས་པ་མུ་མཐུད་བཟོ་བར་རོགས་བྱེད།"
+1 = "Pagewright ཁྱེད་ལ་ལེགས་པར་འཁོར་སྤྱོད་ཡོང་ཕྱིར་ང་ཚོས cookies དང་ལག་རྩལ་གཞན་སྤྱོད། དེས་ང་ཚོའི་ལག་ཆ་ལེགས་བཅོས་དང་ཁྱེད་ཀྱིས་དགའ་བའི་ནུས་པ་མུ་མཐུད་བཟོ་བར་རོགས་བྱེད།"
 2 = "གལ་ཏེ་ཁྱེད་རང་གིས་མ་འདོད་ན། 'No the the the the the the the the the the the the the the the the the the the the secokies དེ་དག་ལ་སྟབས་བདེ་པོའི་ངང་ལས་ཀ་བྱེད་ཐུབ་པ་རེད།"
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "ཀུ་ཀི་བེད་སྤྱོད།"
 title = "མོས་མཐུན་འདོད་མོས་ལྟེ་གནས།"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Cookies འདི་དག་གིས་ང་ཚོའི་ལག་ཆ་ཇི་ལྟར་སྤྱོད་ཀྱི་ཡོད་པ་ཤེས་རོགས་བྱེད་པས། ང་ཚོས་སྤྱི་ཚོགས་ཀྱིས་རིན་ཐང་ཆེན་པོར་བརྩི་བའི་ནུས་པ་བཟོ་བར་གཙོ་བོ་དམིགས་ཐུབ། སེམས་བདེ་བར་གནས། Stirling PDF གིས་ཁྱེད་ཀྱིས་ལས་ཀ་བྱེད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
+description = "Cookies འདི་དག་གིས་ང་ཚོའི་ལག་ཆ་ཇི་ལྟར་སྤྱོད་ཀྱི་ཡོད་པ་ཤེས་རོགས་བྱེད་པས། ང་ཚོས་སྤྱི་ཚོགས་ཀྱིས་རིན་ཐང་ཆེན་པོར་བརྩི་བའི་ནུས་པ་བཟོ་བར་གཙོ་བོ་དམིགས་ཐུབ། སེམས་བདེ་བར་གནས། Pagewright གིས་ཁྱེད་ཀྱིས་ལས་ཀ་བྱེད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
 title = "དབྱེ་ཞིབ།"
 
 [cookieBanner.preferencesModal.description]
 1 = "ཁྱེད་ཀྱི་ཉམས་མྱོང་འཕེལ་རྒྱས་གཏོང་བ་དང་ང་ཚོའི་ལག་ཆ་ཇི་ལྟར་བེད་སྤྱོད་གཏོང་དགོས་མིན་ཤེས་པར་བྱེད་པར་PDFཡིས་ཀུ་ཀི་དང་འཕྲུལ་རིག་འདྲ་མཚུངས་བེད་སྤྱོད་བྱེད་ཀྱི་ཡོད། འདི་ལ་བརྟེན་ནས་ང་ཚོས་ལས་ཀའི་སྤུས་ཚད་ཡར་རྒྱས་གཏོང་བ་དང་། ཁྱེད་རང་གིས་བརྩི་བཀུར་བྱེད་པའི་ཁྱད་ཆོས་འཕེལ་རྒྱས་གཏོང་བ། ང་ཚོའི་སྤྱོད་མཁན་ལ་མུ་མཐུད་ནས་རྒྱབ་སྐྱོར་བྱེད་ཀྱི་ཡོད།"
-2 = "Stirling PDF གིས་ཁྱེད་ཀྱིས་སྤྱོད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་དམ་འཛུལ་སྤྱོད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
+2 = "Pagewright གིས་ཁྱེད་ཀྱིས་སྤྱོད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་དམ་འཛུལ་སྤྱོད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
 3 = "ཁྱེད་ཀྱི་སྒེར་གྱི་གནས་ཚུལ་དང་ཡིད་ཆེས་དེ་ང་ཚོས་བྱེད་པའི་ལས་ཀ་དེའི་ལྟེ་བ་ཡིན།"
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "མིང་བསྐྱར་འདོགས"
 title = "ཡིག་ཆའི་མིང་བསྐྱར་འདོགས"
 
 [filesPage]
-addedToLibrary = "Stirling མཛོད་ལ་ཁ་སྣོན་བྱས"
-addingToLibrary = "Stirling མཛོད་ལ་ཁ་སྣོན་བྱེད་བཞིན…"
-addToLibrary = "Stirling མཛོད་ལ་ཁ་སྣོན…"
+addedToLibrary = "Pagewright མཛོད་ལ་ཁ་སྣོན་བྱས"
+addingToLibrary = "Pagewright མཛོད་ལ་ཁ་སྣོན་བྱེད་བཞིན…"
+addToLibrary = "Pagewright མཛོད་ལ་ཁ་སྣོན…"
 addToLibraryFailed = "ཡིག་ཆ་ཁ་ཤས་ཁ་སྣོན་མ་ཐུབ"
 addToWorkspace = "ལས་གནས་ལ་ཁ་སྣོན"
 addToWorkspaceCount = "{{count}} ལས་གནས་ལ་ཁ་སྣོན"
-allFiles = "Stirling མཛོད"
+allFiles = "Pagewright མཛོད"
 back = "ཕྱིར་ལོག"
 backToFolder = "{{folder}} ལ་ཕྱིར་ལོག"
 backToMyFiles = "ཡིག་ཆའི་མཛོད་ལ་ཕྱིར་ལོག"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "ཡིག་ཁུག་ནང་གི་ཡིག�
 deleteFolderContents_other = "ཡིག་ཁུག་ནང་གི་ཡིག་ཆ {{count}} ཡང་སུབ"
 deleteFolderContentsWarning = "ཡིག་ཆ་ཚང་མ་རྟག་པར་སུབ་བྱས་ནས་སླར་ཐོན་མི་སློང་ཐུབ།"
 deleteFolderError = "སྣོད་འགེངས་སུབ་མ་ཐུབ། བསྐྱར་འདོད།"
-deleteFolderKeepHint = "ནང་གི་ཡིག་ཆ་རྣམས Stirling མཛོད་ལ་སྤོ་རྒྱུ་ཡིན།"
+deleteFolderKeepHint = "ནང་གི་ཡིག་ཆ་རྣམས Pagewright མཛོད་ལ་སྤོ་རྒྱུ་ཡིན།"
 deleteFolderTitle = "སྣོད་འགེངས་སུབ་དགོས་སམ?"
 deselectAll = "འདེམས་བཤོལ"
 details = "ཞིབ་ཕྲ"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "server ཐོག་ཡིག་ཆ {{count}} སྤ�
 moveTo = "སྤོ་བསྒྱུར…"
 newFolder = "སྣོད་འགེངས་གསར་པ"
 newFolderStorageDisabled = "server ཡིག་ཁུག་ཉར་སྣོད་སྤར་མེད།"
-newFolderTabUnavailable = "ཡིག་ཁུག་གསར་བཟོ་བྱེད་པར Stirling མཛོད་ལ་བརྗེ།"
+newFolderTabUnavailable = "ཡིག་ཁུག་གསར་བཟོ་བྱེད་པར Pagewright མཛོད་ལ་བརྗེ།"
 offlineNoFolderEdits = "སར་བར་སྣོད་འགེངས་མཉམ་འགྲིག་མེད་པས—སྣོད་འགེངས་བཟོ་བཅོས་མི་ཆོག ནང་འཛུལ་དང་ཉར་གསོག་སྒྲིག་འགོད་ཞིབ་བཤེར།"
 open = "ཁ་ཕྱེ"
 openVersionInWorkspace = "ལས་གནས་ནང་ཁ་ཕྱེ"
@@ -2872,7 +2872,7 @@ recentFiles = "ཉེ་ཆར"
 refresh = "གསར་སྒྱུར"
 refreshNeedsConnection = "server ནས་གསར་སྒྱུར་བྱེད་པར་ནང་འཛུལ་གནང་།"
 remove = "སུབ"
-removeLocalFolder = "Stirling ནས་བཏོན"
+removeLocalFolder = "Pagewright ནས་བཏོན"
 removeVersion = "པར་གཞི་སུབ"
 rename = "མིང་བསྐྱར་བཏགས"
 renamed = "མིང་བསྐྱར་བཏགས"
@@ -2891,7 +2891,7 @@ summary_other = "རྣམ་གྲངས {{count}}"
 tree = "སྣོད་འགེངས"
 unmount = "Unmount"
 unmountFolderBody = "\"{{name}}\" Unmount བྱེད་དམ། ཡིག་ཁུག་དང་དེའི་ཡིག་ཆ་རྣམས་ཁྱེད་ཀྱི་སྡུད་སྡེར་ཐོག་ལྷག་རྒྱུ་ཡིན།"
-unmountFolderTitle = "Stirling ནས Unmount བྱེད་དམ།"
+unmountFolderTitle = "Pagewright ནས Unmount བྱེད་དམ།"
 upload = "ཡར་འཇུག"
 uploadFromMobile = "སྒུལ་ཁུངས་ནས་ཡར་འཇུག"
 versionActions = "པར་གཞི་བྱ་བ"
@@ -2934,7 +2934,7 @@ orphaned = "སྡུད་སྡེར་ཐོག་མེད"
 orphanedHint = "{{path}} ནས་སྔ་མ་དེ་མེད་སོང་། འདྲ་བཤུས་འདི་འདིར་ཁོ་ན་ཡོད - ཉར་སྐབས་གནས་ས་གསར་པ་འདྲི་རྒྱུ་ཡིན།"
 unavailable = "སྤྱོད་མི་ཐུབ"
 unavailableHintOffline = "ཡིག་ཆ་འདི་གནས་པའི་སྡུད་སྡེར་རམ་མཉམ་སྤྱོད་མཐུད་མེད། འགྱུར་བ་ཡང་བསྐྱར་ལེན་པར་བསྐྱར་མཐུད་གནང་།"
-unavailableHintPermission = "Stirling ལ་གནས་ས་འདི་ཀློག་ཆོག་མཆན་མེད། System Settings ནང་ཆོག་མཆན་སྤྲད་ནས་འགྱུར་བ་ཡང་བསྐྱར་ལེན།"
+unavailableHintPermission = "Pagewright ལ་གནས་ས་འདི་ཀློག་ཆོག་མཆན་མེད། System Settings ནང་ཆོག་མཆན་སྤྲད་ནས་འགྱུར་བ་ཡང་བསྐྱར་ལེན།"
 unavailableHintUnknown = "ད་ལྟ་ཡིག་ཆ་འདིར་སླེབས་མི་ཐུབ། འདིའི་འདྲ་བཤུས་ལ་འགྱུར་བ་མེད།"
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "སྣོད་འགེངས་མིང"
 
 [filesPage.folderOrigin]
 diskHint = "ཁྱེད་ཀྱི་སྡུད་སྡེར་ཐོག་གི་དཀར་ཆག་ནས mount བྱས་པའི་ཡིག་ཁུག"
-serverHint = "Stirling server ཐོག་ཉར་བའི་ཡིག་ཁུག"
+serverHint = "Pagewright server ཐོག་ཉར་བའི་ཡིག་ཁུག"
 virtualHint = "བཤེར་ཆས་འདི་ཁོ་ནའི་ནང་གནས་པའི་ཡིག་ཁུག"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "ཁྱེད་ཀྱི་རྩིས་ཐོ་དང་མཉ
 [filesPage.origin]
 all = "ཁུངས་ཡོངས"
 cloud = "སྤྲིན"
-cloudHint = "Stirling སར་བར་ནང་ཉར"
+cloudHint = "Pagewright སར་བར་ནང་ཉར"
 diskFileHint = "ཁྱེད་ཀྱི་གློག་ཀླད་ཐོག་ཉར་ཡོད"
 diskHint = "ཁྱེད་ཀྱི་སྡུད་སྡེར་ཐོག mount བྱས་པའི་ཡིག་ཁུག་ནང་གི་ཡིག་ཆ"
 local = "རང་ས"
@@ -5290,7 +5290,7 @@ files = "ཡིག་ཆ།"
 [quickNav]
 account = "རྩིས་ཐོ"
 editor = "རྩོམ་སྒྲིག་ཆས"
-home = "Stirling"
+home = "Pagewright"
 landmark = "མྱུར་འགྲོ་ཕྱོགས་སྟོན"
 notifications = "བརྡ་ཐོ"
 reader = "ཀློག་ཆས"
@@ -5705,7 +5705,7 @@ mm = "མི་ལི་མི་ཊར (mm)"
 yd = "ཡཱརཌ (yd)"
 
 [runLocation]
-title = "ཁྱེད་ཀྱིས Stirling གང་དུ་འཁོར་སྐྱོད་བྱ་འདོད་དམ།"
+title = "ཁྱེད་ཀྱིས Pagewright གང་དུ་འཁོར་སྐྱོད་བྱ་འདོད་དམ།"
 
 [sanitize]
 desc = "PDFཡིག་ཆ་ནས་གནོད་འཚེ་ཅན་གྱི་འབྱུང་བ་རྣམས་མེད་པར་བཟོ་དགོས།"
@@ -5851,7 +5851,7 @@ title = "སྐོར"
 label = "བསམ་འཆར"
 
 [settings.feedback.send]
-description = "Stirling ཚོགས་ཆུང་ལ་དཀའ་ངལ་སྙན་ཞུ་ཡང་ན་ལེགས་སྒྲུབ་བསམ་འཆར་གསུངས།"
+description = "Pagewright ཚོགས་ཆུང་ལ་དཀའ་ངལ་སྙན་ཞུ་ཡང་ན་ལེགས་སྒྲུབ་བསམ་འཆར་གསུངས།"
 label = "བསམ་འཆར་གཏོང"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "ཚང་མ"
 ariaLabel = "སྤྱི་ཡོངས་འཚོལ་བ"
 filtersAriaLabel = "འཚོལ་ཞིབ་འཚག་ཆས"
 hint = "འཚོལ་བར་ཡི་གེ་འཇུག"
-placeholder = "Stirling འཚོལ"
+placeholder = "Pagewright འཚོལ"
 placeholderShort = "འཚོལ།"
 showLess = "ཉུང་ཙམ་སྟོན"
 showMore = "ད་དུང {{count}} སྟོན"
@@ -6580,7 +6580,7 @@ settings = "སྒྲིག་འགོད"
 tools = "ལག་ཆ"
 
 [survey]
-title = "Stirling-PDF བསམ་འཆར་ཞིབ་འཇུག"
+title = "Pagewright བསམ་འཆར་ཞིབ་འཇུག"
 
 [swagger]
 clickHere = "འདིར་གནོན"
@@ -7038,7 +7038,7 @@ text = "ཡིག་རྐྱང་།"
 addFile = "ཡིག་ཆ་སྣོན།"
 count_one = "Portfolio འདིའི་ནང་ཡིག་ཆ་ {{count}}"
 count_other = "Portfolio འདིའི་ནང་ཡིག་ཆ་ {{count}}"
-import = "Stirling ནང་འདྲེན།"
+import = "Pagewright ནང་འདྲེན།"
 importFailed = "ཡིག་ཆ་འདི་ཁྱེད་ཀྱི workspace ལ་སྣོན་མ་ཐུབ།"
 memberUnavailable = "ཡིག་ཆ་འདི portfolio ནས་ཀློག་མ་ཐུབ།"
 preview = "སྔོན་ལྟ།"

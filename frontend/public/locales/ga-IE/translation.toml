@@ -44,7 +44,7 @@ loading = "Á lódáil..."
 loginAgreementAccept = "Glac leis"
 loginAgreementDecline = "Diúltaigh"
 loginAgreementLoadFailed = "Níorbh fhéidir an comhaontú logála isteach a luchtú."
-loginAgreementProvider = "Soláthraíonn do riarthóir an fógra seo, ní Stirling PDF Inc."
+loginAgreementProvider = "Soláthraíonn do riarthóir an fógra seo, ní Pagewright."
 loginAgreementRetry = "Bain triail eile as"
 loginAgreementTitle = "Comhaontú Logála Isteach"
 marginTooltip = "Fad idir an uimhir leathanaigh agus imeall na leathanaigh."
@@ -541,9 +541,9 @@ roman = "Rómhánach"
 thai = "Téalannach"
 
 [analytics]
-paragraph1 = "Tá anailísíocht roghnach ag Stirling PDF chun cabhrú linn an táirge a fheabhsú. Ní rianaímid aon fhaisnéis phearsanta ná ábhar comhad."
-paragraph2 = "Smaoinigh le do thoil ar anailísíocht a chumasú chun cabhrú le Stirling-PDF fás agus chun ligean dúinn ár n-úsáideoirí a thuiscint níos fearr."
-title = "Ar mhaith leat cabhrú le Stirling PDF a dhéanamh níos fearr?"
+paragraph1 = "Tá anailísíocht roghnach ag Pagewright chun cabhrú linn an táirge a fheabhsú. Ní rianaímid aon fhaisnéis phearsanta ná ábhar comhad."
+paragraph2 = "Smaoinigh le do thoil ar anailísíocht a chumasú chun cabhrú le Pagewright fás agus chun ligean dúinn ár n-úsáideoirí a thuiscint níos fearr."
+title = "Ar mhaith leat cabhrú le Pagewright a dhéanamh níos fearr?"
 
 [annotate]
 tags = "anótáil,aibhsigh,tarraing,marcáil,nóta tráchta,nótaí,athbhreithniú,redline,aiseolas,uirlisí marcála,nótaí greamaitheacha,cruthanna,saigheada,bosca téacs,lámhshaor"
@@ -1227,7 +1227,7 @@ savedFailed = "Níorbh fhéidir an síniú sin a úsáid. Bain triail as ceann e
 showLess = "Taispeáin níos lú"
 showMore = "Taispeáin níos mó"
 watermark = "Lógó taobh thiar den síniú"
-watermarkInfo = "Lógó d’eagraíochta má d’uaslódáil riarthóir é, murach sin lógó Stirling PDF, doiléir taobh thiar den síniú."
+watermarkInfo = "Lógó d’eagraíochta má d’uaslódáil riarthóir é, murach sin lógó Pagewright, doiléir taobh thiar den síniú."
 yourName = "D’ainm"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Iontráil meiteashonraí le haistriúcháin"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (ar leanúint)"
-footer = "Seiceáilte le Stirling PDF"
+footer = "Seiceáilte le Pagewright"
 page = "Leathanach {{n}}"
 title = "Tuairisc inrochtaineachta"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Bainistigh sainroghanna"
 title = "Conas a Úsáidimid Fianáin"
 
 [cookieBanner.popUp.description]
-1 = "Úsáidimid cookies agus teicneolaíochtaí eile chun go n-oibreoidh Stirling PDF níos fearr duit - ag cabhrú linn ár n-uirlisí a fheabhsú agus gnéithe a thógáil a thaitneoidh leat."
+1 = "Úsáidimid cookies agus teicneolaíochtaí eile chun go n-oibreoidh Pagewright níos fearr duit - ag cabhrú linn ár n-uirlisí a fheabhsú agus gnéithe a thógáil a thaitneoidh leat."
 2 = "Mura mian leat, ní chuirfear ar chumas ach na fianáin riachtanacha atá riachtanach chun go n-oibreoidh rudaí go réidh má chliceálann tú ar 'Níl Go raibh maith agat'."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Úsáid Fianáin"
 title = "Lárionad Sainroghanna Toilithe"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Cabhraíonn na cookies seo linn tuiscint a fháil ar conas atá ár n-uirlisí á n-úsáid, ionas gur féidir linn díriú ar na gnéithe is mó a bhfuil meas ag ár bpobal orthu a thógáil. Bí cinnte de - ní féidir le Stirling PDF ábhar na ndoiciméad a n-oibríonn tú leo a rianú agus ní dhéanfaidh sé sin choíche."
+description = "Cabhraíonn na cookies seo linn tuiscint a fháil ar conas atá ár n-uirlisí á n-úsáid, ionas gur féidir linn díriú ar na gnéithe is mó a bhfuil meas ag ár bpobal orthu a thógáil. Bí cinnte de - ní féidir le Pagewright ábhar na ndoiciméad a n-oibríonn tú leo a rianú agus ní dhéanfaidh sé sin choíche."
 title = "Anailísíocht"
 
 [cookieBanner.preferencesModal.description]
-1 = "Úsáideann Stirling PDF fianáin agus teicneolaíochtaí cosúil leo chun do thaithí a fheabhsú agus chun tuiscint a fháil ar conas a úsáidtear ár n-uirlisí. Cabhraíonn sé seo linn feidhmíocht a fheabhsú, na gnéithe a bhfuil cúram agat fúthu a fhorbairt, agus tacaíocht leanúnach a sholáthar dár n-úsáideoirí."
-2 = "Ní féidir le Stirling PDF - agus ní dhéanfaidh sé choíche - ábhar na ndoiciméad a úsáideann tú a rianú ná rochtain a fháil air."
+1 = "Úsáideann Pagewright fianáin agus teicneolaíochtaí cosúil leo chun do thaithí a fheabhsú agus chun tuiscint a fháil ar conas a úsáidtear ár n-uirlisí. Cabhraíonn sé seo linn feidhmíocht a fheabhsú, na gnéithe a bhfuil cúram agat fúthu a fhorbairt, agus tacaíocht leanúnach a sholáthar dár n-úsáideoirí."
+2 = "Ní féidir le Pagewright - agus ní dhéanfaidh sé choíche - ábhar na ndoiciméad a úsáideann tú a rianú ná rochtain a fháil air."
 3 = "Tá do phríobháideachas agus do mhuinín i gcroílár ár gcuid oibre."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Athainmnigh"
 title = "Athainmnigh comhad"
 
 [filesPage]
-addedToLibrary = "Curtha le leabharlann Stirling"
-addingToLibrary = "Á chur le leabharlann Stirling…"
-addToLibrary = "Cuir le leabharlann Stirling…"
+addedToLibrary = "Curtha le leabharlann Pagewright"
+addingToLibrary = "Á chur le leabharlann Pagewright…"
+addToLibrary = "Cuir le leabharlann Pagewright…"
 addToLibraryFailed = "Níorbh fhéidir roinnt comhad a chur leis"
 addToWorkspace = "Cuir leis an spás oibre"
 addToWorkspaceCount = "Cuir {{count}} leis an spás oibre"
-allFiles = "Leabharlann Stirling"
+allFiles = "Leabharlann Pagewright"
 back = "Ar ais"
 backToFolder = "Ar ais go {{folder}}"
 backToMyFiles = "Ar ais chuig Leabharlann comhad"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Scrios {{count}} chomhad taobh istigh den fhillteán
 deleteFolderContents_other = "Scrios {{count}} comhad taobh istigh den fhillteán freisin"
 deleteFolderContentsWarning = "Bainfear na comhaid go buan agus ní féidir iad a ghnóthú."
 deleteFolderError = "Níorbh fhéidir an fillteán a scriosadh. Bain triail eile as."
-deleteFolderKeepHint = "Bogfar comhaid istigh go leabharlann Stirling."
+deleteFolderKeepHint = "Bogfar comhaid istigh go leabharlann Pagewright."
 deleteFolderTitle = "Scrios an fillteán?"
 deselectAll = "Glan an roghnú"
 details = "Sonraí"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "Níorbh fhéidir {{count}} comhad a bhogadh ar an bhf
 moveTo = "Bog go…"
 newFolder = "Fillteán nua"
 newFolderStorageDisabled = "Níl stóráil fillteán freastalaí cumasaithe."
-newFolderTabUnavailable = "Athraigh go leabharlann Stirling chun fillteáin a chruthú."
+newFolderTabUnavailable = "Athraigh go leabharlann Pagewright chun fillteáin a chruthú."
 offlineNoFolderEdits = "Níl sioncrónú fillteán an fhreastalaí ar fáil - díchumasaithe athruithe ar fhillteáin. Seiceáil logáil isteach agus cumraíocht stórála."
 open = "Oscail"
 openVersionInWorkspace = "Oscail sa spás oibre"
@@ -2872,7 +2872,7 @@ recentFiles = "Le déanaí"
 refresh = "Athnuaigh"
 refreshNeedsConnection = "Sínigh isteach chun athnuachan ón bhfreastalaí."
 remove = "Scrios"
-removeLocalFolder = "Díghléas ó Stirling"
+removeLocalFolder = "Díghléas ó Pagewright"
 removeVersion = "Bain an leagan seo"
 rename = "Athainmnigh"
 renamed = "Athainmnithe"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} mír"
 tree = "Fillteáin"
 unmount = "Díghléas"
 unmountFolderBody = "Díghléas \"{{name}}\"? Fanann an fillteán agus a chomhaid ar do dhiosca."
-unmountFolderTitle = "Díghléas ó Stirling?"
+unmountFolderTitle = "Díghléas ó Pagewright?"
 upload = "Uaslódáil"
 uploadFromMobile = "Uaslódáil ón bhfón póca"
 versionActions = "Gníomhartha leagain"
@@ -2934,7 +2934,7 @@ orphaned = "Níl ar an diosca"
 orphanedHint = "Tá an bunleagan ag {{path}} imithe. Níl an chóip seo ach anseo - nuair a shábhálfar í, iarrfar suíomh nua."
 unavailable = "Níl ar fáil"
 unavailableHintOffline = "Níl an tiomántán nó an chomhroinnt a bhfuil an comhad seo air ceangailte. Athcheangail é chun athruithe a fháil arís."
-unavailableHintPermission = "Níl cead ag Stirling an suíomh seo a léamh. Tabhair rochtain i Socruithe an Chórais chun athruithe a fháil arís."
+unavailableHintPermission = "Níl cead ag Pagewright an suíomh seo a léamh. Tabhair rochtain i Socruithe an Chórais chun athruithe a fháil arís."
 unavailableHintUnknown = "Ní féidir teacht ar an gcomhad seo faoi láthair. Níl aon athrú ar an gcóip anseo."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Ainm an fhillteáin"
 
 [filesPage.folderOrigin]
 diskHint = "Fillteán gléasta ó chomhadlann ar do dhiosca"
-serverHint = "Fillteán stóráilte ar fhreastalaí Stirling"
+serverHint = "Fillteán stóráilte ar fhreastalaí Pagewright"
 virtualHint = "Fillteán nach bhfuil ann ach sa bhrabhsálaí seo"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sioncronaithe le do chuntas, ar fáil cibé áit a síníonn tú i
 [filesPage.origin]
 all = "Gach foinse"
 cloud = "Scamall"
-cloudHint = "Stóráilte ar fhreastalaí Stirling"
+cloudHint = "Stóráilte ar fhreastalaí Pagewright"
 diskFileHint = "Stóráilte ar do ríomhaire"
 diskHint = "Comhad san fhillteán gléasta ar do dhiosca"
 local = "Áitiúil"
@@ -3444,7 +3444,7 @@ description = "Is féidir le rannpháirtithe sannta athbhreithniú agus síniú 
 title = "Síniú in Aon Ord"
 
 [guestBanner]
-title = "Tá tú ag úsáid Stirling PDF mar aoi!"
+title = "Tá tú ag úsáid Pagewright mar aoi!"
 
 [home.addAttachments]
 desc = "Féach ar cheangaltáin PDF leabaithe, cuir leo, eastósc iad, athainmnigh iad nó scrios iad"
@@ -3629,7 +3629,7 @@ tags = "comhcheangail,ceangail,aontaigh,cumaisc,cumaisc PDFs,comhcheangail PDFs,
 title = "Cumaisc"
 
 [home.mobile]
-brandAlt = "Lógó Stirling PDF"
+brandAlt = "Lógó Pagewright"
 openFiles = "Oscail comhaid"
 swipeHint = "Svaidhpeáil ar chlé nó ar dheis chun radhairc a athrú"
 tools = "Uirlisí"
@@ -5290,7 +5290,7 @@ files = "Comhaid"
 [quickNav]
 account = "Cuntas"
 editor = "Eagarthóir"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Nascleanúint thapa"
 notifications = "Fógraí"
 reader = "Léitheoir"
@@ -5705,7 +5705,7 @@ mm = "Milliméadair (mm)"
 yd = "Slata (yd)"
 
 [runLocation]
-title = "Cá bhfuil tú ag iarraidh Stirling a rith?"
+title = "Cá bhfuil tú ag iarraidh Pagewright a rith?"
 
 [sanitize]
 desc = "Bain eilimintí a d’fhéadfadh a bheith dochrach as comhaid PDF."
@@ -5851,7 +5851,7 @@ title = "Maidir leis"
 label = "Aiseolas"
 
 [settings.feedback.send]
-description = "Tuairiscigh fadhb nó mol feabhsú don fhoireann Stirling."
+description = "Tuairiscigh fadhb nó mol feabhsú don fhoireann Pagewright."
 label = "Seol aiseolas"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Uile"
 ariaLabel = "Sárchuardach"
 filtersAriaLabel = "Scagairí cuardaigh"
 hint = "Clóscríobh chun cuardach a dhéanamh"
-placeholder = "Cuardaigh Stirling"
+placeholder = "Cuardaigh Pagewright"
 placeholderShort = "Cuardach"
 showLess = "Taispeáin níos lú"
 showMore = "Taispeáin {{count}} eile"
@@ -6580,7 +6580,7 @@ settings = "Socruithe"
 tools = "Uirlisí"
 
 [survey]
-title = "Suirbhé Stirling-PDF"
+title = "Suirbhé Pagewright"
 
 [swagger]
 clickHere = "cliceáil anseo"
@@ -6822,7 +6822,7 @@ downloads = "Íoslódálacha"
 entryLabel = "Achoimre ar Shínithe"
 filesEvaluated_one = "Measadh {{count}} comhad"
 filesEvaluated_other = "Measadh {{count}} comhad"
-footer = "Bailíochtaithe trí Stirling PDF"
+footer = "Bailíochtaithe trí Pagewright"
 generatedAt = "Ginte"
 noPdf = "Beidh tuarascáil PDF ar fáil tar éis bailíochtaithe rathúla."
 page = "Leathanach"
@@ -7038,7 +7038,7 @@ text = "Téacs"
 addFile = "Cuir comhad leis"
 count_one = "{{count}} chomhad sa phunann seo"
 count_other = "{{count}} chomhad sa phunann seo"
-import = "Iompórtáil isteach i Stirling"
+import = "Iompórtáil isteach i Pagewright"
 importFailed = "Níorbh fhéidir an comhad seo a chur le do spás oibre."
 memberUnavailable = "Níorbh fhéidir an comhad seo a léamh ón bpunann."
 preview = "Réamhamharc"

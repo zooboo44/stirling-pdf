@@ -26,7 +26,7 @@ const LONG_LINE =
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 async function open(page: Page): Promise<void> {

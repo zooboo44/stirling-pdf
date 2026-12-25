@@ -29,7 +29,7 @@ import stirling.software.common.model.PdfMetadata;
 
 class PdfMetadataServiceTest {
 
-    private static final String LABEL = "Stirling-PDF v1.0.0";
+    private static final String LABEL = "Pagewright v1.0.0";
 
     /** Builds a service with default settings, which leave metadata rewriting off. */
     private PdfMetadataService defaultService(UserServiceInterface userService) {

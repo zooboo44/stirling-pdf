@@ -1502,7 +1502,7 @@ export interface SignPDFWithCertRequest {
    */
   showSignature?: boolean;
   /**
-   * Draw the signature logo faded behind the whole visible signature: the organisation's when an admin has uploaded one, else the Stirling PDF logo. Defaults to showLogo.
+   * Draw the signature logo faded behind the whole visible signature: the organisation's when an admin has uploaded one, else the Pagewright logo. Defaults to showLogo.
    */
   showWatermark?: boolean;
   signatureImage?: File;

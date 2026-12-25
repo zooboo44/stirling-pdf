@@ -2,11 +2,11 @@
 # The first start creates a setup code in the log; open http://localhost:8080 and enter it to
 # create the administrator.
 services:
-  stirling-pdf:
+  pagewright:
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile.ultra-lite
-    container_name: stirling-pdf-ultra-lite
+    container_name: pagewright-ultra-lite
     restart: unless-stopped
     deploy:
       resources:

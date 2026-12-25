@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="../stirling.png" width="80">
+  <img src="../logo.png" width="80">
   <br>
-  <h1 align="center">Stirling-PDF</h1>
+  <h1 align="center">Pagewright</h1>
 </p>
 
-# How to add new languages to Stirling-PDF
+# How to add new languages to Pagewright
 
-Fork Stirling-PDF and create a new branch out of `main`.
+Fork Pagewright and create a new branch out of `main`.
 
 ## Frontend Translation Files (TOML Format)
 

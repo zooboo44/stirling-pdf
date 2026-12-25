@@ -350,7 +350,7 @@ export function StampOptions({
         )}
         info={t(
           "certSign.appearance.graphic.watermarkInfo",
-          "Your organisation's logo if an admin has uploaded one, otherwise the Stirling PDF logo, faded behind the signature.",
+          "Your organisation's logo if an admin has uploaded one, otherwise the Pagewright logo, faded behind the signature.",
         )}
         checked={values.showWatermark}
         onChange={(event) =>

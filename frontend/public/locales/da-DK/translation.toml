@@ -44,7 +44,7 @@ loading = "Laster..."
 loginAgreementAccept = "Accepter"
 loginAgreementDecline = "Afvis"
 loginAgreementLoadFailed = "Loginaftalen kunne ikke indlæses."
-loginAgreementProvider = "Denne meddelelse er leveret af din administrator, ikke af Stirling PDF Inc."
+loginAgreementProvider = "Denne meddelelse er leveret af din administrator, ikke af Pagewright."
 loginAgreementRetry = "Prøv igen"
 loginAgreementTitle = "Login-aftale"
 marginTooltip = "Afstand mellem sidetallet og sidens kant."
@@ -541,9 +541,9 @@ roman = "Romersk"
 thai = "Thai"
 
 [analytics]
-paragraph1 = "Stirling PDF har opt-in analytics for at hjælpe os med at forbedre produktet. Vi sporer ingen personlige oplysninger eller filindhold."
-paragraph2 = "Bevægelsesmæssigt aktiver du analytics for at hjælpe Stirling-PDF med at vokse og til atstå os bedre at forstå vores brugere."
-title = "Vil du hjælpe med at gøre Stirling PDF bedre?"
+paragraph1 = "Pagewright har opt-in analytics for at hjælpe os med at forbedre produktet. Vi sporer ingen personlige oplysninger eller filindhold."
+paragraph2 = "Bevægelsesmæssigt aktiver du analytics for at hjælpe Pagewright med at vokse og til atstå os bedre at forstå vores brugere."
+title = "Vil du hjælpe med at gøre Pagewright bedre?"
 
 [annotate]
 tags = "annoter,fremhæv,tegn,markup,kommentar,noter,gennemgang,redline,feedback,markup-værktøjer,sticky notes,former,pile,tekstfelt,frihånd"
@@ -1227,7 +1227,7 @@ savedFailed = "Den signatur kunne ikke bruges. Prøv en anden, eller tilføj en 
 showLess = "Vis mindre"
 showMore = "Vis mere"
 watermark = "Logo bag signatur"
-watermarkInfo = "Din organisations logo, hvis en admin har uploadet et, ellers Stirling PDF-logoet, svagt bag signaturen."
+watermarkInfo = "Din organisations logo, hvis en admin har uploadet et, ellers Pagewright-logoet, svagt bag signaturen."
 yourName = "Dit navn"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "En metadata-post med oversættelser"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (fortsat)"
-footer = "Kontrolleret med Stirling PDF"
+footer = "Kontrolleret med Pagewright"
 page = "Side {{n}}"
 title = "Tilgængelighedsrapport"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Administrer præferencer"
 title = "Sådan bruger vi cookies"
 
 [cookieBanner.popUp.description]
-1 = "Vi bruger cookies og andre teknologier til at få Stirling PDF til at fungere bedre for dig - og hjælpe os med at forbedre vores værktøjer og blive ved med at bygge funktioner, du vil elske."
+1 = "Vi bruger cookies og andre teknologier til at få Pagewright til at fungere bedre for dig - og hjælpe os med at forbedre vores værktøjer og blive ved med at bygge funktioner, du vil elske."
 2 = "Hvis du hellere vil lade være, aktiverer et klik på 'Nej tak' kun de nødvendige cookies, der skal til for at holde tingene kørende problemfrit."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Brug af cookies"
 title = "Center for samtykkepræferencer"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Disse cookies hjælper os med at forstå, hvordan vores værktøjer bruges, så vi kan fokusere på at bygge de funktioner, vores community værdsætter mest. Du kan være tryg - Stirling PDF kan og vil aldrig spore indholdet af de dokumenter, du arbejder med."
+description = "Disse cookies hjælper os med at forstå, hvordan vores værktøjer bruges, så vi kan fokusere på at bygge de funktioner, vores community værdsætter mest. Du kan være tryg - Pagewright kan og vil aldrig spore indholdet af de dokumenter, du arbejder med."
 title = "Analyser"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF bruger cookies og lignende teknologier til at forbedre din oplevelse og forstå, hvordan vores værktøjer bruges. Det hjælper os med at forbedre ydeevnen, udvikle de funktioner, du går op i, og yde løbende support til vores brugere."
-2 = "Stirling PDF kan ikke - og vil aldrig - spore eller få adgang til indholdet af de dokumenter, du bruger."
+1 = "Pagewright bruger cookies og lignende teknologier til at forbedre din oplevelse og forstå, hvordan vores værktøjer bruges. Det hjælper os med at forbedre ydeevnen, udvikle de funktioner, du går op i, og yde løbende support til vores brugere."
+2 = "Pagewright kan ikke - og vil aldrig - spore eller få adgang til indholdet af de dokumenter, du bruger."
 3 = "Din privatlivsbeskyttelse og tillid er kernen i alt, hvad vi gør."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Omdøb"
 title = "Omdøb fil"
 
 [filesPage]
-addedToLibrary = "Tilføjet til Stirling-biblioteket"
-addingToLibrary = "Tilføjer til Stirling-biblioteket…"
-addToLibrary = "Tilføj til Stirling-biblioteket…"
+addedToLibrary = "Tilføjet til Pagewright-biblioteket"
+addingToLibrary = "Tilføjer til Pagewright-biblioteket…"
+addToLibrary = "Tilføj til Pagewright-biblioteket…"
 addToLibraryFailed = "Nogle filer kunne ikke tilføjes"
 addToWorkspace = "Føj til arbejdsområde"
 addToWorkspaceCount = "Føj {{count}} til arbejdsområde"
-allFiles = "Stirling-bibliotek"
+allFiles = "Pagewright-bibliotek"
 back = "Tilbage"
 backToFolder = "Tilbage til {{folder}}"
 backToMyFiles = "Tilbage til filbibliotek"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Slet også {{count}} fil i mappen"
 deleteFolderContents_other = "Slet også {{count}} filer i mappen"
 deleteFolderContentsWarning = "Filerne vil blive fjernet permanent og kan ikke gendannes."
 deleteFolderError = "Kunne ikke slette mappen. Prøv igen."
-deleteFolderKeepHint = "Filerne indeni flyttes til Stirling-biblioteket."
+deleteFolderKeepHint = "Filerne indeni flyttes til Pagewright-biblioteket."
 deleteFolderTitle = "Slet mappe?"
 deselectAll = "Ryd markering"
 details = "Detaljer"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} filer kunne ikke flyttes på serveren (inge
 moveTo = "Flyt til…"
 newFolder = "Ny mappe"
 newFolderStorageDisabled = "Servermappelagring er ikke aktiveret."
-newFolderTabUnavailable = "Skift til Stirling-biblioteket for at oprette mapper."
+newFolderTabUnavailable = "Skift til Pagewright-biblioteket for at oprette mapper."
 offlineNoFolderEdits = "Serversynkronisering af mapper er ikke tilgængelig – mappeændringer er deaktiveret. Tjek login og lagerkonfiguration."
 open = "Åbn"
 openVersionInWorkspace = "Åbn i arbejdsområde"
@@ -2872,7 +2872,7 @@ recentFiles = "Seneste"
 refresh = "Opdater"
 refreshNeedsConnection = "Log ind for at opdatere fra serveren."
 remove = "Slet"
-removeLocalFolder = "Afmonter fra Stirling"
+removeLocalFolder = "Afmonter fra Pagewright"
 removeVersion = "Fjern denne version"
 rename = "Omdøb"
 renamed = "Omdøbt"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elementer"
 tree = "Mapper"
 unmount = "Afmonter"
 unmountFolderBody = "Afmonter \"{{name}}\"? Mappen og dens filer bliver på din disk."
-unmountFolderTitle = "Afmonter fra Stirling?"
+unmountFolderTitle = "Afmonter fra Pagewright?"
 upload = "Upload"
 uploadFromMobile = "Upload fra mobil"
 versionActions = "Versionshandlinger"
@@ -2934,7 +2934,7 @@ orphaned = "Ikke på disken"
 orphanedHint = "Originalen på {{path}} er væk. Denne kopi findes kun her - hvis du gemmer den, bliver du bedt om en ny placering."
 unavailable = "Utilgængelig"
 unavailableHintOffline = "Drevet eller delingen, som denne fil ligger på, er ikke tilsluttet. Tilslut den igen for at hente ændringer igen."
-unavailableHintPermission = "Stirling har ikke tilladelse til at læse denne placering. Giv adgang i Systemindstillinger for at hente ændringer igen."
+unavailableHintPermission = "Pagewright har ikke tilladelse til at læse denne placering. Giv adgang i Systemindstillinger for at hente ændringer igen."
 unavailableHintUnknown = "Denne fil kan ikke nås lige nu. Kopien her er uændret."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Mappenavn"
 
 [filesPage.folderOrigin]
 diskHint = "En mappe monteret fra en mappe på din disk"
-serverHint = "En mappe gemt på Stirling-serveren"
+serverHint = "En mappe gemt på Pagewright-serveren"
 virtualHint = "En mappe, der kun findes i denne browser"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Synkroniseret til din konto, tilgængelig hvor du end logger ind."
 [filesPage.origin]
 all = "Alle kilder"
 cloud = "Sky"
-cloudHint = "Gemt på Stirling-serveren"
+cloudHint = "Gemt på Pagewright-serveren"
 diskFileHint = "Gemt på din computer"
 diskHint = "En fil i den monterede mappe på din disk"
 local = "Lokal"
@@ -3444,7 +3444,7 @@ description = "Tildelte deltagere kan gennemgå og signere uafhængigt, i vilkå
 title = "Signering i vilkårlig rækkefølge"
 
 [guestBanner]
-title = "Du bruger Stirling PDF som gæst!"
+title = "Du bruger Pagewright som gæst!"
 
 [home.addAttachments]
 desc = "Se, tilføj, udtræk, omdøb eller slet indlejrede PDF-vedhæftninger"
@@ -3629,7 +3629,7 @@ tags = "kombiner,saml,foren,flet,flet PDF'er,kombiner PDF'er,saml PDF'er,konkate
 title = "Flet"
 
 [home.mobile]
-brandAlt = "Stirling PDF-logo"
+brandAlt = "Pagewright-logo"
 openFiles = "Åbn filer"
 swipeHint = "Stryg til venstre eller højre for at skifte visning"
 tools = "Værktøjer"
@@ -3663,7 +3663,7 @@ tags = "organiser,omarranger,omorganiser,arranger sider,sorter,flyt sider,slet s
 title = "Organisér"
 
 [home.pdfTextEditor]
-desc = "Gennemse og rediger Stirling PDF JSON-eksporter med grupperet tekstredigering og regenerering af PDF"
+desc = "Gennemse og rediger Pagewright JSON-eksporter med grupperet tekstredigering og regenerering af PDF"
 tags = "rediger tekst,ændr tekst,skift tekst,rediger indhold,opdater tekst,omskriv,ret,ændr,redline,revider,teksteditor,indholdseditor"
 title = "PDF-teksteditor"
 
@@ -5290,7 +5290,7 @@ files = "Filer"
 [quickNav]
 account = "Konto"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Hurtig navigation"
 notifications = "Notifikationer"
 reader = "Læser"
@@ -5705,7 +5705,7 @@ mm = "Millimeter (mm)"
 yd = "Yards (yd)"
 
 [runLocation]
-title = "Hvor vil du køre Stirling?"
+title = "Hvor vil du køre Pagewright?"
 
 [sanitize]
 desc = "Fjern potentielt skadelige elementer fra PDF-filer."
@@ -5851,7 +5851,7 @@ title = "Om"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Rapportér et problem eller foreslå en forbedring til Stirling-teamet."
+description = "Rapportér et problem eller foreslå en forbedring til Pagewright-teamet."
 label = "Send feedback"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Alle"
 ariaLabel = "Supersøgning"
 filtersAriaLabel = "Søgefiltre"
 hint = "Skriv for at søge"
-placeholder = "Søg i Stirling"
+placeholder = "Søg i Pagewright"
 placeholderShort = "Søg"
 showLess = "Vis mindre"
 showMore = "Vis {{count}} flere"
@@ -6580,7 +6580,7 @@ settings = "Indstillinger"
 tools = "Værktøjer"
 
 [survey]
-title = "Stirling-PDF-undersøgelse"
+title = "Pagewright-undersøgelse"
 
 [swagger]
 clickHere = "klik her"
@@ -6822,7 +6822,7 @@ downloads = "Downloads"
 entryLabel = "Signaturoversigt"
 filesEvaluated_one = "{{count}} fil evalueret"
 filesEvaluated_other = "{{count}} filer evalueret"
-footer = "Valideret via Stirling PDF"
+footer = "Valideret via Pagewright"
 generatedAt = "Genereret"
 noPdf = "PDF-rapport vil være tilgængelig efter en vellykket validering."
 page = "Side"
@@ -7038,7 +7038,7 @@ text = "Tekst"
 addFile = "Tilføj fil"
 count_one = "{{count}} fil i denne portfolio"
 count_other = "{{count}} filer i denne portfolio"
-import = "Importer til Stirling"
+import = "Importer til Pagewright"
 importFailed = "Denne fil kunne ikke føjes til dit arbejdsområde."
 memberUnavailable = "Denne fil kunne ikke læses fra portfolioen."
 preview = "Forhåndsvisning"

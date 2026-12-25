@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <path d="M79 256L309 66V242L79 432V256Z" fill="#000000"/>
-  <path d="M202 268L432 78V255L202 445V268Z" fill="#000000" fill-opacity="0.55"/>
+  <g transform="translate(58.13 35.84) scale(5.5737)">
+    <path d="M0 0L33 20V79L0 59Z" fill="#000000" fill-opacity="0.55" />
+    <path d="M38 20L71 0V59L38 79Z" fill="#000000" />
+  </g>
 </svg>

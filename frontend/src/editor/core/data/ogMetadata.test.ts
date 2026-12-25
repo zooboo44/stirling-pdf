@@ -19,7 +19,7 @@ const TEMPLATE = `<!doctype html>
 <html lang="en-US">
   <head>
     <base href="./" />
-    <title>Stirling PDF</title>
+    <title>Pagewright</title>
     <meta
       name="description"
       content="A free, private PDF editor you can run on any infrastructure."
@@ -59,13 +59,13 @@ describe("getToolOgImage (client resolver)", () => {
 describe("injectOg (build-time prerender)", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - Stirling PDF",
+    title: "Compress - Pagewright",
     description: "Compress PDFs to reduce their file size.",
   };
 
   it("replaces title + description and injects exactly one of each", () => {
     const out = injectOg(TEMPLATE, entry, {});
-    expect(out).toContain("<title>Compress - Stirling PDF</title>");
+    expect(out).toContain("<title>Compress - Pagewright</title>");
     expect(out).toContain(
       '<meta name="description" content="Compress PDFs to reduce their file size." />',
     );
@@ -134,7 +134,7 @@ describe("injectOg (build-time prerender)", () => {
 describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - Stirling PDF",
+    title: "Compress - Pagewright",
     description: "Compress PDFs to reduce their file size.",
   };
 
@@ -173,7 +173,7 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
   it("escapes '<' inside JSON-LD so a value cannot close the script early", () => {
     const out = injectOg(
       TEMPLATE,
-      { ...entry, title: "A <script> B - Stirling PDF" },
+      { ...entry, title: "A <script> B - Pagewright" },
       {
         ogBase: "https://stirling.com",
         canonicalBase: "https://stirling.com",
@@ -204,18 +204,18 @@ describe("buildSitemap", () => {
   const manifest = {
     default: {
       image: "/og_images/home.png",
-      title: "Stirling PDF",
+      title: "Pagewright",
       description: "d",
     },
     byTool: {
       compress: {
         image: "/og_images/compress.png",
-        title: "Compress - Stirling PDF",
+        title: "Compress - Pagewright",
         description: "c",
       },
       "/settings/people": {
         image: "/og_images/home.png",
-        title: "People Settings - Stirling PDF",
+        title: "People Settings - Pagewright",
         description: "p",
         noindex: true,
       },
@@ -267,13 +267,13 @@ describe("prerenderOg leaves the React mount point empty", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "Stirling PDF",
+        title: "Pagewright",
         description: "home",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - Stirling PDF",
+          title: "Compress - Pagewright",
           description: "c",
         },
       },
@@ -294,7 +294,7 @@ describe("prerenderOg leaves the React mount point empty", () => {
       expect(html).not.toContain("<h1>");
     }
     const compress = await fs.readFile(path.join(dir, "compress.html"), "utf8");
-    expect(compress).toContain("<title>Compress - Stirling PDF</title>");
+    expect(compress).toContain("<title>Compress - Pagewright</title>");
     expect(compress).toContain(
       '<link rel="canonical" href="https://stirling.com/compress" />',
     );
@@ -310,18 +310,18 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "Stirling PDF",
+        title: "Pagewright",
         description: "d",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - Stirling PDF",
+          title: "Compress - Pagewright",
           description: "c",
         },
         "/settings/people": {
           image: "/og_images/home.png",
-          title: "People Settings - Stirling PDF",
+          title: "People Settings - Pagewright",
           description: "p",
         },
       },
@@ -349,7 +349,7 @@ describe("prerenderOg (flat + nested route files)", () => {
       path.join(dir, "settings", "people.html"),
       "utf8",
     );
-    expect(nested).toContain("<title>People Settings - Stirling PDF</title>");
+    expect(nested).toContain("<title>People Settings - Pagewright</title>");
     expect(nested).toContain('<base href="/"'); // nested base rewritten to absolute
 
     await fs.rm(dir, { recursive: true, force: true });
@@ -361,13 +361,13 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "Stirling PDF",
+        title: "Pagewright",
         description: "d",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - Stirling PDF",
+          title: "Compress - Pagewright",
           description: "c",
         },
       },
@@ -409,13 +409,13 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "Stirling PDF",
+        title: "Pagewright",
         description: "home",
       },
       byTool: {
         "/login": {
           image: "/og_images/home.png",
-          title: "Sign In - Stirling PDF",
+          title: "Sign In - Pagewright",
           description: "l",
           noindex: true,
         },
@@ -482,13 +482,13 @@ describe("prerenderOg on a sub-path deploy", () => {
   const manifest = {
     default: {
       image: "/og_images/home.png",
-      title: "Stirling PDF",
+      title: "Pagewright",
       description: "home",
     },
     byTool: {
       compress: {
         image: "/og_images/compress.png",
-        title: "Compress - Stirling PDF",
+        title: "Compress - Pagewright",
         description: "c",
       },
     },
@@ -557,7 +557,7 @@ describe("prerenderOg on a sub-path deploy", () => {
 describe("prerender refuses a drifted HTML shell", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - Stirling PDF",
+    title: "Compress - Pagewright",
     description: "c",
   };
 
@@ -585,13 +585,13 @@ describe("prerender refuses a drifted HTML shell", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "Stirling PDF",
+        title: "Pagewright",
         description: "home",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - Stirling PDF",
+          title: "Compress - Pagewright",
           description: "c",
         },
       },
@@ -607,7 +607,7 @@ describe("prerender refuses a drifted HTML shell", () => {
     });
 
     const html = await fs.readFile(path.join(dir, "compress.html"), "utf8");
-    expect(html).toContain("<title>Compress - Stirling PDF</title>");
+    expect(html).toContain("<title>Compress - Pagewright</title>");
     expect(html).toContain('<meta name="description" content="c" />');
     expect(html).toContain(
       '<link rel="canonical" href="https://stirling.com/compress" />',
@@ -686,13 +686,15 @@ describe("shipped OG manifests", () => {
 
   it("gives the self-hosted home the brand card, verbatim", async () => {
     const manifest = await load("og-metadata.json");
-    expect(manifest.default.title).toBe("Stirling PDF - 30M+ Downloads");
+    expect(manifest.default.title).toBe(
+      "Pagewright - Free, open-source PDF tools",
+    );
     expect(manifest.default.description).toBe(
       "A free, private PDF editor you can run on any infrastructure.",
     );
     const html = injectOg(TEMPLATE, manifest.default, { isHome: true });
     expect(html).toContain(
-      '<meta name="twitter:title" content="Stirling PDF - 30M+ Downloads" />',
+      '<meta name="twitter:title" content="Pagewright - Free, open-source PDF tools" />',
     );
     expect(html).toContain(
       '<meta name="twitter:description" content="A free, private ' +

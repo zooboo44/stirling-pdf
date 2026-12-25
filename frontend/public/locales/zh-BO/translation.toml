@@ -44,7 +44,7 @@ loading = "འཇུག་བཞིན་པ..."
 loginAgreementAccept = "接受"
 loginAgreementDecline = "拒绝"
 loginAgreementLoadFailed = "无法加载登录协议。"
-loginAgreementProvider = "此通知由您的管理员提供，而非 Stirling PDF Inc."
+loginAgreementProvider = "此通知由您的管理员提供，而非 Pagewright."
 loginAgreementRetry = "重试"
 loginAgreementTitle = "登录协议"
 marginTooltip = "页码与页面边缘之间的距离。"
@@ -541,9 +541,9 @@ roman = "罗马字母"
 thai = "泰语"
 
 [analytics]
-paragraph1 = "Stirling PDF 提供可选择加入的分析功能，帮助我们改进产品。我们不会跟踪任何个人信息或文件内容。"
-paragraph2 = "Stirling-PDF འཕེལ་རྒྱས་དང་ང་ཚོའི་སྤྱོད་མཁན་ལེགས་པོར་རྟོགས་པར་རོགས་རམ་བྱེད་པའི་ཆེད་དུ་དཔྱད་ཞིབ་སྤྱོད་འགོ་འཛུགས་རོགས།"
-title = "您愿意帮助让 Stirling PDF 变得更好吗？"
+paragraph1 = "Pagewright 提供可选择加入的分析功能，帮助我们改进产品。我们不会跟踪任何个人信息或文件内容。"
+paragraph2 = "Pagewright འཕེལ་རྒྱས་དང་ང་ཚོའི་སྤྱོད་མཁན་ལེགས་པོར་རྟོགས་པར་རོགས་རམ་བྱེད་པའི་ཆེད་དུ་དཔྱད་ཞིབ་སྤྱོད་འགོ་འཛུགས་རོགས།"
+title = "您愿意帮助让 Pagewright 变得更好吗？"
 
 [annotate]
 tags = "批注,高亮,绘制,标记,评论,注释,审阅,红线,反馈,标记工具,便签,形状,箭头,文本框,手绘"
@@ -1227,7 +1227,7 @@ savedFailed = "无法使用该签名。请尝试其他签名或新增一个。"
 showLess = "收起"
 showMore = "展开"
 watermark = "签名背后的徽标"
-watermarkInfo = "若管理员已上传，则使用您组织的徽标；否则使用 Stirling PDF 徽标。以淡化形式显示在签名背后。"
+watermarkInfo = "若管理员已上传，则使用您组织的徽标；否则使用 Pagewright 徽标。以淡化形式显示在签名背后。"
 yourName = "您的姓名"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "带翻译的元数据条目"
 
 [checkAccessibility.pdf]
 continued = "{{name}}（续）"
-footer = "使用 Stirling PDF 检查"
+footer = "使用 Pagewright 检查"
 page = "第 {{n}} 页"
 title = "无障碍报告"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "管理偏好"
 title = "我们如何使用 Cookies"
 
 [cookieBanner.popUp.description]
-1 = "我们使用 cookies 和其他技术，让 Stirling PDF 更好地为您服务——帮助我们改进工具，并持续构建您会喜欢的功能。"
+1 = "我们使用 cookies 和其他技术，让 Pagewright 更好地为您服务——帮助我们改进工具，并持续构建您会喜欢的功能。"
 2 = "如果您不愿意，点击“不了，谢谢”将只启用保持正常运行所需的必要 cookies。"
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Cookie 使用"
 title = "同意偏好中心"
 
 [cookieBanner.preferencesModal.analytics]
-description = "这些 cookies 帮助我们了解工具的使用方式，以便专注构建社区最重视的功能。请放心——Stirling PDF 不能，也绝不会跟踪您处理的文档内容。"
+description = "这些 cookies 帮助我们了解工具的使用方式，以便专注构建社区最重视的功能。请放心——Pagewright 不能，也绝不会跟踪您处理的文档内容。"
 title = "分析"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF 使用 cookies 和类似技术来提升你的体验，并了解我们的工具如何被使用。这有助于我们改进性能、开发你关心的功能，并为用户提供持续支持。"
-2 = "Stirling PDF 不能，也绝不会跟踪或访问您使用的文档内容。"
+1 = "Pagewright 使用 cookies 和类似技术来提升你的体验，并了解我们的工具如何被使用。这有助于我们改进性能、开发你关心的功能，并为用户提供持续支持。"
+2 = "Pagewright 不能，也绝不会跟踪或访问您使用的文档内容。"
 3 = "你的隐私与信任是我们工作的核心。"
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "重命名"
 title = "重命名文件"
 
 [filesPage]
-addedToLibrary = "已添加到 Stirling 库"
-addingToLibrary = "正在添加到 Stirling 库…"
-addToLibrary = "添加到 Stirling 库…"
+addedToLibrary = "已添加到 Pagewright 库"
+addingToLibrary = "正在添加到 Pagewright 库…"
+addToLibrary = "添加到 Pagewright 库…"
 addToLibraryFailed = "部分文件无法添加"
 addToWorkspace = "添加到工作区"
 addToWorkspaceCount = "添加 {{count}} 个到工作区"
-allFiles = "Stirling 库"
+allFiles = "Pagewright 库"
 back = "返回"
 backToFolder = "返回到 {{folder}}"
 backToMyFiles = "返回文件库"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "同时删除文件夹内的 {{count}} 个文件"
 deleteFolderContents_other = "同时删除文件夹内的 {{count}} 个文件"
 deleteFolderContentsWarning = "文件将被永久移除且无法恢复。"
 deleteFolderError = "无法删除该文件夹。请重试。"
-deleteFolderKeepHint = "其中的文件将移动到 Stirling 库。"
+deleteFolderKeepHint = "其中的文件将移动到 Pagewright 库。"
 deleteFolderTitle = "删除文件夹？"
 deselectAll = "清除选择"
 details = "详情"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} 个文件无法在服务器上移动（无�
 moveTo = "移动到…"
 newFolder = "新建文件夹"
 newFolderStorageDisabled = "未启用服务器文件夹存储。"
-newFolderTabUnavailable = "切换到 Stirling 库以创建文件夹。"
+newFolderTabUnavailable = "切换到 Pagewright 库以创建文件夹。"
 offlineNoFolderEdits = "服务器文件夹同步不可用——已禁用文件夹更改。请检查登录和存储配置。"
 open = "打开"
 openVersionInWorkspace = "在工作区中打开"
@@ -2872,7 +2872,7 @@ recentFiles = "最近使用"
 refresh = "刷新"
 refreshNeedsConnection = "登录以从服务器刷新。"
 remove = "删除"
-removeLocalFolder = "从 Stirling 卸载"
+removeLocalFolder = "从 Pagewright 卸载"
 removeVersion = "移除此版本"
 rename = "重命名"
 renamed = "已重命名"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} 个项目"
 tree = "文件夹"
 unmount = "卸载"
 unmountFolderBody = "卸载 \"{{name}}\"？该文件夹及其文件会保留在您的磁盘上。"
-unmountFolderTitle = "从 Stirling 卸载？"
+unmountFolderTitle = "从 Pagewright 卸载？"
 upload = "上传"
 uploadFromMobile = "从移动设备上传"
 versionActions = "版本操作"
@@ -2934,7 +2934,7 @@ orphaned = "不在磁盘上"
 orphanedHint = "{{path}} 处的原始文件已不存在。此副本仅存在于此处，保存时会要求选择新位置。"
 unavailable = "不可用"
 unavailableHintOffline = "此文件所在的驱动器或共享未连接。重新连接后即可再次获取更改。"
-unavailableHintPermission = "Stirling 无权读取此位置。请在系统设置中授予访问权限，以再次获取更改。"
+unavailableHintPermission = "Pagewright 无权读取此位置。请在系统设置中授予访问权限，以再次获取更改。"
 unavailableHintUnknown = "目前无法访问此文件。此处的副本未更改。"
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "文件夹名称"
 
 [filesPage.folderOrigin]
 diskHint = "从磁盘上的目录挂载的文件夹"
-serverHint = "存储在 Stirling 服务器上的文件夹"
+serverHint = "存储在 Pagewright 服务器上的文件夹"
 virtualHint = "仅存在于此浏览器中的文件夹"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "同步到您的账户，可在您登录的任何位置使用。"
 [filesPage.origin]
 all = "所有来源"
 cloud = "云端"
-cloudHint = "存储在 Stirling 服务器上"
+cloudHint = "存储在 Pagewright 服务器上"
 diskFileHint = "存储在您的计算机上"
 diskHint = "磁盘上已挂载文件夹中的文件"
 local = "本地"
@@ -3444,7 +3444,7 @@ description = "已分配的参与者可以按任意顺序独立审阅和签名�
 title = "任意顺序签名"
 
 [guestBanner]
-title = "你正在以访客身份使用 Stirling PDF！"
+title = "你正在以访客身份使用 Pagewright！"
 
 [home.addAttachments]
 desc = "查看、添加、提取、重命名或删除嵌入的 PDF 附件"
@@ -3629,7 +3629,7 @@ tags = "合并,连接,联合,合并,合并 PDF,合并 PDF,连接 PDF,串联,追�
 title = "སྡེབ་སྦྱོར།"
 
 [home.mobile]
-brandAlt = "Stirling PDF 标志"
+brandAlt = "Pagewright 标志"
 openFiles = "打开文件"
 swipeHint = "左右滑动以切换视图"
 tools = "工具"
@@ -3663,7 +3663,7 @@ tags = "整理,重新排列,重新排序,排列页面,排序,移动页面,删除
 title = "གོ་སྒྲིག"
 
 [home.pdfTextEditor]
-desc = "审阅并编辑 Stirling PDF 的 JSON 导出，支持分组文本编辑与 PDF 再生成"
+desc = "审阅并编辑 Pagewright 的 JSON 导出，支持分组文本编辑与 PDF 再生成"
 tags = "编辑文本,修改文本,更改文本,编辑内容,更新文本,重写,更正,修订,红线,修订,文本编辑器,内容编辑器"
 title = "PDF 文本编辑器"
 
@@ -5290,7 +5290,7 @@ files = "文件"
 [quickNav]
 account = "账户"
 editor = "编辑器"
-home = "Stirling"
+home = "Pagewright"
 landmark = "快速导航"
 notifications = "通知"
 reader = "阅读器"
@@ -5705,7 +5705,7 @@ mm = "毫米 (mm)"
 yd = "码 (yd)"
 
 [runLocation]
-title = "你想在哪里运行 Stirling？"
+title = "你想在哪里运行 Pagewright？"
 
 [sanitize]
 desc = "从 PDF 文件中移除潜在有害元素。"
@@ -5851,7 +5851,7 @@ title = "关于"
 label = "反馈"
 
 [settings.feedback.send]
-description = "向 Stirling 团队报告问题或提出改进建议。"
+description = "向 Pagewright 团队报告问题或提出改进建议。"
 label = "发送反馈"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "全部"
 ariaLabel = "超级搜索"
 filtersAriaLabel = "搜索筛选器"
 hint = "输入以搜索"
-placeholder = "搜索 Stirling"
+placeholder = "搜索 Pagewright"
 placeholderShort = "搜索"
 showLess = "显示更少"
 showMore = "再显示 {{count}} 个"
@@ -6580,7 +6580,7 @@ settings = "设置"
 tools = "工具"
 
 [survey]
-title = "Stirling-PDF 调查"
+title = "Pagewright 调查"
 
 [swagger]
 clickHere = "点击此处"
@@ -6822,7 +6822,7 @@ downloads = "下载"
 entryLabel = "签名摘要"
 filesEvaluated_one = "已评估 {{count}} 个文件"
 filesEvaluated_other = "已评估 {{count}} 个文件"
-footer = "通过 Stirling PDF 验证"
+footer = "通过 Pagewright 验证"
 generatedAt = "生成时间"
 noPdf = "成功验证后将提供 PDF 报告。"
 page = "页面"
@@ -7038,7 +7038,7 @@ text = "文本"
 addFile = "添加文件"
 count_one = "此作品集中有 {{count}} 个文件"
 count_other = "此作品集中有 {{count}} 个文件"
-import = "导入到 Stirling"
+import = "导入到 Pagewright"
 importFailed = "无法将此文件添加到你的工作区。"
 memberUnavailable = "无法从作品集中读取此文件。"
 preview = "预览"

@@ -23,8 +23,8 @@ import stirling.software.common.configuration.InstallationPathConfig;
 import stirling.software.common.util.ExceptionUtils;
 
 /**
- * The logo drawn faded behind visible certificate signatures: the bundled Stirling PDF logo unless
- * an admin has uploaded the organisation's, which is kept as a PNG under customFiles so it survives
+ * The logo drawn faded behind visible certificate signatures: the bundled Pagewright logo unless an
+ * admin has uploaded the organisation's, which is kept as a PNG under customFiles so it survives
  * upgrades. Uploads are PNG or JPEG, decoded and re-encoded so the stored file carries no metadata
  * and every reader gets a plain PNG.
  */
@@ -46,7 +46,7 @@ public class SignatureLogoStore {
         this.file = file;
     }
 
-    /** The logo to draw: the uploaded one, or else the bundled Stirling PDF logo. */
+    /** The logo to draw: the uploaded one, or else the bundled Pagewright logo. */
     public byte[] effective() throws IOException {
         Optional<byte[]> custom = read();
         if (custom.isPresent()) {

@@ -14,7 +14,7 @@ import type { EditorTestWindow } from "@editor/tests/stubbed/editorTestTypes";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 // Past the 400ms settle and the 600ms model resync, which are the repaints that

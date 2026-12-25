@@ -44,7 +44,7 @@ loading = "Mengambil data..."
 loginAgreementAccept = "Setuju"
 loginAgreementDecline = "Tolak"
 loginAgreementLoadFailed = "Perjanjian login tidak dapat dimuat."
-loginAgreementProvider = "Pemberitahuan ini disediakan oleh administrator Anda, bukan Stirling PDF Inc."
+loginAgreementProvider = "Pemberitahuan ini disediakan oleh administrator Anda, bukan Pagewright."
 loginAgreementRetry = "Coba lagi"
 loginAgreementTitle = "Perjanjian Login"
 marginTooltip = "Jarak antara nomor halaman dan tepi halaman."
@@ -541,9 +541,9 @@ roman = "Romawi"
 thai = "Thai"
 
 [analytics]
-paragraph1 = "Stirling PDF memiliki analytics opt-in untuk membantu kami meningkatkan produk. Kami tidak melacak informasi pribadi atau isi file apa pun."
-paragraph2 = "Silakan pertimbangkan untuk mengaktifkan analitik agar Stirling PDF dapat berkembang dan untuk memungkinkan kami memahami pengguna kami dengan lebih baik."
-title = "Apakah Anda ingin membantu membuat Stirling PDF lebih baik?"
+paragraph1 = "Pagewright memiliki analytics opt-in untuk membantu kami meningkatkan produk. Kami tidak melacak informasi pribadi atau isi file apa pun."
+paragraph2 = "Silakan pertimbangkan untuk mengaktifkan analitik agar Pagewright dapat berkembang dan untuk memungkinkan kami memahami pengguna kami dengan lebih baik."
+title = "Apakah Anda ingin membantu membuat Pagewright lebih baik?"
 
 [annotate]
 tags = "anotasi,sorot,gambar,markup,komentar,catatan,tinjau,redline,umpan balik,alat markup,catatan tempel,bentuk,panah,kotak teks,freehand"
@@ -1227,7 +1227,7 @@ savedFailed = "Tanda tangan itu tidak dapat digunakan. Coba yang lain atau tamba
 showLess = "Tampilkan lebih sedikit"
 showMore = "Tampilkan lebih banyak"
 watermark = "Logo di belakang tanda tangan"
-watermarkInfo = "Logo organisasi Anda jika admin telah mengunggahnya, jika tidak maka logo Stirling PDF, samar di belakang tanda tangan."
+watermarkInfo = "Logo organisasi Anda jika admin telah mengunggahnya, jika tidak maka logo Pagewright, samar di belakang tanda tangan."
 yourName = "Nama Anda"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Entri metadata dengan terjemahan"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (bersambung)"
-footer = "Diperiksa dengan Stirling PDF"
+footer = "Diperiksa dengan Pagewright"
 page = "Halaman {{n}}"
 title = "Laporan aksesibilitas"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Kelola preferensi"
 title = "Bagaimana kami menggunakan Cookie"
 
 [cookieBanner.popUp.description]
-1 = "Kami menggunakan cookies dan teknologi lain agar Stirling PDF bekerja lebih baik untuk Anda-membantu kami meningkatkan alat kami dan terus membangun fitur yang akan Anda sukai."
+1 = "Kami menggunakan cookies dan teknologi lain agar Pagewright bekerja lebih baik untuk Anda-membantu kami meningkatkan alat kami dan terus membangun fitur yang akan Anda sukai."
 2 = "Jika Anda memilih tidak, mengeklik 'No Thanks' hanya akan mengaktifkan cookies penting yang diperlukan agar semuanya berjalan lancar."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Penggunaan Cookie"
 title = "Pusat Preferensi Persetujuan"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Cookies ini membantu kami memahami bagaimana alat kami digunakan, sehingga kami dapat fokus membangun fitur yang paling dihargai komunitas kami. Tenang saja-Stirling PDF tidak dapat dan tidak akan pernah melacak isi dokumen yang Anda kerjakan."
+description = "Cookies ini membantu kami memahami bagaimana alat kami digunakan, sehingga kami dapat fokus membangun fitur yang paling dihargai komunitas kami. Tenang saja-Pagewright tidak dapat dan tidak akan pernah melacak isi dokumen yang Anda kerjakan."
 title = "Analitik"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda dan memahami bagaimana alat kami digunakan. Ini membantu kami meningkatkan kinerja, mengembangkan fitur yang Anda pedulikan, dan memberikan dukungan berkelanjutan kepada pengguna kami."
-2 = "Stirling PDF tidak dapat-dan tidak akan pernah-melacak atau mengakses isi dokumen yang Anda gunakan."
+1 = "Pagewright menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda dan memahami bagaimana alat kami digunakan. Ini membantu kami meningkatkan kinerja, mengembangkan fitur yang Anda pedulikan, dan memberikan dukungan berkelanjutan kepada pengguna kami."
+2 = "Pagewright tidak dapat-dan tidak akan pernah-melacak atau mengakses isi dokumen yang Anda gunakan."
 3 = "Privasi dan kepercayaan Anda adalah inti dari apa yang kami lakukan."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Ganti nama"
 title = "Ganti nama file"
 
 [filesPage]
-addedToLibrary = "Ditambahkan ke pustaka Stirling"
-addingToLibrary = "Menambahkan ke pustaka Stirling…"
-addToLibrary = "Tambahkan ke pustaka Stirling…"
+addedToLibrary = "Ditambahkan ke pustaka Pagewright"
+addingToLibrary = "Menambahkan ke pustaka Pagewright…"
+addToLibrary = "Tambahkan ke pustaka Pagewright…"
 addToLibraryFailed = "Beberapa file tidak dapat ditambahkan"
 addToWorkspace = "Tambahkan ke ruang kerja"
 addToWorkspaceCount = "Tambahkan {{count}} ke ruang kerja"
-allFiles = "Pustaka Stirling"
+allFiles = "Pustaka Pagewright"
 back = "Kembali"
 backToFolder = "Kembali ke {{folder}}"
 backToMyFiles = "Kembali ke Pustaka file"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Hapus juga {{count}} file di dalam folder"
 deleteFolderContents_other = "Hapus juga {{count}} file di dalam folder"
 deleteFolderContentsWarning = "File akan dihapus permanen dan tidak dapat dipulihkan."
 deleteFolderError = "Tidak dapat menghapus folder. Coba lagi."
-deleteFolderKeepHint = "File di dalamnya akan dipindahkan ke pustaka Stirling."
+deleteFolderKeepHint = "File di dalamnya akan dipindahkan ke pustaka Pagewright."
 deleteFolderTitle = "Hapus folder?"
 deselectAll = "Hapus pilihan"
 details = "Detail"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} file tidak dapat dipindahkan di server (tid
 moveTo = "Pindahkan ke…"
 newFolder = "Folder baru"
 newFolderStorageDisabled = "Penyimpanan folder server tidak diaktifkan."
-newFolderTabUnavailable = "Beralih ke pustaka Stirling untuk membuat folder."
+newFolderTabUnavailable = "Beralih ke pustaka Pagewright untuk membuat folder."
 offlineNoFolderEdits = "Sinkronisasi folder server tidak tersedia - perubahan folder dinonaktifkan. Periksa status masuk dan konfigurasi penyimpanan."
 open = "Buka"
 openVersionInWorkspace = "Buka di ruang kerja"
@@ -2872,7 +2872,7 @@ recentFiles = "Terbaru"
 refresh = "Segarkan"
 refreshNeedsConnection = "Masuk untuk menyegarkan dari server."
 remove = "Hapus"
-removeLocalFolder = "Lepas kaitan dari Stirling"
+removeLocalFolder = "Lepas kaitan dari Pagewright"
 removeVersion = "Hapus versi ini"
 rename = "Ganti nama"
 renamed = "Diganti nama"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} item"
 tree = "Folder"
 unmount = "Lepas kaitan"
 unmountFolderBody = "Lepas kaitan \"{{name}}\"? Folder dan filenya tetap berada di disk Anda."
-unmountFolderTitle = "Lepas kaitan dari Stirling?"
+unmountFolderTitle = "Lepas kaitan dari Pagewright?"
 upload = "Unggah"
 uploadFromMobile = "Unggah dari Ponsel"
 versionActions = "Tindakan versi"
@@ -2934,7 +2934,7 @@ orphaned = "Tidak ada di disk"
 orphanedHint = "Asli di {{path}} sudah hilang. Salinan ini hanya ada di sini - menyimpannya akan meminta lokasi baru."
 unavailable = "Tidak tersedia"
 unavailableHintOffline = "Drive atau share tempat file ini berada tidak terhubung. Hubungkan kembali untuk mengambil perubahan lagi."
-unavailableHintPermission = "Stirling tidak diizinkan membaca lokasi ini. Berikan akses di Pengaturan Sistem untuk mengambil perubahan lagi."
+unavailableHintPermission = "Pagewright tidak diizinkan membaca lokasi ini. Berikan akses di Pengaturan Sistem untuk mengambil perubahan lagi."
 unavailableHintUnknown = "File ini tidak dapat dijangkau saat ini. Salinan di sini tidak berubah."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Nama folder"
 
 [filesPage.folderOrigin]
 diskHint = "Folder yang dikaitkan dari direktori di disk Anda"
-serverHint = "Folder yang disimpan di server Stirling"
+serverHint = "Folder yang disimpan di server Pagewright"
 virtualHint = "Folder yang hanya berada di browser ini"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Disinkronkan ke akun Anda, tersedia di mana pun Anda masuk."
 [filesPage.origin]
 all = "Semua sumber"
 cloud = "Cloud"
-cloudHint = "Disimpan di server Stirling"
+cloudHint = "Disimpan di server Pagewright"
 diskFileHint = "Disimpan di komputer Anda"
 diskHint = "File dalam folder yang dikaitkan di disk Anda"
 local = "Lokal"
@@ -3444,7 +3444,7 @@ description = "Peserta yang ditugaskan dapat meninjau dan menandatangani secara 
 title = "Penandatanganan dalam Urutan Apa Pun"
 
 [guestBanner]
-title = "Anda menggunakan Stirling PDF sebagai tamu!"
+title = "Anda menggunakan Pagewright sebagai tamu!"
 
 [home.addAttachments]
 desc = "Lihat, tambah, ekstrak, ganti nama, atau hapus lampiran PDF tertanam"
@@ -3629,7 +3629,7 @@ tags = "gabungkan,satukan,merge,merge PDF,gabungkan PDF,satukan PDF,concatenate,
 title = "Menggabungkan"
 
 [home.mobile]
-brandAlt = "logo Stirling PDF"
+brandAlt = "logo Pagewright"
 openFiles = "Buka file"
 swipeHint = "Geser ke kiri atau kanan untuk mengganti tampilan"
 tools = "Alat"
@@ -3663,7 +3663,7 @@ tags = "atur,susun ulang,urut ulang,susun halaman,sortir,pindahkan halaman,hapus
 title = "Mengatur"
 
 [home.pdfTextEditor]
-desc = "Tinjau dan edit ekspor Stirling PDF JSON dengan pengeditan teks terkelompok dan pembuatan ulang PDF"
+desc = "Tinjau dan edit ekspor Pagewright JSON dengan pengeditan teks terkelompok dan pembuatan ulang PDF"
 tags = "edit teks,ubah teks,ganti teks,edit konten,perbarui teks,tulis ulang,koreksi,perbaiki,redline,revisi,editor teks,editor konten"
 title = "Editor Teks PDF"
 
@@ -5290,7 +5290,7 @@ files = "File"
 [quickNav]
 account = "Akun"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Navigasi cepat"
 notifications = "Notifikasi"
 reader = "Pembaca"
@@ -5705,7 +5705,7 @@ mm = "Milimeter (mm)"
 yd = "Yard (yd)"
 
 [runLocation]
-title = "Di mana Anda ingin menjalankan Stirling?"
+title = "Di mana Anda ingin menjalankan Pagewright?"
 
 [sanitize]
 desc = "Hapus elemen yang berpotensi berbahaya dari file PDF."
@@ -5851,7 +5851,7 @@ title = "Tentang"
 label = "Masukan"
 
 [settings.feedback.send]
-description = "Laporkan masalah atau sarankan perbaikan kepada tim Stirling."
+description = "Laporkan masalah atau sarankan perbaikan kepada tim Pagewright."
 label = "Kirim masukan"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Semua"
 ariaLabel = "Pencarian super"
 filtersAriaLabel = "Filter pencarian"
 hint = "Ketik untuk mencari"
-placeholder = "Cari Stirling"
+placeholder = "Cari Pagewright"
 placeholderShort = "Cari"
 showLess = "Tampilkan lebih sedikit"
 showMore = "Tampilkan {{count}} lagi"
@@ -6580,7 +6580,7 @@ settings = "Pengaturan"
 tools = "Alat"
 
 [survey]
-title = "Survei Stirling-PDF"
+title = "Survei Pagewright"
 
 [swagger]
 clickHere = "klik di sini"
@@ -6822,7 +6822,7 @@ downloads = "Unduhan"
 entryLabel = "Ringkasan Tanda Tangan"
 filesEvaluated_one = "{{count}} file dievaluasi"
 filesEvaluated_other = "{{count}} file dievaluasi"
-footer = "Divalidasi melalui Stirling PDF"
+footer = "Divalidasi melalui Pagewright"
 generatedAt = "Dibuat"
 noPdf = "Laporan PDF akan tersedia setelah validasi berhasil."
 page = "Halaman"
@@ -7038,7 +7038,7 @@ text = "Teks"
 addFile = "Tambahkan file"
 count_one = "{{count}} file dalam portfolio ini"
 count_other = "{{count}} file dalam portfolio ini"
-import = "Impor ke Stirling"
+import = "Impor ke Pagewright"
 importFailed = "File ini tidak dapat ditambahkan ke ruang kerja Anda."
 memberUnavailable = "File ini tidak dapat dibaca dari portfolio."
 preview = "Pratinjau"

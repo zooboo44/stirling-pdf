@@ -7,7 +7,7 @@ import { selectWrapWidthMode } from "@editor/tests/stubbed/widthModeHelpers";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 /** Comprehensive paragraph-editing battery for the PDF text editor. */

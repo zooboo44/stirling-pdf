@@ -44,7 +44,7 @@ loading = "Betöltés..."
 loginAgreementAccept = "Elfogadom"
 loginAgreementDecline = "Elutasítom"
 loginAgreementLoadFailed = "A bejelentkezési megállapodás nem tölthető be."
-loginAgreementProvider = "Ezt a közleményt az Ön rendszergazdája biztosítja, nem a Stirling PDF Inc."
+loginAgreementProvider = "Ezt a közleményt az Ön rendszergazdája biztosítja, nem a Pagewright."
 loginAgreementRetry = "Újrapróbálkozás"
 loginAgreementTitle = "Bejelentkezési megállapodás"
 marginTooltip = "A lapszám és az oldal széle közötti távolság."
@@ -541,9 +541,9 @@ roman = "Latin"
 thai = "thai"
 
 [analytics]
-paragraph1 = "A Stirling PDF választható analitikát használ, hogy segítsen javítani a terméket. Nem követünk semmilyen személyes információt vagy fájltartalmat."
-paragraph2 = "Kérjük, fontolja meg az analitika engedélyezését, hogy segítse a Stirling-PDF növekedését és jobban megérthessük felhasználóink igényeit."
-title = "Szeretne segíteni a Stirling PDF fejlesztésében?"
+paragraph1 = "A Pagewright választható analitikát használ, hogy segítsen javítani a terméket. Nem követünk semmilyen személyes információt vagy fájltartalmat."
+paragraph2 = "Kérjük, fontolja meg az analitika engedélyezését, hogy segítse a Pagewright növekedését és jobban megérthessük felhasználóink igényeit."
+title = "Szeretne segíteni a Pagewright fejlesztésében?"
 
 [annotate]
 tags = "jegyzetelés,kiemelés,rajzolás,jelölés,megjegyzés,jegyzetek,áttekintés,korrektúra,visszajelzés,jelölő eszközök,öntapadós jegyzetek,alakzatok,nyilak,szövegdoboz,szabadkézi"
@@ -1227,7 +1227,7 @@ savedFailed = "Az az aláírás nem használható. Próbáljon másikat, vagy ad
 showLess = "Kevesebb megjelenítése"
 showMore = "Több megjelenítése"
 watermark = "Logó az aláírás mögött"
-watermarkInfo = "A szervezet logója, ha egy admin feltöltötte, egyébként a Stirling PDF logója, halványan az aláírás mögött."
+watermarkInfo = "A szervezet logója, ha egy admin feltöltötte, egyébként a Pagewright logója, halványan az aláírás mögött."
 yourName = "Az Ön neve"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Fordított metaadat-bejegyzés"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (folytatva)"
-footer = "Ellenőrizve a Stirling PDF-fel"
+footer = "Ellenőrizve a Pagewright-fel"
 page = "{{n}}. oldal"
 title = "Akadálymentességi jelentés"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Preferenciák kezelése"
 title = "Hogy használjuk a sütiket"
 
 [cookieBanner.popUp.description]
-1 = "Cookie-kat és más technológiákat használunk, hogy a Stirling PDF jobban működjön Önnek – segítve eszközeink fejlesztését és olyan funkciók építését, amelyeket szeretni fog."
+1 = "Cookie-kat és más technológiákat használunk, hogy a Pagewright jobban működjön Önnek – segítve eszközeink fejlesztését és olyan funkciók építését, amelyeket szeretni fog."
 2 = "Ha inkább nem szeretné, a „Nem, köszönöm” gombra kattintva csak a zökkenőmentes működéshez szükséges alapvető cookie-k lesznek engedélyezve."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Süti használat"
 title = "Beleegyezési preferenciák központja"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Ezek a cookie-k segítenek megérteni, hogyan használják eszközeinket, így azokra a funkciókra összpontosíthatunk, amelyeket közösségünk a legtöbbre értékel. Biztos lehet benne – a Stirling PDF nem tudja és soha nem fogja követni az Ön által kezelt dokumentumok tartalmát."
+description = "Ezek a cookie-k segítenek megérteni, hogyan használják eszközeinket, így azokra a funkciókra összpontosíthatunk, amelyeket közösségünk a legtöbbre értékel. Biztos lehet benne – a Pagewright nem tudja és soha nem fogja követni az Ön által kezelt dokumentumok tartalmát."
 title = "Adatelemzések"
 
 [cookieBanner.preferencesModal.description]
-1 = "A Stirling PDF sütiket és hasonló technológiákat használ az Ön élményének javítása, valamint eszközeink használatának megértése érdekében. Ez segít nekünk abban, hogy javítsuk a teljesítményt, fejlesszük az Ön számára fontos funkciókat, és folyamatos támogatást nyújtsunk felhasználóinknak."
-2 = "A Stirling PDF nem tudja – és soha nem fogja – követni vagy elérni az Ön által használt dokumentumok tartalmát."
+1 = "A Pagewright sütiket és hasonló technológiákat használ az Ön élményének javítása, valamint eszközeink használatának megértése érdekében. Ez segít nekünk abban, hogy javítsuk a teljesítményt, fejlesszük az Ön számára fontos funkciókat, és folyamatos támogatást nyújtsunk felhasználóinknak."
+2 = "A Pagewright nem tudja – és soha nem fogja – követni vagy elérni az Ön által használt dokumentumok tartalmát."
 3 = "Az Ön bizalma és adatainak védelme a tevékenységünk középpontjában áll."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Átnevezés"
 title = "Fájl átnevezése"
 
 [filesPage]
-addedToLibrary = "Hozzáadva a Stirling-könyvtárhoz"
-addingToLibrary = "Hozzáadás a Stirling-könyvtárhoz…"
-addToLibrary = "Hozzáadás a Stirling-könyvtárhoz…"
+addedToLibrary = "Hozzáadva a Pagewright-könyvtárhoz"
+addingToLibrary = "Hozzáadás a Pagewright-könyvtárhoz…"
+addToLibrary = "Hozzáadás a Pagewright-könyvtárhoz…"
 addToLibraryFailed = "Néhány fájlt nem sikerült hozzáadni"
 addToWorkspace = "Hozzáadás a munkaterülethez"
 addToWorkspaceCount = "{{count}} hozzáadása a munkaterülethez"
-allFiles = "Stirling könyvtár"
+allFiles = "Pagewright könyvtár"
 back = "Vissza"
 backToFolder = "Vissza ide: {{folder}}"
 backToMyFiles = "Vissza a Fájlkönyvtárhoz"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "A mappában lévő {{count}} fájl törlése is"
 deleteFolderContents_other = "A mappában lévő {{count}} fájl törlése is"
 deleteFolderContentsWarning = "A fájlok véglegesen törlődnek, nem állíthatók vissza."
 deleteFolderError = "A mappát nem sikerült törölni. Próbálja újra."
-deleteFolderKeepHint = "A benne lévő fájlok a Stirling könyvtárba kerülnek."
+deleteFolderKeepHint = "A benne lévő fájlok a Pagewright könyvtárba kerülnek."
 deleteFolderTitle = "Mappa törlése?"
 deselectAll = "Kijelölés törlése"
 details = "Részletek"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} fájlt nem sikerült áthelyezni a szervere
 moveTo = "Áthelyezés…"
 newFolder = "Új mappa"
 newFolderStorageDisabled = "A szerver mappatárolása nincs engedélyezve."
-newFolderTabUnavailable = "Váltson a Stirling könyvtárra mappák létrehozásához."
+newFolderTabUnavailable = "Váltson a Pagewright könyvtárra mappák létrehozásához."
 offlineNoFolderEdits = "A szerver mappaszinkronja nem érhető el – mappamódosítások letiltva. Ellenőrizze a bejelentkezést és a tárhely beállításait."
 open = "Megnyitás"
 openVersionInWorkspace = "Megnyitás a munkaterületen"
@@ -2872,7 +2872,7 @@ recentFiles = "Legutóbbiak"
 refresh = "Frissítés"
 refreshNeedsConnection = "Jelentkezz be a szerverről való frissítéshez."
 remove = "Törlés"
-removeLocalFolder = "Leválasztás a Stirlingből"
+removeLocalFolder = "Leválasztás a Pagewrightből"
 removeVersion = "E verzió eltávolítása"
 rename = "Átnevezés"
 renamed = "Átnevezve"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elem"
 tree = "Mappák"
 unmount = "Leválasztás"
 unmountFolderBody = "Leválasztod ezt: „{{name}}”? A mappa és a fájljai a lemezeden maradnak."
-unmountFolderTitle = "Leválasztás a Stirlingből?"
+unmountFolderTitle = "Leválasztás a Pagewrightből?"
 upload = "Feltöltés"
 uploadFromMobile = "Feltöltés mobilról"
 versionActions = "Verzióműveletek"
@@ -2934,7 +2934,7 @@ orphaned = "Nincs a lemezen"
 orphanedHint = "Az eredeti itt: {{path}} eltűnt. Ez a másolat csak itt van – mentéskor új helyet kell megadnod."
 unavailable = "Nem érhető el"
 unavailableHintOffline = "A meghajtó vagy megosztás, amelyen ez a fájl található, nincs csatlakoztatva. Csatlakoztasd újra a módosítások ismételt átvételéhez."
-unavailableHintPermission = "A Stirling nem olvashatja ezt a helyet. Adj hozzáférést a Rendszerbeállításokban a módosítások ismételt átvételéhez."
+unavailableHintPermission = "A Pagewright nem olvashatja ezt a helyet. Adj hozzáférést a Rendszerbeállításokban a módosítások ismételt átvételéhez."
 unavailableHintUnknown = "Ez a fájl jelenleg nem érhető el. Az itt lévő másolat változatlan."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Mappanév"
 
 [filesPage.folderOrigin]
 diskHint = "A lemezeden lévő könyvtárból csatolt mappa"
-serverHint = "A Stirling szerveren tárolt mappa"
+serverHint = "A Pagewright szerveren tárolt mappa"
 virtualHint = "Csak ebben a böngészőben létező mappa"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Szinkronizálva a fiókoddal, bárhol elérhető, ahol bejelentkez
 [filesPage.origin]
 all = "Összes forrás"
 cloud = "Felhő"
-cloudHint = "A Stirling szerveren tárolva"
+cloudHint = "A Pagewright szerveren tárolva"
 diskFileHint = "A számítógépeden tárolva"
 diskHint = "Fájl a lemezeden lévő csatolt mappában"
 local = "Helyi"
@@ -3444,7 +3444,7 @@ description = "A kijelölt résztvevők önállóan, bármilyen sorrendben átte
 title = "Aláírás tetszőleges sorrendben"
 
 [guestBanner]
-title = "A Stirling PDF-et vendégként használja!"
+title = "A Pagewright-et vendégként használja!"
 
 [home.addAttachments]
 desc = "Beágyazott PDF-mellékletek megtekintése, hozzáadása, kinyerése, átnevezése vagy törlése"
@@ -3629,7 +3629,7 @@ tags = "egyesítés,összekapcsolás,összevonás,egyesítés,PDF-ek egyesítés
 title = "Egyesítés"
 
 [home.mobile]
-brandAlt = "Stirling PDF logó"
+brandAlt = "Pagewright logó"
 openFiles = "Fájlok megnyitása"
 swipeHint = "Húzza balra vagy jobbra a nézetek váltásához"
 tools = "Eszközök"
@@ -3663,7 +3663,7 @@ tags = "rendezés,átrendezés,újrasorrendezés,oldalak rendezése,sorrendezés
 title = "Rendszerezés"
 
 [home.pdfTextEditor]
-desc = "Nézze át és szerkessze a Stirling PDF JSON exportokat csoportosított szövegszerkesztéssel és PDF-újragenerálással"
+desc = "Nézze át és szerkessze a Pagewright JSON exportokat csoportosított szövegszerkesztéssel és PDF-újragenerálással"
 tags = "szöveg szerkesztése,szöveg módosítása,szöveg megváltoztatása,tartalom szerkesztése,szöveg frissítése,újraírás,javítás,módosítás,korrektúra,átdolgozás,szövegszerkesztő,tartalomszerkesztő"
 title = "PDF szövegszerkesztő"
 
@@ -5290,7 +5290,7 @@ files = "Fájlok"
 [quickNav]
 account = "Fiók"
 editor = "Szerkesztő"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Gyors navigáció"
 notifications = "Értesítések"
 reader = "Olvasó"
@@ -5705,7 +5705,7 @@ mm = "Milliméter (mm)"
 yd = "Yard (yd)"
 
 [runLocation]
-title = "Hol szeretné futtatni a Stirlinget?"
+title = "Hol szeretné futtatni a Pagewrightet?"
 
 [sanitize]
 desc = "Potenciálisan ártalmas elemek eltávolítása PDF fájlokból."
@@ -5851,7 +5851,7 @@ title = "Névjegy"
 label = "Visszajelzés"
 
 [settings.feedback.send]
-description = "Jelentsen problémát vagy javasoljon fejlesztést a Stirling csapatának."
+description = "Jelentsen problémát vagy javasoljon fejlesztést a Pagewright csapatának."
 label = "Visszajelzés küldése"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Mind"
 ariaLabel = "Szuperkeresés"
 filtersAriaLabel = "Keresési szűrők"
 hint = "Írj a kereséshez"
-placeholder = "Keresés a Stirlingben"
+placeholder = "Keresés a Pagewrightben"
 placeholderShort = "Keresés"
 showLess = "Kevesebb megjelenítése"
 showMore = "További {{count}} megjelenítése"
@@ -6580,7 +6580,7 @@ settings = "Beállítások"
 tools = "Eszközök"
 
 [survey]
-title = "Stirling-PDF felmérés"
+title = "Pagewright felmérés"
 
 [swagger]
 clickHere = "kattintson ide"
@@ -6822,7 +6822,7 @@ downloads = "Letöltések"
 entryLabel = "Aláírási összegzés"
 filesEvaluated_one = "{{count}} fájl kiértékelve"
 filesEvaluated_other = "{{count}} fájl kiértékelve"
-footer = "Ellenőrizve a Stirling PDF segítségével"
+footer = "Ellenőrizve a Pagewright segítségével"
 generatedAt = "Létrehozva"
 noPdf = "A PDF jelentés sikeres ellenőrzés után lesz elérhető."
 page = "Oldal"
@@ -7038,7 +7038,7 @@ text = "Szöveg"
 addFile = "Fájl hozzáadása"
 count_one = "{{count}} fájl ebben a portfólióban"
 count_other = "{{count}} fájl ebben a portfólióban"
-import = "Importálás a Stirlingbe"
+import = "Importálás a Pagewrightbe"
 importFailed = "Ezt a fájlt nem sikerült hozzáadni a munkaterületéhez."
 memberUnavailable = "Ezt a fájlt nem sikerült beolvasni a portfólióból."
 preview = "Előnézet"

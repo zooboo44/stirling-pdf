@@ -44,7 +44,7 @@ loading = "Nalaganje..."
 loginAgreementAccept = "Sprejmi"
 loginAgreementDecline = "Zavrni"
 loginAgreementLoadFailed = "Sporazuma za prijavo ni bilo mogoče naložiti."
-loginAgreementProvider = "To obvestilo je zagotovil vaš skrbnik, ne Stirling PDF Inc."
+loginAgreementProvider = "To obvestilo je zagotovil vaš skrbnik, ne Pagewright."
 loginAgreementRetry = "Poskusi znova"
 loginAgreementTitle = "Sporazum ob prijavi"
 marginTooltip = "Razdalja med številko strani in robom strani."
@@ -541,9 +541,9 @@ roman = "Latinska"
 thai = "Tajska"
 
 [analytics]
-paragraph1 = "Stirling PDF ima izbirno analitiko, ki nam pomaga izboljšati izdelek. Ne sledimo nobenim osebnim podatkom ali vsebini datotek."
-paragraph2 = "Prosimo, razmislite o omogočanju analitike, ki bo pomagala rasti Stirling-PDF in nam bo omogočila boljše razumevanje naših uporabnikov."
-title = "Želite pomagati izboljšati Stirling PDF?"
+paragraph1 = "Pagewright ima izbirno analitiko, ki nam pomaga izboljšati izdelek. Ne sledimo nobenim osebnim podatkom ali vsebini datotek."
+paragraph2 = "Prosimo, razmislite o omogočanju analitike, ki bo pomagala rasti Pagewright in nam bo omogočila boljše razumevanje naših uporabnikov."
+title = "Želite pomagati izboljšati Pagewright?"
 
 [annotate]
 tags = "opombe,označi,nariši,markup,komentar,zapisi,pregled,redline,povratne informacije,orodja za označevanje,lepljivi listki,oblike,puščice,besedilno polje,prostoročno"
@@ -1227,7 +1227,7 @@ savedFailed = "Tega podpisa ni bilo mogoče uporabiti. Poskusite drugega ali dod
 showLess = "Pokaži manj"
 showMore = "Pokaži več"
 watermark = "Logotip za podpisom"
-watermarkInfo = "Logotip vaše organizacije, če ga je skrbnik naložil, sicer logotip Stirling PDF, zabrisan za podpisom."
+watermarkInfo = "Logotip vaše organizacije, če ga je skrbnik naložil, sicer logotip Pagewright, zabrisan za podpisom."
 yourName = "Vaše ime"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Vnos metapodatkov s prevodi"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (nadaljevanje)"
-footer = "Preverjeno s Stirling PDF"
+footer = "Preverjeno s Pagewright"
 page = "Stran {{n}}"
 title = "Poročilo o dostopnosti"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Upravljaj nastavitve"
 title = "Kako uporabljamo piškotke"
 
 [cookieBanner.popUp.description]
-1 = "Uporabljamo piškotke in druge tehnologije, da Stirling PDF deluje bolje za vas - pomagajo nam izboljševati orodja in še naprej graditi funkcije, ki vam bodo všeč."
+1 = "Uporabljamo piškotke in druge tehnologije, da Pagewright deluje bolje za vas - pomagajo nam izboljševati orodja in še naprej graditi funkcije, ki vam bodo všeč."
 2 = "Če tega ne želite, bo klik na 'Ne, hvala' omogočil samo nujne piškotke, potrebne za nemoteno delovanje."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Uporaba piškotkov"
 title = "Center za nastavitve soglasja"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Ti piškotki nam pomagajo razumeti, kako se uporabljajo naša orodja, da se lahko osredotočimo na funkcije, ki jih naša skupnost najbolj ceni. Bodite brez skrbi - Stirling PDF ne more in nikoli ne bo sledil vsebini dokumentov, s katerimi delate."
+description = "Ti piškotki nam pomagajo razumeti, kako se uporabljajo naša orodja, da se lahko osredotočimo na funkcije, ki jih naša skupnost najbolj ceni. Bodite brez skrbi - Pagewright ne more in nikoli ne bo sledil vsebini dokumentov, s katerimi delate."
 title = "Analitika"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF uporablja piškotke in podobne tehnologije za izboljšanje vaše izkušnje in razumevanje uporabe naših orodij. To nam pomaga izboljšati zmogljivost, razvijati funkcije, ki so vam pomembne, in nenehno podpirati naše uporabnike."
-2 = "Stirling PDF ne more - in nikoli ne bo - sledil ali dostopal do vsebine dokumentov, ki jih uporabljate."
+1 = "Pagewright uporablja piškotke in podobne tehnologije za izboljšanje vaše izkušnje in razumevanje uporabe naših orodij. To nam pomaga izboljšati zmogljivost, razvijati funkcije, ki so vam pomembne, in nenehno podpirati naše uporabnike."
+2 = "Pagewright ne more - in nikoli ne bo - sledil ali dostopal do vsebine dokumentov, ki jih uporabljate."
 3 = "Vaša zasebnost in zaupanje sta v središču našega dela."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Preimenuj"
 title = "Preimenuj datoteko"
 
 [filesPage]
-addedToLibrary = "Dodano v knjižnico Stirling"
-addingToLibrary = "Dodajanje v knjižnico Stirling…"
-addToLibrary = "Dodaj v knjižnico Stirling…"
+addedToLibrary = "Dodano v knjižnico Pagewright"
+addingToLibrary = "Dodajanje v knjižnico Pagewright…"
+addToLibrary = "Dodaj v knjižnico Pagewright…"
 addToLibraryFailed = "Nekaterih datotek ni bilo mogoče dodati"
 addToWorkspace = "Dodaj v delovni prostor"
 addToWorkspaceCount = "Dodaj {{count}} v delovni prostor"
-allFiles = "Knjižnica Stirling"
+allFiles = "Knjižnica Pagewright"
 back = "Nazaj"
 backToFolder = "Nazaj v {{folder}}"
 backToMyFiles = "Nazaj v knjižnico datotek"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Izbriši tudi {{count}} datoteko v mapi"
 deleteFolderContents_other = "Izbriši tudi {{count}} datotek v mapi"
 deleteFolderContentsWarning = "Datoteke bodo trajno odstranjene in jih ni mogoče obnoviti."
 deleteFolderError = "Mape ni bilo mogoče izbrisati. Poskusite znova."
-deleteFolderKeepHint = "Datoteke v notranjosti bodo premaknjene v knjižnico Stirling."
+deleteFolderKeepHint = "Datoteke v notranjosti bodo premaknjene v knjižnico Pagewright."
 deleteFolderTitle = "Izbrišem mapo?"
 deselectAll = "Počisti izbiro"
 details = "Podrobnosti"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} datotek ni bilo mogoče premakniti na stre�
 moveTo = "Premakni v…"
 newFolder = "Nova mapa"
 newFolderStorageDisabled = "Shranjevanje map na strežniku ni omogočeno."
-newFolderTabUnavailable = "Preklopite na knjižnico Stirling, da ustvarite mape."
+newFolderTabUnavailable = "Preklopite na knjižnico Pagewright, da ustvarite mape."
 offlineNoFolderEdits = "Sinhronizacija map s strežnikom ni na voljo – spremembe map so onemogočene. Preverite prijavo in nastavitve shrambe."
 open = "Odpri"
 openVersionInWorkspace = "Odpri v delovnem prostoru"
@@ -2872,7 +2872,7 @@ recentFiles = "Nedavno"
 refresh = "Osveži"
 refreshNeedsConnection = "Prijavite se za osvežitev s strežnika."
 remove = "Izbriši"
-removeLocalFolder = "Odklopi iz Stirling"
+removeLocalFolder = "Odklopi iz Pagewright"
 removeVersion = "Odstrani to različico"
 rename = "Preimenuj"
 renamed = "Preimenovano"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elementov"
 tree = "Mape"
 unmount = "Odklopi"
 unmountFolderBody = "Odklopiti \"{{name}}\"? Mapa in njene datoteke ostanejo na vašem disku."
-unmountFolderTitle = "Odklopiti iz Stirling?"
+unmountFolderTitle = "Odklopiti iz Pagewright?"
 upload = "Naloži"
 uploadFromMobile = "Naloži z mobilnika"
 versionActions = "Dejanja različice"
@@ -2934,7 +2934,7 @@ orphaned = "Ni na disku"
 orphanedHint = "Izvirnik na {{path}} je izginil. Ta kopija je samo tukaj - ob shranjevanju boste pozvani k izbiri nove lokacije."
 unavailable = "Ni na voljo"
 unavailableHintOffline = "Pogon ali skupna raba, kjer je ta datoteka, ni povezana. Znova jo povežite, da ponovno prevzamete spremembe."
-unavailableHintPermission = "Stirling nima dovoljenja za branje te lokacije. Dodelite dostop v sistemskih nastavitvah, da ponovno prevzamete spremembe."
+unavailableHintPermission = "Pagewright nima dovoljenja za branje te lokacije. Dodelite dostop v sistemskih nastavitvah, da ponovno prevzamete spremembe."
 unavailableHintUnknown = "Ta datoteka trenutno ni dosegljiva. Kopija tukaj je nespremenjena."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Ime mape"
 
 [filesPage.folderOrigin]
 diskHint = "Mapa, priklopljena iz imenika na vašem disku"
-serverHint = "Mapa, shranjena na strežniku Stirling"
+serverHint = "Mapa, shranjena na strežniku Pagewright"
 virtualHint = "Mapa, ki obstaja samo v tem brskalniku"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sinhronizirano z vašim računom, na voljo povsod, kjer se prijavi
 [filesPage.origin]
 all = "Vsi viri"
 cloud = "Oblak"
-cloudHint = "Shranjeno na strežniku Stirling"
+cloudHint = "Shranjeno na strežniku Pagewright"
 diskFileHint = "Shranjeno v vašem računalniku"
 diskHint = "Datoteka v priklopljeni mapi na vašem disku"
 local = "Lokalno"
@@ -3444,7 +3444,7 @@ description = "Dodeljeni udeleženci lahko neodvisno pregledajo in podpišejo, v
 title = "Podpisovanje v poljubnem vrstnem redu"
 
 [guestBanner]
-title = "Stirling PDF uporabljate kot gost!"
+title = "Pagewright uporabljate kot gost!"
 
 [home.addAttachments]
 desc = "Ogled, dodajanje, izvlečenje, preimenovanje ali brisanje vdelanih PDF prilog"
@@ -3629,7 +3629,7 @@ tags = "združi,pridruži,poveži,združi,združi PDF,združi PDF,pridruži PDF,
 title = "Združi"
 
 [home.mobile]
-brandAlt = "Logotip Stirling PDF"
+brandAlt = "Logotip Pagewright"
 openFiles = "Odpri datoteke"
 swipeHint = "Podrsnite levo ali desno za preklapljanje pogledov"
 tools = "Orodja"
@@ -3663,7 +3663,7 @@ tags = "organiziraj,preuredi,prevrsti,razporedi strani,razvrsti,premakni strani,
 title = "Organiziraj"
 
 [home.pdfTextEditor]
-desc = "Pregledujte in urejajte Stirling PDF JSON izvoze z urejanjem združenega besedila in ponovnim ustvarjanjem PDF"
+desc = "Pregledujte in urejajte Pagewright JSON izvoze z urejanjem združenega besedila in ponovnim ustvarjanjem PDF"
 tags = "uredi besedilo,spremeni besedilo,spremeni besedilo,uredi vsebino,posodobi besedilo,prepiši,popravi,dopolni,rdeče označevanje,revidiraj,urejevalnik besedila,urejevalnik vsebine"
 title = "Urejevalnik besedila PDF"
 
@@ -5290,7 +5290,7 @@ files = "Datoteke"
 [quickNav]
 account = "Račun"
 editor = "Urejevalnik"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Hitra navigacija"
 notifications = "Obvestila"
 reader = "Bralnik"
@@ -5705,7 +5705,7 @@ mm = "Milimetri (mm)"
 yd = "Jardi (yd)"
 
 [runLocation]
-title = "Kje želite zagnati Stirling?"
+title = "Kje želite zagnati Pagewright?"
 
 [sanitize]
 desc = "Odstranite potencialno škodljive elemente iz datotek PDF."
@@ -5851,7 +5851,7 @@ title = "O programu"
 label = "Povratne informacije"
 
 [settings.feedback.send]
-description = "Prijavite težavo ali predlagajte izboljšavo ekipi Stirling."
+description = "Prijavite težavo ali predlagajte izboljšavo ekipi Pagewright."
 label = "Pošlji povratne informacije"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Vse"
 ariaLabel = "Super iskanje"
 filtersAriaLabel = "Filtri iskanja"
 hint = "Vnesite za iskanje"
-placeholder = "Iskanje Stirling"
+placeholder = "Iskanje Pagewright"
 placeholderShort = "Iskanje"
 showLess = "Prikaži manj"
 showMore = "Prikaži še {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Nastavitve"
 tools = "Orodja"
 
 [survey]
-title = "Anketa Stirling-PDF"
+title = "Anketa Pagewright"
 
 [swagger]
 clickHere = "kliknite tukaj"
@@ -6822,7 +6822,7 @@ downloads = "Prenosi"
 entryLabel = "Povzetek podpisa"
 filesEvaluated_one = "{{count}} datoteka preverjena"
 filesEvaluated_other = "{{count}} datotek preverjenih"
-footer = "Preverjeno prek Stirling PDF"
+footer = "Preverjeno prek Pagewright"
 generatedAt = "Ustvarjeno"
 noPdf = "Poročilo PDF bo na voljo po uspešnem preverjanju."
 page = "Stran"
@@ -7038,7 +7038,7 @@ text = "Besedilo"
 addFile = "Dodaj datoteko"
 count_one = "{{count}} datoteka v tem portfelju"
 count_other = "{{count}} datotek v tem portfelju"
-import = "Uvozi v Stirling"
+import = "Uvozi v Pagewright"
 importFailed = "Te datoteke ni bilo mogoče dodati v vaš delovni prostor."
 memberUnavailable = "Te datoteke ni bilo mogoče prebrati iz portfelja."
 preview = "Predogled"

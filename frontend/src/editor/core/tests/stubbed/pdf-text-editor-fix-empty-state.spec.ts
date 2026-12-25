@@ -16,7 +16,7 @@ import { uploadFiles } from "@editor/tests/helpers/ui-helpers";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 interface EditorWindow {

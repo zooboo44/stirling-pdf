@@ -1,14 +1,14 @@
-# Stirling-PDF Developer Guide
+# Pagewright Developer Guide
 
 ## 1. Introduction
 
-Stirling-PDF is a robust, locally hosted, web-based PDF manipulation tool. **Stirling 2.0** represents a complete frontend rewrite with a modern React SPA (Single Page Application).
+Pagewright is a robust, locally hosted, web-based PDF manipulation tool. Its web app is a React SPA (Single Page Application).
 
-This guide focuses on developing for Stirling 2.0, including both the React frontend and Spring Boot backend development workflows.
+This guide focuses on developing for Pagewright, including both the React frontend and Spring Boot backend development workflows.
 
 ## 2. Project Overview
 
-**Stirling 2.0** is built using:
+**Pagewright** is built using:
 
 **Backend:**
 - Spring Boot (requires JDK 25)
@@ -76,17 +76,17 @@ These are not required to run the app but enable specific features. The app dete
       4. Install the required extensions from the list.
 
 4. Lombok Setup
-Stirling-PDF uses Lombok to reduce boilerplate code. Some IDEs, like Eclipse, don't support Lombok out of the box. To set up Lombok in your development environment:
+Pagewright uses Lombok to reduce boilerplate code. Some IDEs, like Eclipse, don't support Lombok out of the box. To set up Lombok in your development environment:
 Visit the [Lombok website](https://projectlombok.org/setup/) for installation instructions specific to your IDE.
 
-5. **Frontend Setup (Required for Stirling 2.0)**
+5. **Frontend Setup (Required for Pagewright)**
    Navigate to the frontend directory and install dependencies using npm.
 
 ### Verify Setup
 
 Run `npm ci` in `frontend/`; Gradle fetches its own dependencies. Then run the checks listed in [AGENTS.md](../../AGENTS.md#commands).
 
-## 4. Stirling 2.0 Development Workflow
+## 4. Pagewright Development Workflow
 
 ### Frontend Development (React)
 The frontend is a React SPA that runs independently during development:
@@ -96,7 +96,7 @@ The frontend is a React SPA that runs independently during development:
 3. **Development flow**: The Vite dev server automatically proxies API calls to the backend
 
 ### File Storage Architecture
-Stirling 2.0 uses client-side file storage:
+Pagewright uses client-side file storage:
 - **IndexedDB**: Stores files locally in the browser with automatic thumbnail generation
 - **PDF.js**: Handles client-side PDF rendering and processing
 - **URL Parameters**: Support for deep linking and tool state persistence
@@ -116,7 +116,7 @@ testing/         Integration tests
 
 ## 6. Docker-based Development
 
-Stirling-PDF offers several Docker versions:
+Pagewright offers several Docker versions:
 
 - Full: All features included
 - Ultra-Lite: Basic PDF operations only
@@ -165,7 +165,7 @@ API documentation is available at `/swagger-ui/index.html` when running the appl
 
 ## 10. Customization
 
-Stirling-PDF can be customized through environment variables or a `settings.yml` file. Key customization options include:
+Pagewright can be customized through environment variables or a `settings.yml` file. Key customization options include:
 
 - Application name and branding
 - Security settings

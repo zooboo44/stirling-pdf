@@ -44,7 +44,7 @@ loading = "جارٍ التحميل..."
 loginAgreementAccept = "قبول"
 loginAgreementDecline = "رفض"
 loginAgreementLoadFailed = "تعذّر تحميل اتفاقية تسجيل الدخول."
-loginAgreementProvider = "يتم توفير هذا الإشعار من قِبل المسؤول لديك، وليس من قِبل Stirling PDF Inc."
+loginAgreementProvider = "يتم توفير هذا الإشعار من قِبل المسؤول لديك، وليس من قِبل Pagewright."
 loginAgreementRetry = "إعادة المحاولة"
 loginAgreementTitle = "اتفاقية تسجيل الدخول"
 marginTooltip = "المسافة بين رقم الصفحة وحافة الصفحة."
@@ -541,9 +541,9 @@ roman = "الرومانية"
 thai = "التايلاندية"
 
 [analytics]
-paragraph1 = "يحتوي Stirling PDF على تحليلات اختيارية لمساعدتنا في تحسين المنتج. لا نتتبع أي معلومات شخصية أو محتويات ملفات."
-paragraph2 = "يرجى مراعاة تفعيل الإحصائيات لمساعدتنا على نمو Stirling-PDF وتوفير فهم أفضل لمستخدمينا."
-title = "هل تريد المساعدة في جعل Stirling PDF أفضل؟"
+paragraph1 = "يحتوي Pagewright على تحليلات اختيارية لمساعدتنا في تحسين المنتج. لا نتتبع أي معلومات شخصية أو محتويات ملفات."
+paragraph2 = "يرجى مراعاة تفعيل الإحصائيات لمساعدتنا على نمو Pagewright وتوفير فهم أفضل لمستخدمينا."
+title = "هل تريد المساعدة في جعل Pagewright أفضل؟"
 
 [annotate]
 tags = "تعليق توضيحي,تمييز,رسم,ترميز,تعليق,ملاحظات,مراجعة,خط أحمر,ملاحظات,أدوات ترميز,ملاحظات لاصقة,أشكال,أسهم,مربع نص,رسم حر"
@@ -1227,7 +1227,7 @@ savedFailed = "تعذّر استخدام ذلك التوقيع. جرّب آخر 
 showLess = "عرض أقل"
 showMore = "عرض المزيد"
 watermark = "شعار خلف التوقيع"
-watermarkInfo = "شعار مؤسستك إذا كان المشرف قد رفعه، وإلا فشعار Stirling PDF، باهتًا خلف التوقيع."
+watermarkInfo = "شعار مؤسستك إذا كان المشرف قد رفعه، وإلا فشعار Pagewright، باهتًا خلف التوقيع."
 yourName = "اسمك"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "عنصر بيانات وصفية مع ترجمات"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (متابعة)"
-footer = "تم الفحص بواسطة Stirling PDF"
+footer = "تم الفحص بواسطة Pagewright"
 page = "الصفحة {{n}}"
 title = "تقرير إمكانية الوصول"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "إدارة التفضيلات"
 title = "كيف نستخدم ملفات تعريف الارتباط"
 
 [cookieBanner.popUp.description]
-1 = "نستخدم ملفات تعريف الارتباط وتقنيات أخرى لجعل Stirling PDF يعمل بشكل أفضل لك - مما يساعدنا على تحسين أدواتنا ومواصلة بناء ميزات ستعجبك."
+1 = "نستخدم ملفات تعريف الارتباط وتقنيات أخرى لجعل Pagewright يعمل بشكل أفضل لك - مما يساعدنا على تحسين أدواتنا ومواصلة بناء ميزات ستعجبك."
 2 = "إذا كنت تفضّل عدم ذلك، فإن النقر على 'لا شكرًا' سيُمكّن فقط ملفات تعريف الارتباط الأساسية اللازمة للحفاظ على عمل الأمور بسلاسة."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "استخدام ملفات تعريف الارتباط"
 title = "مركز تفضيلات الموافقة"
 
 [cookieBanner.preferencesModal.analytics]
-description = "تساعدنا ملفات تعريف الارتباط هذه على فهم كيفية استخدام أدواتنا، حتى نركز على بناء الميزات التي يقدّرها مجتمعنا أكثر. اطمئن - لا يستطيع Stirling PDF ولن يتتبع أبدًا محتوى المستندات التي تعمل عليها."
+description = "تساعدنا ملفات تعريف الارتباط هذه على فهم كيفية استخدام أدواتنا، حتى نركز على بناء الميزات التي يقدّرها مجتمعنا أكثر. اطمئن - لا يستطيع Pagewright ولن يتتبع أبدًا محتوى المستندات التي تعمل عليها."
 title = "التحليلات"
 
 [cookieBanner.preferencesModal.description]
-1 = "يستخدم Stirling PDF ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك وفهم كيفية استخدام أدواتنا. يساعدنا ذلك على تحسين الأداء وتطوير الميزات التي تهمك وتقديم دعم مستمر لمستخدمينا."
-2 = "لا يستطيع Stirling PDF - ولن يفعل أبدًا - تتبع أو الوصول إلى محتوى المستندات التي تستخدمها."
+1 = "يستخدم Pagewright ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك وفهم كيفية استخدام أدواتنا. يساعدنا ذلك على تحسين الأداء وتطوير الميزات التي تهمك وتقديم دعم مستمر لمستخدمينا."
+2 = "لا يستطيع Pagewright - ولن يفعل أبدًا - تتبع أو الوصول إلى محتوى المستندات التي تستخدمها."
 3 = "خصوصيتك وثقتك في صميم ما نقوم به."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "إعادة تسمية"
 title = "إعادة تسمية الملف"
 
 [filesPage]
-addedToLibrary = "تمت الإضافة إلى مكتبة Stirling"
-addingToLibrary = "جارٍ الإضافة إلى مكتبة Stirling…"
-addToLibrary = "إضافة إلى مكتبة Stirling…"
+addedToLibrary = "تمت الإضافة إلى مكتبة Pagewright"
+addingToLibrary = "جارٍ الإضافة إلى مكتبة Pagewright…"
+addToLibrary = "إضافة إلى مكتبة Pagewright…"
 addToLibraryFailed = "تعذرت إضافة بعض الملفات"
 addToWorkspace = "إضافة إلى مساحة العمل"
 addToWorkspaceCount = "إضافة {{count}} إلى مساحة العمل"
-allFiles = "مكتبة Stirling"
+allFiles = "مكتبة Pagewright"
 back = "رجوع"
 backToFolder = "الرجوع إلى {{folder}}"
 backToMyFiles = "العودة إلى مكتبة الملفات"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "احذف أيضًا ملفًا واحدًا داخل
 deleteFolderContents_other = "احذف أيضًا {{count}} ملفات داخل المجلد"
 deleteFolderContentsWarning = "سيتم حذف الملفات نهائياً ولا يمكن استعادتها."
 deleteFolderError = "تعذّر حذف المجلد. حاول مرة أخرى."
-deleteFolderKeepHint = "سيتم نقل الملفات داخله إلى مكتبة Stirling."
+deleteFolderKeepHint = "سيتم نقل الملفات داخله إلى مكتبة Pagewright."
 deleteFolderTitle = "هل تريد حذف المجلد؟"
 deselectAll = "مسح التحديد"
 details = "التفاصيل"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "تعذّر نقل {{count}} ملفات على الخ�
 moveTo = "نقل إلى…"
 newFolder = "مجلد جديد"
 newFolderStorageDisabled = "تخزين مجلدات الخادم غير ممكّن."
-newFolderTabUnavailable = "انتقل إلى مكتبة Stirling لإنشاء مجلدات."
+newFolderTabUnavailable = "انتقل إلى مكتبة Pagewright لإنشاء مجلدات."
 offlineNoFolderEdits = "مزامنة مجلد الخادم غير متاحة - تم تعطيل تغييرات المجلد. تحقّق من تسجيل الدخول وإعدادات التخزين."
 open = "فتح"
 openVersionInWorkspace = "فتح في مساحة العمل"
@@ -2872,7 +2872,7 @@ recentFiles = "الأحدث"
 refresh = "تحديث"
 refreshNeedsConnection = "سجّل الدخول للتحديث من الخادم."
 remove = "حذف"
-removeLocalFolder = "إلغاء التحميل من Stirling"
+removeLocalFolder = "إلغاء التحميل من Pagewright"
 removeVersion = "إزالة هذا الإصدار"
 rename = "إعادة التسمية"
 renamed = "تمت إعادة التسمية"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} عناصر"
 tree = "المجلدات"
 unmount = "إلغاء التحميل"
 unmountFolderBody = "إلغاء تحميل \"{{name}}\"؟ سيبقى المجلد وملفاته على قرصك."
-unmountFolderTitle = "إلغاء التحميل من Stirling؟"
+unmountFolderTitle = "إلغاء التحميل من Pagewright؟"
 upload = "رفع"
 uploadFromMobile = "رفع من الجوال"
 versionActions = "إجراءات الإصدار"
@@ -2934,7 +2934,7 @@ orphaned = "غير موجود على القرص"
 orphanedHint = "الأصل في {{path}} لم يعد موجودًا. هذه النسخة موجودة هنا فقط - سيطلب الحفظ موقعًا جديدًا."
 unavailable = "غير متاح"
 unavailableHintOffline = "محرك الأقراص أو المشاركة التي يوجد عليها هذا الملف غير متصلة. أعد توصيلها لالتقاط التغييرات مرة أخرى."
-unavailableHintPermission = "لا يُسمح لـ Stirling بقراءة هذا الموقع. امنح الوصول في إعدادات النظام لالتقاط التغييرات مرة أخرى."
+unavailableHintPermission = "لا يُسمح لـ Pagewright بقراءة هذا الموقع. امنح الوصول في إعدادات النظام لالتقاط التغييرات مرة أخرى."
 unavailableHintUnknown = "لا يمكن الوصول إلى هذا الملف الآن. النسخة هنا لم تتغير."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "اسم المجلد"
 
 [filesPage.folderOrigin]
 diskHint = "مجلد محمّل من دليل على قرصك"
-serverHint = "مجلد مخزن على خادم Stirling"
+serverHint = "مجلد مخزن على خادم Pagewright"
 virtualHint = "مجلد موجود فقط في هذا المتصفح"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "تتم مزامنته مع حسابك، ومتاح أينما سج
 [filesPage.origin]
 all = "كل المصادر"
 cloud = "السحابة"
-cloudHint = "مخزّن على خادم Stirling"
+cloudHint = "مخزّن على خادم Pagewright"
 diskFileHint = "مخزن على جهاز الكمبيوتر الخاص بك"
 diskHint = "ملف في المجلد المحمّل على قرصك"
 local = "محلي"
@@ -3444,7 +3444,7 @@ description = "يمكن للمشاركين المعينين المراجعة و�
 title = "التوقيع بأي ترتيب"
 
 [guestBanner]
-title = "أنت تستخدم Stirling PDF كضيف!"
+title = "أنت تستخدم Pagewright كضيف!"
 
 [home.addAttachments]
 desc = "عرض مرفقات PDF المضمنة أو إضافتها أو استخراجها أو إعادة تسميتها أو حذفها"
@@ -3629,7 +3629,7 @@ tags = "دمج,ضم,توحيد,دمج,دمج PDFs,دمج PDFs,ضم PDFs,ربط,�
 title = "دمج ملفات"
 
 [home.mobile]
-brandAlt = "شعار Stirling PDF"
+brandAlt = "شعار Pagewright"
 openFiles = "فتح ملفات"
 swipeHint = "اسحب لليسار أو اليمين للتبديل بين العروض"
 tools = "الأدوات"
@@ -3663,7 +3663,7 @@ tags = "تنظيم,إعادة ترتيب,إعادة ترتيب,ترتيب الص
 title = "منظم"
 
 [home.pdfTextEditor]
-desc = "مراجعة وتحرير صادرات Stirling PDF بصيغة JSON مع تحرير نصوص مجمّعة وإعادة إنشاء PDF"
+desc = "مراجعة وتحرير صادرات Pagewright بصيغة JSON مع تحرير نصوص مجمّعة وإعادة إنشاء PDF"
 tags = "تحرير النص,تعديل النص,تغيير النص,تحرير المحتوى,تحديث النص,إعادة كتابة,تصحيح,تعديل,تعليم بالأحمر,مراجعة,محرر النص,محرر المحتوى"
 title = "محرر نصوص PDF"
 
@@ -5290,7 +5290,7 @@ files = "الملفات"
 [quickNav]
 account = "الحساب"
 editor = "المحرر"
-home = "Stirling"
+home = "Pagewright"
 landmark = "تنقل سريع"
 notifications = "الإشعارات"
 reader = "القارئ"
@@ -5705,7 +5705,7 @@ mm = "مليمترات (mm)"
 yd = "ياردات (yd)"
 
 [runLocation]
-title = "أين تريد تشغيل Stirling؟"
+title = "أين تريد تشغيل Pagewright؟"
 
 [sanitize]
 desc = "إزالة العناصر المحتملة الضرر من ملفات PDF."
@@ -5851,7 +5851,7 @@ title = "حول"
 label = "الملاحظات"
 
 [settings.feedback.send]
-description = "أبلغ عن مشكلة أو اقترح تحسينًا لفريق Stirling."
+description = "أبلغ عن مشكلة أو اقترح تحسينًا لفريق Pagewright."
 label = "إرسال الملاحظات"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "الكل"
 ariaLabel = "بحث فائق"
 filtersAriaLabel = "مرشحات البحث"
 hint = "اكتب للبحث"
-placeholder = "البحث في Stirling"
+placeholder = "البحث في Pagewright"
 placeholderShort = "بحث"
 showLess = "إظهار أقل"
 showMore = "إظهار {{count}} أخرى"
@@ -6580,7 +6580,7 @@ settings = "الإعدادات"
 tools = "الأدوات"
 
 [survey]
-title = "استبيان Stirling-PDF"
+title = "استبيان Pagewright"
 
 [swagger]
 clickHere = "انقر هنا"
@@ -6822,7 +6822,7 @@ downloads = "التنزيلات"
 entryLabel = "ملخص التوقيع"
 filesEvaluated_one = "تم تقييم {{count}} ملف"
 filesEvaluated_other = "تم تقييم {{count}} ملفًا"
-footer = "تم التحقق عبر Stirling PDF"
+footer = "تم التحقق عبر Pagewright"
 generatedAt = "تم الإنشاء"
 noPdf = "سيكون تقرير PDF متاحًا بعد تحقق ناجح."
 page = "صفحة"
@@ -7038,7 +7038,7 @@ text = "نص"
 addFile = "إضافة ملف"
 count_one = "{{count}} ملف في هذه الحافظة"
 count_other = "{{count}} ملفات في هذه الحافظة"
-import = "استيراد إلى Stirling"
+import = "استيراد إلى Pagewright"
 importFailed = "تعذر إضافة هذا الملف إلى مساحة عملك."
 memberUnavailable = "تعذرت قراءة هذا الملف من الحافظة."
 preview = "معاينة"

@@ -44,7 +44,7 @@ loading = "Yükleniyor..."
 loginAgreementAccept = "Kabul et"
 loginAgreementDecline = "Reddet"
 loginAgreementLoadFailed = "Giriş sözleşmesi yüklenemedi."
-loginAgreementProvider = "Bu bildirim Stirling PDF Inc. tarafından değil, yöneticiniz tarafından sağlanmıştır."
+loginAgreementProvider = "Bu bildirim Pagewright tarafından değil, yöneticiniz tarafından sağlanmıştır."
 loginAgreementRetry = "Yeniden dene"
 loginAgreementTitle = "Giriş Sözleşmesi"
 marginTooltip = "Sayfa numarası ile sayfa kenarı arasındaki mesafe."
@@ -541,9 +541,9 @@ roman = "Latin"
 thai = "Tayca"
 
 [analytics]
-paragraph1 = "Stirling PDF, ürünü geliştirmemize yardımcı olmak için isteğe bağlı analytics kullanır. Hiçbir kişisel bilgiyi veya dosya içeriğini izlemeyiz."
-paragraph2 = "Stirling PDF’in büyümesine destek olmak ve kullanıcılarımızı daha iyi anlayabilmemiz için analizleri etkinleştirmeyi düşünebilirsiniz."
-title = "Stirling PDF'yi daha iyi hale getirmeye yardımcı olmak ister misiniz?"
+paragraph1 = "Pagewright, ürünü geliştirmemize yardımcı olmak için isteğe bağlı analytics kullanır. Hiçbir kişisel bilgiyi veya dosya içeriğini izlemeyiz."
+paragraph2 = "Pagewright’in büyümesine destek olmak ve kullanıcılarımızı daha iyi anlayabilmemiz için analizleri etkinleştirmeyi düşünebilirsiniz."
+title = "Pagewright'yi daha iyi hale getirmeye yardımcı olmak ister misiniz?"
 
 [annotate]
 tags = "açıklama ekle,vurgula,çiz,işaretle,yorum,notlar,incele,düzeltme,geri bildirim,işaretleme araçları,yapışkan notlar,şekiller,oklar,metin kutusu,serbest çizim"
@@ -1227,7 +1227,7 @@ savedFailed = "Bu imza kullanılamadı. Başka birini deneyin veya yenisini ekle
 showLess = "Daha az göster"
 showMore = "Daha fazla göster"
 watermark = "İmzanın arkasındaki logo"
-watermarkInfo = "Bir yönetici yüklediyse kuruluşunuzun logosu; aksi halde Stirling PDF logosu, imzanın arkasında soluk olarak."
+watermarkInfo = "Bir yönetici yüklediyse kuruluşunuzun logosu; aksi halde Pagewright logosu, imzanın arkasında soluk olarak."
 yourName = "Adınız"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Çevirileri olan bir meta veri girişi"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (devam)"
-footer = "Stirling PDF ile kontrol edildi"
+footer = "Pagewright ile kontrol edildi"
 page = "Sayfa {{n}}"
 title = "Erişilebilirlik raporu"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Tercihleri Yönet"
 title = "Çerezleri Nasıl Kullanıyoruz"
 
 [cookieBanner.popUp.description]
-1 = "Stirling PDF'nin sizin için daha iyi çalışmasını sağlamak, araçlarımızı geliştirmemize yardımcı olmak ve seveceğiniz özellikler geliştirmeyi sürdürmek için çerezler ve diğer teknolojileri kullanıyoruz."
+1 = "Pagewright'nin sizin için daha iyi çalışmasını sağlamak, araçlarımızı geliştirmemize yardımcı olmak ve seveceğiniz özellikler geliştirmeyi sürdürmek için çerezler ve diğer teknolojileri kullanıyoruz."
 2 = "Tercih etmezseniz, 'Hayır Teşekkürler'e tıklamak yalnızca işlerin sorunsuz çalışması için gereken temel çerezleri etkinleştirir."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Çerez Kullanımı"
 title = "Onay Tercih Merkezi"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Bu çerezler araçlarımızın nasıl kullanıldığını anlamamıza yardımcı olur; böylece topluluğumuzun en çok değer verdiği özellikleri geliştirmeye odaklanabiliriz. İçiniz rahat olsun; Stirling PDF üzerinde çalıştığınız belgelerin içeriğini izleyemez ve asla izlemeyecektir."
+description = "Bu çerezler araçlarımızın nasıl kullanıldığını anlamamıza yardımcı olur; böylece topluluğumuzun en çok değer verdiği özellikleri geliştirmeye odaklanabiliriz. İçiniz rahat olsun; Pagewright üzerinde çalıştığınız belgelerin içeriğini izleyemez ve asla izlemeyecektir."
 title = "Analitik"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF, deneyiminizi geliştirmek ve araçlarımızın nasıl kullanıldığını anlamak için çerezler ve benzeri teknolojiler kullanır. Bu, performansı iyileştirmemize, önemsediğiniz özellikleri geliştirmemize ve kullanıcılarımıza sürekli destek sağlamamıza yardımcı olur."
-2 = "Stirling PDF, kullandığınız belgelerin içeriğini izleyemez veya erişemez ve bunu asla yapmayacaktır."
+1 = "Pagewright, deneyiminizi geliştirmek ve araçlarımızın nasıl kullanıldığını anlamak için çerezler ve benzeri teknolojiler kullanır. Bu, performansı iyileştirmemize, önemsediğiniz özellikleri geliştirmemize ve kullanıcılarımıza sürekli destek sağlamamıza yardımcı olur."
+2 = "Pagewright, kullandığınız belgelerin içeriğini izleyemez veya erişemez ve bunu asla yapmayacaktır."
 3 = "Gizliliğiniz ve güveniniz bizim için en önemli şeydir."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Yeniden adlandır"
 title = "Dosyayı yeniden adlandır"
 
 [filesPage]
-addedToLibrary = "Stirling kütüphanesine eklendi"
-addingToLibrary = "Stirling kütüphanesine ekleniyor…"
-addToLibrary = "Stirling kütüphanesine ekle…"
+addedToLibrary = "Pagewright kütüphanesine eklendi"
+addingToLibrary = "Pagewright kütüphanesine ekleniyor…"
+addToLibrary = "Pagewright kütüphanesine ekle…"
 addToLibraryFailed = "Bazı dosyalar eklenemedi"
 addToWorkspace = "Çalışma alanına ekle"
 addToWorkspaceCount = "{{count}} öğeyi çalışma alanına ekle"
-allFiles = "Stirling kitaplığı"
+allFiles = "Pagewright kitaplığı"
 back = "Geri"
 backToFolder = "{{folder}} klasörüne geri dön"
 backToMyFiles = "Dosya kitaplığına geri dön"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Klasör içindeki {{count}} dosyayı da sil"
 deleteFolderContents_other = "Klasör içindeki {{count}} dosyayı da sil"
 deleteFolderContentsWarning = "Dosyalar kalıcı olarak kaldırılacak ve kurtarılamaz."
 deleteFolderError = "Klasör silinemedi. Tekrar deneyin."
-deleteFolderKeepHint = "İçindeki dosyalar Stirling kitaplığına taşınır."
+deleteFolderKeepHint = "İçindeki dosyalar Pagewright kitaplığına taşınır."
 deleteFolderTitle = "Klasör silinsin mi?"
 deselectAll = "Seçimi temizle"
 details = "Ayrıntılar"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} dosya sunucuda taşınamadı (izin yok veya
 moveTo = "Şuraya taşı…"
 newFolder = "Yeni klasör"
 newFolderStorageDisabled = "Sunucu klasör depolaması etkin değil."
-newFolderTabUnavailable = "Klasör oluşturmak için Stirling kitaplığına geçin."
+newFolderTabUnavailable = "Klasör oluşturmak için Pagewright kitaplığına geçin."
 offlineNoFolderEdits = "Sunucu klasör eşitlemesi kullanılamıyor - klasör değişiklikleri devre dışı. Oturum açmayı ve depolama yapılandırmasını kontrol edin."
 open = "Aç"
 openVersionInWorkspace = "Çalışma alanında aç"
@@ -2872,7 +2872,7 @@ recentFiles = "Son kullanılanlar"
 refresh = "Yenile"
 refreshNeedsConnection = "Sunucudan yenilemek için oturum açın."
 remove = "Sil"
-removeLocalFolder = "Stirling'den bağlantısını kaldır"
+removeLocalFolder = "Pagewright'den bağlantısını kaldır"
 removeVersion = "Bu sürümü sil"
 rename = "Yeniden adlandır"
 renamed = "Yeniden adlandırıldı"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} öğe"
 tree = "Klasörler"
 unmount = "Bağlantısını kaldır"
 unmountFolderBody = "\"{{name}}\" bağlantısı kaldırılsın mı? Klasör ve dosyaları diskinizde kalır."
-unmountFolderTitle = "Stirling'den bağlantısı kaldırılsın mı?"
+unmountFolderTitle = "Pagewright'den bağlantısı kaldırılsın mı?"
 upload = "Yükle"
 uploadFromMobile = "Mobil'den yükle"
 versionActions = "Sürüm eylemleri"
@@ -2934,7 +2934,7 @@ orphaned = "Diskte değil"
 orphanedHint = "{{path}} konumundaki özgün dosya yok. Bu kopya yalnızca burada - kaydetmek yeni bir konum soracak."
 unavailable = "Kullanılamıyor"
 unavailableHintOffline = "Bu dosyanın bulunduğu sürücü veya paylaşım bağlı değil. Değişiklikleri tekrar almak için yeniden bağlayın."
-unavailableHintPermission = "Stirling'in bu konumu okumasına izin verilmiyor. Değişiklikleri tekrar almak için Sistem Ayarları'ndan erişim izni verin."
+unavailableHintPermission = "Pagewright'in bu konumu okumasına izin verilmiyor. Değişiklikleri tekrar almak için Sistem Ayarları'ndan erişim izni verin."
 unavailableHintUnknown = "Bu dosyaya şu anda ulaşılamıyor. Buradaki kopya değişmedi."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Klasör adı"
 
 [filesPage.folderOrigin]
 diskHint = "Diskinizdeki bir dizinden bağlanmış klasör"
-serverHint = "Stirling sunucusunda depolanan klasör"
+serverHint = "Pagewright sunucusunda depolanan klasör"
 virtualHint = "Yalnızca bu tarayıcıda bulunan klasör"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Hesabınızla senkronize edilir, oturum açtığınız her yerde k
 [filesPage.origin]
 all = "Tüm kaynaklar"
 cloud = "Bulut"
-cloudHint = "Stirling sunucusunda depolanır"
+cloudHint = "Pagewright sunucusunda depolanır"
 diskFileHint = "Bilgisayarınızda depolanır"
 diskHint = "Diskinizdeki bağlı klasörde bulunan dosya"
 local = "Yerel"
@@ -3444,7 +3444,7 @@ description = "Atanan katılımcılar herhangi bir sırada bağımsız olarak in
 title = "Herhangi Bir Sırada İmzalama"
 
 [guestBanner]
-title = "Misafir olarak Stirling PDF kullanıyorsunuz!"
+title = "Misafir olarak Pagewright kullanıyorsunuz!"
 
 [home.addAttachments]
 desc = "Gömülü PDF eklerini görüntüleyin, ekleyin, çıkarın, yeniden adlandırın veya silin"
@@ -3629,7 +3629,7 @@ tags = "birleştir,kat,bir araya getir,birleştir,PDF'leri birleştir,PDF'leri b
 title = "Birleştir"
 
 [home.mobile]
-brandAlt = "Stirling PDF logosu"
+brandAlt = "Pagewright logosu"
 openFiles = "Dosyaları aç"
 swipeHint = "Görünümler arasında geçmek için sola veya sağa kaydırın"
 tools = "Araçlar"
@@ -3663,7 +3663,7 @@ tags = "düzenle,yeniden düzenle,sırala,sayfaları düzenle,sayfaları sırala
 title = "Düzenle"
 
 [home.pdfTextEditor]
-desc = "Gruplu metin düzenleme ve PDF yeniden oluşturma ile Stirling PDF JSON dışa aktarımlarını gözden geçirin ve düzenleyin"
+desc = "Gruplu metin düzenleme ve PDF yeniden oluşturma ile Pagewright JSON dışa aktarımlarını gözden geçirin ve düzenleyin"
 tags = "metni düzenle,metni değiştir,metni güncelle,içeriği düzenle,metni güncelle,yeniden yaz,düzelt,değişiklik yap,redline,revize et,metin düzenleyici,içerik düzenleyici"
 title = "PDF Metin Düzenleyici"
 
@@ -5290,7 +5290,7 @@ files = "Dosyalar"
 [quickNav]
 account = "Hesap"
 editor = "Düzenleyici"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Hızlı gezinme"
 notifications = "Bildirimler"
 reader = "Okuyucu"
@@ -5705,7 +5705,7 @@ mm = "Milimetre (mm)"
 yd = "Yarda (yd)"
 
 [runLocation]
-title = "Stirling'i nerede çalıştırmak istiyorsunuz?"
+title = "Pagewright'i nerede çalıştırmak istiyorsunuz?"
 
 [sanitize]
 desc = "PDF dosyalarından potansiyel olarak zararlı öğeleri kaldırın."
@@ -5851,7 +5851,7 @@ title = "Hakkında"
 label = "Geri bildirim"
 
 [settings.feedback.send]
-description = "Bir sorunu bildirin veya Stirling ekibine bir iyileştirme önerin."
+description = "Bir sorunu bildirin veya Pagewright ekibine bir iyileştirme önerin."
 label = "Geri bildirim gönder"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Tümü"
 ariaLabel = "Süper arama"
 filtersAriaLabel = "Arama filtreleri"
 hint = "Aramak için yazın"
-placeholder = "Stirling içinde ara"
+placeholder = "Pagewright içinde ara"
 placeholderShort = "Ara"
 showLess = "Daha az göster"
 showMore = "{{count}} tane daha göster"
@@ -6580,7 +6580,7 @@ settings = "Ayarlar"
 tools = "Araçlar"
 
 [survey]
-title = "Stirling-PDF Anketi"
+title = "Pagewright Anketi"
 
 [swagger]
 clickHere = "buraya tıklayın"
@@ -6822,7 +6822,7 @@ downloads = "İndirmeler"
 entryLabel = "İmza Özeti"
 filesEvaluated_one = "{{count}} dosya değerlendirildi"
 filesEvaluated_other = "{{count}} dosya değerlendirildi"
-footer = "Stirling PDF ile doğrulandı"
+footer = "Pagewright ile doğrulandı"
 generatedAt = "Oluşturuldu"
 noPdf = "PDF raporu başarılı bir doğrulamadan sonra kullanılabilir olacaktır."
 page = "Sayfa"
@@ -7038,7 +7038,7 @@ text = "Metin"
 addFile = "Dosya ekle"
 count_one = "Bu portföyde {{count}} dosya"
 count_other = "Bu portföyde {{count}} dosya"
-import = "Stirling’e içe aktar"
+import = "Pagewright’e içe aktar"
 importFailed = "Bu dosya çalışma alanınıza eklenemedi."
 memberUnavailable = "Bu dosya portföyden okunamadı."
 preview = "Önizleme"

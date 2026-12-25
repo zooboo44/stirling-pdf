@@ -530,7 +530,7 @@ class NativeTesseractServiceTest {
 
         @Test
         void aFilePdfiumRefusesIsRenderedWithPdfBox(@TempDir Path work) throws Exception {
-            // A damaged copy from the Stirling-PDF corpus that PDFBox repairs and pdfium refuses.
+            // A damaged copy from the Pagewright corpus that PDFBox repairs and pdfium refuses.
             Path in = work.resolve("in.pdf");
             try (InputStream damaged =
                     getClass().getResourceAsStream("/ocr/cr-line-endings-damaged.pdf")) {
@@ -551,7 +551,7 @@ class NativeTesseractServiceTest {
 
         @Test
         void aPagePdfiumCannotLoadIsRenderedWithPdfBox(@TempDir Path work) throws Exception {
-            // From the Stirling-PDF corpus: the page sits in an object stream only the XRefStm
+            // From the Pagewright corpus: the page sits in an object stream only the XRefStm
             // cross-reference stream points to, which pdfium does not follow.
             Path in = work.resolve("in.pdf");
             try (InputStream hybrid =

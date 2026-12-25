@@ -82,10 +82,7 @@ test.describe("PDF text editor - Type 3 fonts", () => {
     });
     await openInTextEditor(
       page,
-      path.join(
-        import.meta.dirname,
-        "../../../../../public/samples/Sample.pdf",
-      ),
+      path.join(import.meta.dirname, "../test-fixtures/brochure-sample.pdf"),
     );
     await expect(page.getByTestId("pdf-editor-page-0")).toBeVisible({
       timeout: 30_000,

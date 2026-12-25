@@ -182,7 +182,7 @@ public class CertSignController {
             description =
                     "The logo drawn faded behind visible signatures when showWatermark is set, as a"
                             + " PNG: the organisation's when an admin has uploaded one, else the"
-                            + " Stirling PDF logo. The X-Signature-Logo header says which (custom"
+                            + " Pagewright logo. The X-Signature-Logo header says which (custom"
                             + " or default).")
     public ResponseEntity<byte[]> getSignatureLogo() throws IOException {
         boolean custom = signatureLogoStore.read().isPresent();

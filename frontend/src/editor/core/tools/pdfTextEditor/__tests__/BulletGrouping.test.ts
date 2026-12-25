@@ -5,7 +5,7 @@ import { LineGrouper } from "@editor/tools/pdfTextEditor/pdfium/LineGrouper";
 import { ParagraphGrouper } from "@editor/tools/pdfTextEditor/pdfium/ParagraphGrouper";
 
 // Reproduces the "Plus Many More" two-column bulleted-list geometry from
-// public/samples/Sample.pdf page 3: bullets are separate text objects.
+// test-fixtures/brochure-sample.pdf page 3: bullets are separate text objects.
 
 let ptr = 1000;
 function mkRun(opts: {

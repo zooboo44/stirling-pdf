@@ -61,6 +61,8 @@ public class AutoSplitPdfController {
 
     private static final Set<String> VALID_QR_CONTENTS =
             Set.of(
+                    "https://github.com/zooboo44/stirling-pdf",
+                    // Divider pages printed from Stirling PDF, which this is a fork of.
                     "https://github.com/Stirling-Tools/Stirling-PDF",
                     "https://github.com/Frooodle/Stirling-PDF",
                     "https://stirlingpdf.com");
@@ -278,7 +280,7 @@ public class AutoSplitPdfController {
     @MultiFileResponse
     @ToolIO(produces = ToolFormat.PDF, arity = ToolArity.SIMO)
     @Operation(
-            summary = "Split a PDF at Stirling QR-code divider pages",
+            summary = "Split a PDF at Pagewright QR-code divider pages",
             description =
                     "Splits at each divider page and returns a zip of the parts. Divider"
                             + " pages are dropped except a divider on page 1, which is retained."

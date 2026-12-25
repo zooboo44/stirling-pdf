@@ -12,7 +12,7 @@ import type { EditorTestWindow } from "@editor/tests/stubbed/editorTestTypes";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 const SAMPLE_PDF = path.join(
   import.meta.dirname,

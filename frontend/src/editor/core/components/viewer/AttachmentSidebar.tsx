@@ -683,9 +683,12 @@ export const AttachmentSidebar = ({
                     className="attachment-item__download-icon"
                     aria-label={t(
                       "viewer.portfolio.import",
-                      "Import into Stirling",
+                      "Import into Pagewright",
                     )}
-                    title={t("viewer.portfolio.import", "Import into Stirling")}
+                    title={t(
+                      "viewer.portfolio.import",
+                      "Import into Pagewright",
+                    )}
                     onClick={(event) => {
                       event.stopPropagation();
                       void importMember(attachment);

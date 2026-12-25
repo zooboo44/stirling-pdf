@@ -1,4 +1,4 @@
-/* Morphing Stirling mark. At rest: the two-tone red brand parallelograms
+/* Morphing Pagewright mark. At rest: an open book, two parallelogram pages
    (from the `d` attributes in the markup). When an ancestor marked
    [data-brandmark-morph] is hovered / focused / open, each parallelogram is
    transformed into one arm of a smaller, symmetric downward chevron in the
@@ -39,13 +39,13 @@
 [data-brandmark-morph]:focus-visible .sui-brandmark__a,
 [data-brandmark-morph].is-open .sui-brandmark__a {
   fill: var(--c-text);
-  transform: matrix(0.483871, 0.584583, 0, 0.338028, 13, 13.8169);
+  transform: matrix(0.681818, 0.300976, 0, 0.20339, 13, 27);
 }
 [data-brandmark-morph]:hover .sui-brandmark__b,
 [data-brandmark-morph]:focus-visible .sui-brandmark__b,
 [data-brandmark-morph].is-open .sui-brandmark__b {
   fill: var(--c-text);
-  transform: matrix(0.483871, -0.017568, 0, 0.338028, 23.887097, 26.886428);
+  transform: matrix(0.681818, -0.300976, 0, 0.20339, 9.590909, 48.369296);
 }
 
 /* One-shot "thinking" drift — the two parallelograms swap past each other and

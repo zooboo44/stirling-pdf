@@ -44,7 +44,7 @@ loading = "読込中..."
 loginAgreementAccept = "同意する"
 loginAgreementDecline = "同意しない"
 loginAgreementLoadFailed = "ログイン同意書を読み込めませんでした。"
-loginAgreementProvider = "この通知は Stirling PDF Inc. ではなく、お使いの管理者によって提供されています。"
+loginAgreementProvider = "この通知は Pagewright ではなく、お使いの管理者によって提供されています。"
 loginAgreementRetry = "再試行"
 loginAgreementTitle = "ログイン同意"
 marginTooltip = "ページ番号とページ端との距離。"
@@ -541,9 +541,9 @@ roman = "ローマ字"
 thai = "タイ語"
 
 [analytics]
-paragraph1 = "Stirling PDF には、製品改善に役立てるためのオプトイン分析があります。個人情報やファイル内容は追跡しません。"
-paragraph2 = "Stirling-PDFの成長を支援しユーザーをより深く理解できるように分析を有効にすることを検討してください。"
-title = "Stirling PDF の改善にご協力いただけますか？"
+paragraph1 = "Pagewright には、製品改善に役立てるためのオプトイン分析があります。個人情報やファイル内容は追跡しません。"
+paragraph2 = "Pagewrightの成長を支援しユーザーをより深く理解できるように分析を有効にすることを検討してください。"
+title = "Pagewright の改善にご協力いただけますか？"
 
 [annotate]
 tags = "注釈,ハイライト,描画,マークアップ,コメント,メモ,レビュー,赤入れ,フィードバック,マークアップツール,付箋,図形,矢印,テキストボックス,フリーハンド"
@@ -1227,7 +1227,7 @@ savedFailed = "その署名は使用できませんでした。別のものを�
 showLess = "折りたたむ"
 showMore = "さらに表示"
 watermark = "署名の背後のロゴ"
-watermarkInfo = "管理者がアップロードしていれば組織のロゴ、なければ Stirling PDF のロゴを、署名の背後に淡く表示します。"
+watermarkInfo = "管理者がアップロードしていれば組織のロゴ、なければ Pagewright のロゴを、署名の背後に淡く表示します。"
 yourName = "あなたの名前"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "翻訳を含むメタデータ項目"
 
 [checkAccessibility.pdf]
 continued = "{{name}}（続き）"
-footer = "Stirling PDF でチェック"
+footer = "Pagewright でチェック"
 page = "ページ {{n}}"
 title = "アクセシビリティレポート"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "設定の管理"
 title = "クッキーの使用方法"
 
 [cookieBanner.popUp.description]
-1 = "Stirling PDF をより便利に使えるようにするため、Cookie やその他の技術を使用しています。ツールの改善と、皆さまに気に入っていただける機能の開発に役立ちます。"
+1 = "Pagewright をより便利に使えるようにするため、Cookie やその他の技術を使用しています。ツールの改善と、皆さまに気に入っていただける機能の開発に役立ちます。"
 2 = "希望しない場合は、「いいえ、結構です」をクリックすると、正常な動作に必要な必須 Cookie のみが有効になります。"
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Cookieの使用"
 title = "同意管理センター"
 
 [cookieBanner.preferencesModal.analytics]
-description = "これらの Cookie はツールの利用状況を理解するのに役立ち、コミュニティが最も重視する機能の開発に集中できます。ご安心ください。Stirling PDF は、作業するドキュメントの内容を追跡できず、今後も決して追跡しません。"
+description = "これらの Cookie はツールの利用状況を理解するのに役立ち、コミュニティが最も重視する機能の開発に集中できます。ご安心ください。Pagewright は、作業するドキュメントの内容を追跡できず、今後も決して追跡しません。"
 title = "分析"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDFはお客様の体験の向上、ツールの利用状況を把握するためにCookieなどのテクノロジーを使用しています。これによりパフォーマンスの向上、お客様が求める機能の開発、そしてユーザーへの継続的なサポートの提供が可能になります。"
-2 = "Stirling PDF は、使用するドキュメントの内容を追跡またはアクセスできず、今後も決して行いません。"
+1 = "Pagewrightはお客様の体験の向上、ツールの利用状況を把握するためにCookieなどのテクノロジーを使用しています。これによりパフォーマンスの向上、お客様が求める機能の開発、そしてユーザーへの継続的なサポートの提供が可能になります。"
+2 = "Pagewright は、使用するドキュメントの内容を追跡またはアクセスできず、今後も決して行いません。"
 3 = "お客様のプライバシーと信頼は当社の活動の中核です。"
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "名前を変更"
 title = "ファイル名を変更"
 
 [filesPage]
-addedToLibrary = "Stirling ライブラリに追加しました"
-addingToLibrary = "Stirling ライブラリに追加しています…"
-addToLibrary = "Stirling ライブラリに追加…"
+addedToLibrary = "Pagewright ライブラリに追加しました"
+addingToLibrary = "Pagewright ライブラリに追加しています…"
+addToLibrary = "Pagewright ライブラリに追加…"
 addToLibraryFailed = "一部のファイルを追加できませんでした"
 addToWorkspace = "ワークスペースに追加"
 addToWorkspaceCount = "{{count}} 件をワークスペースに追加"
-allFiles = "Stirling ライブラリ"
+allFiles = "Pagewright ライブラリ"
 back = "戻る"
 backToFolder = "{{folder}} に戻る"
 backToMyFiles = "ファイルライブラリに戻る"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "フォルダー内の {{count}} 個のファイル�
 deleteFolderContents_other = "フォルダー内の {{count}} 個のファイルも削除"
 deleteFolderContentsWarning = "ファイルは完全に削除され、元に戻せません。"
 deleteFolderError = "フォルダを削除できませんでした。もう一度お試しください。"
-deleteFolderKeepHint = "内部のファイルは Stirling ライブラリに移動されます。"
+deleteFolderKeepHint = "内部のファイルは Pagewright ライブラリに移動されます。"
 deleteFolderTitle = "フォルダを削除しますか？"
 deselectAll = "選択をクリア"
 details = "詳細"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "サーバー上で {{count}} 個のファイルを移
 moveTo = "移動…"
 newFolder = "新しいフォルダ"
 newFolderStorageDisabled = "サーバーフォルダーストレージが有効になっていません。"
-newFolderTabUnavailable = "フォルダーを作成するには Stirling ライブラリに切り替えてください。"
+newFolderTabUnavailable = "フォルダーを作成するには Pagewright ライブラリに切り替えてください。"
 offlineNoFolderEdits = "サーバーのフォルダ同期が利用できないため、フォルダの変更は無効です。サインインとストレージ設定を確認してください。"
 open = "開く"
 openVersionInWorkspace = "ワークスペースで開く"
@@ -2872,7 +2872,7 @@ recentFiles = "最近使用した項目"
 refresh = "更新"
 refreshNeedsConnection = "サーバーから更新するにはサインインしてください。"
 remove = "削除"
-removeLocalFolder = "Stirling からアンマウント"
+removeLocalFolder = "Pagewright からアンマウント"
 removeVersion = "このバージョンを削除"
 rename = "名前の変更"
 renamed = "名前を変更しました"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} 項目"
 tree = "フォルダ"
 unmount = "アンマウント"
 unmountFolderBody = "\"{{name}}\" をアンマウントしますか？フォルダーとそのファイルはディスク上に残ります。"
-unmountFolderTitle = "Stirling からアンマウントしますか？"
+unmountFolderTitle = "Pagewright からアンマウントしますか？"
 upload = "アップロード"
 uploadFromMobile = "モバイルからアップロード"
 versionActions = "バージョンの操作"
@@ -2934,7 +2934,7 @@ orphaned = "ディスク上にありません"
 orphanedHint = "{{path}} の元ファイルがなくなりました。このコピーはここにのみあります。保存すると新しい場所を求められます。"
 unavailable = "利用不可"
 unavailableHintOffline = "このファイルがあるドライブまたは共有が接続されていません。変更を再び取り込むには再接続してください。"
-unavailableHintPermission = "Stirling はこの場所を読み取る許可がありません。変更を再び取り込むにはシステム設定でアクセスを許可してください。"
+unavailableHintPermission = "Pagewright はこの場所を読み取る許可がありません。変更を再び取り込むにはシステム設定でアクセスを許可してください。"
 unavailableHintUnknown = "このファイルには現在アクセスできません。ここにあるコピーは変更されていません。"
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "フォルダ名"
 
 [filesPage.folderOrigin]
 diskHint = "ディスク上のディレクトリからマウントされたフォルダー"
-serverHint = "Stirling サーバーに保存されているフォルダー"
+serverHint = "Pagewright サーバーに保存されているフォルダー"
 virtualHint = "このブラウザー内にのみ存在するフォルダー"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "アカウントに同期され、サインインした場所なら
 [filesPage.origin]
 all = "すべてのソース"
 cloud = "クラウド"
-cloudHint = "Stirling サーバーに保存"
+cloudHint = "Pagewright サーバーに保存"
 diskFileHint = "コンピューターに保存されています"
 diskHint = "ディスク上のマウント済みフォルダー内のファイル"
 local = "ローカル"
@@ -3444,7 +3444,7 @@ description = "割り当てられた参加者は任意の順序で個別に確�
 title = "任意の順序で署名"
 
 [guestBanner]
-title = "ゲストとして Stirling PDF を利用中です！"
+title = "ゲストとして Pagewright を利用中です！"
 
 [home.addAttachments]
 desc = "埋め込みPDF添付ファイルの表示、追加、抽出、名前変更、削除"
@@ -3629,7 +3629,7 @@ tags = "結合,連結,統合,マージ,PDF結合,PDFマージ,PDF連結,連結,�
 title = "結合"
 
 [home.mobile]
-brandAlt = "Stirling PDF ロゴ"
+brandAlt = "Pagewright ロゴ"
 openFiles = "ファイルを開く"
 swipeHint = "左右にスワイプして表示を切り替え"
 tools = "ツール"
@@ -3663,7 +3663,7 @@ tags = "整理,並べ替え,順序変更,ページ配置,ソート,ページ移�
 title = "整理"
 
 [home.pdfTextEditor]
-desc = "グループ化されたテキスト編集とPDF再生成で、Stirling PDF の JSON エクスポートをレビュー・編集します。"
+desc = "グループ化されたテキスト編集とPDF再生成で、Pagewright の JSON エクスポートをレビュー・編集します。"
 tags = "テキスト編集,テキスト変更,テキスト変更,コンテンツ編集,テキスト更新,書き換え,修正,修正,赤入れ,改訂,テキストエディター,コンテンツエディター"
 title = "PDFテキストエディター"
 
@@ -5290,7 +5290,7 @@ files = "ファイル"
 [quickNav]
 account = "アカウント"
 editor = "エディター"
-home = "Stirling"
+home = "Pagewright"
 landmark = "クイックナビゲーション"
 notifications = "通知"
 reader = "リーダー"
@@ -5705,7 +5705,7 @@ mm = "ミリメートル (mm)"
 yd = "ヤード (yd)"
 
 [runLocation]
-title = "Stirlingをどこで実行しますか？"
+title = "Pagewrightをどこで実行しますか？"
 
 [sanitize]
 desc = "PDF ファイルから潜在的に有害な要素を削除します。"
@@ -5851,7 +5851,7 @@ title = "概要"
 label = "フィードバック"
 
 [settings.feedback.send]
-description = "Stirling チームに問題の報告や改善の提案を送信します。"
+description = "Pagewright チームに問題の報告や改善の提案を送信します。"
 label = "フィードバックを送信"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "すべて"
 ariaLabel = "スーパー検索"
 filtersAriaLabel = "検索フィルター"
 hint = "入力して検索"
-placeholder = "Stirling を検索"
+placeholder = "Pagewright を検索"
 placeholderShort = "検索"
 showLess = "表示を減らす"
 showMore = "さらに {{count}} 件を表示"
@@ -6580,7 +6580,7 @@ settings = "設定"
 tools = "ツール"
 
 [survey]
-title = "Stirling-PDF アンケート"
+title = "Pagewright アンケート"
 
 [swagger]
 clickHere = "ここをクリック"
@@ -6822,7 +6822,7 @@ downloads = "ダウンロード"
 entryLabel = "署名サマリー"
 filesEvaluated_one = "{{count}} 件のファイルを評価しました"
 filesEvaluated_other = "{{count}} 件のファイルを評価しました"
-footer = "Stirling PDF で検証済み"
+footer = "Pagewright で検証済み"
 generatedAt = "生成日時"
 noPdf = "検証が成功すると PDF レポートが利用可能になります。"
 page = "ページ"
@@ -7038,7 +7038,7 @@ text = "テキスト"
 addFile = "ファイルを追加"
 count_one = "このポートフォリオに {{count}} 件のファイル"
 count_other = "このポートフォリオに {{count}} 件のファイル"
-import = "Stirling にインポート"
+import = "Pagewright にインポート"
 importFailed = "このファイルをワークスペースに追加できませんでした。"
 memberUnavailable = "このファイルをポートフォリオから読み取れませんでした。"
 preview = "プレビュー"

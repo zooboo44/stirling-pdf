@@ -1,6 +1,6 @@
 import { Modal } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import stirlingMark from "@editor/assets/brand/modern-logo/logo512.png";
+import brandLogo from "@editor/assets/brand/modern-logo/logo512.png";
 import styles from "@editor/components/startup/AnalyticsPrompt.module.css";
 import { Z_INDEX_ONBOARDING_CARD } from "@editor/styles/zIndex";
 import { Button } from "@editor/ui/Button";
@@ -16,7 +16,7 @@ export function AnalyticsPrompt({ error, onChoose }: AnalyticsPromptProps) {
   const { t } = useTranslation();
   const title = t(
     "analytics.title",
-    "Do you want to help make Stirling PDF better?",
+    "Do you want to help make Pagewright better?",
   );
 
   return (
@@ -47,12 +47,12 @@ export function AnalyticsPrompt({ error, onChoose }: AnalyticsPromptProps) {
           <div className={styles.card}>
             <header className={styles.header}>
               <img
-                src={stirlingMark}
+                src={brandLogo}
                 alt=""
                 aria-hidden="true"
                 className={styles.brandLogo}
               />
-              <span className={styles.wordmark}>Stirling</span>
+              <span className={styles.wordmark}>Pagewright</span>
             </header>
             <div className={styles.divider} />
             <div className={styles.content}>
@@ -65,12 +65,12 @@ export function AnalyticsPrompt({ error, onChoose }: AnalyticsPromptProps) {
               <div className={styles.body}>
                 {t(
                   "analytics.paragraph1",
-                  "Stirling PDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents.",
+                  "Pagewright has opt-in analytics to help us improve the product. We do not track any personal information or file contents.",
                 )}
                 <br />
                 {t(
                   "analytics.paragraph2",
-                  "Please consider enabling analytics to help Stirling-PDF grow and to allow us to understand our users better.",
+                  "Please consider enabling analytics to help Pagewright grow and to allow us to understand our users better.",
                 )}
                 {error && <div className={styles.error}>{error}</div>}
               </div>

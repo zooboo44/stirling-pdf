@@ -44,7 +44,7 @@ loading = "Loading..."
 loginAgreementAccept = "Accept"
 loginAgreementDecline = "Decline"
 loginAgreementLoadFailed = "The login agreement could not be loaded."
-loginAgreementProvider = "This notice is provided by your administrator, not Stirling PDF Inc."
+loginAgreementProvider = "This notice is provided by your administrator, not Pagewright."
 loginAgreementRetry = "Retry"
 loginAgreementTitle = "Login Agreement"
 marginTooltip = "Distance between the page number and the edge of the page."
@@ -766,9 +766,9 @@ roman = "Roman"
 thai = "Thai"
 
 [analytics]
-paragraph1 = "Stirling PDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
-paragraph2 = "Please consider enabling analytics to help Stirling-PDF grow and to allow us to understand our users better."
-title = "Do you want to help make Stirling PDF better?"
+paragraph1 = "Pagewright has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
+paragraph2 = "Please consider enabling analytics to help Pagewright grow and to allow us to understand our users better."
+title = "Do you want to help make Pagewright better?"
 
 [annotate]
 tags = "annotate,highlight,draw,markup,comment,notes,review,redline,feedback,markup tools,sticky notes,shapes,arrows,text box,freehand"
@@ -1452,7 +1452,7 @@ savedFailed = "That signature could not be used. Try another or add a new one."
 showLess = "Show less"
 showMore = "Show more"
 watermark = "Logo behind signature"
-watermarkInfo = "Your organisation's logo if an admin has uploaded one, otherwise the Stirling PDF logo, faded behind the signature."
+watermarkInfo = "Your organisation's logo if an admin has uploaded one, otherwise the Pagewright logo, faded behind the signature."
 yourName = "Your name"
 
 [certSign.appearance.options]
@@ -1899,7 +1899,7 @@ translatedMetadata = "A metadata entry with translations"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continued)"
-footer = "Checked with Stirling PDF"
+footer = "Checked with Pagewright"
 page = "Page {{n}}"
 title = "Accessibility report"
 
@@ -2415,7 +2415,7 @@ showPreferencesBtn = "Manage preferences"
 title = "How we use Cookies"
 
 [cookieBanner.popUp.description]
-1 = "We use cookies and other technologies to make Stirling PDF work better for you-helping us improve our tools and keep building features you'll love."
+1 = "We use cookies and other technologies to make Pagewright work better for you-helping us improve our tools and keep building features you'll love."
 2 = "If you'd rather not, clicking 'No Thanks' will only enable the essential cookies needed to keep things running smoothly."
 
 [cookieBanner.preferencesModal]
@@ -2428,12 +2428,12 @@ subtitle = "Cookie Usage"
 title = "Consent Preferences Center"
 
 [cookieBanner.preferencesModal.analytics]
-description = "These cookies help us understand how our tools are being used, so we can focus on building the features our community values most. Rest assured-Stirling PDF cannot and will never track the content of the documents you work with."
+description = "These cookies help us understand how our tools are being used, so we can focus on building the features our community values most. Rest assured-Pagewright cannot and will never track the content of the documents you work with."
 title = "Analytics"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF uses cookies and similar technologies to enhance your experience and understand how our tools are used. This helps us improve performance, develop the features you care about, and provide ongoing support to our users."
-2 = "Stirling PDF cannot-and will never-track or access the content of the documents you use."
+1 = "Pagewright uses cookies and similar technologies to enhance your experience and understand how our tools are used. This helps us improve performance, develop the features you care about, and provide ongoing support to our users."
+2 = "Pagewright cannot-and will never-track or access the content of the documents you use."
 3 = "Your privacy and trust are at the core of what we do."
 
 [cookieBanner.preferencesModal.necessary]
@@ -3017,13 +3017,13 @@ save = "Rename"
 title = "Rename file"
 
 [filesPage]
-addedToLibrary = "Added to Stirling library"
-addingToLibrary = "Adding to Stirling library…"
-addToLibrary = "Add to Stirling library…"
+addedToLibrary = "Added to Pagewright library"
+addingToLibrary = "Adding to Pagewright library…"
+addToLibrary = "Add to Pagewright library…"
 addToLibraryFailed = "Some files could not be added"
 addToWorkspace = "Add to workspace"
 addToWorkspaceCount = "Add {{count}} to workspace"
-allFiles = "Stirling library"
+allFiles = "Pagewright library"
 back = "Back"
 backToFolder = "Back to {{folder}}"
 backToMyFiles = "Back to File library"
@@ -3050,7 +3050,7 @@ deleteFolderContents_one = "Also delete {{count}} file inside the folder"
 deleteFolderContents_other = "Also delete {{count}} files inside the folder"
 deleteFolderContentsWarning = "Files will be permanently removed and cannot be recovered."
 deleteFolderError = "Could not delete the folder. Try again."
-deleteFolderKeepHint = "Files inside will be moved to Stirling library."
+deleteFolderKeepHint = "Files inside will be moved to Pagewright library."
 deleteFolderTitle = "Delete folder?"
 deselectAll = "Clear selection"
 details = "Details"
@@ -3088,7 +3088,7 @@ moveSkippedRemote_other = "{{count}} files couldn't be moved on the server (no p
 moveTo = "Move to…"
 newFolder = "New folder"
 newFolderStorageDisabled = "Server folder storage isn't enabled."
-newFolderTabUnavailable = "Switch to Stirling library to create folders."
+newFolderTabUnavailable = "Switch to Pagewright library to create folders."
 offlineNoFolderEdits = "Server folder sync unavailable - folder changes are disabled. Check sign-in and storage configuration."
 open = "Open"
 openVersionInWorkspace = "Open in workspace"
@@ -3097,7 +3097,7 @@ recentFiles = "Recents"
 refresh = "Refresh"
 refreshNeedsConnection = "Sign in to refresh from the server."
 remove = "Delete"
-removeLocalFolder = "Unmount from Stirling"
+removeLocalFolder = "Unmount from Pagewright"
 removeVersion = "Remove this version"
 rename = "Rename"
 renamed = "Renamed"
@@ -3116,7 +3116,7 @@ summary_other = "{{count}} items"
 tree = "Folders"
 unmount = "Unmount"
 unmountFolderBody = "Unmount \"{{name}}\"? The folder and its files stay on your disk."
-unmountFolderTitle = "Unmount from Stirling?"
+unmountFolderTitle = "Unmount from Pagewright?"
 upload = "Upload"
 uploadFromMobile = "Upload from Mobile"
 versionActions = "Version actions"
@@ -3159,7 +3159,7 @@ orphaned = "Not on disk"
 orphanedHint = "The original at {{path}} is gone. This copy is only here - saving it will ask for a new location."
 unavailable = "Unavailable"
 unavailableHintOffline = "The drive or share this file lives on is not connected. Reconnect it to pick up changes again."
-unavailableHintPermission = "Stirling is not allowed to read this location. Grant access in System Settings to pick up changes again."
+unavailableHintPermission = "Pagewright is not allowed to read this location. Grant access in System Settings to pick up changes again."
 unavailableHintUnknown = "This file cannot be reached right now. The copy here is unchanged."
 
 [filesPage.diskState]
@@ -3265,7 +3265,7 @@ placeholder = "Folder name"
 
 [filesPage.folderOrigin]
 diskHint = "A folder mounted from a directory on your disk"
-serverHint = "A folder stored on the Stirling server"
+serverHint = "A folder stored on the Pagewright server"
 virtualHint = "A folder that lives only in this browser"
 
 [filesPage.moveDialog]
@@ -3289,7 +3289,7 @@ serverHint = "Synced to your account, available wherever you sign in."
 [filesPage.origin]
 all = "All sources"
 cloud = "Cloud"
-cloudHint = "Stored on the Stirling server"
+cloudHint = "Stored on the Pagewright server"
 diskFileHint = "Stored on your computer"
 diskHint = "A file in the mounted folder on your disk"
 local = "Local"
@@ -3669,7 +3669,7 @@ description = "Assigned participants can review and sign independently, in any o
 title = "Signing in Any Order"
 
 [guestBanner]
-title = "You're using Stirling PDF as a guest!"
+title = "You're using Pagewright as a guest!"
 
 [home.addAttachments]
 desc = "View, add, extract, rename, or delete embedded PDF attachments"
@@ -3854,7 +3854,7 @@ tags = "combine,join,unite,merge,merge PDFs,combine PDFs,join PDFs,concatenate,a
 title = "Merge"
 
 [home.mobile]
-brandAlt = "Stirling PDF logo"
+brandAlt = "Pagewright logo"
 openFiles = "Open files"
 swipeHint = "Swipe left or right to switch views"
 tools = "Tools"
@@ -5527,7 +5527,7 @@ files = "Files"
 [quickNav]
 account = "Account"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Quick navigation"
 notifications = "Notifications"
 reader = "Reader"
@@ -5945,7 +5945,7 @@ mm = "Millimeters (mm)"
 yd = "Yards (yd)"
 
 [runLocation]
-title = "Where do you want to run Stirling?"
+title = "Where do you want to run Pagewright?"
 
 [sanitize]
 desc = "Remove potentially harmful elements from PDF files."
@@ -6091,7 +6091,7 @@ title = "About"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Report a problem or suggest an improvement to the Stirling team."
+description = "Report a problem or suggest an improvement to the Pagewright team."
 label = "Send feedback"
 
 [settings.general]
@@ -6804,7 +6804,7 @@ all = "All"
 ariaLabel = "Super search"
 filtersAriaLabel = "Search filters"
 hint = "Type to search"
-placeholder = "Search Stirling"
+placeholder = "Search Pagewright"
 placeholderShort = "Search"
 showLess = "Show less"
 showMore = "Show {{count}} more"
@@ -6820,7 +6820,7 @@ settings = "Settings"
 tools = "Tools"
 
 [survey]
-title = "Stirling-PDF Survey"
+title = "Pagewright Survey"
 
 [swagger]
 clickHere = "click here"
@@ -7062,7 +7062,7 @@ downloads = "Downloads"
 entryLabel = "Signature Summary"
 filesEvaluated_one = "{{count}} file evaluated"
 filesEvaluated_other = "{{count}} files evaluated"
-footer = "Validated via Stirling PDF"
+footer = "Validated via Pagewright"
 generatedAt = "Generated"
 noPdf = "PDF report will be available after a successful validation."
 page = "Page"
@@ -7278,7 +7278,7 @@ text = "Text"
 addFile = "Add file"
 count_one = "{{count}} file in this portfolio"
 count_other = "{{count}} files in this portfolio"
-import = "Import into Stirling"
+import = "Import into Pagewright"
 importFailed = "This file could not be added to your workspace."
 memberUnavailable = "This file could not be read from the portfolio."
 preview = "Preview"

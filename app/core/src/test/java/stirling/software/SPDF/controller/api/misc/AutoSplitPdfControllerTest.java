@@ -672,6 +672,7 @@ class AutoSplitPdfControllerTest {
                     AutoSplitPdfController.class.getDeclaredField("VALID_QR_CONTENTS");
             f.setAccessible(true);
             Set<String> valid = new HashSet<>((Set<String>) f.get(null));
+            assertTrue(valid.contains("https://github.com/zooboo44/stirling-pdf"));
             assertTrue(valid.contains("https://stirlingpdf.com"));
             assertTrue(valid.contains("https://github.com/Stirling-Tools/Stirling-PDF"));
             assertTrue(valid.contains("https://github.com/Frooodle/Stirling-PDF"));

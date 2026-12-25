@@ -17,7 +17,7 @@ import {
 // editor - all since fixed.
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 const SUBSET = path.join(
   import.meta.dirname,

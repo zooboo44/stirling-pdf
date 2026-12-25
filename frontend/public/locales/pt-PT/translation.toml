@@ -44,7 +44,7 @@ loading = "A carregar..."
 loginAgreementAccept = "Aceitar"
 loginAgreementDecline = "Recusar"
 loginAgreementLoadFailed = "Não foi possível carregar o acordo de login."
-loginAgreementProvider = "Este aviso é fornecido pelo seu administrador, não pela Stirling PDF Inc."
+loginAgreementProvider = "Este aviso é fornecido pelo seu administrador, não pela Pagewright."
 loginAgreementRetry = "Tentar novamente"
 loginAgreementTitle = "Acordo de início de sessão"
 marginTooltip = "Distância entre o número de página e a margem da página."
@@ -541,9 +541,9 @@ roman = "Romano"
 thai = "Tailandês"
 
 [analytics]
-paragraph1 = "O Stirling PDF tem análises opt-in para nos ajudar a melhorar o produto. Não rastreamos quaisquer informações pessoais nem conteúdos de ficheiros."
-paragraph2 = "Por favor considere ativar as análises para ajudar o Stirling-PDF a crescer e permitir-nos compreender melhor os nossos utilizadores."
-title = "Quer ajudar a melhorar o Stirling PDF?"
+paragraph1 = "O Pagewright tem análises opt-in para nos ajudar a melhorar o produto. Não rastreamos quaisquer informações pessoais nem conteúdos de ficheiros."
+paragraph2 = "Por favor considere ativar as análises para ajudar o Pagewright a crescer e permitir-nos compreender melhor os nossos utilizadores."
+title = "Quer ajudar a melhorar o Pagewright?"
 
 [annotate]
 tags = "anotar,realçar,desenhar,marcação,comentário,notas,rever,redline,feedback,ferramentas de marcação,notas adesivas,formas,setas,caixa de texto,mão livre"
@@ -1227,7 +1227,7 @@ savedFailed = "Não foi possível utilizar essa assinatura. Tente outra ou adici
 showLess = "Mostrar menos"
 showMore = "Mostrar mais"
 watermark = "Logótipo atrás da assinatura"
-watermarkInfo = "O logótipo da sua organização, se um administrador tiver carregado um; caso contrário, o logótipo do Stirling PDF, esbatido por trás da assinatura."
+watermarkInfo = "O logótipo da sua organização, se um administrador tiver carregado um; caso contrário, o logótipo do Pagewright, esbatido por trás da assinatura."
 yourName = "O seu nome"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Uma entrada de metadados com traduções"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continuação)"
-footer = "Verificado com Stirling PDF"
+footer = "Verificado com Pagewright"
 page = "Página {{n}}"
 title = "Relatório de acessibilidade"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Gerir preferências"
 title = "Como usamos cookies"
 
 [cookieBanner.popUp.description]
-1 = "Usamos cookies e outras tecnologias para que o Stirling PDF funcione melhor para si, ajudando-nos a melhorar as nossas ferramentas e a continuar a criar funcionalidades de que vai gostar."
+1 = "Usamos cookies e outras tecnologias para que o Pagewright funcione melhor para si, ajudando-nos a melhorar as nossas ferramentas e a continuar a criar funcionalidades de que vai gostar."
 2 = "Se preferir não o fazer, clicar em 'Não, obrigado' ativará apenas os cookies essenciais necessários para manter tudo a funcionar corretamente."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Utilização de cookies"
 title = "Centro de preferências de consentimento"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Estes cookies ajudam-nos a compreender como as nossas ferramentas são usadas, para que possamos focar-nos em criar as funcionalidades que a nossa comunidade mais valoriza. Fique descansado: o Stirling PDF não pode, e nunca irá, rastrear o conteúdo dos documentos com que trabalha."
+description = "Estes cookies ajudam-nos a compreender como as nossas ferramentas são usadas, para que possamos focar-nos em criar as funcionalidades que a nossa comunidade mais valoriza. Fique descansado: o Pagewright não pode, e nunca irá, rastrear o conteúdo dos documentos com que trabalha."
 title = "Análises"
 
 [cookieBanner.preferencesModal.description]
-1 = "O Stirling PDF utiliza cookies e tecnologias semelhantes para melhorar a sua experiência e compreender como as nossas ferramentas são utilizadas. Isto ajuda-nos a melhorar o desempenho, desenvolver as funcionalidades que mais valoriza e fornecer suporte contínuo aos nossos utilizadores."
-2 = "O Stirling PDF não pode, e nunca irá, rastrear ou aceder ao conteúdo dos documentos que utiliza."
+1 = "O Pagewright utiliza cookies e tecnologias semelhantes para melhorar a sua experiência e compreender como as nossas ferramentas são utilizadas. Isto ajuda-nos a melhorar o desempenho, desenvolver as funcionalidades que mais valoriza e fornecer suporte contínuo aos nossos utilizadores."
+2 = "O Pagewright não pode, e nunca irá, rastrear ou aceder ao conteúdo dos documentos que utiliza."
 3 = "A sua privacidade e confiança estão no centro do que fazemos."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Renomear"
 title = "Renomear ficheiro"
 
 [filesPage]
-addedToLibrary = "Adicionado à biblioteca Stirling"
-addingToLibrary = "A adicionar à biblioteca Stirling…"
-addToLibrary = "Adicionar à biblioteca Stirling…"
+addedToLibrary = "Adicionado à biblioteca Pagewright"
+addingToLibrary = "A adicionar à biblioteca Pagewright…"
+addToLibrary = "Adicionar à biblioteca Pagewright…"
 addToLibraryFailed = "Não foi possível adicionar alguns ficheiros"
 addToWorkspace = "Adicionar ao espaço de trabalho"
 addToWorkspaceCount = "Adicionar {{count}} ao espaço de trabalho"
-allFiles = "Biblioteca Stirling"
+allFiles = "Biblioteca Pagewright"
 back = "Voltar"
 backToFolder = "Voltar a {{folder}}"
 backToMyFiles = "Voltar à biblioteca de ficheiros"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Eliminar também {{count}} ficheiro dentro da pasta"
 deleteFolderContents_other = "Eliminar também {{count}} ficheiros dentro da pasta"
 deleteFolderContentsWarning = "Os ficheiros serão removidos permanentemente e não podem ser recuperados."
 deleteFolderError = "Não foi possível eliminar a pasta. Tente novamente."
-deleteFolderKeepHint = "Os ficheiros no interior serão movidos para a biblioteca Stirling."
+deleteFolderKeepHint = "Os ficheiros no interior serão movidos para a biblioteca Pagewright."
 deleteFolderTitle = "Eliminar pasta?"
 deselectAll = "Limpar seleção"
 details = "Detalhes"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "Não foi possível mover {{count}} ficheiros no servi
 moveTo = "Mover para…"
 newFolder = "Nova pasta"
 newFolderStorageDisabled = "O armazenamento de pastas no servidor não está ativado."
-newFolderTabUnavailable = "Mude para a biblioteca Stirling para criar pastas."
+newFolderTabUnavailable = "Mude para a biblioteca Pagewright para criar pastas."
 offlineNoFolderEdits = "A sincronização de pastas do servidor está indisponível - as alterações nas pastas estão desativadas. Verifique o início de sessão e a configuração de armazenamento."
 open = "Abrir"
 openVersionInWorkspace = "Abrir no espaço de trabalho"
@@ -2872,7 +2872,7 @@ recentFiles = "Recentes"
 refresh = "Atualizar"
 refreshNeedsConnection = "Inicie sessão para atualizar a partir do servidor."
 remove = "Eliminar"
-removeLocalFolder = "Desmontar do Stirling"
+removeLocalFolder = "Desmontar do Pagewright"
 removeVersion = "Remover esta versão"
 rename = "Renomear"
 renamed = "Renomeado"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} itens"
 tree = "Pastas"
 unmount = "Desmontar"
 unmountFolderBody = "Desmontar \"{{name}}\"? A pasta e os respetivos ficheiros permanecem no seu disco."
-unmountFolderTitle = "Desmontar do Stirling?"
+unmountFolderTitle = "Desmontar do Pagewright?"
 upload = "Carregar"
 uploadFromMobile = "Carregar a partir do telemóvel"
 versionActions = "Ações da versão"
@@ -2934,7 +2934,7 @@ orphaned = "Não está no disco"
 orphanedHint = "O original em {{path}} desapareceu. Esta cópia está apenas aqui - ao guardá-la, será pedida uma nova localização."
 unavailable = "Indisponível"
 unavailableHintOffline = "A unidade ou partilha onde este ficheiro se encontra não está ligada. Volte a ligá-la para recuperar alterações."
-unavailableHintPermission = "O Stirling não tem permissão para ler esta localização. Conceda acesso nas Definições do Sistema para recuperar alterações."
+unavailableHintPermission = "O Pagewright não tem permissão para ler esta localização. Conceda acesso nas Definições do Sistema para recuperar alterações."
 unavailableHintUnknown = "Não é possível aceder a este ficheiro neste momento. A cópia aqui permanece inalterada."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Nome da pasta"
 
 [filesPage.folderOrigin]
 diskHint = "Uma pasta montada a partir de um diretório no seu disco"
-serverHint = "Uma pasta armazenada no servidor Stirling"
+serverHint = "Uma pasta armazenada no servidor Pagewright"
 virtualHint = "Uma pasta que existe apenas neste browser"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sincronizada com a sua conta, disponível onde quer que inicie ses
 [filesPage.origin]
 all = "Todas as origens"
 cloud = "Nuvem"
-cloudHint = "Armazenado no servidor Stirling"
+cloudHint = "Armazenado no servidor Pagewright"
 diskFileHint = "Armazenado no seu computador"
 diskHint = "Um ficheiro na pasta montada no seu disco"
 local = "Local"
@@ -3444,7 +3444,7 @@ description = "Os participantes atribuídos podem rever e assinar de forma indep
 title = "Assinar por qualquer ordem"
 
 [guestBanner]
-title = "Está a usar o Stirling PDF como convidado!"
+title = "Está a usar o Pagewright como convidado!"
 
 [home.addAttachments]
 desc = "Ver, adicionar, extrair, renomear ou eliminar anexos PDF incorporados"
@@ -3629,7 +3629,7 @@ tags = "combinar,juntar,unir,mesclar,mesclar PDFs,combinar PDFs,juntar PDFs,conc
 title = "Juntar"
 
 [home.mobile]
-brandAlt = "Logótipo do Stirling PDF"
+brandAlt = "Logótipo do Pagewright"
 openFiles = "Abrir ficheiros"
 swipeHint = "Passe para a esquerda ou direita para mudar de vista"
 tools = "Ferramentas"
@@ -3663,7 +3663,7 @@ tags = "organizar,reorganizar,reordenar,dispor páginas,ordenar,mover páginas,e
 title = "Organizar"
 
 [home.pdfTextEditor]
-desc = "Revise e edite exportações JSON do Stirling PDF com edição de texto agrupado e regeneração de PDF"
+desc = "Revise e edite exportações JSON do Pagewright com edição de texto agrupado e regeneração de PDF"
 tags = "editar texto,modificar texto,alterar texto,editar conteúdo,atualizar texto,reescrever,corrigir,emendar,redline,rever,editor de texto,editor de conteúdo"
 title = "Editor de texto PDF"
 
@@ -5290,7 +5290,7 @@ files = "Fich."
 [quickNav]
 account = "Conta"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Navegação rápida"
 notifications = "Notificações"
 reader = "Leitor"
@@ -5705,7 +5705,7 @@ mm = "Milímetros (mm)"
 yd = "Jardas (yd)"
 
 [runLocation]
-title = "Onde pretende executar o Stirling?"
+title = "Onde pretende executar o Pagewright?"
 
 [sanitize]
 desc = "Remover elementos potencialmente nocivos dos ficheiros PDF."
@@ -5851,7 +5851,7 @@ title = "Sobre"
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Comunicar um problema ou sugerir uma melhoria à equipa do Stirling."
+description = "Comunicar um problema ou sugerir uma melhoria à equipa do Pagewright."
 label = "Enviar feedback"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Tudo"
 ariaLabel = "Super pesquisa"
 filtersAriaLabel = "Filtros de pesquisa"
 hint = "Digite para pesquisar"
-placeholder = "Pesquisar no Stirling"
+placeholder = "Pesquisar no Pagewright"
 placeholderShort = "Pesquisar"
 showLess = "Mostrar menos"
 showMore = "Mostrar mais {{count}}"
@@ -6580,7 +6580,7 @@ settings = "Definições"
 tools = "Ferramentas"
 
 [survey]
-title = "Inquérito Stirling-PDF"
+title = "Inquérito Pagewright"
 
 [swagger]
 clickHere = "clique aqui"
@@ -6822,7 +6822,7 @@ downloads = "Transferências"
 entryLabel = "Resumo da assinatura"
 filesEvaluated_one = "{{count}} ficheiro avaliado"
 filesEvaluated_other = "{{count}} ficheiros avaliados"
-footer = "Validado através do Stirling PDF"
+footer = "Validado através do Pagewright"
 generatedAt = "Gerado"
 noPdf = "O relatório PDF estará disponível após uma validação bem-sucedida."
 page = "Página"
@@ -7038,7 +7038,7 @@ text = "Texto"
 addFile = "Adicionar ficheiro"
 count_one = "{{count}} ficheiro neste portefólio"
 count_other = "{{count}} ficheiros neste portefólio"
-import = "Importar para o Stirling"
+import = "Importar para o Pagewright"
 importFailed = "Não foi possível adicionar este ficheiro ao seu espaço de trabalho."
 memberUnavailable = "Não foi possível ler este ficheiro do portefólio."
 preview = "Pré-visualização"

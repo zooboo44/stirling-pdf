@@ -44,7 +44,7 @@ loading = "로딩 중..."
 loginAgreementAccept = "동의"
 loginAgreementDecline = "거부"
 loginAgreementLoadFailed = "로그인 동의서를 불러올 수 없습니다."
-loginAgreementProvider = "이 안내는 Stirling PDF Inc.가 아닌 귀하의 관리자에 의해 제공되었습니다."
+loginAgreementProvider = "이 안내는 Pagewright가 아닌 귀하의 관리자에 의해 제공되었습니다."
 loginAgreementRetry = "다시 시도"
 loginAgreementTitle = "로그인 동의"
 marginTooltip = "페이지 번호와 페이지 가장자리 사이의 거리입니다."
@@ -541,9 +541,9 @@ roman = "로마자"
 thai = "태국어"
 
 [analytics]
-paragraph1 = "Stirling PDF에는 제품 개선에 도움이 되는 선택형 분석 기능이 있습니다. 개인 정보나 파일 내용은 추적하지 않습니다."
-paragraph2 = "Stirling-PDF의 성장을 돕고 사용자를 더 잘 이해할 수 있도록 분석 기능 활성화를 고려해주세요."
-title = "Stirling PDF를 더 좋게 만드는 데 도움을 주시겠습니까?"
+paragraph1 = "Pagewright에는 제품 개선에 도움이 되는 선택형 분석 기능이 있습니다. 개인 정보나 파일 내용은 추적하지 않습니다."
+paragraph2 = "Pagewright의 성장을 돕고 사용자를 더 잘 이해할 수 있도록 분석 기능 활성화를 고려해주세요."
+title = "Pagewright를 더 좋게 만드는 데 도움을 주시겠습니까?"
 
 [annotate]
 tags = "주석,강조 표시,그리기,마크업,댓글,메모,검토,레드라인,피드백,마크업 도구,스티커 메모,도형,화살표,텍스트 상자,자유 그리기"
@@ -1227,7 +1227,7 @@ savedFailed = "해당 서명을 사용할 수 없습니다. 다른 것을 시도
 showLess = "간단히"
 showMore = "더 보기"
 watermark = "서명 뒤 로고"
-watermarkInfo = "관리자가 업로드한 경우 조직의 로고, 없으면 Stirling PDF 로고가 서명 뒤에 옅게 표시됩니다."
+watermarkInfo = "관리자가 업로드한 경우 조직의 로고, 없으면 Pagewright 로고가 서명 뒤에 옅게 표시됩니다."
 yourName = "이름"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "번역이 포함된 메타데이터 항목"
 
 [checkAccessibility.pdf]
 continued = "{{name}}(계속)"
-footer = "Stirling PDF로 검사함"
+footer = "Pagewright로 검사함"
 page = "{{n}}페이지"
 title = "접근성 보고서"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "환경설정 관리"
 title = "쿠키 사용 방식"
 
 [cookieBanner.popUp.description]
-1 = "Stirling PDF가 더 잘 작동하도록 쿠키 및 기타 기술을 사용합니다. 이를 통해 도구를 개선하고 사용자가 좋아할 기능을 계속 구축할 수 있습니다."
+1 = "Pagewright가 더 잘 작동하도록 쿠키 및 기타 기술을 사용합니다. 이를 통해 도구를 개선하고 사용자가 좋아할 기능을 계속 구축할 수 있습니다."
 2 = "원하지 않으면 '괜찮습니다'를 클릭하면 원활한 작동에 필요한 필수 쿠키만 활성화됩니다."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "쿠키 사용"
 title = "동의 환경설정 센터"
 
 [cookieBanner.preferencesModal.analytics]
-description = "이 쿠키는 도구가 어떻게 사용되는지 이해하는 데 도움이 되어 커뮤니티가 가장 중요하게 여기는 기능 구축에 집중할 수 있습니다. 안심하세요. Stirling PDF는 사용자가 작업하는 문서의 내용을 추적할 수 없으며 결코 추적하지 않습니다."
+description = "이 쿠키는 도구가 어떻게 사용되는지 이해하는 데 도움이 되어 커뮤니티가 가장 중요하게 여기는 기능 구축에 집중할 수 있습니다. 안심하세요. Pagewright는 사용자가 작업하는 문서의 내용을 추적할 수 없으며 결코 추적하지 않습니다."
 title = "분석"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF는 쿠키와 유사 기술을 사용하여 여러분의 경험을 향상하고 도구 사용 방식을 이해합니다. 이는 성능 개선, 중요한 기능 개발, 지속적인 사용자 지원에 도움이 됩니다."
-2 = "Stirling PDF는 사용자가 사용하는 문서의 내용을 추적하거나 접근할 수 없으며, 결코 그렇게 하지 않습니다."
+1 = "Pagewright는 쿠키와 유사 기술을 사용하여 여러분의 경험을 향상하고 도구 사용 방식을 이해합니다. 이는 성능 개선, 중요한 기능 개발, 지속적인 사용자 지원에 도움이 됩니다."
+2 = "Pagewright는 사용자가 사용하는 문서의 내용을 추적하거나 접근할 수 없으며, 결코 그렇게 하지 않습니다."
 3 = "여러분의 프라이버시와 신뢰는 우리의 핵심 가치입니다."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "이름 변경"
 title = "파일 이름 변경"
 
 [filesPage]
-addedToLibrary = "Stirling 라이브러리에 추가됨"
-addingToLibrary = "Stirling 라이브러리에 추가하는 중…"
-addToLibrary = "Stirling 라이브러리에 추가…"
+addedToLibrary = "Pagewright 라이브러리에 추가됨"
+addingToLibrary = "Pagewright 라이브러리에 추가하는 중…"
+addToLibrary = "Pagewright 라이브러리에 추가…"
 addToLibraryFailed = "일부 파일을 추가할 수 없습니다"
 addToWorkspace = "작업 공간에 추가"
 addToWorkspaceCount = "{{count}}개를 작업 공간에 추가"
-allFiles = "Stirling 라이브러리"
+allFiles = "Pagewright 라이브러리"
 back = "뒤로"
 backToFolder = "{{folder}}로 돌아가기"
 backToMyFiles = "파일 라이브러리로 돌아가기"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "폴더 안의 파일 {{count}}개도 삭제"
 deleteFolderContents_other = "폴더 안의 파일 {{count}}개도 삭제"
 deleteFolderContentsWarning = "파일은 영구적으로 제거되며 복구할 수 없습니다."
 deleteFolderError = "폴더를 삭제할 수 없습니다. 다시 시도하세요."
-deleteFolderKeepHint = "안의 파일은 Stirling 라이브러리로 이동됩니다."
+deleteFolderKeepHint = "안의 파일은 Pagewright 라이브러리로 이동됩니다."
 deleteFolderTitle = "폴더를 삭제할까요?"
 deselectAll = "선택 해제"
 details = "세부정보"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "서버에서 파일 {{count}}개를 이동할 수 없
 moveTo = "이동…"
 newFolder = "새 폴더"
 newFolderStorageDisabled = "서버 폴더 저장소가 활성화되어 있지 않습니다."
-newFolderTabUnavailable = "폴더를 만들려면 Stirling 라이브러리로 전환하세요."
+newFolderTabUnavailable = "폴더를 만들려면 Pagewright 라이브러리로 전환하세요."
 offlineNoFolderEdits = "서버 폴더 동기화를 사용할 수 없어 폴더 변경이 비활성화되었습니다. 로그인과 저장소 구성을 확인하세요."
 open = "열기"
 openVersionInWorkspace = "작업 공간에서 열기"
@@ -2872,7 +2872,7 @@ recentFiles = "최근 항목"
 refresh = "새로 고침"
 refreshNeedsConnection = "서버에서 새로고침하려면 로그인하세요."
 remove = "삭제"
-removeLocalFolder = "Stirling에서 마운트 해제"
+removeLocalFolder = "Pagewright에서 마운트 해제"
 removeVersion = "이 버전 제거"
 rename = "이름 변경"
 renamed = "이름 변경됨"
@@ -2891,7 +2891,7 @@ summary_other = "항목 {{count}}개"
 tree = "폴더"
 unmount = "마운트 해제"
 unmountFolderBody = "\"{{name}}\"을(를) 마운트 해제할까요? 폴더와 파일은 디스크에 그대로 남습니다."
-unmountFolderTitle = "Stirling에서 마운트 해제할까요?"
+unmountFolderTitle = "Pagewright에서 마운트 해제할까요?"
 upload = "업로드"
 uploadFromMobile = "모바일에서 업로드"
 versionActions = "버전 작업"
@@ -2934,7 +2934,7 @@ orphaned = "디스크에 없음"
 orphanedHint = "{{path}}의 원본이 사라졌습니다. 이 복사본만 여기에 있습니다. 저장하면 새 위치를 요청합니다."
 unavailable = "사용할 수 없음"
 unavailableHintOffline = "이 파일이 있는 드라이브 또는 공유가 연결되어 있지 않습니다. 변경 사항을 다시 가져오려면 다시 연결하세요."
-unavailableHintPermission = "Stirling이 이 위치를 읽을 권한이 없습니다. 변경 사항을 다시 가져오려면 시스템 설정에서 접근 권한을 부여하세요."
+unavailableHintPermission = "Pagewright이 이 위치를 읽을 권한이 없습니다. 변경 사항을 다시 가져오려면 시스템 설정에서 접근 권한을 부여하세요."
 unavailableHintUnknown = "현재 이 파일에 접근할 수 없습니다. 여기에 있는 복사본은 변경되지 않았습니다."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "폴더 이름"
 
 [filesPage.folderOrigin]
 diskHint = "디스크의 디렉터리에서 마운트된 폴더"
-serverHint = "Stirling 서버에 저장된 폴더"
+serverHint = "Pagewright 서버에 저장된 폴더"
 virtualHint = "이 브라우저에만 존재하는 폴더"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "계정에 동기화되며, 로그인한 모든 곳에서 사용할
 [filesPage.origin]
 all = "모든 원본"
 cloud = "클라우드"
-cloudHint = "Stirling 서버에 저장됨"
+cloudHint = "Pagewright 서버에 저장됨"
 diskFileHint = "컴퓨터에 저장됨"
 diskHint = "디스크의 마운트된 폴더에 있는 파일"
 local = "로컬"
@@ -3444,7 +3444,7 @@ description = "지정된 참가자는 어떤 순서로든 독립적으로 검토
 title = "순서와 관계없이 서명"
 
 [guestBanner]
-title = "Stirling PDF를 게스트로 사용 중입니다!"
+title = "Pagewright를 게스트로 사용 중입니다!"
 
 [home.addAttachments]
 desc = "내장된 PDF 첨부 파일을 보기, 추가, 추출, 이름 변경 또는 삭제합니다"
@@ -3629,7 +3629,7 @@ tags = "결합,연결,합치기,병합,PDF 병합,PDF 결합,PDF 연결,연결,�
 title = "병합"
 
 [home.mobile]
-brandAlt = "Stirling PDF 로고"
+brandAlt = "Pagewright 로고"
 openFiles = "파일 열기"
 swipeHint = "좌우로 스와이프하여 보기 전환"
 tools = "도구"
@@ -3663,7 +3663,7 @@ tags = "정리,재배열,순서 변경,페이지 배치,정렬,페이지 이동,
 title = "정리"
 
 [home.pdfTextEditor]
-desc = "그룹화된 텍스트 편집과 PDF 재생성으로 Stirling PDF의 JSON 내보내기를 검토하고 편집하세요"
+desc = "그룹화된 텍스트 편집과 PDF 재생성으로 Pagewright의 JSON 내보내기를 검토하고 편집하세요"
 tags = "텍스트 편집,텍스트 수정,텍스트 변경,콘텐츠 편집,텍스트 업데이트,다시 쓰기,수정,개정,수정 표시,개정,텍스트 편집기,콘텐츠 편집기"
 title = "PDF 텍스트 편집기"
 
@@ -5290,7 +5290,7 @@ files = "파일"
 [quickNav]
 account = "계정"
 editor = "편집기"
-home = "Stirling"
+home = "Pagewright"
 landmark = "빠른 탐색"
 notifications = "알림"
 reader = "리더"
@@ -5705,7 +5705,7 @@ mm = "밀리미터(mm)"
 yd = "야드(yd)"
 
 [runLocation]
-title = "Stirling을 어디에서 실행하시겠습니까?"
+title = "Pagewright을 어디에서 실행하시겠습니까?"
 
 [sanitize]
 desc = "PDF 파일에서 잠재적으로 유해한 요소를 제거합니다."
@@ -5851,7 +5851,7 @@ title = "정보"
 label = "피드백"
 
 [settings.feedback.send]
-description = "문제를 보고하거나 개선 사항을 Stirling 팀에 제안하세요."
+description = "문제를 보고하거나 개선 사항을 Pagewright 팀에 제안하세요."
 label = "피드백 보내기"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "전체"
 ariaLabel = "슈퍼 검색"
 filtersAriaLabel = "검색 필터"
 hint = "검색하려면 입력하세요"
-placeholder = "Stirling 검색"
+placeholder = "Pagewright 검색"
 placeholderShort = "검색"
 showLess = "간단히 보기"
 showMore = "{{count}}개 더 보기"
@@ -6580,7 +6580,7 @@ settings = "설정"
 tools = "도구"
 
 [survey]
-title = "Stirling-PDF 설문조사"
+title = "Pagewright 설문조사"
 
 [swagger]
 clickHere = "여기를 클릭하세요"
@@ -6822,7 +6822,7 @@ downloads = "다운로드"
 entryLabel = "서명 요약"
 filesEvaluated_one = "{{count}}개 파일 평가됨"
 filesEvaluated_other = "{{count}}개 파일 평가됨"
-footer = "Stirling PDF로 검증됨"
+footer = "Pagewright로 검증됨"
 generatedAt = "생성 시각"
 noPdf = "검증이 성공하면 PDF 보고서를 사용할 수 있습니다."
 page = "페이지"
@@ -7038,7 +7038,7 @@ text = "텍스트"
 addFile = "파일 추가"
 count_one = "이 포트폴리오에 {{count}}개 파일"
 count_other = "이 포트폴리오에 {{count}}개 파일"
-import = "Stirling으로 가져오기"
+import = "Pagewright으로 가져오기"
 importFailed = "이 파일을 작업 영역에 추가할 수 없습니다."
 memberUnavailable = "이 파일을 포트폴리오에서 읽을 수 없습니다."
 preview = "미리 보기"

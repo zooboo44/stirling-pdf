@@ -110,7 +110,7 @@ export function FileDetailsActions({
                   disabled={saveToServerDisabled}
                   onClick={() => onSaveToServer?.(localOnlyFiles)}
                 >
-                  {t("filesPage.addToLibrary", "Add to Stirling library…")}
+                  {t("filesPage.addToLibrary", "Add to Pagewright library…")}
                 </Menu.Item>
               </Tooltip>
             )}

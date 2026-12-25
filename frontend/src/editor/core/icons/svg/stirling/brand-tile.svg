@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect width="24" height="24" rx="5.4" fill="var(--c-brand-mark)" />
+  <g transform="translate(5.74 5.04) scale(0.1762)">
+    <path d="M0 0L33 20V79L0 59Z" fill="white" fill-opacity="0.65" />
+    <path d="M38 20L71 0V59L38 79Z" fill="white" />
+  </g>
+</svg>

@@ -10,7 +10,7 @@ import path from "path";
 
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 /** The viewer zoom the page is opened at. */

@@ -1,4 +1,4 @@
-# Stirling-PDF Base Image
+# Pagewright Base Image
 # Pre-built tools: Ghostscript, QPDF, Python venv with OCR packages
 # This image is reused by Dockerfile and Dockerfile.fat to avoid rebuilding tools on every app release
 
@@ -299,7 +299,7 @@ RUN set -eux; \
     fc-cache -f
 
 # Metadata labels - base image
-LABEL org.opencontainers.image.title="Stirling-PDF Base" \
+LABEL org.opencontainers.image.title="Pagewright Base" \
       org.opencontainers.image.description="Pre-built base image with Ghostscript, QPDF, OCRmyPDF and dependencies" \
       org.opencontainers.image.source="https://github.com/zooboo44/stirling-pdf" \
       org.opencontainers.image.licenses="MIT" \

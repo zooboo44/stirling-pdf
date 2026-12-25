@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
  *
  * <p>On Jetty, Spring Boot's {@link CompressionHandler} leaves its request-decompression rules
  * empty, so every compressed request body is inflated before any size limit sees it: a few MB on
- * the wire can become gigabytes. No Stirling-PDF client compresses request bodies.
+ * the wire can become gigabytes. No Pagewright client compresses request bodies.
  */
 @Configuration
 public class JettyCompressionConfig {

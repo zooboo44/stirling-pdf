@@ -6,7 +6,7 @@ import path from "path";
 // Changes made across the whole document from the side panel.
 const SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 interface RunView {

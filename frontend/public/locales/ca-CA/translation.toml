@@ -44,7 +44,7 @@ loading = "Carregant..."
 loginAgreementAccept = "Accepta"
 loginAgreementDecline = "Rebutja"
 loginAgreementLoadFailed = "No s'ha pogut carregar l'acord d'inici de sessió."
-loginAgreementProvider = "Aquest avís és proporcionat pel vostre administrador, no per Stirling PDF Inc."
+loginAgreementProvider = "Aquest avís és proporcionat pel vostre administrador, no per Pagewright."
 loginAgreementRetry = "Torna-ho a provar"
 loginAgreementTitle = "Acord d'inici de sessió"
 marginTooltip = "Distància entre el número de pàgina i la vora de la pàgina."
@@ -541,9 +541,9 @@ roman = "Romà"
 thai = "Tailandès"
 
 [analytics]
-paragraph1 = "Stirling PDF té analítiques opcionals per ajudar-nos a millorar el producte. No fem seguiment de cap informació personal ni del contingut dels fitxers."
-paragraph2 = "Si us plau, considera habilitar les analítiques per ajudar Stirling PDF a créixer i permetre'ns entendre millor els nostres usuaris."
-title = "Vols ajudar a fer que Stirling PDF sigui millor?"
+paragraph1 = "Pagewright té analítiques opcionals per ajudar-nos a millorar el producte. No fem seguiment de cap informació personal ni del contingut dels fitxers."
+paragraph2 = "Si us plau, considera habilitar les analítiques per ajudar Pagewright a créixer i permetre'ns entendre millor els nostres usuaris."
+title = "Vols ajudar a fer que Pagewright sigui millor?"
 
 [annotate]
 tags = "anotar,ressaltar,dibuixar,marcatge,comentari,notes,revisió,redline,feedback,eines de marcatge,notes adhesives,formes,fletxes,quadre de text,mà alçada"
@@ -1227,7 +1227,7 @@ savedFailed = "Aquesta signatura no s'ha pogut utilitzar. Prova'n una altra o af
 showLess = "Mostra'n menys"
 showMore = "Mostra'n més"
 watermark = "Logotip darrere de la signatura"
-watermarkInfo = "El logotip de la teva organització si un administrador n'ha pujat un; altrament, el logotip de Stirling PDF, esvaït darrere la signatura."
+watermarkInfo = "El logotip de la teva organització si un administrador n'ha pujat un; altrament, el logotip de Pagewright, esvaït darrere la signatura."
 yourName = "El teu nom"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "Una entrada de metadades amb traduccions"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continua)"
-footer = "Comprovat amb Stirling PDF"
+footer = "Comprovat amb Pagewright"
 page = "Pàgina {{n}}"
 title = "Informe d'accessibilitat"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "Gestiona les preferències"
 title = "Com fem servir les galetes"
 
 [cookieBanner.popUp.description]
-1 = "Utilitzem cookies i altres tecnologies per fer que Stirling PDF funcioni millor per a tu, ajudant-nos a millorar les nostres eines i a continuar creant funcions que t'agradaran."
+1 = "Utilitzem cookies i altres tecnologies per fer que Pagewright funcioni millor per a tu, ajudant-nos a millorar les nostres eines i a continuar creant funcions que t'agradaran."
 2 = "Si prefereixes que no, en fer clic a 'No Thanks' només s'activaran les cookies essencials necessàries perquè tot funcioni correctament."
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "Ús de galetes"
 title = "Centre de preferències de consentiment"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Aquestes cookies ens ajuden a entendre com s'utilitzen les nostres eines, de manera que ens podem centrar a crear les funcions que més valora la nostra comunitat. Tingues la seguretat que Stirling PDF no pot ni podrà mai fer seguiment del contingut dels documents amb què treballes."
+description = "Aquestes cookies ens ajuden a entendre com s'utilitzen les nostres eines, de manera que ens podem centrar a crear les funcions que més valora la nostra comunitat. Tingues la seguretat que Pagewright no pot ni podrà mai fer seguiment del contingut dels documents amb què treballes."
 title = "Analítica"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF utilitza galetes i tecnologies similars per millorar la vostra experiència i entendre com s'utilitzen les nostres eines. Això ens ajuda a millorar el rendiment, desenvolupar les funcionalitats que més us importen i oferir suport continu als nostres usuaris."
-2 = "Stirling PDF no pot, ni podrà mai, fer seguiment ni accedir al contingut dels documents que utilitzes."
+1 = "Pagewright utilitza galetes i tecnologies similars per millorar la vostra experiència i entendre com s'utilitzen les nostres eines. Això ens ajuda a millorar el rendiment, desenvolupar les funcionalitats que més us importen i oferir suport continu als nostres usuaris."
+2 = "Pagewright no pot, ni podrà mai, fer seguiment ni accedir al contingut dels documents que utilitzes."
 3 = "La vostra privadesa i confiança són al cor del que fem."
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "Canvia el nom"
 title = "Canvia el nom del fitxer"
 
 [filesPage]
-addedToLibrary = "Afegit a la biblioteca de Stirling"
-addingToLibrary = "S'està afegint a la biblioteca de Stirling…"
-addToLibrary = "Afegeix a la biblioteca de Stirling…"
+addedToLibrary = "Afegit a la biblioteca de Pagewright"
+addingToLibrary = "S'està afegint a la biblioteca de Pagewright…"
+addToLibrary = "Afegeix a la biblioteca de Pagewright…"
 addToLibraryFailed = "Alguns fitxers no s'han pogut afegir"
 addToWorkspace = "Afegeix a l'espai de treball"
 addToWorkspaceCount = "Afegeix {{count}} a l'espai de treball"
-allFiles = "Biblioteca de Stirling"
+allFiles = "Biblioteca de Pagewright"
 back = "Enrere"
 backToFolder = "Torna a {{folder}}"
 backToMyFiles = "Torna a la biblioteca de fitxers"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Suprimeix també {{count}} fitxer dins de la carpeta
 deleteFolderContents_other = "Suprimeix també {{count}} fitxers dins de la carpeta"
 deleteFolderContentsWarning = "Els fitxers s'eliminaran de manera permanent i no es podran recuperar."
 deleteFolderError = "No s'ha pogut suprimir la carpeta. Torna-ho a provar."
-deleteFolderKeepHint = "Els fitxers de dins es mouran a la biblioteca de Stirling."
+deleteFolderKeepHint = "Els fitxers de dins es mouran a la biblioteca de Pagewright."
 deleteFolderTitle = "Vols suprimir la carpeta?"
 deselectAll = "Neteja la selecció"
 details = "Detalls"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} fitxers no s'han pogut moure al servidor (s
 moveTo = "Mou a…"
 newFolder = "Carpeta nova"
 newFolderStorageDisabled = "L'emmagatzematge de carpetes del servidor no està activat."
-newFolderTabUnavailable = "Canvia a la biblioteca de Stirling per crear carpetes."
+newFolderTabUnavailable = "Canvia a la biblioteca de Pagewright per crear carpetes."
 offlineNoFolderEdits = "La sincronització de carpetes amb el servidor no està disponible: els canvis en carpetes estan desactivats. Comprova l'inici de sessió i la configuració d'emmagatzematge."
 open = "Obre"
 openVersionInWorkspace = "Obre a l'espai de treball"
@@ -2872,7 +2872,7 @@ recentFiles = "Recents"
 refresh = "Actualitza"
 refreshNeedsConnection = "Inicieu la sessió per actualitzar des del servidor."
 remove = "Suprimeix"
-removeLocalFolder = "Desmunta de Stirling"
+removeLocalFolder = "Desmunta de Pagewright"
 removeVersion = "Suprimeix aquesta versió"
 rename = "Canvia el nom"
 renamed = "Reanomenat"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} elements"
 tree = "Carpetes"
 unmount = "Desmunta"
 unmountFolderBody = "Voleu desmuntar \"{{name}}\"? La carpeta i els seus fitxers romandran al disc."
-unmountFolderTitle = "Voleu desmuntar de Stirling?"
+unmountFolderTitle = "Voleu desmuntar de Pagewright?"
 upload = "Puja"
 uploadFromMobile = "Puja des del mòbil"
 versionActions = "Accions de la versió"
@@ -2934,7 +2934,7 @@ orphaned = "No és al disc"
 orphanedHint = "L'original a {{path}} ha desaparegut. Aquesta còpia només és aquí; en desar-la es demanarà una ubicació nova."
 unavailable = "No disponible"
 unavailableHintOffline = "La unitat o compartició on és aquest fitxer no està connectada. Torneu-la a connectar per recuperar els canvis."
-unavailableHintPermission = "Stirling no té permís per llegir aquesta ubicació. Concediu-hi accés a la configuració del sistema per recuperar els canvis."
+unavailableHintPermission = "Pagewright no té permís per llegir aquesta ubicació. Concediu-hi accés a la configuració del sistema per recuperar els canvis."
 unavailableHintUnknown = "No es pot accedir a aquest fitxer ara mateix. La còpia d'aquí no ha canviat."
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "Nom de la carpeta"
 
 [filesPage.folderOrigin]
 diskHint = "Una carpeta muntada des d'un directori del vostre disc"
-serverHint = "Una carpeta emmagatzemada al servidor Stirling"
+serverHint = "Una carpeta emmagatzemada al servidor Pagewright"
 virtualHint = "Una carpeta que només existeix en aquest navegador"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "Sincronitzada amb el vostre compte, disponible allà on inicieu la
 [filesPage.origin]
 all = "Totes les fonts"
 cloud = "Núvol"
-cloudHint = "Emmagatzemat al servidor de Stirling"
+cloudHint = "Emmagatzemat al servidor de Pagewright"
 diskFileHint = "Emmagatzemat a l'ordinador"
 diskHint = "Un fitxer a la carpeta muntada del vostre disc"
 local = "Local"
@@ -3444,7 +3444,7 @@ description = "Els participants assignats poden revisar i signar de manera indep
 title = "Signatura en qualsevol ordre"
 
 [guestBanner]
-title = "Esteu utilitzant Stirling PDF com a convidat!"
+title = "Esteu utilitzant Pagewright com a convidat!"
 
 [home.addAttachments]
 desc = "Visualitza, afegeix, extreu, canvia el nom o suprimeix adjunts PDF incrustats"
@@ -3629,7 +3629,7 @@ tags = "combinar,unir,ajuntar,fusionar,fusionar PDFs,combinar PDFs,unir PDFs,con
 title = "Fusiona"
 
 [home.mobile]
-brandAlt = "Logotip de Stirling PDF"
+brandAlt = "Logotip de Pagewright"
 openFiles = "Obre fitxers"
 swipeHint = "Llisca a l'esquerra o a la dreta per canviar de vista"
 tools = "Eines"
@@ -3663,7 +3663,7 @@ tags = "organitzar,reordenar,canviar ordre,organitzar pàgines,ordenar,moure pà
 title = "Organitza"
 
 [home.pdfTextEditor]
-desc = "Revisa i edita exportacions JSON de Stirling PDF amb edició de text agrupada i regeneració del PDF"
+desc = "Revisa i edita exportacions JSON de Pagewright amb edició de text agrupada i regeneració del PDF"
 tags = "editar text,modificar text,canviar text,editar contingut,actualitzar text,reescriure,corregir,esmenar,redline,revisar,editor de text,editor de contingut"
 title = "Editor de text PDF"
 
@@ -5290,7 +5290,7 @@ files = "Fitxers"
 [quickNav]
 account = "Compte"
 editor = "Editor"
-home = "Stirling"
+home = "Pagewright"
 landmark = "Navegació ràpida"
 notifications = "Notificacions"
 reader = "Lector"
@@ -5705,7 +5705,7 @@ mm = "Mil·límetres (mm)"
 yd = "Iardes (yd)"
 
 [runLocation]
-title = "On vols executar Stirling?"
+title = "On vols executar Pagewright?"
 
 [sanitize]
 desc = "Elimina elements potencialment nocius dels fitxers PDF."
@@ -5851,7 +5851,7 @@ title = "Quant a"
 label = "Comentaris"
 
 [settings.feedback.send]
-description = "Informa d'un problema o proposa una millora a l'equip de Stirling."
+description = "Informa d'un problema o proposa una millora a l'equip de Pagewright."
 label = "Envia comentaris"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "Tot"
 ariaLabel = "Supercerca"
 filtersAriaLabel = "Filtres de cerca"
 hint = "Escriu per cercar"
-placeholder = "Cerca a Stirling"
+placeholder = "Cerca a Pagewright"
 placeholderShort = "Cerca"
 showLess = "Mostra menys"
 showMore = "Mostra {{count}} més"
@@ -6580,7 +6580,7 @@ settings = "Configuració"
 tools = "Eines"
 
 [survey]
-title = "Enquesta de Stirling-PDF"
+title = "Enquesta de Pagewright"
 
 [swagger]
 clickHere = "fes clic aquí"
@@ -6822,7 +6822,7 @@ downloads = "Descàrregues"
 entryLabel = "Resum de la signatura"
 filesEvaluated_one = "{{count}} fitxer avaluat"
 filesEvaluated_other = "{{count}} fitxers avaluats"
-footer = "Validat amb Stirling PDF"
+footer = "Validat amb Pagewright"
 generatedAt = "Generat"
 noPdf = "L'informe PDF estarà disponible després d'una validació correcta."
 page = "Pàgina"
@@ -7038,7 +7038,7 @@ text = "Text"
 addFile = "Afegeix un fitxer"
 count_one = "{{count}} fitxer en aquest portafolis"
 count_other = "{{count}} fitxers en aquest portafolis"
-import = "Importa a Stirling"
+import = "Importa a Pagewright"
 importFailed = "Aquest fitxer no s’ha pogut afegir al teu espai de treball."
 memberUnavailable = "Aquest fitxer no s’ha pogut llegir des del portafolis."
 preview = "Previsualització"

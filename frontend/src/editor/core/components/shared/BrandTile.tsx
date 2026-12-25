@@ -8,5 +8,5 @@ interface BrandTileProps {
 
 /** The mark in a rounded square. Decorative: call sites carry the accessible name. */
 export function BrandTile({ size, className }: BrandTileProps) {
-  return <Icon name="stirling-tile" size={size} className={className} />;
+  return <Icon name="brand-tile" size={size} className={className} />;
 }

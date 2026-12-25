@@ -29,10 +29,10 @@ const ROOT = path.resolve(HERE, "..");
 export const THEME = {
   width: 1200,
   height: 630,
-  // background red gradient (sampled from the originals)
-  bgTop: "#7b2727",
-  bgMid: "#b3352e",
-  bgBottom: "#c64040",
+  // background teal gradient
+  bgTop: "#0f4344",
+  bgMid: "#17696a",
+  bgBottom: "#2a8a86",
   bgAngle: 162, // deg
   // white diagonal in the top-right; vertices (cutTopX,0) (W,0) (W,cutRightY)
   cutTopX: 527,
@@ -106,9 +106,7 @@ export async function resolveIcon(icon) {
 // ---- html template ---------------------------------------------------------
 async function buildHtml({ name, description, iconSvg, theme }) {
   const t = theme;
-  const lockup = await fs.readFile(
-    path.join(HERE, "og-assets/stirling-lockup.png"),
-  );
+  const lockup = await fs.readFile(path.join(HERE, "og-assets/lockup.png"));
   const lockupUri = `data:image/png;base64,${lockup.toString("base64")}`;
   return `<!doctype html><html><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -44,7 +44,7 @@ loading = "लोड हो रहा है..."
 loginAgreementAccept = "स्वीकार करें"
 loginAgreementDecline = "अस्वीकार करें"
 loginAgreementLoadFailed = "लॉगिन अनुबंध लोड नहीं किया जा सका।"
-loginAgreementProvider = "यह सूचना आपके व्यवस्थापक द्वारा प्रदान की गई है, Stirling PDF Inc. द्वारा नहीं।"
+loginAgreementProvider = "यह सूचना आपके व्यवस्थापक द्वारा प्रदान की गई है, Pagewright द्वारा नहीं।"
 loginAgreementRetry = "पुनः प्रयास करें"
 loginAgreementTitle = "लॉगिन समझौता"
 marginTooltip = "पृष्ठ संख्या और पृष्ठ की किनारी के बीच की दूरी।"
@@ -541,9 +541,9 @@ roman = "रोमन"
 thai = "थाई"
 
 [analytics]
-paragraph1 = "Stirling PDF में product को बेहतर बनाने में हमारी मदद के लिए opt-in analytics है। हम कोई personal information या file contents track नहीं करते।"
-paragraph2 = "कृपया Stirling-PDF को बढ़ने में मदद करने और हमें अपने उपयोगकर्ताओं को बेहतर समझने के लिए विश्लेषण सक्षम करने पर विचार करें।"
-title = "क्या आप Stirling PDF को बेहतर बनाने में मदद करना चाहते हैं?"
+paragraph1 = "Pagewright में product को बेहतर बनाने में हमारी मदद के लिए opt-in analytics है। हम कोई personal information या file contents track नहीं करते।"
+paragraph2 = "कृपया Pagewright को बढ़ने में मदद करने और हमें अपने उपयोगकर्ताओं को बेहतर समझने के लिए विश्लेषण सक्षम करने पर विचार करें।"
+title = "क्या आप Pagewright को बेहतर बनाने में मदद करना चाहते हैं?"
 
 [annotate]
 tags = "एनोटेट,हाइलाइट,ड्रॉ,मार्कअप,टिप्पणी,नोट्स,समीक्षा,रेडलाइन,फ़ीडबैक,मार्कअप टूल्स,स्टिकी नोट्स,आकृतियाँ,तीर,टेक्स्ट बॉक्स,फ्रीहैंड"
@@ -1227,7 +1227,7 @@ savedFailed = "उस हस्ताक्षर का उपयोग नह�
 showLess = "कम दिखाएँ"
 showMore = "और दिखाएँ"
 watermark = "हस्ताक्षर के पीछे लोगो"
-watermarkInfo = "यदि किसी एडमिन ने अपलोड किया है तो आपके संगठन का लोगो, अन्यथा Stirling PDF लोगो, हस्ताक्षर के पीछे फीका दिखता है।"
+watermarkInfo = "यदि किसी एडमिन ने अपलोड किया है तो आपके संगठन का लोगो, अन्यथा Pagewright लोगो, हस्ताक्षर के पीछे फीका दिखता है।"
 yourName = "आपका नाम"
 
 [certSign.appearance.options]
@@ -1674,7 +1674,7 @@ translatedMetadata = "अनुवादों सहित एक मेटा�
 
 [checkAccessibility.pdf]
 continued = "{{name}} (जारी)"
-footer = "Stirling PDF से जाँचा गया"
+footer = "Pagewright से जाँचा गया"
 page = "पृष्ठ {{n}}"
 title = "एक्सेसिबिलिटी रिपोर्ट"
 
@@ -2190,7 +2190,7 @@ showPreferencesBtn = "प्राथमिकताएँ प्रबंधि
 title = "हम कुकीज़ का उपयोग कैसे करते हैं"
 
 [cookieBanner.popUp.description]
-1 = "हम Stirling PDF को आपके लिए बेहतर बनाने के लिए cookies और अन्य technologies का उपयोग करते हैं—इससे हमें अपने tools सुधारने और वे features बनाते रहने में मदद मिलती है जो आपको पसंद आएँगे।"
+1 = "हम Pagewright को आपके लिए बेहतर बनाने के लिए cookies और अन्य technologies का उपयोग करते हैं—इससे हमें अपने tools सुधारने और वे features बनाते रहने में मदद मिलती है जो आपको पसंद आएँगे।"
 2 = "यदि आप ऐसा नहीं चाहते, तो 'No Thanks' क्लिक करने पर केवल आवश्यक cookies सक्षम होंगी जो चीज़ों को सुचारू रूप से चलाए रखने के लिए जरूरी हैं।"
 
 [cookieBanner.preferencesModal]
@@ -2203,12 +2203,12 @@ subtitle = "कुकी उपयोग"
 title = "सहमति प्राथमिकताएँ केंद्र"
 
 [cookieBanner.preferencesModal.analytics]
-description = "ये cookies हमें समझने में मदद करती हैं कि हमारे tools कैसे उपयोग किए जा रहे हैं, ताकि हम उन features पर ध्यान दे सकें जिन्हें हमारी community सबसे अधिक महत्व देती है। निश्चिंत रहें—Stirling PDF आपके द्वारा काम किए जाने वाले documents की content track नहीं कर सकता और कभी नहीं करेगा।"
+description = "ये cookies हमें समझने में मदद करती हैं कि हमारे tools कैसे उपयोग किए जा रहे हैं, ताकि हम उन features पर ध्यान दे सकें जिन्हें हमारी community सबसे अधिक महत्व देती है। निश्चिंत रहें—Pagewright आपके द्वारा काम किए जाने वाले documents की content track नहीं कर सकता और कभी नहीं करेगा।"
 title = "एनालिटिक्स"
 
 [cookieBanner.preferencesModal.description]
-1 = "Stirling PDF आपके अनुभव को बेहतर बनाने और यह समझने के लिए कि हमारे टूल कैसे उपयोग होते हैं, कुकीज़ और समान तकनीकों का उपयोग करता है। इससे हमें प्रदर्शन सुधारने, आपकी पसंद के फीचर्स विकसित करने और उपयोगकर्ताओं को निरंतर समर्थन देने में मदद मिलती है।"
-2 = "Stirling PDF आपके उपयोग किए जाने वाले documents की content track या access नहीं कर सकता—और कभी नहीं करेगा।"
+1 = "Pagewright आपके अनुभव को बेहतर बनाने और यह समझने के लिए कि हमारे टूल कैसे उपयोग होते हैं, कुकीज़ और समान तकनीकों का उपयोग करता है। इससे हमें प्रदर्शन सुधारने, आपकी पसंद के फीचर्स विकसित करने और उपयोगकर्ताओं को निरंतर समर्थन देने में मदद मिलती है।"
+2 = "Pagewright आपके उपयोग किए जाने वाले documents की content track या access नहीं कर सकता—और कभी नहीं करेगा।"
 3 = "आपकी गोपनीयता और भरोसा हमारे कार्य के मूल में है।"
 
 [cookieBanner.preferencesModal.necessary]
@@ -2792,13 +2792,13 @@ save = "नाम बदलें"
 title = "File का नाम बदलें"
 
 [filesPage]
-addedToLibrary = "Stirling लाइब्रेरी में जोड़ा गया"
-addingToLibrary = "Stirling लाइब्रेरी में जोड़ा जा रहा है…"
-addToLibrary = "Stirling लाइब्रेरी में जोड़ें…"
+addedToLibrary = "Pagewright लाइब्रेरी में जोड़ा गया"
+addingToLibrary = "Pagewright लाइब्रेरी में जोड़ा जा रहा है…"
+addToLibrary = "Pagewright लाइब्रेरी में जोड़ें…"
 addToLibraryFailed = "कुछ फ़ाइलें जोड़ी नहीं जा सकीं"
 addToWorkspace = "वर्कस्पेस में जोड़ें"
 addToWorkspaceCount = "{{count}} को वर्कस्पेस में जोड़ें"
-allFiles = "Stirling लाइब्रेरी"
+allFiles = "Pagewright लाइब्रेरी"
 back = "वापस"
 backToFolder = "{{folder}} पर वापस"
 backToMyFiles = "File library पर वापस जाएँ"
@@ -2825,7 +2825,7 @@ deleteFolderContents_one = "Folder के अंदर की {{count}} file भ
 deleteFolderContents_other = "Folder के अंदर की {{count}} files भी delete करें"
 deleteFolderContentsWarning = "फ़ाइलें स्थायी रूप से हटाई जाएँगी और पुनर्प्राप्त नहीं की जा सकेंगी।"
 deleteFolderError = "फ़ोल्डर हटाया नहीं जा सका। पुनः प्रयास करें।"
-deleteFolderKeepHint = "अंदर की files Stirling library में moved हो जाएँगी।"
+deleteFolderKeepHint = "अंदर की files Pagewright library में moved हो जाएँगी।"
 deleteFolderTitle = "फ़ोल्डर हटाएं?"
 deselectAll = "चयन साफ़ करें"
 details = "विवरण"
@@ -2863,7 +2863,7 @@ moveSkippedRemote_other = "{{count}} files server पर move नहीं क�
 moveTo = "यहाँ ले जाएँ…"
 newFolder = "नया फ़ोल्डर"
 newFolderStorageDisabled = "Server folder storage enabled नहीं है।"
-newFolderTabUnavailable = "Folders बनाने के लिए Stirling library पर switch करें।"
+newFolderTabUnavailable = "Folders बनाने के लिए Pagewright library पर switch करें।"
 offlineNoFolderEdits = "सर्वर फ़ोल्डर सिंक उपलब्ध नहीं - फ़ोल्डर परिवर्तन अक्षम हैं। साइन-इन और स्टोरेज कॉन्फ़िगरेशन जाँचें।"
 open = "खोलें"
 openVersionInWorkspace = "वर्कस्पेस में खोलें"
@@ -2872,7 +2872,7 @@ recentFiles = "हाल की"
 refresh = "रिफ्रेश"
 refreshNeedsConnection = "सर्वर से रीफ़्रेश करने के लिए साइन इन करें।"
 remove = "हटाएं"
-removeLocalFolder = "Stirling से अनमाउंट करें"
+removeLocalFolder = "Pagewright से अनमाउंट करें"
 removeVersion = "यह संस्करण हटाएं"
 rename = "नाम बदलें"
 renamed = "नाम बदला गया"
@@ -2891,7 +2891,7 @@ summary_other = "{{count}} आइटम"
 tree = "फ़ोल्डर"
 unmount = "अनमाउंट"
 unmountFolderBody = "\"{{name}}\" को अनमाउंट करें? फ़ोल्डर और इसकी फ़ाइलें आपकी डिस्क पर रहेंगी।"
-unmountFolderTitle = "Stirling से अनमाउंट करें?"
+unmountFolderTitle = "Pagewright से अनमाउंट करें?"
 upload = "अपलोड"
 uploadFromMobile = "मोबाइल से अपलोड करें"
 versionActions = "संस्करण क्रियाएँ"
@@ -2934,7 +2934,7 @@ orphaned = "डिस्क पर नहीं"
 orphanedHint = "{{path}} पर मूल फ़ाइल गायब है। यह कॉपी केवल यहाँ है - इसे सहेजने पर नया स्थान पूछा जाएगा।"
 unavailable = "अनुपलब्ध"
 unavailableHintOffline = "जिस ड्राइव या शेयर पर यह फ़ाइल है, वह कनेक्ट नहीं है। बदलाव फिर से लेने के लिए इसे दोबारा कनेक्ट करें।"
-unavailableHintPermission = "Stirling को इस स्थान को पढ़ने की अनुमति नहीं है। बदलाव फिर से लेने के लिए System Settings में एक्सेस दें।"
+unavailableHintPermission = "Pagewright को इस स्थान को पढ़ने की अनुमति नहीं है। बदलाव फिर से लेने के लिए System Settings में एक्सेस दें।"
 unavailableHintUnknown = "इस फ़ाइल तक अभी पहुँचा नहीं जा सकता। यहाँ की कॉपी अपरिवर्तित है।"
 
 [filesPage.diskState]
@@ -3040,7 +3040,7 @@ placeholder = "फ़ोल्डर का नाम"
 
 [filesPage.folderOrigin]
 diskHint = "आपकी डिस्क पर किसी डायरेक्टरी से माउंट किया गया फ़ोल्डर"
-serverHint = "Stirling सर्वर पर संग्रहीत फ़ोल्डर"
+serverHint = "Pagewright सर्वर पर संग्रहीत फ़ोल्डर"
 virtualHint = "एक फ़ोल्डर जो केवल इस ब्राउज़र में है"
 
 [filesPage.moveDialog]
@@ -3064,7 +3064,7 @@ serverHint = "आपके खाते से सिंक, जहाँ भी
 [filesPage.origin]
 all = "सभी स्रोत"
 cloud = "क्लाउड"
-cloudHint = "Stirling सर्वर पर संग्रहीत"
+cloudHint = "Pagewright सर्वर पर संग्रहीत"
 diskFileHint = "आपके कंप्यूटर पर संग्रहीत"
 diskHint = "आपकी डिस्क पर माउंट किए गए फ़ोल्डर में एक फ़ाइल"
 local = "लोकल"
@@ -3444,7 +3444,7 @@ description = "असाइन किए गए प्रतिभागी क�
 title = "किसी भी क्रम में हस्ताक्षर"
 
 [guestBanner]
-title = "आप Stirling PDF को अतिथि के रूप में उपयोग कर रहे हैं!"
+title = "आप Pagewright को अतिथि के रूप में उपयोग कर रहे हैं!"
 
 [home.addAttachments]
 desc = "Embedded PDF attachments देखें, जोड़ें, extract करें, rename करें या हटाएँ"
@@ -3629,7 +3629,7 @@ tags = "combine,join,unite,merge,PDFs merge करें,PDFs combine करे�
 title = "मर्ज"
 
 [home.mobile]
-brandAlt = "Stirling PDF लोगो"
+brandAlt = "Pagewright लोगो"
 openFiles = "फ़ाइलें खोलें"
 swipeHint = "दृश्यों के बीच स्विच करने के लिए बाएँ या दाएँ स्वाइप करें"
 tools = "टूल्स"
@@ -3663,7 +3663,7 @@ tags = "organize,rearrange,reorder,pages arrange करें,sort,pages move �
 title = "व्यवस्थित करें"
 
 [home.pdfTextEditor]
-desc = "ग्रुप्ड टेक्स्ट एडिटिंग और PDF पुनर्जनन के साथ Stirling PDF JSON एक्सपोर्ट की समीक्षा व संपादन करें"
+desc = "ग्रुप्ड टेक्स्ट एडिटिंग और PDF पुनर्जनन के साथ Pagewright JSON एक्सपोर्ट की समीक्षा व संपादन करें"
 tags = "text edit करें,text modify करें,text change करें,content edit करें,text update करें,rewrite,correct,amend,redline,revise,text editor,content editor"
 title = "PDF टेक्स्ट एडिटर"
 
@@ -5290,7 +5290,7 @@ files = "फ़ाइलें"
 [quickNav]
 account = "अकाउंट"
 editor = "एडिटर"
-home = "Stirling"
+home = "Pagewright"
 landmark = "त्वरित नेविगेशन"
 notifications = "सूचनाएँ"
 reader = "रीडर"
@@ -5705,7 +5705,7 @@ mm = "मिलीमीटर (mm)"
 yd = "यार्ड (yd)"
 
 [runLocation]
-title = "आप Stirling कहाँ चलाना चाहते हैं?"
+title = "आप Pagewright कहाँ चलाना चाहते हैं?"
 
 [sanitize]
 desc = "PDF फ़ाइलों से संभावित रूप से हानिकारक तत्व हटाएँ।"
@@ -5851,7 +5851,7 @@ title = "परिचय"
 label = "फीडबैक"
 
 [settings.feedback.send]
-description = "Stirling टीम को कोई समस्या रिपोर्ट करें या सुधार का सुझाव दें।"
+description = "Pagewright टीम को कोई समस्या रिपोर्ट करें या सुधार का सुझाव दें।"
 label = "फीडबैक भेजें"
 
 [settings.general]
@@ -6564,7 +6564,7 @@ all = "सभी"
 ariaLabel = "सुपर खोज"
 filtersAriaLabel = "खोज फ़िल्टर"
 hint = "खोजने के लिए टाइप करें"
-placeholder = "Stirling खोजें"
+placeholder = "Pagewright खोजें"
 placeholderShort = "खोजें"
 showLess = "कम दिखाएँ"
 showMore = "{{count}} और दिखाएँ"
@@ -6580,7 +6580,7 @@ settings = "सेटिंग्स"
 tools = "टूल्स"
 
 [survey]
-title = "Stirling-PDF सर्वेक्षण"
+title = "Pagewright सर्वेक्षण"
 
 [swagger]
 clickHere = "यहाँ क्लिक करें"
@@ -6822,7 +6822,7 @@ downloads = "डाउनलोड"
 entryLabel = "हस्ताक्षर सारांश"
 filesEvaluated_one = "{{count}} फ़ाइल का मूल्यांकन किया गया"
 filesEvaluated_other = "{{count}} फ़ाइलों का मूल्यांकन किया गया"
-footer = "Stirling PDF के माध्यम से सत्यापित"
+footer = "Pagewright के माध्यम से सत्यापित"
 generatedAt = "उत्पन्न किया गया"
 noPdf = "सफल सत्यापन के बाद PDF रिपोर्ट उपलब्ध होगी।"
 page = "पृष्ठ"
@@ -7038,7 +7038,7 @@ text = "टेक्स्ट"
 addFile = "फ़ाइल जोड़ें"
 count_one = "इस portfolio में {{count}} फ़ाइल"
 count_other = "इस portfolio में {{count}} फ़ाइलें"
-import = "Stirling में import करें"
+import = "Pagewright में import करें"
 importFailed = "यह फ़ाइल आपके workspace में नहीं जोड़ी जा सकी।"
 memberUnavailable = "यह फ़ाइल portfolio से पढ़ी नहीं जा सकी।"
 preview = "पूर्वावलोकन"

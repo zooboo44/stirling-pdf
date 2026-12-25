@@ -16,7 +16,7 @@ export interface Point {
 /** Corners in a fixed cycle — leftTop, rightTop, rightBottom, leftBottom. */
 export type Quad = [Point, Point, Point, Point];
 
-/** The mark's two pieces: `a` is the soft/back parallelogram, `b` the front one. */
+/** The mark's two pieces: `a` is the soft left page, `b` the right one. */
 export interface MarkPose {
   a: Quad;
   b: Quad;
@@ -29,22 +29,22 @@ export interface Box {
   h: number;
 }
 
-/** The mark's own viewBox, matching the `d` attributes in BrandMark.tsx. */
+/** The mark's own viewBox, matching the `d` attributes in brand-mark.svg. */
 const LOGO_VIEW_W = 71;
 const LOGO_VIEW_H = 79;
 
 const LOGO_A: Quad = [
-  { x: 0, y: 39 },
-  { x: 46.5, y: 0 },
-  { x: 46.5, y: 35.5 },
-  { x: 0, y: 74.5 },
+  { x: 0, y: 0 },
+  { x: 33, y: 20 },
+  { x: 33, y: 79 },
+  { x: 0, y: 59 },
 ];
 
 const LOGO_B: Quad = [
-  { x: 24, y: 43 },
-  { x: 70.5, y: 4 },
-  { x: 70.5, y: 39.5 },
-  { x: 24, y: 78.5 },
+  { x: 38, y: 20 },
+  { x: 71, y: 0 },
+  { x: 71, y: 59 },
+  { x: 38, y: 79 },
 ];
 
 /** How far the paddle's top edge leans right of its bottom edge. */

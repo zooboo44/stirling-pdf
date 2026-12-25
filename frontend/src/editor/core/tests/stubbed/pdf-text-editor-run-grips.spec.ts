@@ -17,7 +17,7 @@ const RUN = "p0-t0";
 // rewrap is checked on a run the reflow does re-break.
 const REWRAP_SAMPLE = path.join(
   import.meta.dirname,
-  "../../../../../public/samples/Sample.pdf",
+  "../test-fixtures/brochure-sample.pdf",
 );
 
 async function open(page: Page, file = SAMPLE): Promise<void> {

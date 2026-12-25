@@ -30,7 +30,7 @@ public class OpenApiConfig {
     private final ApplicationProperties applicationProperties;
 
     private static final String REPOSITORY = "https://github.com/zooboo44/stirling-pdf";
-    private static final String DEFAULT_TITLE = "Stirling PDF API";
+    private static final String DEFAULT_TITLE = "Pagewright API";
     private static final String DEFAULT_DESCRIPTION =
             "API documentation for all Server-Side processing.\n"
                     + "Please note some functionality might be UI only and missing from here.";
