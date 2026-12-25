@@ -3,6 +3,7 @@ package stirling.software.accounts.core;
 import java.time.Instant;
 import java.util.UUID;
 
+import org.hibernate.annotations.JavaType;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -47,6 +48,7 @@ public class SpaceMember {
     @Setter
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
+    @JavaType(UncheckedEnum.MemberRole.class)
     @Column(name = "member_role", nullable = false, length = 20)
     private SpaceRole role;
 

@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -39,6 +40,7 @@ import stirling.software.common.model.ApplicationProperties;
 import stirling.software.common.service.MobileScannerService;
 import stirling.software.common.service.MobileScannerService.FileMetadata;
 import stirling.software.common.service.MobileScannerService.UploadLimitException;
+import stirling.software.common.service.UserServiceInterface;
 
 /**
  * REST controller for mobile scanner functionality. Allows mobile devices to upload scanned images
@@ -59,11 +61,24 @@ public class MobileScannerController {
     private final MobileScannerService mobileScannerService;
     private final ApplicationProperties applicationProperties;
 
+    /** Null while login is off. */
+    @Autowired(required = false)
+    private UserServiceInterface userService;
+
     public MobileScannerController(
             MobileScannerService mobileScannerService,
             ApplicationProperties applicationProperties) {
         this.mobileScannerService = mobileScannerService;
         this.applicationProperties = applicationProperties;
+    }
+
+    private boolean isSomeoneElses(String sessionId) {
+        String username = currentUsername();
+        return username != null && !mobileScannerService.mayRead(sessionId, username);
+    }
+
+    private String currentUsername() {
+        return userService == null ? null : userService.getCurrentUsername();
     }
 
     /**
@@ -115,9 +130,12 @@ public class MobileScannerController {
             return featureCheck;
         }
 
+        String username = currentUsername();
         try {
             MobileScannerService.SessionInfo sessionInfo =
-                    mobileScannerService.createSession(sessionId);
+                    username == null
+                            ? mobileScannerService.createSession(sessionId)
+                            : mobileScannerService.createSession(sessionId, username);
 
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
@@ -225,7 +243,7 @@ public class MobileScannerController {
             response.put("filesUploaded", files.size());
             response.put("message", "Files uploaded successfully");
 
-            log.info("Mobile scanner upload: session={}, files={}", sessionId, files.size());
+            log.info("Mobile scanner upload: files={}", files.size());
             return ResponseEntity.ok(response);
 
         } catch (UploadLimitException e) {
@@ -264,7 +282,10 @@ public class MobileScannerController {
             return featureCheck;
         }
 
-        List<FileMetadata> files = mobileScannerService.getSessionFiles(sessionId);
+        List<FileMetadata> files =
+                isSomeoneElses(sessionId)
+                        ? List.of()
+                        : mobileScannerService.getSessionFiles(sessionId);
 
         Map<String, Object> response = new HashMap<>();
         response.put("sessionId", sessionId);
@@ -298,6 +319,9 @@ public class MobileScannerController {
                 && !applicationProperties.getSystem().isEnableMobileSignature()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
+        if (isSomeoneElses(sessionId)) {
+            return ResponseEntity.notFound().build();
+        }
 
         try {
             // From the name, not the file: nothing after getFile's claim may throw.
@@ -320,7 +344,7 @@ public class MobileScannerController {
                     .body(resource);
 
         } catch (IOException e) {
-            log.warn("File not found: session={}, file={}", sessionId, filename);
+            log.warn("Scanned file not found");
             return ResponseEntity.notFound().build();
         }
     }
@@ -346,7 +370,9 @@ public class MobileScannerController {
             return featureCheck;
         }
 
-        mobileScannerService.deleteSession(sessionId);
+        if (!isSomeoneElses(sessionId)) {
+            mobileScannerService.deleteSession(sessionId);
+        }
 
         return ResponseEntity.ok(
                 Map.of("success", true, "sessionId", sessionId, "message", "Session deleted"));

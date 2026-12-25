@@ -7,8 +7,9 @@ security:
   honorOwnerPasswords: true # Require the permissions password for restricted PDF actions; opening passwords are always required.
   blockSignedPdfEdits: false # Lock digitally signed PDFs against changes in the web and desktop apps; viewing, converting and signing again stay allowed. API calls and server pipelines are not affected.
   enableLogin: true # set to 'true' to enable login
-  loginAttemptCount: 5 # lock user account after 5 tries; when using e.g. Fail2Ban you can deactivate the function with -1
-  loginResetTimeMinutes: 120 # lock account for 2 hours after x attempts
+  loginAttemptCount: 5 # lock an account after this many wrong passwords; -1 turns locking off and opens accounts that are locked
+  loginResetTimeMinutes: 15 # how long the lock lasts. Anyone who knows a username can cause one, so keep it short
+  trustedProxies: [] # addresses or ranges of your reverse proxies, e.g. ['10.0.0.5', '172.18.0.0/16']; only their X-Forwarded-* headers count. Empty trusts every private and loopback address; ['none'] trusts nobody
   auditRetentionDays: 90 # days to keep the audit log of sign-ins, account changes and tool requests; 0 keeps it forever
   loginMethod: all # 'all', 'normal' (username and password only) or 'oauth2' (single sign-on only). Before choosing 'oauth2', make sure an administrator can sign in that way
   initialLogin:
@@ -39,6 +40,7 @@ security:
     clientSecret: "" # client secret from your Provider
     autoCreateUser: true # set to 'true' to allow auto-creation of non-existing users
     blockRegistration: false # set to 'true' to deny login with SSO without prior registration by an admin
+    allowedEmailDomains: [] # only people with a verified address in these domains may join by themselves, e.g. ['example.com']. Needed for Google and GitHub, where anyone can have an account; ['*'] lets everyone in
     useAsUsername: email # default is 'email'; custom fields can be used as the username
     scopes: openid, profile, email # specify the scopes for which the application will request permissions
     provider: google # set this to your OAuth Provider's name, e.g., 'google' or 'keycloak'

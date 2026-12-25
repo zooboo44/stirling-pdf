@@ -126,10 +126,6 @@ class SpaceFileService {
     }
 
     private void publish(String action, SpaceFile file, Space space) {
-        events.publish(
-                action,
-                file.getDisplayName(),
-                space,
-                Map.of("fileId", file.getId().toString(), "size", file.getSize()));
+        events.publish(action, file.getId().toString(), space, Map.of("size", file.getSize()));
     }
 }

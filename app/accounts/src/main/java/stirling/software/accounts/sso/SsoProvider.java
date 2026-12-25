@@ -31,6 +31,7 @@ record SsoProvider(
         DISCOVERED
     }
 
+    static final String GOOGLE_ISSUER = "https://accounts.google.com";
     static final int MAX_SUBJECT_LENGTH = 255; // OpenID Connect Core 1.0, section 2
 
     private static final int MAX_KEY_LENGTH = 100;
@@ -45,6 +46,11 @@ record SsoProvider(
             return "github";
         }
         return issuer.length() <= MAX_KEY_LENGTH ? issuer : "sha256:" + sha256(issuer);
+    }
+
+    /** Whether anyone at all can get an account there, so that an account proves nothing. */
+    boolean isPublic() {
+        return kind != Kind.DISCOVERED || GOOGLE_ISSUER.equals(issuer);
     }
 
     /** GitHub's subject is the numeric id: a login can be given up and claimed by someone else. */

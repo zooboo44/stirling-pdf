@@ -8,6 +8,8 @@ import java.lang.annotation.Target;
 
 import org.springframework.context.annotation.Conditional;
 
+import stirling.software.common.configuration.LoginEnabledCondition;
+
 /**
  * Registers a component only while {@code security.enableLogin} is true. Every component in this
  * module needs it: the application scans the whole module even when login is off, and a bean

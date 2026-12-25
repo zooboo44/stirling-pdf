@@ -3,6 +3,8 @@ package stirling.software.accounts.web;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -25,10 +27,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MvcResult;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import stirling.software.accounts.AccountsIntegrationTest;
 import stirling.software.accounts.core.Account;
@@ -123,6 +128,41 @@ class SignInTest extends AccountsIntegrationTest {
         locked.setLockedUntil(Instant.now().minusSeconds(1));
         accounts.save(locked);
         attemptSignIn("sam", PASSWORD).andExpect(status().isOk());
+    }
+
+    @Test
+    void acceptsOnlyShortJsonFromStrangers() throws Exception {
+        for (String path : List.of(SESSION, "/api/v1/accounts/setup")) {
+            mvc.perform(withCsrf(post(path)).contentType("multipart/form-data; boundary=x"))
+                    .andExpect(status().isUnsupportedMediaType())
+                    .andExpect(jsonPath("$.code").value("json_required"));
+            mvc.perform(
+                            withCsrf(post(path))
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(" ".repeat(SignInBodyFilter.MAX_BYTES + 1)))
+                    .andExpect(status().isContentTooLarge());
+        }
+    }
+
+    @Test
+    void neverLooksForTheCsrfTokenInTheBody() throws Exception {
+        MockHttpSession session = signIn("sam");
+        HttpServletRequest[] seen = new HttpServletRequest[1];
+
+        mvc.perform(
+                        post(TOOL)
+                                .session(session)
+                                .contentType("multipart/form-data; boundary=x")
+                                .with(
+                                        request -> {
+                                            seen[0] = spy(request);
+                                            return (MockHttpServletRequest) seen[0];
+                                        }))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("csrf_token_invalid"));
+
+        verify(seen[0], never()).getParameter(any());
+        verify(seen[0], never()).getParts();
     }
 
     @Test

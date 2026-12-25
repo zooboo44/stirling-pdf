@@ -18,8 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
 
-import stirling.software.accounts.core.AccountPrincipal;
-import stirling.software.accounts.core.AccountProblem;
 import stirling.software.accounts.core.ApiKey;
 import stirling.software.accounts.core.ConditionalOnLogin;
 import stirling.software.accounts.core.CurrentAccount;
@@ -69,7 +67,7 @@ class ApiKeyController {
 
     @PostMapping
     ResponseEntity<CreatedKeyView> create(@RequestBody NewKey request) {
-        requireSession();
+        currentAccount.requireSession();
         ApiKeyService.CreatedKey created =
                 apiKeys.create(currentAccount.requireId(), request.label(), request.expiresAt());
         ApiKey key = created.key();
@@ -89,20 +87,5 @@ class ApiKeyController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void revoke(@PathVariable UUID id) {
         apiKeys.revoke(currentAccount.requireId(), id);
-    }
-
-    // A leaked key could otherwise mint others that outlive its expiry or revocation.
-    private void requireSession() {
-        boolean session =
-                currentAccount
-                        .principal()
-                        .filter(principal -> principal.via() == AccountPrincipal.Via.SESSION)
-                        .isPresent();
-        if (!session) {
-            throw new AccountProblem(
-                    HttpStatus.FORBIDDEN,
-                    "session_required",
-                    "An API key cannot create another; sign in to do that.");
-        }
     }
 }

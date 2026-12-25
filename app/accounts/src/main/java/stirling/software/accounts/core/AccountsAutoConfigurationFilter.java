@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.AutoConfigurationMetadata;
 import org.springframework.context.EnvironmentAware;
 import org.springframework.core.env.Environment;
 
+import stirling.software.common.configuration.LoginEnabledCondition;
+
 /**
  * Drops the security, JDBC and JPA auto-configurations while login is off. They switch on when
  * their libraries are on the classpath, which this module always puts there, and would otherwise

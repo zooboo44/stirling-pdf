@@ -2,10 +2,12 @@ package stirling.software.SPDF.service;
 
 import java.util.Optional;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
 
 import lombok.extern.slf4j.Slf4j;
+
+import stirling.software.common.configuration.LoginDisabledCondition;
 
 /**
  * No-op implementation of job ownership service when security is disabled. All jobs are globally
@@ -13,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 @Service
-@ConditionalOnProperty(name = "security.enable-login", havingValue = "false", matchIfMissing = true)
+@Conditional(LoginDisabledCondition.class)
 public class NoOpJobOwnershipService
         implements stirling.software.common.service.JobOwnershipService {
 

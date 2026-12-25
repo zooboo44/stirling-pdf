@@ -82,8 +82,8 @@ class SecurityConfiguration {
         http.securityContext(context -> context.securityContextRepository(sessionContextRepository))
                 .csrf(
                         csrf ->
-                                csrf.spa()
-                                        .csrfTokenRepository(csrfTokenRepository)
+                                csrf.csrfTokenRepository(csrfTokenRepository)
+                                        .csrfTokenRequestHandler(new HeaderCsrfTokens())
                                         .ignoringRequestMatchers(PublicRequests.PHONE_UPLOAD + "*"))
                 .addFilterAfter(
                         new SessionAccountFilter(accounts), SecurityContextHolderFilter.class);

@@ -21,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import stirling.software.accounts.core.AccountRole;
 import stirling.software.accounts.core.AccountService;
 import stirling.software.accounts.core.ConditionalOnLogin;
+import stirling.software.accounts.core.CurrentAccount;
 
 /** Administrators only, enforced for the whole path by {@link SecurityConfiguration}. */
 @RestController
@@ -30,6 +31,7 @@ import stirling.software.accounts.core.ConditionalOnLogin;
 class UsersController {
 
     private final AccountService accounts;
+    private final CurrentAccount currentAccount;
     private final Clock clock;
 
     /**
@@ -67,6 +69,7 @@ class UsersController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     AccountView create(@RequestBody NewUser user) {
+        currentAccount.requireSession();
         return AccountView.of(
                 accounts.create(
                         new AccountService.NewAccount(
@@ -81,18 +84,21 @@ class UsersController {
 
     @PatchMapping("/{id}")
     AccountView update(@PathVariable UUID id, @RequestBody AccountService.Changes changes) {
+        currentAccount.requireSession();
         return AccountView.of(accounts.update(id, changes), clock.instant());
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void delete(@PathVariable UUID id) {
+        currentAccount.requireSession();
         accounts.delete(id);
     }
 
     @PostMapping("/{id}/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void resetPassword(@PathVariable UUID id, @RequestBody NewPassword request) {
+        currentAccount.requireSession();
         accounts.resetPassword(id, request.password());
     }
 }

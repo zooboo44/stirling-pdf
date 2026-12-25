@@ -3,11 +3,12 @@ package stirling.software.SPDF.service;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
 
 import lombok.extern.slf4j.Slf4j;
 
+import stirling.software.common.configuration.LoginEnabledCondition;
 import stirling.software.common.service.UserServiceInterface;
 
 /**
@@ -17,7 +18,7 @@ import stirling.software.common.service.UserServiceInterface;
  */
 @Slf4j
 @Service
-@ConditionalOnProperty(name = "security.enable-login", havingValue = "true", matchIfMissing = false)
+@Conditional(LoginEnabledCondition.class)
 public class JobOwnershipServiceImpl
         implements stirling.software.common.service.JobOwnershipService {
 

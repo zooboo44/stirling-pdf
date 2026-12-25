@@ -1,6 +1,7 @@
 package stirling.software.accounts.sso;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -101,15 +102,20 @@ class SsoSignIn implements AuthenticationSuccessHandler {
                     SsoFailures.printable(user.getAttributes().keySet().toString()));
             throw refusal(SsoError.USERNAME_MISSING, subject, null);
         }
-        boolean emailUnverified = isEmailUnverified(user);
-        if (emailUnverified && StandardClaimNames.EMAIL.equals(provider.usernameClaim())) {
+        String email =
+                isEmailDisowned(user) ? null : text(user.getAttribute(StandardClaimNames.EMAIL));
+        boolean verified = isEmailVerified(provider, user);
+        if (!verified && StandardClaimNames.EMAIL.equals(provider.usernameClaim())) {
             throw refusal(SsoError.EMAIL_UNVERIFIED, subject, username);
+        }
+        if (!mayJoin(provider, verified ? email : null, settings.getAllowedEmailDomains())) {
+            throw refusal(SsoError.REGISTRATION_BLOCKED, subject, username);
         }
         try {
             return accounts.createExternal(
                     username,
                     text(user.getAttribute(StandardClaimNames.NAME)),
-                    emailUnverified ? null : text(user.getAttribute(StandardClaimNames.EMAIL)),
+                    email,
                     provider.identityKey(),
                     subject);
         } catch (AccountProblem e) {
@@ -126,8 +132,27 @@ class SsoSignIn implements AuthenticationSuccessHandler {
         return claim == null ? null : claim.replaceAll("\\s+", ".");
     }
 
-    private static boolean isEmailUnverified(OAuth2User user) {
+    private static boolean isEmailDisowned(OAuth2User user) {
         return "false".equalsIgnoreCase(text(user.getAttribute(StandardClaimNames.EMAIL_VERIFIED)));
+    }
+
+    /** GitHub sends no such claim, but shows only addresses it has verified. */
+    private static boolean isEmailVerified(SsoProvider provider, OAuth2User user) {
+        return provider.kind() == SsoProvider.Kind.GITHUB
+                || "true"
+                        .equalsIgnoreCase(
+                                text(user.getAttribute(StandardClaimNames.EMAIL_VERIFIED)));
+    }
+
+    private static boolean mayJoin(SsoProvider provider, String email, List<String> domains) {
+        if (domains.isEmpty()) {
+            return !provider.isPublic();
+        }
+        if (domains.contains("*")) {
+            return true;
+        }
+        String domain = email == null ? "" : email.substring(email.lastIndexOf('@') + 1);
+        return domains.stream().map(String::strip).anyMatch(domain::equalsIgnoreCase);
     }
 
     private static String text(Object claim) {

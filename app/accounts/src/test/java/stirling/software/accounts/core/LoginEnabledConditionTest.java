@@ -12,6 +12,8 @@ import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 import org.springframework.core.env.SystemEnvironmentPropertySource;
 
+import stirling.software.common.configuration.LoginEnabledCondition;
+
 class LoginEnabledConditionTest {
 
     private final StandardEnvironment environment = new StandardEnvironment();

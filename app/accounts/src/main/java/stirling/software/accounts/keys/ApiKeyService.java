@@ -103,13 +103,17 @@ public class ApiKeyService {
                 Map.of("label", key.getLabel(), "prefix", key.getPrefix()));
     }
 
-    /** Empty for an unknown or expired key and for a key of a disabled account. */
+    /**
+     * Empty for an unknown or expired key, and for a key of an account that is disabled or has to
+     * choose a new password.
+     */
     public Optional<AccountPrincipal> authenticate(String secret) {
         Instant now = clock.instant();
         Optional<ApiKey> valid =
                 apiKeys.findWithAccount(SecretHash.of(secret))
                         .filter(key -> !key.isExpiredAt(now))
-                        .filter(key -> key.getAccount().isEnabled());
+                        .filter(key -> key.getAccount().isEnabled())
+                        .filter(key -> !key.getAccount().isMustChangePassword());
         valid.filter(key -> isStale(key.getLastUsedAt(), now))
                 .ifPresent(key -> apiKeys.updateLastUsedAt(key.getId(), now));
         return valid.map(

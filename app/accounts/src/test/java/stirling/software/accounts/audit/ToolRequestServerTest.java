@@ -49,7 +49,7 @@ import tools.jackson.databind.ObjectMapper;
             "spring.datasource.url=jdbc:h2:mem:audit-server;DB_CLOSE_DELAY=-1",
             "spring.jpa.hibernate.ddl-auto=update",
             "spring.jpa.open-in-view=false",
-            "spring.mvc.async.request-timeout=300ms"
+            "spring.mvc.async.request-timeout=1500ms"
         })
 @Import(ToolRequestServerTest.Tools.class)
 class ToolRequestServerTest {

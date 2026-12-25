@@ -3,6 +3,7 @@ package stirling.software.accounts.core;
 import java.time.Instant;
 import java.util.UUID;
 
+import org.hibernate.annotations.JavaType;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -54,6 +55,7 @@ public class AuditRecord {
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
+    @JavaType(UncheckedEnum.Outcome.class)
     @Column(nullable = false, updatable = false, length = 20)
     private AccountEvent.Outcome outcome;
 

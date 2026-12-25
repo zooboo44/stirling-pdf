@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import stirling.software.accounts.core.AccountProblem;
 import stirling.software.accounts.core.AccountService;
 import stirling.software.accounts.core.ConditionalOnLogin;
+import stirling.software.accounts.core.CurrentAccount;
 import stirling.software.accounts.core.ExternalIdentity;
 
 /**
@@ -35,6 +36,7 @@ class IdentitiesController {
 
     private final AccountService accounts;
     private final SsoProviders providers;
+    private final CurrentAccount currentAccount;
 
     record NewIdentity(String provider, String subject) {}
 
@@ -53,6 +55,7 @@ class IdentitiesController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     IdentityView link(@PathVariable UUID accountId, @RequestBody NewIdentity identity) {
+        currentAccount.requireSession();
         SsoProvider provider =
                 providers
                         .find(identity.provider())
@@ -77,6 +80,7 @@ class IdentitiesController {
     @DeleteMapping("/{identityId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void unlink(@PathVariable UUID accountId, @PathVariable UUID identityId) {
+        currentAccount.requireSession();
         accounts.unlinkIdentity(accountId, identityId);
     }
 

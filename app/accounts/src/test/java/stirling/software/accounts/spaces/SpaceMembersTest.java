@@ -280,9 +280,9 @@ class SpaceMembersTest extends SpacesIntegrationTest {
         send(HttpMethod.DELETE, memberPath(space, vera), owner, null);
         assertEvent(SpaceEvents.MEMBER_REMOVED, "vera", space);
         UUID file = uploaded(space, "a.pdf");
-        assertEvent(SpaceEvents.FILE_UPLOADED, "a.pdf", space);
+        assertEvent(SpaceEvents.FILE_UPLOADED, file.toString(), space);
         send(HttpMethod.DELETE, filePath(space, file), owner, null);
-        assertEvent(SpaceEvents.FILE_DELETED, "a.pdf", space);
+        assertEvent(SpaceEvents.FILE_DELETED, file.toString(), space);
         send(HttpMethod.PATCH, spacePath(space), owner, Map.of("name", "Crew"));
         assertEvent(SpaceEvents.SPACE_RENAMED, "Crew", space);
         send(HttpMethod.DELETE, spacePath(space), owner, null);

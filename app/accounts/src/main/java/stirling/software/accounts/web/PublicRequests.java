@@ -29,8 +29,7 @@ final class PublicRequests implements RequestMatcher {
     static final String PHONE_UPLOAD = "/api/v1/mobile-scanner/upload/";
     private static final String PHONE_CHECK = "/api/v1/mobile-scanner/validate-session/";
 
-    private static final Set<String> POSTABLE =
-            Set.of("/api/v1/accounts/setup", "/api/v1/accounts/session");
+    static final Set<String> SIGN_IN = Set.of("/api/v1/accounts/setup", "/api/v1/accounts/session");
 
     @Override
     public boolean matches(HttpServletRequest request) {
@@ -44,7 +43,7 @@ final class PublicRequests implements RequestMatcher {
         }
         String method = request.getMethod();
         if (HttpMethod.POST.matches(method)) {
-            return POSTABLE.contains(path) || path.startsWith(PHONE_UPLOAD);
+            return SIGN_IN.contains(path) || path.startsWith(PHONE_UPLOAD);
         }
         if (!HttpMethod.GET.matches(method) && !HttpMethod.HEAD.matches(method)) {
             return false;

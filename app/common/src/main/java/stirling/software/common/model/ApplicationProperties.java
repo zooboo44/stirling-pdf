@@ -552,6 +552,8 @@ public class ApplicationProperties {
         private boolean enableLogin;
         private boolean honorOwnerPasswords = true;
         private boolean blockSignedPdfEdits = false;
+        // Reverse proxies whose X-Forwarded-* headers count; empty means any private address.
+        private List<String> trustedProxies = new ArrayList<>();
         private InitialLogin initialLogin = new InitialLogin();
         private OAUTH2 oauth2 = new OAUTH2();
         private int loginAttemptCount;
@@ -607,6 +609,8 @@ public class ApplicationProperties {
             @ToString.Exclude private String clientSecret;
             private Boolean autoCreateUser = true;
             private Boolean blockRegistration = false;
+            // Email domains that may join by themselves; "*" lets anyone in.
+            private List<String> allowedEmailDomains = new ArrayList<>();
             private String useAsUsername;
             private Collection<String> scopes = new ArrayList<>();
             private String provider;

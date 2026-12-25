@@ -72,7 +72,7 @@ class ProblemResponses implements AuthenticationEntryPoint, AccessDeniedHandler 
                 HttpStatus.FORBIDDEN, "forbidden", "Your account does not have access to this.");
     }
 
-    private void write(HttpServletResponse response, AccountProblem problem) throws IOException {
+    void write(HttpServletResponse response, AccountProblem problem) throws IOException {
         response.setStatus(problem.getStatus().value());
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());

@@ -15,7 +15,9 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterAll;
@@ -91,6 +93,7 @@ class SsoSignInTest extends AccountsIntegrationTest {
         settings.setAutoCreateUser(true);
         settings.setBlockRegistration(false);
         settings.setDebugLogging(false);
+        settings.setAllowedEmailDomains(List.of());
     }
 
     @AfterAll
@@ -407,6 +410,10 @@ class SsoSignInTest extends AccountsIntegrationTest {
                 .when(registrations)
                 .get("github");
 
+        refused(
+                signInThrough("github", Person.of("id", 583231, "login", "octo")),
+                SsoError.REGISTRATION_BLOCKED);
+        settings.setAllowedEmailDomains(List.of("*"));
         signInThrough("github", Person.of("id", 583231, "login", "octo"));
         ResultActions renamed =
                 signInThrough("github", Person.of("id", 583231, "login", "octo-renamed"));
@@ -415,6 +422,33 @@ class SsoSignInTest extends AccountsIntegrationTest {
         refused(
                 signInThrough("github", Person.of("id", 99, "login", "octo")),
                 SsoError.USERNAME_TAKEN);
+    }
+
+    @Test
+    void letsOnlyVerifiedPeopleOfTheAllowedDomainsJoin() throws Exception {
+        settings.setAllowedEmailDomains(List.of("example.com"));
+
+        for (Object[] verified : new Object[][] {{}, {"email_verified", false}}) {
+            refused(
+                    signInThrough(GENERIC, person("eve", "eve@example.com", verified)),
+                    SsoError.REGISTRATION_BLOCKED);
+        }
+        for (String email : List.of("eve@evil.example", "eve@example.com.evil", "example.com@x")) {
+            refused(
+                    signInThrough(GENERIC, person("eve", email, "email_verified", true)),
+                    SsoError.REGISTRATION_BLOCKED);
+        }
+
+        ResultActions result =
+                signInThrough(GENERIC, person("sam", "sam@EXAMPLE.com", "email_verified", true));
+        read(ME, sessionOf(result)).andExpect(jsonPath("$.username").value("sam"));
+    }
+
+    private static Person person(String name, String email, Object... more) {
+        List<Object> claims =
+                new ArrayList<>(List.of("sub", name, "preferred_username", name, "email", email));
+        claims.addAll(List.of(more));
+        return Person.of(claims.toArray());
     }
 
     @Test

@@ -1,7 +1,9 @@
 package stirling.software.accounts.keys;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -20,6 +23,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import stirling.software.accounts.AccountsIntegrationTest;
 import stirling.software.accounts.core.Account;
@@ -125,6 +129,37 @@ class ApiKeyTest extends AccountsIntegrationTest {
                                 .content("{\"label\":\"another\"}"))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("session_required"));
+    }
+
+    @Test
+    void deletesKeysWhenAnAdministratorResetsThePassword() throws Exception {
+        String key = createKey(signIn("sam"));
+
+        accountService.resetPassword(sam.getId(), "another long password");
+
+        callTool(key).andExpect(status().isUnauthorized());
+        accountService.changePassword(sam.getId(), "yet another password");
+        callTool(key).andExpect(status().isUnauthorized());
+        assertThat(events.last(AccountEvent.PASSWORD_RESET).details())
+                .containsEntry("keysRevoked", 1);
+    }
+
+    @Test
+    void doesNotLetAnAdministratorsKeyManageAccounts() throws Exception {
+        String key = createKey(signIn("admin"));
+        String user = USERS + "/" + sam.getId();
+
+        for (MockHttpServletRequestBuilder change :
+                List.of(
+                        post(USERS).content("{\"username\":\"extra\"}"),
+                        patch(user).content("{\"role\":\"ADMIN\"}"),
+                        delete(user),
+                        post(user + "/password").content("{\"password\":\"a long password\"}"))) {
+            mvc.perform(change.header("X-API-KEY", key).contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("session_required"));
+        }
+        mvc.perform(get(USERS).header("X-API-KEY", key)).andExpect(status().isOk());
     }
 
     @Test

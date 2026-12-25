@@ -1,6 +1,8 @@
 package stirling.software.SPDF.config;
 
 import java.io.IOException;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -23,7 +25,11 @@ import stirling.software.common.util.RequestUriUtils;
 @RequiredArgsConstructor
 public class MetricsFilter extends OncePerRequestFilter {
 
+    // Outside /api any address answers with the web app, so the names are the caller's choice.
+    private static final int MAX_PAGES = 200;
+
     private final MeterRegistry meterRegistry;
+    private final Set<String> pages = ConcurrentHashMap.newKeySet();
 
     @Override
     protected void doFilterInternal(
@@ -55,7 +61,7 @@ public class MetricsFilter extends OncePerRequestFilter {
         }
     }
 
-    private static String countedUri(HttpServletRequest request) {
+    private String countedUri(HttpServletRequest request) {
         String contextPath = request.getContextPath();
         String requestUri = request.getRequestURI();
         String path =
@@ -69,6 +75,8 @@ public class MetricsFilter extends OncePerRequestFilter {
         }
 
         int secondSlash = path.indexOf('/', 1);
-        return contextPath + (secondSlash < 0 ? path : path.substring(0, secondSlash));
+        String page = secondSlash < 0 ? path : path.substring(0, secondSlash);
+        boolean counted = pages.contains(page) || (pages.size() < MAX_PAGES && pages.add(page));
+        return contextPath + (counted ? page : "/other");
     }
 }

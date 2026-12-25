@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -78,6 +79,7 @@ public class AccountService {
         try {
             accounts.saveAndFlush(account);
         } catch (DataIntegrityViolationException e) {
+            requireDuplicate(e);
             throw new AccountProblem(
                     HttpStatus.CONFLICT, "username_taken", "That username is already in use.");
         }
@@ -124,6 +126,7 @@ public class AccountService {
         try {
             identities.saveAndFlush(identity);
         } catch (DataIntegrityViolationException e) {
+            requireDuplicate(e);
             throw new AccountProblem(
                     HttpStatus.CONFLICT,
                     "identity_taken",
@@ -206,12 +209,15 @@ public class AccountService {
 
     /**
      * Sets a password for someone else: they must replace it at their next sign-in. Clears a
-     * lockout and ends their sessions.
+     * lockout, ends their sessions and deletes their API keys, so whoever had the account is out.
      */
     public void resetPassword(UUID id, String password) {
         Account account = lock(id);
         storePassword(account, password, true);
-        events.succeeded(AccountEvent.PASSWORD_RESET, account.getUsername(), Map.of());
+        accounts.flush();
+        int keys = apiKeys.deleteByAccountId(id);
+        events.succeeded(
+                AccountEvent.PASSWORD_RESET, account.getUsername(), Map.of("keysRevoked", keys));
     }
 
     /**
@@ -256,6 +262,14 @@ public class AccountService {
                     HttpStatus.CONFLICT,
                     "last_admin",
                     "The last enabled administrator cannot be demoted, disabled or deleted.");
+        }
+    }
+
+    // Any other cause is a fault of the server and must not pass for an answer about the name.
+    private static void requireDuplicate(DataIntegrityViolationException failure) {
+        if (!(failure.getCause() instanceof ConstraintViolationException violation)
+                || violation.getKind() != ConstraintViolationException.ConstraintKind.UNIQUE) {
+            throw failure;
         }
     }
 

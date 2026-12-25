@@ -33,7 +33,6 @@ import stirling.software.common.model.oauth2.Provider;
 class SsoProviders implements SignInProviderSource {
 
     private static final String SECTION = "security.oauth2";
-    private static final String GOOGLE_ISSUER = "https://accounts.google.com";
     private static final String DISCOVERY_PATH = "/.well-known/openid-configuration";
 
     private final Map<String, SsoProvider> byId = new LinkedHashMap<>();
@@ -50,6 +49,13 @@ class SsoProviders implements SignInProviderSource {
         generic(settings).ifPresent(this::add);
         if (byId.isEmpty()) {
             log.warn("{} is enabled but describes no usable provider", SECTION);
+        }
+        if (settings.getAllowedEmailDomains().isEmpty()
+                && byId.values().stream().anyMatch(SsoProvider::isPublic)) {
+            log.warn(
+                    "Anyone can have an account at Google or GitHub, so nobody new can join through"
+                            + " them until {}.allowedEmailDomains is set",
+                    SECTION);
         }
     }
 
@@ -111,7 +117,7 @@ class SsoProviders implements SignInProviderSource {
                         "google",
                         "Google",
                         SsoProvider.Kind.GOOGLE,
-                        GOOGLE_ISSUER,
+                        SsoProvider.GOOGLE_ISSUER,
                         settings,
                         openIdScopes(settings.getScopes()),
                         UsernameAttribute.EMAIL));

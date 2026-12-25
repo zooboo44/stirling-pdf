@@ -3,6 +3,7 @@ package stirling.software.accounts.core;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -41,6 +42,20 @@ public class CurrentAccount {
      */
     public Account require() {
         return accounts.findById(requireId()).orElseThrow(AccountProblem::notFound);
+    }
+
+    /**
+     * For changes that would let whoever holds a leaked key keep access after it is revoked.
+     *
+     * @throws AccountProblem 403 if the request was signed in by an API key
+     */
+    public void requireSession() {
+        if (principal().filter(who -> who.via() == AccountPrincipal.Via.SESSION).isEmpty()) {
+            throw new AccountProblem(
+                    HttpStatus.FORBIDDEN,
+                    "session_required",
+                    "An API key cannot do this; sign in instead.");
+        }
     }
 
     public boolean isAdmin() {

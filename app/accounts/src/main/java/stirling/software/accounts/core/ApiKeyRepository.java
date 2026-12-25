@@ -24,5 +24,5 @@ public interface ApiKeyRepository extends JpaRepository<ApiKey, UUID> {
 
     @Modifying
     @Query("delete from ApiKey k where k.account.id = :accountId")
-    void deleteByAccountId(UUID accountId);
+    int deleteByAccountId(UUID accountId);
 }

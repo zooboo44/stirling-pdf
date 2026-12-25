@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
@@ -59,19 +60,36 @@ public class MobileScannerService {
      * @throws UploadLimitException if the live-session cap is reached
      */
     public SessionInfo createSession(String sessionId) {
+        return createSession(sessionId, null);
+    }
+
+    /**
+     * @param owner username of whoever may read the files, or null when nobody signs in
+     * @throws IllegalArgumentException if the id is taken by someone else's session
+     */
+    public SessionInfo createSession(String sessionId, String owner) {
         validateSessionId(sessionId);
 
-        SessionData session = new SessionData(sessionId);
+        SessionData session = new SessionData(sessionId, owner);
         synchronized (storageLock) {
+            if (!mayRead(sessionId, owner)) {
+                throw new IllegalArgumentException("Invalid session ID");
+            }
             // Replacing only the entry would orphan the old session's files.
             deleteSession(sessionId);
             ensureSessionCapacity();
             activeSessions.put(sessionId, session);
         }
 
-        log.info("Created mobile scanner session: {}", sessionId);
+        log.debug("Created a mobile scanner session");
         return new SessionInfo(
                 sessionId, session.createdAt, session.expiresAt(), SESSION_TIMEOUT_MS);
+    }
+
+    /** True for the owner's name, and for a session that does not exist. */
+    public boolean mayRead(String sessionId, String username) {
+        SessionData session = activeSessions.get(sessionId);
+        return session == null || Objects.equals(session.owner, username);
     }
 
     /**
@@ -211,11 +229,7 @@ public class MobileScannerService {
             }
             session.addFile(new FileMetadata(safeFilename, file.getSize(), file.getContentType()));
         }
-        log.info(
-                "Uploaded file for session {}: {} ({} bytes)",
-                session.sessionId,
-                safeFilename,
-                file.getSize());
+        log.info("Received a scanned file ({} bytes)", file.getSize());
     }
 
     private static boolean tryCreate(Path filePath) throws IOException {
@@ -300,9 +314,9 @@ public class MobileScannerService {
                 session.releaseFile(filename);
             }
             Files.deleteIfExists(filePath);
-            log.info("Deleted file after download: {}/{}", sessionId, filename);
+            log.debug("Deleted a scanned file after its download");
         } catch (IOException | IllegalArgumentException e) {
-            log.warn("Failed to delete file after download: {}/{}", sessionId, filename, e);
+            log.warn("Failed to delete a scanned file after its download", e);
         }
     }
 
@@ -335,7 +349,7 @@ public class MobileScannerService {
             SessionData session = activeSessions.remove(sessionId);
             if (session != null) {
                 deleteSessionDirectory(sessionId);
-                log.info("Deleted session: {}", sessionId);
+                log.debug("Deleted a mobile scanner session");
             } else if (sessionId != null
                     && SESSION_ID_VALIDATION_PATTERN.matcher(sessionId).matches()) {
                 // A directory can outlive its entry (e.g. an earlier delete raced an upload).
@@ -362,10 +376,7 @@ public class MobileScannerService {
                 }
             }
         } catch (IllegalArgumentException e) {
-            log.warn(
-                    "Refused to delete session with invalid sessionId '{}': {}",
-                    sessionId,
-                    e.getMessage());
+            log.warn("Refused to delete a session with an invalid id: {}", e.getMessage());
         } catch (IOException e) {
             log.error("Error deleting session directory: {}", sessionId, e);
         }
@@ -619,6 +630,7 @@ public class MobileScannerService {
     /** Session data tracking. Files and counters are guarded by {@code storageLock}. */
     private static class SessionData {
         private final String sessionId;
+        private final String owner;
         private final List<FileMetadata> files = new ArrayList<>();
         private final Map<String, Boolean> downloadedFiles = new HashMap<>();
         private final Map<String, Long> storedFileSizes = new HashMap<>();
@@ -628,8 +640,9 @@ public class MobileScannerService {
         // Every file accepted over the session's life; downloads do not give the slot back.
         private int fileCount;
 
-        public SessionData(String sessionId) {
+        public SessionData(String sessionId, String owner) {
             this.sessionId = sessionId;
+            this.owner = owner;
             this.createdAt = System.currentTimeMillis();
         }
 

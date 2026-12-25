@@ -62,11 +62,11 @@ class PasswordAttempts {
         return Optional.empty();
     }
 
-    private static String refusal(Account account, String matchedHash, Instant now) {
+    private String refusal(Account account, String matchedHash, Instant now) {
         if (!account.isEnabled()) {
             return "disabled";
         }
-        if (account.isLockedAt(now)) {
+        if (properties.getSecurity().getLoginAttemptCount() > 0 && account.isLockedAt(now)) {
             return "locked";
         }
         // Compared again because the password may have been replaced while the hash was checked.
