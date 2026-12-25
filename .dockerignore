@@ -31,12 +31,6 @@ frontend/playwright-report/
 .npm/
 .yarn/
 
-# Tauri/desktop builds
-src-tauri/target/
-src-tauri/dist/
-frontend/src-tauri/target/
-frontend/src-tauri/dist/
-
 # IDE and editor
 .idea/
 .vscode/

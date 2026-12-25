@@ -1,27 +1,10 @@
 package stirling.software.common.util;
 
 import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
 
 import org.springframework.web.util.UriUtils;
 
 public class RequestUriUtils {
-
-    // Share tokens are 36-char lowercase UUIDs (UUID.randomUUID().toString()); match exactly
-    private static final Pattern SHARE_LINK_PATTERN =
-            Pattern.compile(
-                    "^/share/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/?$");
-    // Share-link download and its /metadata (not /accessed); token format as above
-    private static final Pattern SHARE_LINK_API_PATTERN =
-            Pattern.compile(
-                    "^/api/v1/storage/share-links/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/metadata)?$");
-    // The phone's two mobile-scanner calls, matched exactly so only a bare session id passes
-    private static final Pattern MOBILE_SCANNER_PHONE_PATTERN =
-            Pattern.compile("^/api/v1/mobile-scanner/(validate-session|upload)/[A-Za-z0-9-]+$");
-    // Invite tokens are 36-char lowercase UUIDs (UUID.randomUUID().toString()); match exactly
-    private static final Pattern INVITE_LINK_PATTERN =
-            Pattern.compile(
-                    "^/invite/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/?$");
 
     public static boolean isStaticResource(String requestURI) {
         return isStaticResource("", requestURI);
@@ -73,16 +56,6 @@ public class RequestUriUtils {
         // needed): /mobile-scanner uploads photos, /mobile-sign draws a signature.
         if (normalizedUri.startsWith("/mobile-scanner")
                 || normalizedUri.startsWith("/mobile-sign")) {
-            return true;
-        }
-
-        // Admin portal SPA shell (mounted at /processor — must match the frontend
-        // PORTAL_BASENAME). Served publicly like the editor root so a direct nav /
-        // refresh to /processor loads the app (the JWT lives in localStorage, not a
-        // cookie, so the server can't authenticate the navigation itself). The
-        // portal gates access via its own auth gate + RequirePortalAccess, and its
-        // data APIs stay protected, so serving the shell pre-auth is safe.
-        if ("/processor".equals(normalizedUri) || normalizedUri.startsWith("/processor/")) {
             return true;
         }
 
@@ -172,76 +145,6 @@ public class RequestUriUtils {
                 || requestURI.startsWith("/fonts")
                 || requestURI.startsWith("/pdfjs")
                 || requestURI.startsWith("/pdfium"));
-    }
-
-    /**
-     * Checks if the request URI is a public authentication endpoint that doesn't require
-     * authentication. This includes login, signup, OAuth callbacks, and public config endpoints.
-     *
-     * @param requestURI The full request URI
-     * @param contextPath The servlet context path
-     * @return true if the endpoint is public and doesn't require authentication
-     */
-    public static boolean isPublicAuthEndpoint(String requestURI, String contextPath) {
-        String trimmedUri = normalizeUriOrNull(contextPath, requestURI);
-        if (trimmedUri == null) {
-            return false;
-        }
-
-        // Public auth endpoints that don't require authentication
-        return trimmedUri.startsWith("/login")
-                || trimmedUri.startsWith("/auth/")
-                || trimmedUri.startsWith("/oauth2")
-                || trimmedUri.startsWith("/saml2")
-                || trimmedUri.contains("/login/oauth2/code/") // Spring Security OAuth2 callback
-                || trimmedUri.contains("/oauth2/authorization/") // OAuth2 authorization endpoint
-                || trimmedUri.startsWith("/api/v1/auth/login")
-                || trimmedUri.startsWith("/api/v1/auth/refresh")
-                || trimmedUri.startsWith("/api/v1/auth/logout")
-                || trimmedUri.startsWith(
-                        "/api/v1/proprietary/ui-data/login") // Login page config (SSO providers +
-                // enableLogin)
-                || trimmedUri.startsWith(
-                        "/api/v1/ui-data/footer-info") // Public footer configuration
-                || trimmedUri.startsWith("/api/v1/invite/validate")
-                || trimmedUri.startsWith("/api/v1/invite/accept")
-                // Built-in MCP authorization server: clients arrive with no credentials.
-                || trimmedUri.startsWith("/.well-known/oauth-authorization-server")
-                || trimmedUri.startsWith("/.well-known/openid-configuration")
-                || trimmedUri.startsWith("/.well-known/jwks.json")
-                || trimmedUri.startsWith("/api/v1/mcp/oauth/register")
-                || trimmedUri.startsWith("/api/v1/mcp/oauth/token")
-                // MCP upload links: the one-time link in the path is the credential.
-                || trimmedUri.startsWith("/api/v1/mcp/uploads/")
-                // Health Endpoints
-                || trimmedUri.startsWith("/actuator/health")
-                || trimmedUri.startsWith("/health")
-                || trimmedUri.startsWith("/healthz")
-                || trimmedUri.startsWith("/liveness")
-                || trimmedUri.startsWith("/readiness")
-                // The phone that scans the QR code has no credentials
-                || MOBILE_SCANNER_PHONE_PATTERN.matcher(trimmedUri).matches()
-                || trimmedUri.startsWith("/api/v1/webhooks/")
-                || trimmedUri.startsWith("/api/v1/connected-accounts/callback/")
-                || trimmedUri.startsWith("/v1/api-docs")
-                // Workflow participant endpoints - access controlled by share tokens, not login
-                || trimmedUri.startsWith("/api/v1/workflow/participant/")
-                // Share-link SPA bootstrap; data APIs remain protected
-                || SHARE_LINK_PATTERN.matcher(trimmedUri).matches()
-                // Share-link download and metadata; the controller still demands login unless the
-                // link is public
-                || SHARE_LINK_API_PATTERN.matcher(trimmedUri).matches()
-                // Invite-accept SPA bootstrap; data APIs remain protected
-                || INVITE_LINK_PATTERN.matcher(trimmedUri).matches();
-    }
-
-    /**
-     * Share-link download or metadata, which serve public links anonymously and private ones signed
-     * in.
-     */
-    public static boolean isShareLinkRead(String requestURI, String contextPath) {
-        String normalizedUri = normalizeUriOrNull(contextPath, requestURI);
-        return normalizedUri != null && SHARE_LINK_API_PATTERN.matcher(normalizedUri).matches();
     }
 
     public static String normalizeUri(String contextPath, String requestURI) {

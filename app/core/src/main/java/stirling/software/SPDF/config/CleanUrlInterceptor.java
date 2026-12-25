@@ -48,18 +48,10 @@ public class CleanUrlInterceptor implements HandlerInterceptor {
         if (requestURI.contains("/api/")) {
             return true;
         }
-        // The MCP OAuth pages need the protocol parameters (client_id, state, PKCE) intact.
-        if (requestURI.startsWith(request.getContextPath() + "/oauth/")) {
-            return true;
-        }
-
         String queryString = request.getQueryString();
         if (queryString != null && !queryString.isEmpty()) {
             // A null value is a bare flag (?all), which the frontend reads by presence.
             Map<String, String> allowedParameters = new LinkedHashMap<>();
-            // Share links carry ?action=download|open for the share page to run once.
-            boolean shareLink = requestURI.startsWith(request.getContextPath() + "/share/");
-
             // Keep only the allowed parameters
             String[] queryParameters = queryString.split("&");
             for (String param : queryParameters) {
@@ -68,7 +60,7 @@ public class CleanUrlInterceptor implements HandlerInterceptor {
                     continue;
                 }
                 String key = keyValuePair[0];
-                if (ALLOWED_PARAMS.contains(key) || (shareLink && "action".equals(key))) {
+                if (ALLOWED_PARAMS.contains(key)) {
                     allowedParameters.put(key, keyValuePair.length == 2 ? keyValuePair[1] : null);
                 }
             }

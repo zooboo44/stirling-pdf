@@ -145,7 +145,6 @@ class ConfigControllerMoreTest {
             ApplicationProperties.Premium.ProFeatures.Microsoft microsoft =
                     applicationProperties.getPremium().getProFeatures().getMicrosoft();
             microsoft.setClientId("app-id");
-            microsoft.setClientSecret("server-only");
             HttpServletRequest request = mock(HttpServletRequest.class);
             assertThat(bodyOf(newController().getAppConfig(request)))
                     .doesNotContainKey("microsoftClientId");
@@ -157,27 +156,19 @@ class ConfigControllerMoreTest {
             assertThat(body).containsEntry("microsoftEnabled", true);
             assertThat(body).containsEntry("microsoftClientId", "app-id");
             assertThat(body).containsEntry("microsoftTenant", "organizations");
-            assertThat(body).containsEntry("microsoftAllowEditorSaves", true);
-            assertThat(body.values()).doesNotContain("server-only");
         }
 
         @Test
-        @DisplayName("includes version/machine info beans when available")
-        void versionAndMachineBeans() {
+        @DisplayName("includes the version when available")
+        void includesTheVersion() {
             when(applicationContext.containsBean("appVersion")).thenReturn(true);
             when(applicationContext.getBean("appVersion", String.class)).thenReturn("9.9.9");
-            when(applicationContext.containsBean("machineType")).thenReturn(true);
-            when(applicationContext.getBean("machineType", String.class)).thenReturn("Docker");
-            when(applicationContext.containsBean("activeSecurity")).thenReturn(true);
-            when(applicationContext.getBean("activeSecurity", Boolean.class)).thenReturn(true);
 
             HttpServletRequest request = mock(HttpServletRequest.class);
             ResponseEntity<Map<String, Object>> resp = newController().getAppConfig(request);
 
             Map<String, Object> body = bodyOf(resp);
             assertThat(body).containsEntry("appVersion", "9.9.9");
-            assertThat(body).containsEntry("machineType", "Docker");
-            assertThat(body).containsEntry("activeSecurity", true);
         }
 
         @Test

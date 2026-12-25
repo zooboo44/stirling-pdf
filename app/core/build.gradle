@@ -158,14 +158,6 @@ springBoot {
 
 // Frontend build tasks - only enabled with -PbuildWithFrontend=true
 def buildWithFrontend = project.hasProperty('buildWithFrontend') && project.property('buildWithFrontend') == 'true'
-// Workspace root holds package.json and node_modules (shared across editor /
-// future portal). Editor-specific paths (src, public, dist, tauri) live one
-// level deeper under frontend/.
-
-// Workspace root holds package.json and node_modules (shared across editor /
-// future portal). Editor-specific paths (src, public, dist, tauri) live one
-// level deeper under frontend/. When the portal lands as an embedded
-// app, add a sibling frontendPortalDir / frontendPortalDistDir alongside.
 def frontendDir = file('../../frontend')
 def frontendEditorDir = file('../../frontend')
 def frontendEditorDistDir = file('../../frontend/dist')
@@ -254,7 +246,6 @@ tasks.register('npmBuild', Exec) {
     // Override VITE_API_BASE_URL to use relative paths for production builds
     // This ensures JARs work regardless of how they're deployed (direct, proxied, etc.)
     environment 'VITE_API_BASE_URL', '/'
-    environment 'VITE_INCLUDE_PORTAL', 'false'
 
     doFirst {
         println "Building editor frontend application for production (VITE_API_BASE_URL=/)"

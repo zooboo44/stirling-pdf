@@ -469,11 +469,8 @@ public class EndpointConfiguration {
         // Adding endpoints to "DeveloperTools" group
         addEndpointToGroup("DeveloperTools", "show-javascript");
 
-        // Adding endpoints to "DeveloperDocs" group (fake endpoints for link-only tools)
+        // Adding endpoints to "DeveloperDocs" group (a link, not a real endpoint)
         addEndpointToGroup("DeveloperDocs", "dev-api-docs");
-        addEndpointToGroup("DeveloperDocs", "dev-folder-scanning-docs");
-        addEndpointToGroup("DeveloperDocs", "dev-sso-guide-docs");
-        addEndpointToGroup("DeveloperDocs", "dev-airgapped-docs");
 
         // CLI
         addEndpointToGroup("CLI", "compress-pdf");

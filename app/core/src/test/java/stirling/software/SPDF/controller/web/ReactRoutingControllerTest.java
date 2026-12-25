@@ -96,19 +96,6 @@ class ReactRoutingControllerTest {
         assertTrue(response.getBody().contains("Stirling PDF"));
     }
 
-    @Test
-    void serveShareLinkPage_returnsIndexHtml() {
-        controller.init();
-
-        ResponseEntity<String> response = controller.serveShareLinkPage(request);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(MediaType.TEXT_HTML, response.getHeaders().getContentType());
-        String body = response.getBody();
-        assertNotNull(body);
-        assertTrue(body.contains("Stirling PDF"));
-    }
-
     // --- mobile scanner route ---
 
     @Test
@@ -139,32 +126,6 @@ class ReactRoutingControllerTest {
         } finally {
             System.clearProperty("STIRLING_PDF_TAURI_MODE");
         }
-    }
-
-    // --- tauri auth callback ---
-
-    @Test
-    void serveTauriAuthCallback_returnsCallbackHtml() {
-        controller.init();
-
-        ResponseEntity<String> response = controller.serveTauriAuthCallback(request);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(MediaType.TEXT_HTML, response.getHeaders().getContentType());
-        String body = response.getBody();
-        assertNotNull(body);
-        assertTrue(body.contains("Authentication"));
-    }
-
-    @Test
-    void serveTauriAuthCallback_containsDeepLinkScript() {
-        controller.init();
-
-        ResponseEntity<String> response = controller.serveTauriAuthCallback(request);
-
-        String body = response.getBody();
-        assertNotNull(body);
-        assertTrue(body.contains("stirlingpdf://auth/sso-complete"));
     }
 
     // --- forwarding routes ---
@@ -339,16 +300,5 @@ class ReactRoutingControllerTest {
         String body = response.getBody();
         assertNotNull(body);
         assertTrue(body.contains("/myapp/"));
-    }
-
-    @Test
-    void callbackHtml_containsBaseHref() {
-        controller.init();
-
-        ResponseEntity<String> response = controller.serveTauriAuthCallback(request);
-
-        String body = response.getBody();
-        assertNotNull(body);
-        assertTrue(body.contains("<base href="));
     }
 }

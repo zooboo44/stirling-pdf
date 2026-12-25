@@ -1,12 +1,6 @@
-# Storybook example showing curl with a fake Bearer token placeholder (sk_live_a3f8...).
-frontend/src/editor/core/ui/CodeBlock.stories.tsx:curl-auth-header:5
-
 # False positive: generic-api-key matches the Java type name "X509Certificate"
 # in a method signature (CreateSignatureBase.resolveSignatureAlgorithm) - not a secret.
 app/core/src/main/java/stirling/software/SPDF/pdf/signature/CreateSignatureBase.java:generic-api-key:224
-
-# Startup login test uses an unsigned JWT fixture with a literal "signature" suffix.
-frontend/src/editor/core/tests/stubbed/startup-login.spec.ts:generic-api-key:42
 
 # Metadata copy test uses a Purview label key, which embeds a label GUID.
 app/common/src/test/java/stirling/software/common/service/CustomPDFDocumentFactoryTest.java:generic-api-key:174

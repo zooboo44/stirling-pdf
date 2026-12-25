@@ -211,7 +211,6 @@ public class ConfigController {
                                 .getProperty(
                                         "stirling.microsoft.graph-url",
                                         "https://graph.microsoft.com/v1.0"));
-                configData.put("microsoftAllowEditorSaves", microsoft.isAllowEditorSaves());
             }
             configData.put(
                     "honorOwnerPasswords",
@@ -222,12 +221,6 @@ public class ConfigController {
             configData.put(
                     "showSettingsWhenNoLogin",
                     applicationProperties.getSystem().isShowSettingsWhenNoLogin());
-
-            // SSO Provider settings
-            boolean enableOAuth =
-                    applicationProperties.getSecurity().getOauth2() != null
-                            && applicationProperties.getSecurity().getOauth2().getEnabled();
-            configData.put("enableOAuth", enableOAuth);
 
             // Check if user is admin using UserServiceInterface
             boolean isAdmin = false;
@@ -303,23 +296,13 @@ public class ConfigController {
                     "accessibilityStatement",
                     applicationProperties.getLegal().getAccessibilityStatement());
 
-            // Add version and machine info for update checking
             try {
                 if (applicationContext.containsBean("appVersion")) {
                     configData.put(
                             "appVersion", applicationContext.getBean("appVersion", String.class));
                 }
-                if (applicationContext.containsBean("machineType")) {
-                    configData.put(
-                            "machineType", applicationContext.getBean("machineType", String.class));
-                }
-                if (applicationContext.containsBean("activeSecurity")) {
-                    configData.put(
-                            "activeSecurity",
-                            applicationContext.getBean("activeSecurity", Boolean.class));
-                }
             } catch (Exception e) {
-                // Version/machine info not available
+                // The version is only shown for information
             }
 
             return ResponseEntity.ok(configData);

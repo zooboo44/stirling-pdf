@@ -106,62 +106,6 @@ allprojects {
     }
 }
 
-def appVersionStr = project.version.toString()
-def tauriConfigPath = layout.projectDirectory.file('frontend/src-tauri/tauri.conf.json').asFile.path
-def sim1Path = layout.projectDirectory.file('frontend/src/editor/core/testing/serverExperienceSimulations.ts').asFile.path
-def aurDesktopPkgbuildPath = layout.projectDirectory.file('.github/aur/stirling-pdf-desktop/PKGBUILD').asFile.path
-def aurServerPkgbuildPath = layout.projectDirectory.file('.github/aur/stirling-pdf-server-bin/PKGBUILD').asFile.path
-
-tasks.register('syncAppVersion') {
-    group = 'versioning'
-    description = 'Synchronizes app version across desktop, simulation, and AUR PKGBUILD configs.'
-
-    doLast {
-        println "Synchronizing application version to ${appVersionStr}"
-
-        def tauriConfigFile = new File(tauriConfigPath)
-        if (tauriConfigFile.exists()) {
-            def content = tauriConfigFile.getText('UTF-8')
-            def matcher = (content =~ /(?m)^(\s*"version":\s*")([^"]*)(")/)
-            if (!matcher.find()) {
-                throw new GradleException("Could not locate version in ${tauriConfigFile} for synchronization")
-            }
-            def updatedContent = matcher.replaceFirst("${matcher.group(1)}${appVersionStr}${matcher.group(3)}")
-            if (content != updatedContent) {
-                tauriConfigFile.write(updatedContent, 'UTF-8')
-            }
-        }
-
-        [new File(sim1Path)].each { f ->
-            if (f.exists()) {
-                def content = f.getText('UTF-8')
-                def matcher = (content =~ /(appVersion:\s*(['"]))(.*?)(\2)/)
-                if (!matcher.find()) {
-                    throw new GradleException("Could not locate appVersion in ${f} for synchronization")
-                }
-                def updatedContent = matcher.replaceFirst("${matcher.group(1)}${appVersionStr}${matcher.group(4)}")
-                if (content != updatedContent) {
-                    f.write(updatedContent, 'UTF-8')
-                }
-            }
-        }
-
-        [new File(aurDesktopPkgbuildPath), new File(aurServerPkgbuildPath)].each { f ->
-            if (f.exists()) {
-                def content = f.getText('UTF-8')
-                def matcher = (content =~ /(?m)^(pkgver=)(.*)$/)
-                if (!matcher.find()) {
-                    throw new GradleException("Could not locate pkgver in ${f} for synchronization")
-                }
-                def updatedContent = matcher.replaceFirst("\$1${appVersionStr}")
-                if (content != updatedContent) {
-                    f.write(updatedContent, 'UTF-8')
-                }
-            }
-        }
-    }
-}
-
 tasks.register('writeVersion', WriteProperties) {
     destinationFile = layout.projectDirectory.file('app/common/src/main/resources/version.properties')
     println "Writing version.properties to ${destinationFile.get().asFile.path}"
@@ -693,7 +637,7 @@ tasks.named('bootRun') {
 tasks.named('build') {
     group = 'build'
     description = 'Delegates to :stirling-pdf:bootJar'
-    dependsOn ':stirling-pdf:bootJar', 'buildRestartHelper', 'syncAppVersion'
+    dependsOn ':stirling-pdf:bootJar', 'buildRestartHelper'
 
     doFirst {
         println "Delegating to :stirling-pdf:bootJar"

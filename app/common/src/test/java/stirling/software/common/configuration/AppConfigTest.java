@@ -190,16 +190,6 @@ class AppConfigTest {
     class ProfileAndEnvBeans {
 
         @Test
-        @DisplayName("activeSecurity follows security.enableLogin")
-        void activeSecurity() {
-            assertThat(appConfig.missingActiveSecurity()).isFalse();
-
-            applicationProperties.getSecurity().setEnableLogin(true);
-
-            assertThat(appConfig.missingActiveSecurity()).isTrue();
-        }
-
-        @Test
         @DisplayName("rateLimit parses system property")
         void rateLimitProperty() {
             String prev = System.getProperty("rateLimit");

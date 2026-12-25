@@ -141,11 +141,6 @@ public class AppConfig {
         }
     }
 
-    @Bean(name = "activeSecurity")
-    public boolean missingActiveSecurity() {
-        return loginEnabled();
-    }
-
     @Bean(name = "directoryFilter")
     public Predicate<Path> processOnlyFiles() {
         return path -> {

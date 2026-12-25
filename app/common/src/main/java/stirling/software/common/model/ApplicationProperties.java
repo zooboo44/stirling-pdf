@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -1181,26 +1180,6 @@ public class ApplicationProperties {
                 private String clientId = "";
                 private String apiKey = "";
                 private String appId = "";
-                @ToString.Exclude private String clientSecret = "";
-                private boolean allowAccountConnections = true;
-                private String accountScope = "drive";
-
-                private static final Set<String> ACCOUNT_SCOPES =
-                        Set.of("drive", "drive.file", "drive.readonly");
-
-                public boolean accountConnectionsReady() {
-                    return enabled
-                            && allowAccountConnections
-                            && !clientId.isBlank()
-                            && !clientSecret.isBlank()
-                            && validAccountScope() != null;
-                }
-
-                /** The trimmed {@code accountScope}, or null when it is not a Drive scope. */
-                public String validAccountScope() {
-                    String scope = accountScope == null ? "" : accountScope.trim();
-                    return ACCOUNT_SCOPES.contains(scope) ? scope : null;
-                }
             }
 
             @Data
@@ -1208,17 +1187,7 @@ public class ApplicationProperties {
                 private boolean enabled = false;
                 private String clientId = "";
                 private String tenant = "common";
-                @ToString.Exclude private String clientSecret = "";
-                private boolean allowAccountConnections = true;
-                private boolean allowEditorSaves = true;
                 private RightsManagement rightsManagement = new RightsManagement();
-
-                public boolean accountConnectionsReady() {
-                    return enabled
-                            && allowAccountConnections
-                            && !clientId.isBlank()
-                            && !clientSecret.isBlank();
-                }
 
                 /**
                  * Every Purview protection code path is gated on this; off must behave as if

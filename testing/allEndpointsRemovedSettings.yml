@@ -77,7 +77,6 @@ premium:
       enabled: false # Enable opening files from OneDrive and SharePoint in the editor
       clientId: "" # Application (client) ID of the Microsoft Entra app registration
       tenant: common # 'common' (work, school and personal accounts), 'organizations' (work and school only), or a tenant ID/domain to admit one organisation
-      allowEditorSaves: true # set to 'false' to stop the editor saving files back to OneDrive; the server then refuses those saves
 
 telegram:
   enabled: false # set to 'true' to enable Telegram bot integration

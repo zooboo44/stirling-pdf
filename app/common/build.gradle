@@ -38,8 +38,7 @@ def resolveJpdfiumPlatforms = { String propertyName ->
 
 dependencies {
     // Security-hardening utilities (zip-slip, SSRF, filename sanitization, command injection).
-    // Declared as api here so core + proprietary (which depend on common) get it transitively,
-    // keeping it off modules that don't need it (e.g. saas).
+    // Declared as api so the modules that depend on common get it too.
     api 'io.github.pixee:java-security-toolkit:1.2.3'
     api "com.google.guava:guava:${guavaVersion}"
     api 'org.springframework.boot:spring-boot-starter-webmvc'
