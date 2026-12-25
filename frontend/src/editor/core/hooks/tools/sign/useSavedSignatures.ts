@@ -13,8 +13,8 @@ import type {
   SignatureScope,
 } from "@editor/types/signature";
 
-export const MAX_SAVED_SIGNATURES_BACKEND = 20; // Backend limit per user
-export const MAX_SAVED_SIGNATURES_LOCALSTORAGE = 10; // LocalStorage limit
+// The browser's own storage runs out first; saving then fails with a message.
+const MAX_SAVED_SIGNATURES = 1000;
 
 export type {
   SavedSignature,
@@ -57,21 +57,6 @@ export const useSavedSignatures = () => {
     loadSignatures();
   }, []);
 
-  // Attempt migration from localStorage to backend when backend becomes available
-  useEffect(() => {
-    if (storageType === "backend" && !isLoading) {
-      signatureStorageService.migrateToBackend().then((result) => {
-        if (result.migrated > 0) {
-          console.log(
-            `[useSavedSignatures] Migrated ${result.migrated} signatures to backend`,
-          );
-          // Reload after migration
-          signatureStorageService.loadSignatures().then(setSavedSignatures);
-        }
-      });
-    }
-  }, [storageType, isLoading]);
-
   // Listen for storage events (for localStorage only)
   useEffect(() => {
     if (!isSupportedEnvironment() || storageType !== "localStorage") {
@@ -86,11 +71,7 @@ export const useSavedSignatures = () => {
     return () => window.removeEventListener("storage", syncFromStorage);
   }, [storageType]);
 
-  // Different limits for backend vs localStorage
-  const maxLimit =
-    storageType === "backend"
-      ? MAX_SAVED_SIGNATURES_BACKEND
-      : MAX_SAVED_SIGNATURES_LOCALSTORAGE;
+  const maxLimit = MAX_SAVED_SIGNATURES;
   const ownCount = savedSignatures.filter(
     (entry) => entry.scope !== "shared",
   ).length;

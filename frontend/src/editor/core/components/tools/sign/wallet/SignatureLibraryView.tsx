@@ -76,10 +76,7 @@ export function SignatureLibraryView({
     <>
       <SignatureSection
         title={t("sign.wallet.yours", "Your signatures")}
-        meta={t("sign.wallet.count", "{{count}} of {{max}}", {
-          count: library.count,
-          max: library.maxLimit,
-        })}
+        meta={String(library.count)}
       >
         {draft && (
           <SignatureTile
