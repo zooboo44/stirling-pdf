@@ -79,31 +79,6 @@ test("Duplicate adds a copy to the library", async ({ page }) => {
   );
 });
 
-test("a duplicate inherits the original's classification", async ({ page }) => {
-  // The copy is byte-identical, so it must land in the same category group -
-  // it inherits the label rather than waiting on the idle backfill to re-parse.
-  await uploadFiles(
-    page,
-    path.join(
-      import.meta.dirname,
-      "../test-fixtures/classification/classified_invoice.pdf",
-    ),
-  );
-  const financial = page
-    .locator(".file-sidebar-group")
-    .filter({ hasText: "Financial" });
-  await expect(financial).toBeVisible({ timeout: 15_000 });
-
-  await openKebab(page);
-  await page.getByRole("menuitem", { name: "Duplicate" }).click();
-
-  const copy = rows(page)
-    .filter({ hasText: "classified_invoice (copy).pdf" })
-    .first();
-  await expect(copy).toContainText("Invoice", { timeout: 5_000 });
-  await expect(financial.locator(".file-sidebar-group-count")).toHaveText("2");
-});
-
 const cards = (page: Page) => page.locator(".files-page-card:not(.is-folder)");
 
 async function openCardKebab(page: Page): Promise<void> {

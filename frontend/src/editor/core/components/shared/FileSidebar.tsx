@@ -17,8 +17,7 @@ import {
 import { useStableCallback } from "@editor/hooks/useStableCallback";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { NavSurface } from "@editor/ui/NavSurface";
-import { Button } from "@editor/ui/Button";
-import { Icon, type IconName } from "@editor/ui/Icon";
+import { Icon } from "@editor/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { useFileState, useFileActions } from "@editor/contexts/file/fileHooks";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
@@ -44,13 +43,6 @@ import { SidebarHeader } from "@editor/components/shared/SidebarHeader";
 import type { StirlingFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { FileItem } from "@editor/components/shared/FileSidebarFileItem";
-import { useLabelName } from "@editor/data/labelDisplay";
-import { useClassificationEnabled } from "@editor/hooks/useClassificationEnabled";
-import {
-  FileSidebarGroupControls,
-  useFileSidebarGroups,
-  type FileSidebarGroup,
-} from "@editor/components/shared/fileSidebarGrouping";
 import BulkUploadToServerModal from "@editor/components/shared/BulkUploadToServerModal";
 import { getFileOrigin } from "@editor/components/filesPage/fileOrigin";
 import { VersionHistoryModal } from "@editor/components/filesPage/VersionHistoryModal";
@@ -83,7 +75,6 @@ import { useWorkbenchFileDrop } from "@editor/components/layout/useWorkbenchFile
 import { useDamagedFileRepair } from "@editor/contexts/DamagedFileRepairContext";
 import "@editor/components/shared/FileSidebar.css";
 
-// Shared with the processor sidebar via tokens, so the two cannot drift.
 const SIDEBAR_WIDTH = "var(--sidebar-w)";
 
 // Stable empty props for rows without policies, so the memoized
@@ -191,18 +182,12 @@ function SidebarActionRow({ action }: { action: SidebarAction }) {
   );
 }
 
-function ClearRecentsButton({
-  onClick,
-  className,
-}: {
-  onClick: () => void;
-  className?: string;
-}) {
+function ClearRecentsButton({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation();
   return (
     <ActionIcon
       variant="quiet"
-      className={`file-sidebar-section-btn${className ? ` ${className}` : ""}`}
+      className="file-sidebar-section-btn"
       onClick={onClick}
       title={t("fileSidebar.clearRecents.button", "Clear recents")}
       aria-label={t("fileSidebar.clearRecents.button", "Clear recents")}
@@ -214,18 +199,16 @@ function ClearRecentsButton({
 }
 
 interface LibraryHeaderProps {
-  stubs: StirlingFileStub[];
   scrolled: boolean;
   cloudPickers: CloudFilePicker[];
   onCloudPick: (picker: CloudFilePicker) => void;
   onAddFiles: () => void;
   onOpenFilesPage: () => void;
-  /** Set only for a flat list; a grouped list carries it on its Recent group. */
+  /** Absent when nothing is clearable, which hides the button. */
   onClearRecents?: () => void;
 }
 
 function LibraryHeader({
-  stubs,
   scrolled,
   cloudPickers,
   onCloudPick,
@@ -244,7 +227,6 @@ function LibraryHeader({
       <span className="file-sidebar-section-label">
         {t("fileSidebar.library", "PDF Library")}
       </span>
-      <FileSidebarGroupControls stubs={stubs} />
       <ActionIcon
         variant="quiet"
         className="file-sidebar-section-btn file-sidebar-section-btn-external"
@@ -313,176 +295,18 @@ function LibraryHeader({
   );
 }
 
-interface FileGroupSymbolProps {
-  icon?: IconName;
-  color?: string;
-  isOpen: boolean;
-}
-
-function FileGroupSymbol({ icon, color, isOpen }: FileGroupSymbolProps) {
-  return (
-    <span
-      className="file-sidebar-group-symbol"
-      data-has-icon={!!icon}
-      aria-hidden="true"
-    >
-      {icon && (
-        <Icon
-          name={icon}
-          size="1.05rem"
-          className="file-sidebar-group-icon"
-          style={color ? { color } : undefined}
-        />
-      )}
-      <Icon
-        name={isOpen ? "chevron-down" : "chevron-right"}
-        size="1.1rem"
-        className="file-sidebar-group-disclosure"
-      />
-    </span>
-  );
-}
-
-type RenderFileRow = (stub: StirlingFileStub) => React.ReactNode;
-
-interface FileGroupProps {
-  group: FileSidebarGroup;
-  isOpen: boolean;
-  onToggle: () => void;
-  renderFileRow: RenderFileRow;
-  /** A control beside the header; the header is itself a button, so it can't nest. */
-  action?: React.ReactNode;
-  /** Shown under the header, open or collapsed. */
-  status?: React.ReactNode;
-}
-
-function FileGroup({
-  group,
-  isOpen,
-  onToggle,
-  renderFileRow,
-  action,
-  status,
-}: FileGroupProps) {
-  return (
-    <div className="file-sidebar-group">
-      <div className="file-sidebar-group-header-row">
-        <Button
-          variant="quiet"
-          fullWidth
-          justify="between"
-          className="file-sidebar-group-header"
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          leftSection={
-            <FileGroupSymbol
-              icon={group.icon}
-              color={group.color}
-              isOpen={isOpen}
-            />
-          }
-          rightSection={
-            <span className="file-sidebar-group-count">
-              {group.stubs.length}
-            </span>
-          }
-        >
-          <span className="file-sidebar-group-label">{group.label}</span>
-        </Button>
-        {action}
-      </div>
-      {status}
-      <div className="file-sidebar-group-items">
-        {isOpen && group.stubs.map(renderFileRow)}
-      </div>
-    </div>
-  );
-}
-
-interface GroupedFileListProps {
-  groups: FileSidebarGroup[];
-  /** Owned by the sidebar so collapse state survives visits to the files page. */
-  groupOpen: Record<string, boolean>;
-  onGroupOpenChange: (id: string, open: boolean) => void;
-  renderFileRow: RenderFileRow;
-  total: number;
-  onViewAll: () => void;
-  /** Absent when nothing is clearable, which hides the button. */
-  onClearRecents?: () => void;
-  /** The group that shows upload progress under its header. */
-  progressGroupId?: string;
-}
-
-function GroupedFileList({
-  groups,
-  groupOpen,
-  onGroupOpenChange,
-  renderFileRow,
-  total,
-  onViewAll,
-  onClearRecents,
-  progressGroupId,
-}: GroupedFileListProps) {
-  const { t } = useTranslation();
-  return (
-    <>
-      {groups.map((group) => {
-        const isOpen = groupOpen[group.id] ?? group.defaultExpanded;
-        return (
-          <FileGroup
-            key={group.id}
-            group={group}
-            isOpen={isOpen}
-            onToggle={() => onGroupOpenChange(group.id, !isOpen)}
-            renderFileRow={renderFileRow}
-            action={
-              group.id === "recent" && onClearRecents ? (
-                <ClearRecentsButton
-                  onClick={onClearRecents}
-                  className="file-sidebar-group-action"
-                />
-              ) : undefined
-            }
-            status={
-              group.id === progressGroupId ? <BulkAddProgressRow /> : undefined
-            }
-          />
-        );
-      })}
-      <Button
-        variant="quiet"
-        fullWidth
-        justify="between"
-        className="file-sidebar-view-all"
-        onClick={onViewAll}
-        rightSection={<Icon name="chevron-right" size={"1rem"} />}
-      >
-        {t("fileSidebar.viewAll", "View all {{count}} files", {
-          count: total,
-        })}
-      </Button>
-    </>
-  );
-}
-
-interface LibraryFileListProps extends Omit<
-  GroupedFileListProps,
-  "groups" | "total" | "onViewAll"
-> {
+interface LibraryFileListProps {
   loaded: boolean;
   stubs: StirlingFileStub[];
-  groups: FileSidebarGroup[] | null;
   scrollRef: RefCallback<HTMLElement>;
-  onOpenFilesPage: () => void;
+  renderFileRow: (stub: StirlingFileStub) => React.ReactNode;
 }
 
 function LibraryFileList({
   loaded,
   stubs,
-  groups,
   scrollRef,
-  onOpenFilesPage,
-  ...grouping
+  renderFileRow,
 }: LibraryFileListProps) {
   const { t } = useTranslation();
   if (!loaded) {
@@ -506,24 +330,18 @@ function LibraryFileList({
   }
   return (
     <div className="file-sidebar-file-list" ref={scrollRef}>
-      {groups ? (
-        <GroupedFileList
-          groups={groups}
-          total={stubs.length}
-          onViewAll={onOpenFilesPage}
-          {...grouping}
-        />
-      ) : (
-        stubs.map(grouping.renderFileRow)
-      )}
+      {stubs.map(renderFileRow)}
     </div>
   );
 }
 
 interface FileLibrarySectionProps extends Omit<
   LibraryFileListProps,
-  "scrollRef" | "progressGroupId"
+  "scrollRef"
 > {
+  onOpenFilesPage: () => void;
+  /** Absent when nothing is clearable, which hides the button. */
+  onClearRecents?: () => void;
   cloudPickers: CloudFilePicker[];
   onCloudPick: (picker: CloudFilePicker) => void;
   onAddFiles: () => void;
@@ -533,29 +351,23 @@ function FileLibrarySection({
   cloudPickers,
   onCloudPick,
   onAddFiles,
+  onOpenFilesPage,
+  onClearRecents,
   ...list
 }: FileLibrarySectionProps) {
   const { scrolled, scrollRef } = useIsScrolled();
-  // Under Recent when the list has one, as the newest files land there;
-  // otherwise above the list.
-  const progressGroupId = list.groups?.find((g) => g.id === "recent")?.id;
   return (
     <div className="file-sidebar-files-section sidebar-content-fade">
       <LibraryHeader
-        stubs={list.stubs}
         scrolled={scrolled}
         cloudPickers={cloudPickers}
         onCloudPick={onCloudPick}
         onAddFiles={onAddFiles}
-        onOpenFilesPage={list.onOpenFilesPage}
-        onClearRecents={list.groups ? undefined : list.onClearRecents}
+        onOpenFilesPage={onOpenFilesPage}
+        onClearRecents={onClearRecents}
       />
-      {!progressGroupId && <BulkAddProgressRow />}
-      <LibraryFileList
-        scrollRef={scrollRef}
-        progressGroupId={progressGroupId}
-        {...list}
-      />
+      <BulkAddProgressRow />
+      <LibraryFileList scrollRef={scrollRef} {...list} />
     </div>
   );
 }
@@ -573,10 +385,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     ref,
   ) {
     const { t } = useTranslation();
-    const labelName = useLabelName();
-    // Classification off (non-SaaS / AI-off) → never show the per-row label chip,
-    // even if a stub carries labels from an imported PDF; keeps the row plain.
-    const classificationEnabled = useClassificationEnabled();
     const nativeFileInputRef = useRef<HTMLInputElement>(null);
     // State schedules the viewer transition after the file enters the workspace.
     const [pendingViewFileId, setPendingViewFileId] = useState<string | null>(
@@ -867,8 +675,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       }
     }, [pendingViewFileId, state.files.ids, setActiveFileId, navActions]);
 
-    // SaaS groups by classification label; core returns null → one flat, recency-sorted list.
-    const fileGroups = useFileSidebarGroups(allFileStubs);
     const workbenchIds = useMemo(
       () => new Set(state.files.ids.map((id) => id as string)),
       [state.files.ids],
@@ -915,13 +721,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
         activeFileId,
         navActions,
       ],
-    );
-
-    const [groupOpen, setGroupOpen] = useState<Record<string, boolean>>({});
-    const setGroupOpenState = useCallback(
-      (id: string, open: boolean) =>
-        setGroupOpen((prev) => ({ ...prev, [id]: open })),
-      [],
     );
 
     const reportUploadFailure = useCallback(
@@ -1206,11 +1005,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           isUploadedToCloud={fileOrigin === "cloud"}
           onVersionHistory={handleVersionHistory}
           hasVersionHistory={(stub.versionNumber ?? 1) > 1}
-          primaryLabel={
-            classificationEnabled && stub.classificationLabels?.[0]
-              ? labelName(stub.classificationLabels[0])
-              : undefined
-          }
         />
       );
     };
@@ -1287,9 +1081,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
                 <FileLibrarySection
                   loaded={stubsLoaded}
                   stubs={allFileStubs}
-                  groups={fileGroups}
-                  groupOpen={groupOpen}
-                  onGroupOpenChange={setGroupOpenState}
                   renderFileRow={renderFileRow}
                   cloudPickers={cloudPickers}
                   onCloudPick={(picker) => void handleCloudPick(picker)}

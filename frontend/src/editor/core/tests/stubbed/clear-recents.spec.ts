@@ -13,9 +13,6 @@ const rows = (page: Page) => page.locator(".file-sidebar-file-item");
 const dialog = (page: Page) => page.getByRole("dialog");
 
 async function openClearDialog(page: Page): Promise<void> {
-  await page
-    .locator(".file-sidebar-group-header-row", { hasText: "Recent" })
-    .hover();
   await page.getByTestId("file-sidebar-clear-recents").click();
   await expect(dialog(page)).toBeVisible();
 }

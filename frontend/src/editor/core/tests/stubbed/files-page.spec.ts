@@ -1499,10 +1499,6 @@ test.describe("Files page", () => {
       );
       await expect(rows).toHaveCount(6);
 
-      // The grouped sidebar shows it on the Recent header, revealed on hover.
-      await page
-        .locator(".file-sidebar-group-header-row", { hasText: "Recent" })
-        .hover();
       await page.getByTestId("file-sidebar-clear-recents").click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toContainText("Clear 5 files from recents?");
@@ -1536,9 +1532,6 @@ test.describe("Files page", () => {
       const rows = page.locator(".file-sidebar-file-item");
       await expect(rows).toHaveCount(3, { timeout: 10_000 });
 
-      await page
-        .locator(".file-sidebar-group-header-row", { hasText: "Recent" })
-        .hover();
       await page.getByTestId("file-sidebar-clear-recents").click();
       await expect(page.getByRole("dialog")).toContainText(
         "Clear 3 files from recents?",
@@ -1621,9 +1614,6 @@ test.describe("Files page", () => {
       );
       await expect(rows).toHaveCount(2);
 
-      await page
-        .locator(".file-sidebar-group-header-row", { hasText: "Recent" })
-        .hover();
       await page.getByTestId("file-sidebar-clear-recents").click();
       await expect(page.getByRole("dialog")).toContainText(
         "1 of them is open in the workbench.",

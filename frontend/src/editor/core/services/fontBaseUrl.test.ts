@@ -35,7 +35,7 @@ describe("getFontBaseUrl", () => {
   });
 
   it("falls back to the app root when the API base is unset", () => {
-    // import.meta.env.VITE_API_BASE_URL is undefined in Storybook and bare builds.
+    // import.meta.env.VITE_API_BASE_URL is undefined in bare builds.
     mockedApiBase.mockReturnValue(undefined as unknown as string);
     expect(getFontBaseUrl()).toBe(
       `${window.location.origin}${BASE_PATH}/fonts`,

@@ -142,8 +142,8 @@
 
 /* ---- Content ---- */
 
-/* The global search, unpainted at the top of the column - the processor's
-   strip, so the bar sits in the same place in every app. */
+/* The global search, unpainted at the top of the column, so the bar sits in
+   the same place as in the editor. */
 .settings-page__search-bar {
   display: flex;
   align-items: center;
@@ -167,7 +167,7 @@
 }
 
 /* Canvas, with the sidebar as the solid panel beside it - the same relationship
-   the editor and processor sidebars have with their content. */
+   the editor sidebar has with its content. */
 .settings-page .settings-page__main {
   flex: 1;
   min-width: 0;

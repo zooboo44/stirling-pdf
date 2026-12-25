@@ -1,6 +1,4 @@
-/**
- * Core stub — no profile picture source; auth-aware layers override this.
- */
+/** Null: accounts have no profile picture, so the avatar shows an initial. */
 export function useProfilePictureUrl(): string | null {
   return null;
 }

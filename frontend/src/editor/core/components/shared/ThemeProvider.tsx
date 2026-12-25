@@ -46,7 +46,7 @@ interface ThemeProviderProps {
   children: ReactNode;
   /**
    * Pins the scheme without reading or saving the preference, for hosts that
-   * own the theme such as Storybook's toolbar. setTheme is a no-op while set,
+   * own the theme. setTheme is a no-op while set,
    * and a ThemeProvider nested inside inherits the pin.
    */
   forcedTheme?: ColorScheme;

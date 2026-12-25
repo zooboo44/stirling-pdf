@@ -11,7 +11,6 @@ const apiClient = axios.create({
   withCredentials: true,
 });
 
-// Setup interceptors (core does nothing, proprietary adds JWT auth)
 setupApiInterceptors(apiClient);
 installInMemoryUploads(apiClient);
 

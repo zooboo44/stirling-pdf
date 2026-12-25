@@ -38,7 +38,6 @@ export const REGULAR_TOOL_IDS = [
   "removeCertSign",
   "unlockPDFForms",
   "compress",
-  "classify",
   "extractPages",
   "reorganizePages",
   "extractImages",

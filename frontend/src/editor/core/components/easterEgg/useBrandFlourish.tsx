@@ -116,10 +116,8 @@ export function useBrandFlourish(): BrandFlourish {
   const enabled = config?.enableEasterEggs === true;
   /**
    * The store is read straight off its context, not through `useAllFiles`.
-   * This hook runs from QuickNavHostBridge, which BOTH apps render, and only
-   * the editor mounts a FileContextProvider - the file hooks throw without
-   * one, which took the processor page down with it. Reading the context
-   * yields undefined there instead.
+   * QuickNavHostBridge can render without a FileContextProvider, where the
+   * file hooks throw; reading the context yields undefined instead.
    *
    * Not subscribing is also the right call on its own: the files are wanted
    * once, when somebody triggers the game, so there is no reason to re-render

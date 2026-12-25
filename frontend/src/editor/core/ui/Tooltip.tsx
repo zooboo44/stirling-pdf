@@ -30,10 +30,10 @@ export interface TooltipProps {
 }
 
 /**
- * Hover, focus and tap tooltip with no context dependencies, so it works in the
- * editor, the portal and the processor alike. The richer editor tooltip
+ * Hover, focus and tap tooltip with no context dependencies, so it works
+ * outside the editor's providers. The richer editor tooltip
  * (`@editor/components/shared/Tooltip`) needs the sidebar, preferences and
- * app-config providers, which the portal does not mount; this matches its look.
+ * app-config providers; this matches its look.
  *
  * The bubble is portalled to the body and positioned fixed, because a tooltip
  * rendered inside the flow is clipped by the first ancestor that hides its

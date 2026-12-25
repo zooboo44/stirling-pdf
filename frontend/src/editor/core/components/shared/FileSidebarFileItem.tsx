@@ -154,9 +154,6 @@ export interface FileItemProps {
   onEyeClick: (fileId: FileId, e: React.MouseEvent) => void;
   /** Policies that have run on this file — rendered as small shield badges. */
   policies?: FileItemPolicyRef[];
-  /** The file's primary classification label (display name), shown in the meta
-   *  row in place of the file type when present. */
-  primaryLabel?: string;
   /** Delete (local only) from the kebab menu. Omit to hide the menu's delete. */
   onDelete?: (fileId: FileId) => void;
   /** Download a copy (desktop: save a copy) from the kebab menu. */
@@ -249,7 +246,6 @@ export const FileItem = React.memo(function FileItem({
   onClick,
   onEyeClick,
   policies = [],
-  primaryLabel,
   onDelete,
   onDownload,
   onRename,
@@ -443,19 +439,9 @@ export const FileItem = React.memo(function FileItem({
           </AppTooltip>
           <span className="file-sidebar-file-meta-row">
             <span className="file-sidebar-file-meta">
-              {primaryLabel ? (
-                <>
-                  {primaryLabel}
-                  {primaryLabel && dateLabel ? " • " : ""}
-                  {dateLabel}
-                </>
-              ) : (
-                <>
-                  {dateLabel}
-                  {dateLabel && typeLabel ? " · " : ""}
-                  {typeLabel}
-                </>
-              )}
+              {dateLabel}
+              {dateLabel && typeLabel ? " · " : ""}
+              {typeLabel}
             </span>
             {dataUnavailable && (
               <Tooltip

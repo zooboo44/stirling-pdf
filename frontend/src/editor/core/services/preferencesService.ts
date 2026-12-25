@@ -26,11 +26,9 @@ export interface UserPreferences {
   defaultStartupView: StartupView;
   defaultViewerZoom: ViewerZoomSetting;
   theme: ThemeMode;
-  toolPanelModePromptSeen: boolean;
   hasSelectedToolPanelMode: boolean;
   showLegacyToolDescriptions: boolean;
   hasCompletedOnboarding: boolean;
-  hasSeenIntroOnboarding: boolean;
   hasSeenCookieBanner: boolean;
   hasDismissedFeedbackTag: boolean;
   hideUnavailableTools: boolean;
@@ -45,11 +43,9 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   defaultStartupView: "tools",
   defaultViewerZoom: "auto",
   theme: "system",
-  toolPanelModePromptSeen: false,
   hasSelectedToolPanelMode: false,
   showLegacyToolDescriptions: false,
   hasCompletedOnboarding: false,
-  hasSeenIntroOnboarding: false,
   hasSeenCookieBanner: false,
   hasDismissedFeedbackTag: false,
   hideUnavailableTools: false,

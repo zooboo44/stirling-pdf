@@ -9,8 +9,8 @@ interface AccountLogoutDeps {
 }
 
 /**
- * Core (open-source) logout handler: sign out and redirect to /login.
- * Proprietary/desktop builds override this file via path resolution.
+ * Signs out and hands over to the sign-in page, leaving nothing of this
+ * session behind for the next person at this browser.
  */
 export function useAccountLogout() {
   return async ({
@@ -18,12 +18,6 @@ export function useAccountLogout() {
     redirectToLogin,
   }: AccountLogoutDeps): Promise<void> => {
     try {
-      if (typeof window !== "undefined") {
-        window.sessionStorage.setItem(
-          "stirling_sso_auto_login_logged_out",
-          "1",
-        );
-      }
       // The tab outlives the session; the next person to sign in here must not
       // inherit this workbench. Suspends writing too - signing out unmounts the
       // editor, and its flush would otherwise write the record straight back.

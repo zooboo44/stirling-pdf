@@ -29,8 +29,6 @@ const ENDPOINT_CONFIGURATION = path.resolve(
 );
 
 const NOT_REPORTED = new Set([
-  // The AI engine's, which the bundled backend never runs
-  "classify-and-label",
   // Stamp tools run in the browser and never check it
   "add-signature",
   // Client-side tools with nothing to check

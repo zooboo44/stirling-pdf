@@ -1051,8 +1051,8 @@ export default FormFillContext;
  * or they leave a ghost at the original rect.
  */
 export function useStaleBakedFieldNames(): Set<string> {
-  // Read the context directly: the viewer's appearance overlays render outside the form tool
-  // (and in isolation in Storybook), where there is no provider and nothing is staged.
+  // Read the context directly: the viewer's appearance overlays render outside the form tool,
+  // where there is no provider and nothing is staged.
   const ctx = useContext(FormFillContext);
   const mode = ctx?.mode ?? "fill";
   const modifiedFields = ctx?.modifiedFields;

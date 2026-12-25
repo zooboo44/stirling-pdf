@@ -13,9 +13,6 @@ import {
   downloadMultipleFiles,
 } from "@editor/utils/downloadUtils";
 import { fileStorage } from "@editor/services/fileStorage";
-import { readStubClassificationLabels } from "@editor/services/fileClassification";
-import { useLabelName } from "@editor/data/labelDisplay";
-import { useClassificationEnabled } from "@editor/hooks/useClassificationEnabled";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
 import {
   VersionTimeline,
@@ -73,11 +70,6 @@ export function FileDetailsPanel({
   // Collapsed metadata leaves room for the preview and footer actions.
   const [fieldsOpen, setFieldsOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
-  const [classification, setClassification] = useState<string[] | null>(null);
-  const [classificationOpen, setClassificationOpen] = useState(false);
-  const classificationEnabled = useClassificationEnabled();
-  // Stored classification values are IDs; display names depend on the active locale.
-  const labelName = useLabelName();
   const [versionChain, setVersionChain] = useState<StirlingFileStub[]>([]);
   const singleFileForChain = files.length === 1 ? files[0] : null;
   const access = usePdfAccess(singleFileForChain?.id);
@@ -106,24 +98,6 @@ export function FileDetailsPanel({
       cancelled = true;
     };
   }, [singleFileForChain]);
-
-  useEffect(() => {
-    setClassification(null);
-    if (!classificationEnabled) return;
-    const stub = singleFileForChain;
-    if (!stub) return;
-    if (stub.classificationLabels && stub.classificationLabels.length > 0) {
-      setClassification(stub.classificationLabels);
-      return;
-    }
-    let cancelled = false;
-    void readStubClassificationLabels(stub).then((labels) => {
-      if (!cancelled && labels) setClassification(labels);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [singleFileForChain, classificationEnabled]);
 
   if (files.length === 0) {
     return null;
@@ -267,56 +241,6 @@ export function FileDetailsPanel({
                   }
                 />
               </div>
-            )}
-            {classification && (
-              <>
-                <Button
-                  variant="quiet"
-                  fullWidth
-                  justify="between"
-                  className="files-page-details-collapse-toggle"
-                  onClick={() => setClassificationOpen((o) => !o)}
-                  aria-expanded={classificationOpen}
-                  rightSection={
-                    <Icon
-                      name="chevron-down"
-                      size={20}
-                      className={`files-page-details-collapse-chevron${classificationOpen ? " is-open" : ""}`}
-                    />
-                  }
-                >
-                  <span>{t("filesPage.classification", "Classification")}</span>
-                </Button>
-                {classificationOpen && (
-                  <div className="files-page-details-fieldlist">
-                    <div className="files-page-details-field">
-                      <span className="files-page-details-field-label">
-                        {t("filesPage.field.labels", "Labels")}
-                      </span>
-                      <span
-                        className="files-page-details-field-value"
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: "0.25rem",
-                          justifyContent: "flex-end",
-                        }}
-                      >
-                        {classification.map((label) => (
-                          <Badge
-                            key={label}
-                            size="xs"
-                            variant="light"
-                            color="orange"
-                          >
-                            {labelName(label)}
-                          </Badge>
-                        ))}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </>
             )}
             {versionChain.length > 1 &&
               (compactVersions && onOpenVersionHistory ? (

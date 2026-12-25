@@ -194,7 +194,7 @@
   margin-bottom: 0;
 }
 
-/* Everything under the processor bar. The picker is the floor; the tool view
+/* The picker is the floor; the tool view
    is a layer over it that slides in from the trailing edge and back out. */
 .tool-panel__stage {
   position: relative;

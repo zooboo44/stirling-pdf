@@ -142,7 +142,7 @@ export default function HomePage() {
   const signMenuEmpty = useSignMenuEmpty(quickNavHost?.hiddenTools);
   const [mobileSignOpen, setMobileSignOpen] = useState(false);
 
-  // From the processor's Reader entry. Ref-guarded: one-shot, and StrictMode double-invokes.
+  // From the rail's Reader entry. Ref-guarded: one-shot, and StrictMode double-invokes.
   const consumedReaderRequest = useRef(false);
   useEffect(() => {
     if (consumedReaderRequest.current) return;

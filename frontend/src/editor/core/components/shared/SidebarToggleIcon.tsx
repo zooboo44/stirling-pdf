@@ -10,7 +10,7 @@ interface SidebarToggleIconProps {
 
 /**
  * "Toggle sidebar" glyph — a rounded panel with a divided-off left rail — for
- * the processor sidebar's collapse control. Inherits colour via currentColor.
+ * a sidebar's collapse control. Inherits colour via currentColor.
  */
 export function SidebarToggleIcon({
   size = 18,

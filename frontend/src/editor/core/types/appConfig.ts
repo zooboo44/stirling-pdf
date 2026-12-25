@@ -9,7 +9,6 @@ export interface AppConfig {
   enableLogin?: boolean;
   honorOwnerPasswords?: boolean;
   blockSignedPdfEdits?: boolean;
-  enableOAuth?: boolean;
   isAdmin?: boolean;
   enableAlphaFunctionality?: boolean;
   enableAnalytics?: boolean | null;
@@ -23,7 +22,6 @@ export interface AppConfig {
   cookiePolicy?: string;
   impressum?: string;
   accessibilityStatement?: string;
-  runningProOrHigher?: boolean;
   serverCertificateEnabled?: boolean;
   hardwareSigningAvailable?: boolean;
   enableMobileScanner?: boolean;
@@ -60,15 +58,6 @@ export interface AppConfig {
   timestampDefaultTsaUrl?: string;
   timestampCustomTsaUrls?: string[];
   timestampTsaPresets?: { label: string; url: string }[];
-  aiEngineEnabled?: boolean;
-  aiFeatures?: {
-    chat?: boolean;
-    documentQuestions?: boolean;
-    createPdf?: boolean;
-    mathAuditor?: boolean;
-    pdfComment?: boolean;
-    classify?: boolean;
-  };
 }
 
 export type AppConfigBootstrapMode = "blocking" | "non-blocking";

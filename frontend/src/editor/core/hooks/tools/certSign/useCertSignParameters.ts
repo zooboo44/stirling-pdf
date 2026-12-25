@@ -10,11 +10,10 @@ export type StampGraphic = "NAME" | "IMAGE" | "NONE";
 export interface CertSignParameters extends BaseParameters {
   // Where the signing certificate comes from:
   //  MANUAL = upload a keystore file, AUTO = server certificate,
-  //  DEVICE = a certificate held on this machine (Windows store or USB PKCS#11 token, desktop only).
-  //  PERSONAL = the certificate the server keeps for this account (signing requests only).
-  signMode: "MANUAL" | "AUTO" | "DEVICE" | "PERSONAL";
+  //  DEVICE = a certificate held on this machine (Windows store or USB PKCS#11 token).
+  signMode: "MANUAL" | "AUTO" | "DEVICE";
   // For MANUAL this is the uploaded file format; for DEVICE it is the hardware kind
-  // (WINDOWS_STORE, MACOS_KEYCHAIN or PKCS11). Hardware kinds are only offered in the desktop app.
+  // (WINDOWS_STORE, MACOS_KEYCHAIN or PKCS11). Hardware kinds are only offered when the server runs on this machine.
   certType:
     | ""
     | "PEM"
@@ -89,7 +88,7 @@ export function validateCertSignParameters(
   }
 
   // Auto mode (server certificate) - no additional validation needed
-  if (params.signMode === "AUTO" || params.signMode === "PERSONAL") {
+  if (params.signMode === "AUTO") {
     return true;
   }
 

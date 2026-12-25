@@ -19,14 +19,8 @@ export interface AccountIdentity {
 
 /**
  * The signed-in identity as the UI should draw it: one name and one picture,
- * resolved the same way everywhere. Every surface that shows "who am I" (the
- * editor and processor sidebar footers, the account settings page) reads this,
- * so a user can't see one initial in the sidebar and a different one in
- * settings.
- *
- * Resolution order for the name: the auth layer's own displayName (each layer
- * derives it from its native user shape), then the proprietary REST endpoint,
- * then a generic last resort.
+ * resolved the same way everywhere, so a user can't see one initial in the
+ * sidebar and a different one in settings.
  */
 export function useAccountIdentity(): AccountIdentity {
   const { t } = useTranslation();

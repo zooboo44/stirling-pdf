@@ -158,7 +158,7 @@ html[data-app-theme="light"] {
   --c-onboarding-hero-tile: var(--p-white);
 }
 
-/* ── MIDNIGHT (original navy) — also the default portal/Storybook dark ────── */
+/* ── MIDNIGHT (original navy) ────── */
 [data-theme="dark"],
 html[data-app-theme="midnight"] {
   --c-bg: var(--p-c-141416);

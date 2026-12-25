@@ -7,22 +7,12 @@ export interface AuthContextType {
   user: { id?: string; email?: string; [key: string]: unknown } | null;
   /**
    * Human-readable name to show in the UI for the current session.
-   * - A real identity (username/email/full_name) when the user is signed in.
-   * - A layer-specific placeholder (e.g. "Guest" in SaaS, "User" in
-   *   proprietary) for anonymous sessions.
-   * - null only when there is no user object at all (signed out, or sign-in
-   *   is off) - consumers can fall back to whatever makes sense there.
-   *
-   * Each layer derives this from its own native user shape - consumers
-   * should treat the resulting string as opaque display text.
+   * Null when signed out or when sign-in is off.
    */
   displayName: string | null;
   /**
-   * Whether the current session is an anonymous / guest one. Each layer
-   * derives this from its own native user shape (Supabase `is_anonymous` in
-   * SaaS, the Spring anonymous flag in proprietary). Always `false` here:
-   * there are no guest accounts. Consumers use it to gate account-only
-   * actions (cloud folders, MCP) without reaching into a layer-specific user.
+   * Always false: there are no guest accounts. Consumers gate account-only
+   * actions on it.
    */
   isAnonymous: boolean;
   loading: boolean;
@@ -35,7 +25,6 @@ export interface AuthContextType {
    * granted" and fall back to app-config gates.
    */
   isAdmin?: boolean;
-  portalAccess?: boolean;
 }
 
 /** The account session as the rest of the app reads it. Signed out when sign-in is off. */

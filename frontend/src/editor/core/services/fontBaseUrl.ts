@@ -10,7 +10,7 @@ import { BASE_PATH } from "@editor/constants/app";
  * a root-relative path would resolve against the blob URL and fail to load.
  */
 export function getFontBaseUrl(): string {
-  // Env-less contexts (Storybook, bare builds) leave the API base unset; the
+  // Bare builds leave the API base unset; the
   // web app serves fonts from its own root then.
   const apiBase = (getApiBaseUrl() || BASE_PATH).replace(/\/$/, "");
   if (/^https?:\/\//i.test(apiBase)) {

@@ -25,10 +25,9 @@ interface LogoProps {
 }
 
 /**
- * Shared brand lockup used across editor + processor. The mark is theme-
+ * Shared brand lockup used across the app. The mark is theme-
  * agnostic; the wordmark swaps light/dark via CSS so it tracks the active
- * colour scheme in both the editor (data-mantine-color-scheme) and the portal
- * (data-theme).
+ * colour scheme.
  */
 export function Logo({
   variant = "iconAndText",

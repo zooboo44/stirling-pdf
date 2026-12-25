@@ -68,16 +68,6 @@ vi.mock("@editor/components/shared/navFooter/NavFooter", () => ({
 vi.mock("@editor/components/shared/SidebarHeader", () => ({
   SidebarHeader: () => null,
 }));
-vi.mock("@editor/data/labelDisplay", () => ({
-  useLabelName: () => (label: string) => label,
-}));
-vi.mock("@editor/hooks/useClassificationEnabled", () => ({
-  useClassificationEnabled: () => false,
-}));
-vi.mock("@editor/components/shared/fileSidebarGrouping", () => ({
-  FileSidebarGroupControls: () => null,
-  useFileSidebarGroups: () => null,
-}));
 vi.mock("@editor/components/shared/BulkUploadToServerModal", () => ({
   default: (props: { files: StirlingFileStub[] }) => {
     if (props.files.length > 0) sidebar.uploadTarget = props.files;
