@@ -364,7 +364,6 @@ import ZoomOut from "lucide-static/icons/zoom-out.svg?react";
 import AnnotationOff from "@editor/icons/svg/stirling/annotation-off.svg?react";
 import Api from "@editor/icons/svg/stirling/api.svg?react";
 import Automate from "@editor/icons/svg/stirling/automate.svg?react";
-import Cpu from "@editor/icons/svg/stirling/cpu.svg?react";
 import Editor from "@editor/icons/svg/stirling/editor.svg?react";
 import FileConvert from "@editor/icons/svg/stirling/file-convert.svg?react";
 import FileDocArchive from "@editor/icons/svg/stirling/file-doc-archive.svg?react";
@@ -376,7 +375,6 @@ import FileHtml from "@editor/icons/svg/stirling/file-html.svg?react";
 import FileLockOpen from "@editor/icons/svg/stirling/file-lock-open.svg?react";
 import FormScan from "@editor/icons/svg/stirling/form-scan.svg?react";
 import FilePdf from "@editor/icons/svg/stirling/file-pdf.svg?react";
-import Ftp from "@editor/icons/svg/stirling/ftp.svg?react";
 import ImageCompare from "@editor/icons/svg/stirling/image-compare.svg?react";
 import LineWeight from "@editor/icons/svg/stirling/line-weight.svg?react";
 import LockOpenPassword from "@editor/icons/svg/stirling/lock-open-password.svg?react";
@@ -391,49 +389,23 @@ import RadioChecked from "@editor/icons/svg/stirling/radio-checked.svg?react";
 import RemoveSelection from "@editor/icons/svg/stirling/remove-selection.svg?react";
 import ReplaceText from "@editor/icons/svg/stirling/replace-text.svg?react";
 import SelectAll from "@editor/icons/svg/stirling/select-all.svg?react";
-import Sftp from "@editor/icons/svg/stirling/sftp.svg?react";
 import SinglePage from "@editor/icons/svg/stirling/single-page.svg?react";
 import StirlingMark from "@editor/icons/svg/stirling/stirling-mark.svg?react";
 import StirlingMarkThinking from "@editor/icons/svg/stirling/stirling-mark-thinking.svg?react";
 import StirlingTile from "@editor/icons/svg/stirling/stirling-tile.svg?react";
 import UniversalAccess from "@editor/icons/svg/stirling/universal-access.svg?react";
-import UsersPlus from "@editor/icons/svg/stirling/users-plus.svg?react";
 import Watermark from "@editor/icons/svg/stirling/watermark.svg?react";
 
 import Apple from "@editor/icons/svg/third-party/apple.svg?react";
 import Authentik from "@editor/icons/svg/third-party/authentik.svg?react";
-import Box from "@editor/icons/svg/third-party/box.svg?react";
-import Clamav from "@editor/icons/svg/third-party/clamav.svg?react";
-import Cloudmersive from "@editor/icons/svg/third-party/cloudmersive.svg?react";
-import Cloudmersiveadvanced from "@editor/icons/svg/third-party/cloudmersiveadvanced.svg?react";
 import Cloudron from "@editor/icons/svg/third-party/cloudron.svg?react";
-import Confluence from "@editor/icons/svg/third-party/confluence.svg?react";
-import Consigno from "@editor/icons/svg/third-party/consigno.svg?react";
-import Discord from "@editor/icons/svg/third-party/discord.svg?react";
-import Dropbox from "@editor/icons/svg/third-party/dropbox.svg?react";
-import Elastic from "@editor/icons/svg/third-party/elastic.svg?react";
 import Github from "@editor/icons/svg/third-party/github.svg?react";
 import Google from "@editor/icons/svg/third-party/google.svg?react";
-import Googlechat from "@editor/icons/svg/third-party/googlechat.svg?react";
 import Googledrive from "@editor/icons/svg/third-party/googledrive.svg?react";
-import Jira from "@editor/icons/svg/third-party/jira.svg?react";
 import Keycloak from "@editor/icons/svg/third-party/keycloak.svg?react";
-import Linux from "@editor/icons/svg/third-party/linux.svg?react";
-import Mailgun from "@editor/icons/svg/third-party/mailgun.svg?react";
 import Microsoft from "@editor/icons/svg/third-party/microsoft.svg?react";
-import N8n from "@editor/icons/svg/third-party/n8n.svg?react";
-import Nextcloud from "@editor/icons/svg/third-party/nextcloud.svg?react";
 import Onedrive from "@editor/icons/svg/third-party/onedrive.svg?react";
-import Presidio from "@editor/icons/svg/third-party/presidio.svg?react";
-import S3 from "@editor/icons/svg/third-party/s3.svg?react";
-import Sendgrid from "@editor/icons/svg/third-party/sendgrid.svg?react";
-import Sharepoint from "@editor/icons/svg/third-party/sharepoint.svg?react";
-import Slack from "@editor/icons/svg/third-party/slack.svg?react";
-import Splunk from "@editor/icons/svg/third-party/splunk.svg?react";
-import Sumologic from "@editor/icons/svg/third-party/sumologic.svg?react";
-import Teams from "@editor/icons/svg/third-party/teams.svg?react";
 import Windows from "@editor/icons/svg/third-party/windows.svg?react";
-import Zapier from "@editor/icons/svg/third-party/zapier.svg?react";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -812,7 +784,6 @@ export const ICONS = {
   "annotation-off": { Component: AnnotationOff, kind: "stirling" },
   api: { Component: Api, kind: "stirling" },
   automate: { Component: Automate, kind: "stirling" },
-  cpu: { Component: Cpu, kind: "stirling" },
   editor: { Component: Editor, kind: "stirling" },
   "file-convert": { Component: FileConvert, kind: "stirling" },
   "file-doc-archive": { Component: FileDocArchive, kind: "stirling" },
@@ -824,7 +795,6 @@ export const ICONS = {
   "file-lock-open": { Component: FileLockOpen, kind: "stirling" },
   "file-pdf": { Component: FilePdf, kind: "stirling" },
   "form-scan": { Component: FormScan, kind: "stirling" },
-  ftp: { Component: Ftp, kind: "stirling" },
   "image-compare": { Component: ImageCompare, kind: "stirling" },
   "line-weight": { Component: LineWeight, kind: "stirling" },
   "lock-open-password": { Component: LockOpenPassword, kind: "stirling" },
@@ -839,49 +809,23 @@ export const ICONS = {
   "remove-selection": { Component: RemoveSelection, kind: "stirling" },
   "replace-text": { Component: ReplaceText, kind: "stirling" },
   "select-all": { Component: SelectAll, kind: "stirling" },
-  sftp: { Component: Sftp, kind: "stirling" },
   "single-page": { Component: SinglePage, kind: "stirling" },
   // Brand: they paint with their own fills and CSS classes, so <Icon> must not restroke them.
   "stirling-mark": { Component: StirlingMark, kind: "brand" },
   "stirling-mark-thinking": { Component: StirlingMarkThinking, kind: "brand" },
   "stirling-tile": { Component: StirlingTile, kind: "brand" },
   "universal-access": { Component: UniversalAccess, kind: "stirling" },
-  "users-plus": { Component: UsersPlus, kind: "stirling" },
   watermark: { Component: Watermark, kind: "stirling" },
   apple: { Component: Apple, kind: "brand" },
   authentik: { Component: Authentik, kind: "brand" },
-  box: { Component: Box, kind: "brand" },
-  clamav: { Component: Clamav, kind: "brand" },
-  cloudmersive: { Component: Cloudmersive, kind: "brand" },
-  cloudmersiveadvanced: { Component: Cloudmersiveadvanced, kind: "brand" },
   cloudron: { Component: Cloudron, kind: "brand" },
-  confluence: { Component: Confluence, kind: "brand" },
-  consigno: { Component: Consigno, kind: "brand" },
-  discord: { Component: Discord, kind: "brand" },
-  dropbox: { Component: Dropbox, kind: "brand" },
-  elastic: { Component: Elastic, kind: "brand" },
   github: { Component: Github, kind: "brand" },
   google: { Component: Google, kind: "brand" },
-  googlechat: { Component: Googlechat, kind: "brand" },
   googledrive: { Component: Googledrive, kind: "brand" },
-  jira: { Component: Jira, kind: "brand" },
   keycloak: { Component: Keycloak, kind: "brand" },
-  linux: { Component: Linux, kind: "brand" },
-  mailgun: { Component: Mailgun, kind: "brand" },
   microsoft: { Component: Microsoft, kind: "brand" },
-  n8n: { Component: N8n, kind: "brand" },
-  nextcloud: { Component: Nextcloud, kind: "brand" },
   onedrive: { Component: Onedrive, kind: "brand" },
-  presidio: { Component: Presidio, kind: "brand" },
-  s3: { Component: S3, kind: "brand" },
-  sendgrid: { Component: Sendgrid, kind: "brand" },
-  sharepoint: { Component: Sharepoint, kind: "brand" },
-  slack: { Component: Slack, kind: "brand" },
-  splunk: { Component: Splunk, kind: "brand" },
-  sumologic: { Component: Sumologic, kind: "brand" },
-  teams: { Component: Teams, kind: "brand" },
   windows: { Component: Windows, kind: "brand" },
-  zapier: { Component: Zapier, kind: "brand" },
 } as const satisfies Record<string, IconEntry>;
 
 export type IconName = keyof typeof ICONS;

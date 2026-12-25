@@ -12,7 +12,7 @@ Read this before adding, changing or styling any icon.
 
 ## The standard
 
-**Lucide**, rendered at **stroke width 1.75** — the weight the processor chrome was drawn at. Every monochrome icon inherits colour from `currentColor`, so it themes automatically.
+**Lucide**, rendered at **stroke width 1.75**. Every monochrome icon inherits colour from `currentColor`, so it themes automatically.
 
 `icons.ts` maps a name to the component `?react` compiles from its svg, and `IconName` is `keyof` that map, so an unknown name is a compile error at the call site rather than a placeholder someone notices in production.
 
@@ -38,21 +38,21 @@ The component lives with the other shared primitives, in `core/ui/Icon.tsx` — 
 | `icons.config.ts` | Stroke weight and default size. |
 | `colorless.ts` / `colorless.css` | The `colorless` class, which dims a brand mark for a disabled source. |
 | `svg/stirling/*.svg` | Our own drawings, for glyphs lucide has no equivalent for. |
-| `svg/third-party/*.svg` | Brand marks (S3, Slack, Jira…), which keep their own colours. |
+| `svg/third-party/*.svg` | Brand marks (Google Drive, GitHub, Keycloak…), which keep their own colours. |
 
 `?react` compiles each svg into a component at build time, configured once in `scripts/icons/svgrOptions.mts` so the app and the tests transform them the same way. Lucide's own svgs are read from `lucide-static` in `node_modules`, so none of its artwork is checked in.
 
 ## Adding an icon
 
-**It exists in lucide** — add two lines to `icons.ts`: an import from `lucide-static/icons/<name>.svg?react`, and an entry pointing at it. Check *Icons/Registry → In use* first, so the same idea does not end up drawn two ways.
+**It exists in lucide** — add two lines to `icons.ts`: an import from `lucide-static/icons/<name>.svg?react`, and an entry pointing at it. Check what `icons.ts` already maps first, so the same idea does not end up drawn two ways.
 
-**It does not exist in lucide** — draw it. Put a kebab-case `.svg` in `svg/stirling/` using lucide's grammar (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, stroke width 1.75, round caps and joins), then add it to `icons.ts`. See `users-plus.svg` or `line-weight.svg`. Draw inside the 2..22 box lucide keeps its glyphs in: nothing rescales our drawings, because a glyph that is small on purpose (a dot, a chevron) would be inflated to fill the box.
+**It does not exist in lucide** — draw it. Put a kebab-case `.svg` in `svg/stirling/` using lucide's grammar (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, stroke width 1.75, round caps and joins), then add it to `icons.ts`. See `line-weight.svg`. Draw inside the 2..22 box lucide keeps its glyphs in: nothing rescales our drawings, because a glyph that is small on purpose (a dot, a chevron) would be inflated to fill the box.
 
-**It is a brand mark** — put it in `svg/third-party/`, named after the connector `type`/`kind` the API returns, so `<BrandMark id={type} />` resolves it, and add it to `icons.ts` with `kind: "brand"` so `<Icon>` leaves its colours alone. Brand art arrives on its owner's grid (Drive on 87.3x78, Dropbox on 16x16), so wrap the geometry in a `translate`/`scale` that fits its ink into the middle 20 units of a `0 0 24 24` frame, the way the committed marks do. Keep the owner's path data exactly as published.
+**It is a brand mark** — put it in `svg/third-party/`, and add it to `icons.ts` with `kind: "brand"` so `<Icon>` leaves its colours alone. Brand art arrives on its owner's grid (Drive on 87.3x78), so wrap the geometry in a `translate`/`scale` that fits its ink into the middle 20 units of a `0 0 24 24` frame, the way the committed marks do. Keep the owner's path data exactly as published.
 
 ## Names that come from data
 
-An icon name is often not a literal: a tool registry entry, a saved automation, a classification label. Type those fields `IconName` rather than `string` — that is what makes the compiler catch a name `icons.ts` does not map.
+An icon name is often not a literal: a tool registry entry, a saved automation. Type those fields `IconName` rather than `string` — that is what makes the compiler catch a name `icons.ts` does not map.
 
 For a prop that takes *either* a name or your own node, narrow with `isIconName()`. `typeof x === "string"` does not work, because `ReactNode` already includes `string`.
 
@@ -69,6 +69,5 @@ For a prop that takes *either* a name or your own node, narrow with `isIconName(
 - **`fontSize` is inert on `<Icon>`.** The most likely regression when porting old code: the icon silently renders at the default size. Use `size`.
 - **A filled/outline pair is one icon plus `filled`, not two.** MUI shipped `Star` and `StarBorder` as separate glyphs, so a component that rendered both collapsed to one name here. If a legacy diff shows a filled variant, check whether the difference encoded state before treating it as a duplicate.
 - **`iconMap.ts` keys are persisted.** A saved automation stores `"SettingsIcon"`, so those keys must never be renamed — only their values.
-- **The classification label palette is mirrored in the backend** (`app/proprietary/src/main/resources/classification/classification-labels.json`) and a drift test enforces icon parity. Change both sides together.
-- **Brand marks look unreferenced.** They resolve from connector ids the API returns, never from literals; the unused report and the gallery's *In use* view both allow for that.
+- **The unused report skips brand marks.** Search for the name before deleting one.
 - **No third-party icon-set glyphs are checked in.** Lucide's svgs come from `lucide-static` in `node_modules`; never commit another icon set's geometry. Brand marks in `svg/third-party/` are the exception.
