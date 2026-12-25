@@ -148,11 +148,13 @@ class SsoSignIn implements AuthenticationSuccessHandler {
         if (domains.isEmpty()) {
             return !provider.isPublic();
         }
-        if (domains.contains("*")) {
+        // A list with only blank entries was meant to restrict something, so it admits nobody.
+        List<String> allowed = domains.stream().map(String::strip).toList();
+        if (allowed.contains("*")) {
             return true;
         }
         String domain = email == null ? "" : email.substring(email.lastIndexOf('@') + 1);
-        return domains.stream().map(String::strip).anyMatch(domain::equalsIgnoreCase);
+        return !domain.isEmpty() && allowed.stream().anyMatch(domain::equalsIgnoreCase);
     }
 
     private static String text(Object claim) {

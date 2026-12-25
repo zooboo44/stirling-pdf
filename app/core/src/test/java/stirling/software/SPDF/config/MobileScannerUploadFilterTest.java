@@ -93,12 +93,12 @@ class MobileScannerUploadFilterTest {
     }
 
     @Test
-    void leavesDisabledFeatureToTheController() throws Exception {
+    void rejectsUploadsWhileTheFeatureIsOff() throws Exception {
         properties.getSystem().setEnableMobileScanner(false);
         properties.getSystem().setEnableMobileSignature(false);
 
-        assertEquals(200, run(upload("unknown", 1024)).getStatus());
-        verify(chain).doFilter(any(), any());
+        assertEquals(403, run(upload("live", 1024)).getStatus());
+        verify(chain, never()).doFilter(any(), any());
     }
 
     private static MockHttpServletRequest upload(String sessionId, long contentLength) {

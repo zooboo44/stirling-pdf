@@ -30,7 +30,7 @@ class ForwardedHeadersConfigTest {
                                 "X-Forwarded-For: 203.0.113.9",
                                 "X-Forwarded-Proto: https",
                                 "X-Forwarded-Host: pdf.example.com"))
-                .isEqualTo("203.0.113.9 https://pdf.example.com/");
+                .isEqualTo("203.0.113.9 https://pdf.example.com/ 203.0.113.9");
     }
 
     @Test
@@ -42,7 +42,7 @@ class ForwardedHeadersConfigTest {
                                     "X-Forwarded-For: 203.0.113.9",
                                     "Forwarded: for=203.0.113.9;proto=https",
                                     "X-Forwarded-Host: evil.example"))
-                    .isEqualTo("127.0.0.1 http://localhost/");
+                    .isEqualTo("127.0.0.1 http://localhost/ 203.0.113.9");
         }
     }
 
@@ -61,6 +61,14 @@ class ForwardedHeadersConfigTest {
     void takesTheAddressThatTheLastTrustedProxySaw(String chain, String client) throws Exception {
         assertThat(answer(List.of(), "X-Forwarded-For: " + chain, "Forwarded: for=9.9.9.9"))
                 .startsWith(client + " ");
+    }
+
+    @Test
+    void stillShowsTheApplicationWhatWasReceived() throws Exception {
+        assertThat(answer(List.of(), "X-Forwarded-For: nonsense")).endsWith(" nonsense");
+        assertThat(answer(List.of(), "X-Forwarded-For: 6.6.6.6, 203.0.113.9"))
+                .startsWith("203.0.113.9 ")
+                .endsWith(" 6.6.6.6, 203.0.113.9");
     }
 
     @Test
@@ -104,7 +112,8 @@ class ForwardedHeadersConfigTest {
                                         + request.getHttpURI().getScheme()
                                         + "://"
                                         + Request.getServerName(request)
-                                        + "/",
+                                        + "/ "
+                                        + request.getHeaders().get("X-Forwarded-For"),
                                 callback);
                         return true;
                     }

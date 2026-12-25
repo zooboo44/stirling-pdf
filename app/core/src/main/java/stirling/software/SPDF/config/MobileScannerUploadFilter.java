@@ -40,10 +40,7 @@ public class MobileScannerUploadFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        ApplicationProperties.System system = applicationProperties.getSystem();
-        // When the feature is off the controller answers 403 without touching the session.
         return !"POST".equals(request.getMethod())
-                || !(system.isEnableMobileScanner() || system.isEnableMobileSignature())
                 || !RequestUriUtils.normalizeUri(request.getContextPath(), request.getRequestURI())
                         .startsWith(UPLOAD_PREFIX);
     }
@@ -52,6 +49,11 @@ public class MobileScannerUploadFilter extends OncePerRequestFilter {
     protected void doFilterInternal(
             HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        ApplicationProperties.System system = applicationProperties.getSystem();
+        if (!system.isEnableMobileScanner() && !system.isEnableMobileSignature()) {
+            reject(response, HttpStatus.FORBIDDEN, "Mobile scanner feature is not enabled");
+            return;
+        }
         String path =
                 RequestUriUtils.normalizeUri(request.getContextPath(), request.getRequestURI());
         String sessionId = path.substring(UPLOAD_PREFIX.length());

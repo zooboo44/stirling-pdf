@@ -40,7 +40,8 @@ There is never a limit on the number of accounts, keys, spaces or members.
   a username can lock its account, so the lock is short. See [Locked out](#locked-out).
 - `accounts/session` and `accounts/setup` take only JSON of at most 16 KB with a `Content-Length`
   (415, 411, 413), and the CSRF token is read from its header only. Otherwise the server would store
-  a stranger's upload on disk before refusing it.
+  a stranger's upload on disk before refusing it. For the same reason multipart bodies are refused
+  (415) everywhere but on `POST`, `PUT` and `PATCH` under `/api/`.
 - Unknown user, wrong password, disabled and locked accounts all return the same 401 body, and an
   unknown user still costs one hash check.
 - API keys are shown once at creation; only the hash is stored. Header: `X-API-KEY`. A key acts as its
@@ -61,7 +62,8 @@ There is never a limit on the number of accounts, keys, spaces or members.
 `X-Forwarded-*` and `Forwarded` count only when a proxy listed in `security.trustedProxies` sent
 them. The list holds addresses and CIDR ranges. Empty means every loopback and private address, which
 suits a proxy on the same machine, network or Docker host; if other people can reach the server from
-such an address without the proxy, list the proxy alone. `none` trusts nobody. The client address is
+such an address without the proxy, list the proxy alone. `none` trusts nobody. The log
+warns once when an unlisted address sends these headers. The client address is
 the last one in `X-Forwarded-For` that is not itself a trusted proxy. The proxy must set
 `X-Forwarded-Proto` and `X-Forwarded-Host` itself, or it passes on whatever the client sent.
 

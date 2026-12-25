@@ -53,6 +53,7 @@ class MeController {
 
     @PatchMapping
     AccountView updateProfile(@RequestBody ProfileChanges changes) {
+        currentAccount.requireSession();
         Account account =
                 accounts.updateProfile(
                         currentAccount.requireId(), changes.displayName(), changes.email());
@@ -65,6 +66,7 @@ class MeController {
             @RequestBody PasswordChange change,
             HttpServletRequest request,
             HttpServletResponse response) {
+        currentAccount.requireSession();
         Account account = currentAccount.require();
         if (account.getPasswordHash() == null) {
             throw new AccountProblem(

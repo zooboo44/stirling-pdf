@@ -3,6 +3,7 @@ package stirling.software.SPDF.config;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.eclipse.jetty.http.HttpFields;
 import org.eclipse.jetty.http.HttpHeader;
@@ -13,6 +14,8 @@ import org.springframework.boot.jetty.JettyServerCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import lombok.extern.slf4j.Slf4j;
+
 import stirling.software.common.model.ApplicationProperties;
 
 /**
@@ -20,6 +23,7 @@ import stirling.software.common.model.ApplicationProperties;
  * trusted proxy sent them. Jetty alone believes anyone, and takes the first address in {@code
  * X-Forwarded-For}, which is the one the client may have made up.
  */
+@Slf4j
 @Configuration
 public class ForwardedHeadersConfig {
 
@@ -42,6 +46,7 @@ public class ForwardedHeadersConfig {
 
         private final TrustedProxies trusted;
         private final ForwardedRequestCustomizer jetty = new ForwardedRequestCustomizer();
+        private final AtomicBoolean warned = new AtomicBoolean();
 
         Customizer(TrustedProxies trusted) {
             this.trusted = trusted;
@@ -53,17 +58,41 @@ public class ForwardedHeadersConfig {
                             instanceof InetSocketAddress peer)
                     || peer.getAddress() == null
                     || !trusted.contains(peer.getAddress())) {
+                warnOnce(request);
                 return request;
             }
             HttpFields headers = fromNearestProxy(request.getHeaders());
-            return jetty.customize(
-                    new Request.Wrapper(request) {
-                        @Override
-                        public HttpFields getHeaders() {
-                            return headers;
-                        }
-                    },
-                    responseHeaders);
+            Request customized = jetty.customize(withHeaders(request, headers), responseHeaders);
+            // Whoever checks for a forwarded request must still see what was received.
+            HttpFields.Mutable seen = HttpFields.build(customized.getHeaders());
+            for (HttpHeader name : List.of(HttpHeader.X_FORWARDED_FOR, HttpHeader.FORWARDED)) {
+                seen.remove(name);
+                request.getHeaders().getFields(name).forEach(seen::add);
+            }
+            return withHeaders(customized, seen.asImmutable());
+        }
+
+        private static Request withHeaders(Request request, HttpFields headers) {
+            return new Request.Wrapper(request) {
+                @Override
+                public HttpFields getHeaders() {
+                    return headers;
+                }
+            };
+        }
+
+        private void warnOnce(Request request) {
+            HttpFields headers = request.getHeaders();
+            if ((headers.contains(HttpHeader.X_FORWARDED_FOR)
+                            || headers.contains(HttpHeader.X_FORWARDED_PROTO)
+                            || headers.contains(HttpHeader.FORWARDED))
+                    && warned.compareAndSet(false, true)) {
+                log.warn(
+                        "Ignoring the X-Forwarded headers from {}. If that is your reverse proxy,"
+                                + " add it to security.trustedProxies; until then, links and cookies"
+                                + " lose HTTPS and everybody seems to come from that address.",
+                        Request.getRemoteAddr(request));
+            }
         }
 
         private HttpFields fromNearestProxy(HttpFields received) {

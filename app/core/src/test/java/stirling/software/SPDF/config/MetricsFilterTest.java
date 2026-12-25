@@ -56,6 +56,7 @@ class MetricsFilterTest {
             when(request.getContextPath()).thenReturn("");
             when(request.getMethod()).thenReturn("POST");
             when(request.getSession(false)).thenReturn(session);
+            when(request.getUserPrincipal()).thenReturn(() -> "sam");
 
             filter.doFilterInternal(request, response, chain);
 
@@ -66,6 +67,30 @@ class MetricsFilterTest {
                             .tag("session", "sess-1")
                             .tag("method", "POST")
                             .tag("uri", "/api/v1/general/rotate-pdf")
+                            .counter()
+                            .count());
+        }
+
+        @Test
+        @DisplayName("gives a stranger no labels of their own")
+        void capsLabelsOfStrangers() throws Exception {
+            HttpSession session = mock(HttpSession.class);
+            when(request.getSession(false)).thenReturn(session);
+            when(request.getContextPath()).thenReturn("");
+            for (int i = 0; i < 1000; i++) {
+                when(session.getId()).thenReturn("session-" + i);
+                when(request.getMethod()).thenReturn("M" + i);
+                when(request.getRequestURI()).thenReturn("/page-" + i);
+                filter.doFilterInternal(request, response, chain);
+            }
+
+            assertEquals(201, registry.find("http.requests").counters().size());
+            assertEquals(
+                    800,
+                    registry.get("http.requests")
+                            .tag("session", "no-session")
+                            .tag("method", "OTHER")
+                            .tag("uri", "/other")
                             .counter()
                             .count());
         }

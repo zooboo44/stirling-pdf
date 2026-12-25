@@ -151,6 +151,8 @@ class ApiKeyTest extends AccountsIntegrationTest {
 
         for (MockHttpServletRequestBuilder change :
                 List.of(
+                        patch("/api/v1/accounts/me").content("{\"displayName\":\"x\"}"),
+                        post("/api/v1/accounts/me/password").content("{}"),
                         post(USERS).content("{\"username\":\"extra\"}"),
                         patch(user).content("{\"role\":\"ADMIN\"}"),
                         delete(user),

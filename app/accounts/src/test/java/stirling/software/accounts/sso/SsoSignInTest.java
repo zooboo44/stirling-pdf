@@ -439,6 +439,15 @@ class SsoSignInTest extends AccountsIntegrationTest {
                     SsoError.REGISTRATION_BLOCKED);
         }
 
+        settings.setAllowedEmailDomains(List.of("example.com", "", " "));
+        for (Person stranger :
+                List.of(
+                        Person.of("sub", "eve", "preferred_username", "eve"),
+                        person("eve", "eve@evil.example"),
+                        person("eve", "eve@", "email_verified", true))) {
+            refused(signInThrough(GENERIC, stranger), SsoError.REGISTRATION_BLOCKED);
+        }
+
         ResultActions result =
                 signInThrough(GENERIC, person("sam", "sam@EXAMPLE.com", "email_verified", true));
         read(ME, sessionOf(result)).andExpect(jsonPath("$.username").value("sam"));
