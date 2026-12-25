@@ -1,4 +1,4 @@
-# Standard image plus extra fonts, for servers without internet access.
+# Same programs and fonts as the standard image, with a different Java garbage collector.
 # The first start creates a setup code in the log; open http://localhost:8080 and enter it to
 # create the administrator.
 services:

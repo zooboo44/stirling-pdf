@@ -217,9 +217,9 @@ The frontend is organized with a clear separation of concerns:
   - Frontend: `frontend/public/locales/<language>/translation.toml`
 
 ### Configuration Modes
-- **Ultra-lite**: Basic PDF operations only
+- **Ultra-lite**: No OCR or other tools that need an external program
 - **Standard**: Full feature set
-- **Fat**: Pre-downloaded dependencies for air-gapped environments
+- **Fat**: Same as standard, with the Shenandoah garbage collector
 - **Sign-in**: On by default; `security.enableLogin: false` leaves the server open to everyone who can reach it
 
 ### Testing Strategy

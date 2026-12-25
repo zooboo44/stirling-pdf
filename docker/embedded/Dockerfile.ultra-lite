@@ -125,6 +125,10 @@ COPY --from=build --chown=1000:1000 \
 RUN chmod +x /scripts/*.sh
 
 EXPOSE 8080/tcp
+STOPSIGNAL SIGTERM
+
+HEALTHCHECK --interval=30s --timeout=15s --start-period=120s --retries=5 \
+  CMD curl -fs --max-time 10 http://localhost:8080${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status || exit 1
 
 # Set user and run command
 ENTRYPOINT ["tini", "--", "/scripts/init-without-ocr.sh"]

@@ -11,7 +11,8 @@
 set -u
 
 BASE_URL="${BASE_URL:-http://localhost:8088}"
-TEST_PDF="${TEST_PDF:-testing/test_pdf_1.pdf}"
+# Needs more than one page: remove-pages refuses to remove them all.
+TEST_PDF="${TEST_PDF:-testing/cucumber/exampleFiles/ghost1.pdf}"
 ITERATIONS="${ITERATIONS:-5}"
 PASS=0
 FAIL=0

@@ -1,4 +1,4 @@
-# Small image without OCR and Office conversion.
+# Smaller image without OCR and the other tools that need Tesseract, Ghostscript or QPDF.
 # The first start creates a setup code in the log; open http://localhost:8080 and enter it to
 # create the administrator.
 services:

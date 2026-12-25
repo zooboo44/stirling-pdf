@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Pagewright - Fat version (embedded frontend)
-# Extra fonts for air-gapped environments
+# Same programs and fonts as Dockerfile, with the Shenandoah garbage collector
 # Uses pre-built base image for fast builds
 
 ARG BASE_VERSION=1.2.0@sha256:2e97e233a716a4f32acb14c6af93999d6d9735a4e4b711338a24c8574a8c409f
@@ -118,12 +118,12 @@ ENV VERSION_TAG=$VERSION_TAG \
 
 # Metadata labels
 LABEL org.opencontainers.image.title="Pagewright Fat" \
-      org.opencontainers.image.description="Fat version with extra fonts for air-gapped environments, includes Tesseract, OCRmyPDF" \
+      org.opencontainers.image.description="Full version with Tesseract, OCRmyPDF and the Shenandoah garbage collector" \
       org.opencontainers.image.source="https://github.com/zooboo44/stirling-pdf" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.url="https://github.com/zooboo44/stirling-pdf" \
       org.opencontainers.image.version="${VERSION_TAG}" \
-      org.opencontainers.image.keywords="PDF, manipulation, fat, air-gapped, API, Spring Boot, React"
+      org.opencontainers.image.keywords="PDF, manipulation, fat, API, Spring Boot, React"
 
 EXPOSE 8080/tcp
 STOPSIGNAL SIGTERM

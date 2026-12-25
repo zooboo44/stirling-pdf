@@ -119,8 +119,8 @@ testing/         Integration tests
 Pagewright offers several Docker versions:
 
 - Full: All features included
-- Ultra-Lite: Basic PDF operations only
-- Fat: Includes additional libraries and fonts predownloaded
+- Ultra-Lite: No OCR or other tools that need an external program
+- Fat: Same as Full, with the Shenandoah garbage collector
 
 ### Compose files
 

@@ -613,7 +613,7 @@ case "${JAVA_TOOL_OPTIONS}" in
   *) export JAVA_TOOL_OPTIONS="-Djava.awt.headless=true ${JAVA_TOOL_OPTIONS}" ;;
 esac
 # The JVM echoes JAVA_TOOL_OPTIONS itself ("Picked up ..."), so only log what it cannot
-log "Running Pagewright ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
+log "Running Pagewright ${VERSION_TAG:-<unset>}"
 
 # ---------- UMASK ----------
 # Set default permissions mask.
@@ -641,12 +641,6 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 chmod 700 "${XDG_RUNTIME_DIR}" 2>/dev/null || true
 
-# ---------- Optional ----------
-# Download security JAR in non-fat builds.
-if [[ "${FAT_DOCKER:-true}" != "true" && -x /scripts/download-security-jar.sh ]]; then
-  /scripts/download-security-jar.sh || true
-fi
-
 # ---------- UID/GID remap ----------
 # Remap user/group IDs to match container runtime settings.
 if [ "$(id -u)" -eq 0 ]; then
@@ -668,11 +662,6 @@ fi
 mkdir -p /tmp/stirling-pdf /tmp/stirling-pdf/heap_dumps /logs /configs /configs/heap_dumps /configs/cache /customFiles /pipeline /storage || true
 CHOWN_PATHS=("$HOME" "/logs" "/scripts" "/configs" "/customFiles" "/pipeline" "/storage" "/tmp/stirling-pdf" "/app.jar")
 [ -d /usr/share/fonts/truetype ] && CHOWN_PATHS+=("/usr/share/fonts/truetype")
-# Chowned here rather than at build time so it follows PUID/PGID remapping.
-if [ -d "${STIRLING_ENGINE_HOME:-/opt/stirling-engine}" ]; then
-  mkdir -p "${STIRLING_ENGINE_HOME:-/opt/stirling-engine}/data" || true
-  CHOWN_PATHS+=("${STIRLING_ENGINE_HOME:-/opt/stirling-engine}/data")
-fi
 CHOWN_OK=true
 for p in "${CHOWN_PATHS[@]}"; do
   if [ -e "$p" ]; then
@@ -732,61 +721,6 @@ else
   # Legacy fallback for Spring Boot 3 layered layout
   export JAVA_MAIN_CLASS=org.springframework.boot.loader.launch.JarLauncher
   JAVA_CMD+=("org.springframework.boot.loader.launch.JarLauncher")
-fi
-
-# ---------- AI engine ----------
-# Only the fat image ships it. The backend already defaults to http://localhost:5001.
-STIRLING_ENGINE_HOME="${STIRLING_ENGINE_HOME:-/opt/stirling-engine}"
-ENGINE_PID=""
-
-# Prints aiEngine.enabled from a settings file, parsed as real YAML by the engine's own Python.
-read_ai_engine_enabled() {
-  [ -f "$1" ] || return
-  env -u PYTHONPATH "$STIRLING_ENGINE_HOME/.venv/bin/python" -c '
-import sys, yaml
-doc = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
-ai = doc.get("aiEngine") if isinstance(doc, dict) else None
-if isinstance(ai, dict) and "enabled" in ai:
-    print(str(ai["enabled"]).lower())
-' "$1" 2>/dev/null
-}
-
-# Env wins over settings.yml, as in Spring.
-ai_engine_wanted() {
-  if [ -n "${AIENGINE_ENABLED:-}" ]; then
-    [ "$(printf '%s' "$AIENGINE_ENABLED" | tr '[:upper:]' '[:lower:]')" = "true" ]
-    return
-  fi
-  local settings="${STIRLING_BASE_PATH:+${STIRLING_BASE_PATH%/}/configs/settings.yml}"
-  [ "$(read_ai_engine_enabled "${settings:-$CONFIG_FILE}")" = "true" ]
-}
-
-if [ -x "$STIRLING_ENGINE_HOME/.venv/bin/python" ] && ! ai_engine_wanted; then
-  log "AI engine bundled but aiEngine.enabled is not true; not starting it (enabling it later needs a container restart)."
-elif [ -x "$STIRLING_ENGINE_HOME/.venv/bin/python" ]; then
-  log "Starting bundled AI engine on port ${STIRLING_ENGINE_PORT:-5001}..."
-  ENGINE_CMD=(
-    "$STIRLING_ENGINE_HOME/.venv/bin/python" -m uvicorn
-    stirling.api.app:app
-    --host 127.0.0.1
-    --port "${STIRLING_ENGINE_PORT:-5001}"
-    --workers "${STIRLING_ENGINE_WORKERS:-2}"
-    --app-dir "$STIRLING_ENGINE_HOME/src"
-  )
-  # init.sh exports PYTHONPATH for the 3.12 tool venv; inheriting it breaks the 3.13 engine.
-  if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then
-    env -u PYTHONPATH "${ENGINE_CMD[@]}" &
-  elif [ "$CURRENT_UID" -eq 0 ] && command_exists setpriv; then
-    env -u PYTHONPATH \
-        HOME="$(getent passwd "$RUNTIME_USER" | cut -d: -f6)" \
-        USER="$RUNTIME_USER" \
-        LOGNAME="$RUNTIME_USER" \
-      setpriv --reuid="$RUNTIME_USER" --regid="$(id -gn "$RUNTIME_USER")" --init-groups -- "${ENGINE_CMD[@]}" &
-  else
-    env -u PYTHONPATH "${ENGINE_CMD[@]}" &
-  fi
-  ENGINE_PID=$!
-  log "AI engine started (PID $ENGINE_PID)"
 fi
 
 if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then
@@ -879,11 +813,6 @@ fi
 exit_code=0
 wait "$JAVA_PID" || exit_code=$?
 
-if [ -n "$ENGINE_PID" ] && kill -0 "$ENGINE_PID" 2>/dev/null; then
-  log "Stopping AI engine (PID $ENGINE_PID)..."
-  kill "$ENGINE_PID" 2>/dev/null || true
-  wait "$ENGINE_PID" 2>/dev/null || true
-fi
 case "$exit_code" in
   0)   log "Pagewright exited normally." ;;
   137) log "Pagewright was OOM-killed (exit 137). Check container memory limits." ;;

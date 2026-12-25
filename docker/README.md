@@ -4,8 +4,8 @@ Run these from the repository root. Each builds the image from source.
 
 ```bash
 docker compose -f docker/compose/docker-compose.yml up --build -d             # standard
-docker compose -f docker/compose/docker-compose.fat.yml up --build -d         # extra fonts, for servers without internet access
-docker compose -f docker/compose/docker-compose.ultra-lite.yml up --build -d  # small, without OCR and Office conversion
+docker compose -f docker/compose/docker-compose.fat.yml up --build -d         # same programs and fonts, other memory settings
+docker compose -f docker/compose/docker-compose.ultra-lite.yml up --build -d  # smaller, without OCR
 ```
 
 The app is on http://localhost:8080. Sign-in is on by default. The first start writes a setup code
