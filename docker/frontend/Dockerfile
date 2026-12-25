@@ -1,5 +1,5 @@
 # Stage 1: build
-FROM node:25-alpine@sha256:e80397b81fa93888b5f855e8bef37d9b18d3c5eb38b8731fc23d6d878647340f AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 
 # Same layout as the repository: the build takes fonts from the server's folder.
 WORKDIR /app/frontend
