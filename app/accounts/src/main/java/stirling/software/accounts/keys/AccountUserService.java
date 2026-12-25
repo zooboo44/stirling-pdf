@@ -10,7 +10,6 @@ import stirling.software.accounts.core.AccountRepository;
 import stirling.software.accounts.core.ConditionalOnLogin;
 import stirling.software.accounts.core.CurrentAccount;
 import stirling.software.accounts.core.Usernames;
-import stirling.software.common.model.enumeration.Role;
 import stirling.software.common.service.UserServiceInterface;
 
 /** Answers the rest of the application's questions about users. */
@@ -29,7 +28,7 @@ public class AccountUserService implements UserServiceInterface {
      */
     @Override
     public String getApiKeyForUser(String username) {
-        if (Role.INTERNAL_API_USER.getRoleId().equals(username)) {
+        if (UserServiceInterface.INTERNAL_USER.equals(username)) {
             return loopbackCredentials.forInternalCalls();
         }
         return accounts.findByUsernameKey(Usernames.key(username))

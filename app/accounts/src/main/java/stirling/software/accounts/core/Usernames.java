@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 import org.springframework.http.HttpStatus;
 
-import stirling.software.common.model.enumeration.Role;
+import stirling.software.common.service.UserServiceInterface;
 
 public final class Usernames {
 
@@ -25,7 +25,7 @@ public final class Usernames {
                     key("anonymousUser"),
                     key("ALL_USERS"),
                     key("system"),
-                    key(Role.INTERNAL_API_USER.getRoleId()));
+                    key(UserServiceInterface.INTERNAL_USER));
 
     private Usernames() {}
 

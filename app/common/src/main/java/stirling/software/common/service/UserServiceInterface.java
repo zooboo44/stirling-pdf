@@ -1,6 +1,10 @@
 package stirling.software.common.service;
 
 public interface UserServiceInterface {
+
+    /** The name calls carry when the application makes them on nobody's behalf. */
+    String INTERNAL_USER = "internal-api-user";
+
     String getApiKeyForUser(String username);
 
     String getCurrentUsername();

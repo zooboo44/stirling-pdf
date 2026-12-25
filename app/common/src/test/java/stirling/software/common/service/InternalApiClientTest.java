@@ -68,98 +68,16 @@ class InternalApiClientTest {
     }
 
     @Test
-    void bearerDispatchPreservesSessionWithoutLookingUpAnApiKey() {
-        try (var construction =
-                mockConstruction(
-                        RestTemplate.class,
-                        (rt, context) -> {
-                            when(rt.httpEntityCallback(any(), eq(Resource.class)))
-                                    .thenAnswer(
-                                            call -> {
-                                                HttpEntity<?> entity = call.getArgument(0);
-                                                assertEquals(
-                                                        "Bearer admitted-session",
-                                                        entity.getHeaders()
-                                                                .getFirst(
-                                                                        HttpHeaders.AUTHORIZATION));
-                                                assertNull(
-                                                        entity.getHeaders().getFirst("X-API-KEY"));
-                                                return (RequestCallback) request -> {};
-                                            });
-                        })) {
-            newClient()
-                    .post(
-                            "/api/v1/misc/compress-pdf",
-                            new LinkedMultiValueMap<>(),
-                            "admitted-session");
-            verify(construction.constructed().getFirst())
-                    .execute(
-                            eq("http://localhost:8080/api/v1/misc/compress-pdf"),
-                            eq(HttpMethod.POST),
-                            any(),
-                            any());
-            verifyNoInteractions(userService);
-        }
-    }
-
-    @Test
-    void bearerDispatchCannotSendSessionToAnExternalOrUnapprovedEndpoint() {
+    void neverSendsTheCredentialToAnExternalOrUnapprovedEndpoint() {
         for (String endpoint :
                 new String[] {
                     "https://outside.example/upload", "/api/v1/users", "/api/v1/misc/../users"
                 }) {
             assertThrows(
                     SecurityException.class,
-                    () -> client.post(endpoint, new LinkedMultiValueMap<>(), "admitted-session"));
+                    () -> client.post(endpoint, new LinkedMultiValueMap<>()));
         }
         verifyNoInteractions(userService);
-    }
-
-    @Test
-    void postTagsRequestAsAutomation() throws Exception {
-        // Every InternalApiClient.post() caller is a parent automation flow dispatching a child
-        // tool (pipeline executor, AI workflow, policy runner). Tagging the sub-step here means
-        // the saas PaygChargeInterceptor classifies it as BillingCategory.AUTOMATION regardless of
-        // the dispatched controller's @RequiresFeature — so an AI-OCR step inside a policy run
-        // bills as AUTOMATION, not AI. The header value is the literal string "true" because the
-        // interceptor compares case-insensitively-trimmed against that token.
-        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("fileInput", namedResource("input.pdf", "data"));
-
-        Path tempPath = Files.createTempFile("internal-api-automation-test", ".tmp");
-        TempFile tempFile = mock(TempFile.class);
-        when(tempFile.getPath()).thenReturn(tempPath);
-        when(tempFile.getFile()).thenReturn(tempPath.toFile());
-        when(tempFileManager.createManagedTempFile("internal-api")).thenReturn(tempFile);
-
-        HttpHeaders[] captured = {null};
-
-        try (var ignored =
-                mockConstruction(
-                        RestTemplate.class,
-                        (rt, ctx) -> {
-                            when(rt.httpEntityCallback(any(), eq(Resource.class)))
-                                    .thenAnswer(
-                                            inv -> {
-                                                HttpEntity<?> entity = inv.getArgument(0);
-                                                captured[0] = entity.getHeaders();
-                                                return (RequestCallback) req -> {};
-                                            });
-                            when(rt.execute(anyString(), eq(HttpMethod.POST), any(), any()))
-                                    .thenAnswer(inv -> fakeOkResponse(inv.getArgument(3)));
-                        })) {
-
-            InternalApiClient mockedClient = newClient();
-            mockedClient.post("/api/v1/general/merge-pdfs", body);
-
-            assertNotNull(captured[0]);
-            assertEquals(
-                    "true",
-                    captured[0].getFirst(InternalApiClient.AUTOMATION_HEADER),
-                    "Sub-step dispatch must carry the automation marker header");
-        } finally {
-            Files.deleteIfExists(tempPath);
-        }
     }
 
     @Test
@@ -285,13 +203,9 @@ class InternalApiClientTest {
     }
 
     @Test
-    void postRejectsAiEndpointsOutsideToolsSubnamespace() {
-        // /api/v1/ai/orchestrate and other non-tool AI endpoints are not internally
-        // dispatchable. Only /api/v1/ai/tools/* and the general/misc/security/convert/filter
-        // namespaces are on the allowlist — letting a plan step re-enter /orchestrate would
-        // introduce recursion risk.
+    void postRejectsNamespacesThatAreNotTools() {
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        assertThrows(SecurityException.class, () -> client.post("/api/v1/ai/orchestrate", body));
+        assertThrows(SecurityException.class, () -> client.post("/api/v1/accounts/people", body));
     }
 
     @Test
@@ -305,8 +219,7 @@ class InternalApiClientTest {
     }
 
     @ParameterizedTest
-    @ValueSource(
-            strings = {"/api/v1/convert/url/pdf", "/api/v1/ai/tools/create-pdf-from-html-agent"})
+    @ValueSource(strings = {"/api/v1/convert/url/pdf"})
     void generatorsWithoutFilesAreSentAsMultipart(String endpoint) throws Exception {
         RestTemplate template = (RestTemplate) ReflectionTestUtils.getField(client, "restTemplate");
         MockRestServiceServer server = MockRestServiceServer.createServer(template);
@@ -337,41 +250,6 @@ class InternalApiClientTest {
         try {
             assertEquals(HttpStatus.OK, client.post(endpoint, body).getStatusCode());
             server.verify();
-        } finally {
-            Files.deleteIfExists(tempPath);
-        }
-    }
-
-    @Test
-    void postAcceptsAiToolsSubnamespace() throws Exception {
-        // Agent tool paths like /api/v1/ai/tools/pdf-comment-agent are on the allowlist and
-        // should be dispatchable by the orchestrator's plan executor.
-        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("fileInput", namedResource("input.pdf", "data"));
-
-        Path tempPath = Files.createTempFile("internal-api-ai-tools-test", ".tmp");
-        TempFile tempFile = mock(TempFile.class);
-        when(tempFile.getPath()).thenReturn(tempPath);
-        when(tempFile.getFile()).thenReturn(tempPath.toFile());
-        when(tempFileManager.createManagedTempFile("internal-api")).thenReturn(tempFile);
-
-        try (var ignored =
-                mockConstruction(
-                        RestTemplate.class,
-                        (rt, ctx) -> {
-                            when(rt.httpEntityCallback(any(), eq(Resource.class)))
-                                    .thenReturn((RequestCallback) req -> {});
-                            when(rt.execute(anyString(), eq(HttpMethod.POST), any(), any()))
-                                    .thenAnswer(inv -> fakeOkResponse(inv.getArgument(3)));
-                        })) {
-
-            // Reconstruct the client so its cached RestTemplate is the mocked one.
-            InternalApiClient mockedClient = newClient();
-            ResponseEntity<Resource> response =
-                    mockedClient.post("/api/v1/ai/tools/pdf-comment-agent", body);
-
-            assertNotNull(response);
-            assertEquals(HttpStatus.OK, response.getStatusCode());
         } finally {
             Files.deleteIfExists(tempPath);
         }

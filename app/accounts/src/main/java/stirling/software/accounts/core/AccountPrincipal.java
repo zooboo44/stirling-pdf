@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.security.Principal;
 import java.util.UUID;
 
-import stirling.software.common.model.enumeration.Role;
+import stirling.software.common.service.UserServiceInterface;
 
 /**
  * Who is making the current request.
@@ -48,7 +48,7 @@ public record AccountPrincipal(
     public static AccountPrincipal internal() {
         return new AccountPrincipal(
                 null,
-                Role.INTERNAL_API_USER.getRoleId(),
+                UserServiceInterface.INTERNAL_USER,
                 AccountRole.MEMBER,
                 Via.LOOPBACK,
                 0,

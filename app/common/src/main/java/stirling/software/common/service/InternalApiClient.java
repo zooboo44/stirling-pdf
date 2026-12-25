@@ -8,7 +8,6 @@ import java.nio.file.Files;
 import java.time.Duration;
 import java.util.regex.Pattern;
 
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.FileSystemResource;
@@ -26,7 +25,6 @@ import jakarta.servlet.ServletContext;
 import lombok.extern.slf4j.Slf4j;
 
 import stirling.software.common.model.ApplicationProperties;
-import stirling.software.common.model.enumeration.Role;
 import stirling.software.common.util.TempFile;
 import stirling.software.common.util.TempFileManager;
 
@@ -43,43 +41,12 @@ public class InternalApiClient {
     // but rejects traversal (..), URL-encoding (%), query/fragment, backslashes, and any other
     // character that could alter the resolved endpoint on the local Spring server.
     //
-    // The second alternation carves out `/api/v1/ai/tools/*` specifically — AI tools are
-    // dispatchable, but the broader `/api/v1/ai/` surface (orchestrate, health, etc.) is
-    // intentionally NOT permitted to avoid plan steps re-entering the orchestrator.
-    //
-    // `/api/v1/integration/*` holds third-party steps (external API call, Purview labelling,
-    // ConsignO). They reach outside the JVM, so the namespace is deliberately kept to tools that
-    // dereference an admin-owned connection rather than a caller-supplied host — see
-    // ApiConnectionResolver.
-    //
     // Of `/api/v1/form/*` only filling and listing fields are dispatchable; the editor's own
     // field editing endpoints stay out.
     private static final Pattern ALLOWED_ENDPOINT_PATH =
             Pattern.compile(
-                    "^/api/v1/(general|misc|security|convert|filter|integration|docparse)(/[A-Za-z0-9_-]+)+$"
-                            + "|^/api/v1/ai/tools(/[A-Za-z0-9_-]+)+$"
+                    "^/api/v1/(general|misc|security|convert|filter)(/[A-Za-z0-9_-]+)+$"
                             + "|^/api/v1/form/(fill|fields)$");
-
-    /**
-     * Marker propagated on every internal sub-step dispatch so the saas PAYG interceptor classifies
-     * the call as {@code BillingCategory.AUTOMATION}. By construction every {@link
-     * InternalApiClient#post} caller is an automation surface (pipeline executor, AI workflow,
-     * policy runner) running a child tool inside a parent automation flow — see the saas {@code
-     * PaygChargeInterceptor.determineCategory} precedence chain, where this header dominates any
-     * per-tool {@code @RequiresFeature} annotation.
-     */
-    public static final String AUTOMATION_HEADER = "X-Stirling-Automation";
-
-    /**
-     * Header carrying the parent policy's name onto each sub-step dispatch, read from MDC key
-     * {@link #POLICY_NAME_MDC_KEY} (set by the policy runner on the worker thread). Lets the audit
-     * layer attribute a tool step to the policy that ran it, instead of showing it as a bare direct
-     * call.
-     */
-    public static final String POLICY_NAME_HEADER = "X-Stirling-Policy-Name";
-
-    /** MDC key the policy runner stamps with the running policy's name; forwarded as a header. */
-    public static final String POLICY_NAME_MDC_KEY = "auditPolicyName";
 
     private final ServletContext servletContext;
     private final UserServiceInterface userService;
@@ -119,58 +86,13 @@ public class InternalApiClient {
      * @return response with the result file as a {@link TempFileResource} body
      */
     public ResponseEntity<Resource> post(String endpointPath, MultiValueMap<String, Object> body) {
-        return post(endpointPath, body, null);
-    }
-
-    /**
-     * Dispatches with a caller-validated bearer token for the local tool API. A supplied token
-     * replaces API-key authentication and is sent only to the allowlisted loopback endpoint.
-     */
-    public ResponseEntity<Resource> post(
-            String endpointPath, MultiValueMap<String, Object> body, String bearerToken) {
         validateUrl(endpointPath);
         String url = getBaseUrl() + endpointPath;
 
         HttpHeaders headers = new HttpHeaders();
-        if (bearerToken != null && !bearerToken.isBlank()) {
-            headers.setBearerAuth(bearerToken);
-        } else {
-            String apiKey = getApiKeyForUser();
-            if (apiKey != null && !apiKey.isEmpty()) {
-                headers.add("X-API-KEY", apiKey);
-            }
-        }
-        // Tag the sub-step as automation so PAYG bills it under AUTOMATION regardless of which
-        // tool-level @RequiresFeature annotation the dispatched controller carries (e.g. an AI-OCR
-        // step inside a policy run must bill as AUTOMATION, not AI). Set unconditionally because
-        // every caller of this dispatcher is an automation surface by design.
-        headers.add(AUTOMATION_HEADER, "true");
-        // Propagate the current automation run id (set by the orchestrator around its dispatch
-        // loop) so the PAYG interceptor groups every sub-step of this one run into a single charge,
-        // and never merges two separate runs that happen to touch identical bytes. Absent → the
-        // receiving call is treated as standalone. See AutomationRunContext.
-        String runId = AutomationRunContext.current();
-        if (runId != null && !runId.isEmpty()) {
-            headers.add(AutomationRunContext.RUN_ID_HEADER, runId);
-        }
-        // Each source document gets its own charge grouping and step allowance on a linked
-        // instance. SaaS groups by lineage instead.
-        String documentId = AutomationRunContext.currentDocument();
-        if (documentId != null && !documentId.isEmpty()) {
-            headers.add(AutomationRunContext.DOCUMENT_ID_HEADER, documentId);
-        }
-
-        // Forward the parent policy name (set in MDC by the policy runner) so the audited sub-step
-        // ties back to its policy. Single-line, length-capped: it becomes an HTTP header value.
-        String policyName = MDC.get(POLICY_NAME_MDC_KEY);
-        if (policyName != null && !policyName.isBlank()) {
-            String safe = policyName.replaceAll("[\\r\\n]", " ").trim();
-            if (safe.length() > 200) {
-                safe = safe.substring(0, 200);
-            }
-            if (!safe.isEmpty()) {
-                headers.add(POLICY_NAME_HEADER, safe);
-            }
+        String apiKey = getApiKeyForUser();
+        if (apiKey != null && !apiKey.isEmpty()) {
+            headers.add("X-API-KEY", apiKey);
         }
 
         // This dispatcher sends multipart forms. Without a Resource part, RestTemplate would
@@ -266,7 +188,7 @@ public class InternalApiClient {
         if (username != null && !username.equals("anonymousUser")) {
             return userService.getApiKeyForUser(username);
         }
-        return userService.getApiKeyForUser(Role.INTERNAL_API_USER.getRoleId());
+        return userService.getApiKeyForUser(UserServiceInterface.INTERNAL_USER);
     }
 
     /** Whether {@link #post} would dispatch to this path rather than refuse it. */

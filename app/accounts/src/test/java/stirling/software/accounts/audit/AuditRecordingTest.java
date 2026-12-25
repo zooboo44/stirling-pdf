@@ -26,7 +26,6 @@ import stirling.software.accounts.core.AccountEvent;
 import stirling.software.accounts.core.AccountEvents;
 import stirling.software.accounts.core.AccountRole;
 import stirling.software.accounts.core.AuditRecord;
-import stirling.software.common.model.enumeration.Role;
 import stirling.software.common.service.UserServiceInterface;
 
 import tools.jackson.databind.JsonNode;
@@ -100,7 +99,7 @@ class AuditRecordingTest extends AuditTestSupport {
         send(HttpMethod.POST, TOOL, session, null).andExpect(status().isOk());
         callTool(key).andExpect(status().isOk());
         callTool(users.getApiKeyForUser(sam.getUsername())).andExpect(status().isOk());
-        callTool(users.getApiKeyForUser(Role.INTERNAL_API_USER.getRoleId()))
+        callTool(users.getApiKeyForUser(UserServiceInterface.INTERNAL_USER))
                 .andExpect(status().isOk());
 
         List<AuditRecord> requests = stored(ToolRequestFilter.TOOL_REQUEST);

@@ -35,7 +35,7 @@ class UsernamesTest {
                 "ANONYMOUSUSER",
                 "all_users",
                 "System",
-                "stirling-pdf-backend-api-user"
+                "internal-api-user"
             })
     void refusesNamesTheApplicationUsesItself(String name) {
         assertThatExceptionOfType(AccountProblem.class)

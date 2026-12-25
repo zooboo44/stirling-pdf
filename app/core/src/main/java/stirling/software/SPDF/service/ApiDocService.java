@@ -17,7 +17,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import stirling.software.SPDF.SPDFApplication;
 import stirling.software.SPDF.model.ApiEndpoint;
-import stirling.software.common.model.enumeration.Role;
 import stirling.software.common.service.UserServiceInterface;
 
 import tools.jackson.databind.JsonNode;
@@ -58,7 +57,7 @@ public class ApiDocService {
 
     private String getApiKeyForUser() {
         if (userService == null) return "";
-        return userService.getApiKeyForUser(Role.INTERNAL_API_USER.getRoleId());
+        return userService.getApiKeyForUser(UserServiceInterface.INTERNAL_USER);
     }
 
     // @EventListener(ApplicationReadyEvent.class)

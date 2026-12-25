@@ -28,7 +28,6 @@ import stirling.software.accounts.core.AccountRole;
 import stirling.software.accounts.core.AccountService;
 import stirling.software.accounts.core.ApiKey;
 import stirling.software.accounts.core.ApiKeyRepository;
-import stirling.software.common.model.enumeration.Role;
 import stirling.software.common.service.UserServiceInterface;
 
 class ApiKeyTest extends AccountsIntegrationTest {
@@ -141,9 +140,9 @@ class ApiKeyTest extends AccountsIntegrationTest {
         callTool(users.getApiKeyForUser("sam"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("sam"));
-        callTool(users.getApiKeyForUser(Role.INTERNAL_API_USER.getRoleId()))
+        callTool(users.getApiKeyForUser(UserServiceInterface.INTERNAL_USER))
                 .andExpect(status().isOk())
-                .andExpect(content().string(Role.INTERNAL_API_USER.getRoleId()));
+                .andExpect(content().string(UserServiceInterface.INTERNAL_USER));
         assertThat(apiKeys.count()).isZero();
     }
 

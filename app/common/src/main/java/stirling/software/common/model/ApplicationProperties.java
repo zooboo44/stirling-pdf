@@ -88,15 +88,9 @@ public class ApplicationProperties {
         PropertySource<?> propertySource =
                 new YamlPropertySourceFactory().createPropertySource(null, encodedResource);
 
-        boolean saasActive = Arrays.asList(environment.getActiveProfiles()).contains("saas");
-        if (saasActive) {
-            // Saas-pinned values in application-saas.properties must beat settings.yml.
-            environment.getPropertySources().addLast(propertySource);
-        } else {
-            environment.getPropertySources().addFirst(propertySource);
-        }
+        environment.getPropertySources().addFirst(propertySource);
 
-        // Names only: values include secrets such as security.scimToken.
+        // Names only: values include secrets.
         log.debug(
                 "Loaded property keys: {}",
                 propertySource instanceof EnumerablePropertySource<?> keys
@@ -197,117 +191,15 @@ public class ApplicationProperties {
 
     @Data
     public static class Policies {
-        /**
-         * Absolute directories that policy folder input sources and output sinks may read from or
-         * write to. Empty (the default) disables folder access except to implicitly defined
-         * folders, such as server storage folders (if enabled) and the pipeline watched folders.
-         * Stirling's own config directory is always off-limits, and folder access is always
-         * disabled in SaaS mode regardless of this list. Processing folders let every authenticated
-         * user, not only team leaders, read and replace files under these roots.
-         */
-        private List<String> allowedFolderRoots = new java.util.ArrayList<>();
-
-        /**
-         * How many of one sweep's runs may execute at once; further runs queue, visible as pending.
-         * A folder dispatched all at once piles up at the pipeline's slowest tool and nothing
-         * visibly finishes until the end, so the cap keeps completions arriving steadily. The
-         * default suits API-bound pipelines; turn it down for a heavyweight local engine, 0 =
-         * unbounded.
-         */
-        private int sweepConcurrency = 6;
-
-        /** How often (seconds) the schedule trigger checks for policies whose schedule is due. */
-        private long scheduleSweepSeconds = 60;
-
-        /**
-         * Seconds between safety-net sweeps of server processing folders; minimum one second.
-         * Placement sweeps the folder itself, so this only catches what this instance never saw.
-         */
-        private long storageFolderSweepSeconds = 60;
-
-        /**
-         * How often (seconds) the folder-watch trigger reconciles its watch registrations and
-         * re-runs every folder-watch policy as a safety net for filesystem events that were missed
-         * (NFS, bind mounts, inotify-queue overflow).
-         */
-        private long watchReconcileSeconds = 300;
-
-        /**
-         * How long (milliseconds) the folder-watch trigger keeps draining filesystem events after
-         * the first, so a burst from a single file copy coalesces into one run instead of many.
-         */
-        private long watchQuietPeriodMs = 500;
-
-        /**
-         * SSE emitter timeout (milliseconds) for streamed runs; generous for long multi-step runs.
-         */
-        private long streamTimeoutMs = 1800000;
-
-        /**
-         * How long (minutes) a finished run's in-memory state is retained before eviction,
-         * mirroring the job-result expiry so rich run state does not outlive the process. Active
-         * and paused runs are kept regardless of age.
-         */
-        private int runExpiryMinutes = 30;
-
-        /**
-         * Most steps one pipeline or policy run may have, covering {@code
-         * /api/v1/pipeline/handleData} as well as policies; 0 = unlimited.
-         */
+        /** Most steps one pipeline may have; 0 = unlimited. */
         private int maxSteps = 50;
 
         /**
-         * Most files one step of a pipeline or policy run may produce before the run is aborted; 0
-         * = unlimited. A step answering with a ZIP multiplies the files the next step is called on,
-         * so without a cap a few split steps fan out into millions of tool calls.
+         * Most files one step may produce before the pipeline is aborted; 0 = unlimited. A step
+         * answering with a ZIP multiplies the files the next step is called on, so without a cap a
+         * few split steps fan out into millions of tool calls.
          */
         private int maxFilesPerStep = 10000;
-
-        /**
-         * Whether a policy S3 source's custom endpoint may resolve to a loopback, link-local, or
-         * private address. Off by default so a user-supplied endpoint cannot be pointed at internal
-         * services (e.g. the cloud metadata address); enable for a self-hosted MinIO or other
-         * in-network object store.
-         */
-        private boolean allowPrivateS3Endpoints = false;
-
-        /**
-         * Whether a network source's host (SFTP, FTP, or SMB) may resolve to a loopback,
-         * link-local, or private address. Off by default so a connection cannot be pointed at
-         * internal services; enable for an on-network file server (e.g. an internal SFTP drop or a
-         * Samba share).
-         */
-        private boolean allowPrivateNetworkSources = false;
-
-        /**
-         * Hostnames (exact, case-insensitive) that a network source may use even when they resolve
-         * to a private or local address and {@code allowPrivateNetworkSources} is off. Lets shared
-         * infra allow one named on-prem file server without opening every internal host.
-         */
-        private List<String> allowedPrivateNetworkHosts = new java.util.ArrayList<>();
-
-        /**
-         * Whether an API/Purview/ConsignO integration's base URL may resolve to a loopback,
-         * link-local, or private address. Off by default: unlike S3 connections, any user may
-         * create one of these, so without this gate a user could point a connection at the cloud
-         * metadata address and have the server fetch it for them. Enable only when integrations
-         * genuinely live inside the network (e.g. an on-prem ConsignO or an internal API gateway).
-         */
-        private boolean allowPrivateApiEndpoints = false;
-
-        /**
-         * Whether administrators may define their own API integrations - a free-form base URL,
-         * path, body and headers - as opposed to only using the built-in vendor presets (Purview,
-         * ConsignO, S3). On by default, and admin-only regardless: a custom integration can point
-         * the server at any host, so it is authoring power, not self-serve.
-         *
-         * <p>Turning this off stops new custom integrations being created or edited. Ones that
-         * already exist keep running, because a policy that silently stopped calling out would be a
-         * worse surprise than one that keeps working; disable the connection itself to stop it.
-         */
-        private boolean allowCustomApiIntegrations = true;
-
-        private long webhookMaxBytes = 104857600L;
     }
 
     /** Cluster backplane config, bound under the top-level {@code cluster.*} prefix. */

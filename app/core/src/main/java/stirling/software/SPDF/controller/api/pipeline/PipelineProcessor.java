@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.UUID;
 
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -29,7 +28,6 @@ import stirling.software.SPDF.model.PipelineOperation;
 import stirling.software.SPDF.model.PipelineResult;
 import stirling.software.SPDF.service.ApiDocService;
 import stirling.software.common.model.ApplicationProperties;
-import stirling.software.common.service.AutomationRunContext;
 import stirling.software.common.service.InternalApiClient;
 import stirling.software.common.service.ToolMetadataService;
 import stirling.software.common.util.PipelineLimits;
@@ -76,11 +74,7 @@ public class PipelineProcessor {
         PipelineLimits.requireWithinStepLimit(
                 config.getOperations().size(), applicationProperties.getPolicies());
         PipelineResult result = new PipelineResult();
-        // One pipeline execution = one automation run. Scope a run id so every tool sub-step
-        // dispatched via InternalApiClient groups into a single charge on the SaaS billing side
-        // (see AutomationRunContext); pipeline steps run synchronously on this thread.
-        try (AutomationRunContext.Scope ignored =
-                AutomationRunContext.open(UUID.randomUUID().toString())) {
+        try {
             return runPipelineAgainstFilesInternal(outputFiles, config, result);
         } catch (Exception e) {
             // The caller never receives the result, so release the earlier steps' outputs here
