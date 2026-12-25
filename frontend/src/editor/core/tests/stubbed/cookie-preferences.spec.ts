@@ -1,8 +1,5 @@
 import { test, expect } from "@editor/tests/helpers/stub-test-base";
-import {
-  openSettings,
-  expandSettingsGroups,
-} from "@editor/tests/helpers/ui-helpers";
+import { openSettings } from "@editor/tests/helpers/ui-helpers";
 
 test.describe("18. Cookie Preferences", () => {
   test.use({ stubOptions: { enableAnalytics: true } });
@@ -16,10 +13,8 @@ test.describe("18. Cookie Preferences", () => {
       );
       await page.goto("/editor");
 
-      // Step 1: The "Cookie Preferences" button lives in Settings → Legal,
-      // inside the "About" group the page ships folded.
+      // Step 1: The "Cookie Preferences" button lives in Settings → Legal.
       await openSettings(page);
-      await expandSettingsGroups(page);
       const legalNav = page.locator('[data-tour="admin-about-nav"]').first();
       await expect(legalNav).toBeVisible({ timeout: 5000 });
       await legalNav.click();

@@ -154,20 +154,6 @@ export async function closeSettings(page: Page): Promise<void> {
   }).toPass({ timeout: 12_000 });
 }
 
-/** Unfold every sidebar group, for checks that scan the whole section list. */
-export async function expandSettingsGroups(page: Page): Promise<void> {
-  // Wait for the aside to render its groups first; evaluateAll on an empty set
-  // is a silent no-op that surfaces later as an unrelated missing-item failure.
-  await expect(
-    page.locator(`${SETTINGS_SURFACE} .settings-page__group`).first(),
-  ).toBeAttached({ timeout: 5_000 });
-  await page
-    .locator(`${SETTINGS_SURFACE} .settings-page__group[aria-expanded="false"]`)
-    .evaluateAll((buttons) =>
-      buttons.forEach((b) => (b as HTMLButtonElement).click()),
-    );
-}
-
 /**
  * Dismiss the onboarding tour tooltip (`Watch walkthroughs here…`) when it's
  * blocking pointer events on firefox/webkit. No-op when absent.

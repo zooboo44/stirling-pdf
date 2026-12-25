@@ -1,9 +1,5 @@
 import { test, expect } from "@editor/tests/helpers/stub-test-base";
-import {
-  openSettings,
-  expandSettingsGroups,
-  revealInPicker,
-} from "@editor/tests/helpers/ui-helpers";
+import { openSettings, revealInPicker } from "@editor/tests/helpers/ui-helpers";
 
 test.describe("2. Main Dashboard / Home Page", () => {
   test.beforeEach(async ({ page }) => {
@@ -122,7 +118,6 @@ test.describe("2. Main Dashboard / Home Page", () => {
       await expect(page.getByText("Survey")).toHaveCount(0);
 
       await openSettings(page);
-      await expandSettingsGroups(page);
       const legalNav = page.locator('[data-tour="admin-about-nav"]').first();
       await expect(legalNav).toBeVisible({ timeout: 10000 });
       await legalNav.click();
