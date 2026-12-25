@@ -9,7 +9,6 @@ import { useFileContext } from "@editor/contexts/FileContext";
 import { useNavigationActions } from "@editor/contexts/NavigationContext";
 import { ViewerContext } from "@editor/contexts/ViewerContext";
 import { toolAcceptsFile } from "@editor/utils/toolIOCompat";
-import { purview } from "@editor/services/purview";
 import { getPdfAccess } from "@editor/services/pdfAccessService";
 import {
   prepareUnlockedFile,
@@ -171,8 +170,7 @@ export const useToolOperation = <TParams>(
         config.toolType === ToolType.custom ||
         (config.toolType === ToolType.singleFile &&
           config.allOrNothing?.(params)) ||
-        !notificationsAvailable ||
-        fileIds.some((id) => purview()?.isKnownRightsManagedPdf(id))
+        !notificationsAvailable
       ) {
         return;
       }
@@ -221,12 +219,6 @@ export const useToolOperation = <TParams>(
             endpoint ?? undefined,
             selectors.getStirlingFileStub(file.fileId) ?? file,
           ) &&
-          // A tool that combines files must refuse a protected one, not quietly leave it out.
-          (combinesFiles ||
-            purview()?.rightsManagedToolAccepts(
-              endpoint ?? undefined,
-              file.fileId,
-            ) !== false) &&
           !signedPdfEditRefused(
             getPdfAccess(file),
             endpoint ?? undefined,
@@ -234,7 +226,7 @@ export const useToolOperation = <TParams>(
           ),
       );
     },
-    [combinesFiles, config.endpoint, editsInBrowser, selectors],
+    [config.endpoint, editsInBrowser, selectors],
   );
 
   const eligibleFilesRef = useRef<StirlingFile[]>([]);

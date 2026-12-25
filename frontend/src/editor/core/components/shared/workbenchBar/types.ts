@@ -1,6 +1,5 @@
 import type { IconName } from "@editor/ui/Icon";
 import { WorkbenchType } from "@editor/types/workbench";
-import type { SaveMenuItem } from "@editor/services/saveTargets";
 
 /** Shared shape for the workbench bar's file-level global actions (print,
  *  save, close) so the mobile and desktop clusters stay in step. */
@@ -17,13 +16,10 @@ export interface WorkbenchBarActionsProps {
   /** Context-aware label for the download/export action. */
   downloadLabel: string;
   downloadIconName: IconName;
-  /** Changes not yet saved to where Save goes. */
+  /** Edits not yet written to the files' disk paths. */
   downloadUnsaved?: boolean;
-  /** The other destinations, for the "More save options" menu. */
-  saveMenu?: SaveMenuItem[];
   onPrint?: () => void;
   printDisabledReason?: string;
-  downloadDisabledReason?: string;
   onExport: () => void;
   onClose: () => void;
 }

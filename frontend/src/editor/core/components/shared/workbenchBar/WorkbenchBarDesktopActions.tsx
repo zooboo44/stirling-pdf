@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-import { Menu } from "@mantine/core";
-import { Tooltip } from "@editor/components/shared/Tooltip";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@editor/ui/Icon";
 import { ActionIcon } from "@editor/ui/ActionIcon";
@@ -27,18 +25,14 @@ export default function WorkbenchBarDesktopActions({
   downloadLabel,
   downloadIconName,
   downloadUnsaved,
-  saveMenu,
   onPrint,
   printDisabledReason,
-  downloadDisabledReason,
   onExport,
   onClose,
   enforcingProgress,
 }: WorkbenchBarDesktopActionsProps) {
   const { t } = useTranslation();
-  const [saveMenuOpen, setSaveMenuOpen] = useState(false);
   const exportDisabled = actionsDisabled || policyEnforcing;
-  const saveDisabled = exportDisabled || Boolean(downloadDisabledReason);
   const closeLabel =
     currentView === "fileEditor" || currentView === "pageEditor"
       ? t("workbenchBar.closeAll", "Close All")
@@ -72,86 +66,25 @@ export default function WorkbenchBarDesktopActions({
         )}
 
       {/* Saving, and closing what was saved: only where a document is open. */}
-      {showsFileActions && (
-        // With a menu, Save and its arrow read as one control.
-        <div
-          className={
-            saveMenu ? "workbench-bar-save-group" : "workbench-bar-save-plain"
-          }
-          role={saveMenu ? "group" : undefined}
-          aria-label={saveMenu ? downloadLabel : undefined}
-        >
-          {renderWithTooltip(
-            <ActionIcon
-              variant="tertiary"
-              hover={false}
-              className="workbench-bar-action-icon"
-              onClick={() => onExport()}
-              disabled={saveDisabled}
-              aria-label={downloadLabel}
-            >
-              <span className="workbench-bar-unsaved-anchor">
-                <Icon name={downloadIconName} size="1rem" />
-                {downloadUnsaved && (
-                  <span className="workbench-bar-unsaved-dot" />
-                )}
-              </span>
-            </ActionIcon>,
-            tooltipFor(downloadDisabledReason ?? downloadLabel),
-          )}
-          {saveMenu && (
-            <Tooltip
-              content={tooltipFor(t("saveFile.menu.more", "More save options"))}
-              position="bottom"
-              offset={6}
-              arrow
-              // Over the open menu it would cover the first items.
-              disabled={saveMenuOpen}
-              openOnFocus={false}
-              portalTarget={document.body}
-            >
-              <div className="workbench-bar-tooltip-wrapper workbench-bar-save-group-caret">
-                <Menu
-                  shadow="md"
-                  width={270}
-                  position="bottom-end"
-                  opened={saveMenuOpen}
-                  onChange={setSaveMenuOpen}
-                >
-                  <Menu.Target>
-                    <ActionIcon
-                      variant="tertiary"
-                      hover={false}
-                      className="workbench-bar-action-icon"
-                      disabled={saveDisabled}
-                      aria-label={t("saveFile.menu.more", "More save options")}
-                    >
-                      <Icon name="chevron-down" size="1rem" />
-                    </ActionIcon>
-                  </Menu.Target>
-                  <Menu.Dropdown>
-                    {saveMenu.map((item) => (
-                      <Menu.Item
-                        key={item.key}
-                        disabled={Boolean(downloadDisabledReason)}
-                        leftSection={<Icon name={item.icon} size="1rem" />}
-                        onClick={item.onClick}
-                      >
-                        {item.label}
-                        {item.description && (
-                          <div className="workbench-bar-menu-hint">
-                            {item.description}
-                          </div>
-                        )}
-                      </Menu.Item>
-                    ))}
-                  </Menu.Dropdown>
-                </Menu>
-              </div>
-            </Tooltip>
-          )}
-        </div>
-      )}
+      {showsFileActions &&
+        renderWithTooltip(
+          <ActionIcon
+            variant="tertiary"
+            hover={false}
+            className="workbench-bar-action-icon"
+            onClick={() => onExport()}
+            disabled={exportDisabled}
+            aria-label={downloadLabel}
+          >
+            <span className="workbench-bar-unsaved-anchor">
+              <Icon name={downloadIconName} size="1rem" />
+              {downloadUnsaved && (
+                <span className="workbench-bar-unsaved-dot" />
+              )}
+            </span>
+          </ActionIcon>,
+          tooltipFor(downloadLabel),
+        )}
 
       {/* Separator: export group | close */}
       {showsFileActions && (

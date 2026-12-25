@@ -16,16 +16,13 @@ export default function WorkbenchBarMobileActions({
   downloadLabel,
   downloadIconName,
   downloadUnsaved,
-  saveMenu,
   onPrint,
   printDisabledReason,
-  downloadDisabledReason,
   onExport,
   onClose,
 }: WorkbenchBarActionsProps) {
   const { t } = useTranslation();
   const exportDisabled = actionsDisabled || policyEnforcing;
-  const saveDisabled = exportDisabled || Boolean(downloadDisabledReason);
   const showPrint = currentView === "viewer";
   const showFileActions = showsFileActions;
 
@@ -70,29 +67,12 @@ export default function WorkbenchBarMobileActions({
                 <span className="workbench-bar-menu-unsaved-dot" />
               )
             }
-            disabled={saveDisabled}
+            disabled={exportDisabled}
             onClick={() => void onExport()}
-            title={downloadDisabledReason}
           >
             {downloadLabel}
           </Menu.Item>
         )}
-        {showFileActions &&
-          saveMenu?.map((item) => (
-            <Menu.Item
-              key={item.key}
-              leftSection={<Icon name={item.icon} size="1.1rem" />}
-              disabled={saveDisabled}
-              onClick={item.onClick}
-            >
-              {item.label}
-              {item.description && (
-                <span className="workbench-bar-menu-hint">
-                  {item.description}
-                </span>
-              )}
-            </Menu.Item>
-          ))}
         {showFileActions && (
           <>
             <Menu.Divider />

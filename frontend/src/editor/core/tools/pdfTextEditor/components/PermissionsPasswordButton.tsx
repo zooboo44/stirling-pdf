@@ -39,7 +39,6 @@ export function PermissionsPasswordButton({
   if (
     !file ||
     !access?.encrypted ||
-    access.rightsManaged ||
     access.signed ||
     pdfAllows(access, PdfPermissionFlag.ModifyContents)
   )

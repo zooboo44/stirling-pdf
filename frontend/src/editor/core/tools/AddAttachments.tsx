@@ -10,8 +10,6 @@ import { BaseToolProps, ToolComponent } from "@editor/types/tool";
 import { useEndpointEnabled } from "@editor/hooks/useEndpointConfig";
 import { useAddAttachmentsParameters } from "@editor/hooks/tools/addAttachments/useAddAttachmentsParameters";
 import { useAddAttachmentsOperation } from "@editor/hooks/tools/addAttachments/useAddAttachmentsOperation";
-import { useAttachmentEditableFiles } from "@editor/hooks/tools/addAttachments/useAttachmentEditableFiles";
-import { purviewEnabled } from "@editor/services/purview";
 import { useAccordionSteps } from "@editor/hooks/tools/shared/useAccordionSteps";
 import AddAttachmentsSettings from "@editor/components/tools/addAttachments/AddAttachmentsSettings";
 import { useAddAttachmentsTips } from "@editor/components/tooltips/useAddAttachmentsTips";
@@ -28,11 +26,9 @@ const AddAttachments = ({
 
   const params = useAddAttachmentsParameters();
   const operation = useAddAttachmentsOperation();
-  const eligibleFiles = useAttachmentEditableFiles(
+  const eligibleFiles =
     operation.getEligibleFiles?.(params.parameters, selectedFiles) ??
-      selectedFiles,
-  );
-  const workingFiles = purviewEnabled() ? eligibleFiles : selectedFiles;
+    selectedFiles;
 
   const { enabled: addEndpointEnabled, loading: endpointLoading } =
     useEndpointEnabled("add-attachments");
@@ -48,7 +44,7 @@ const AddAttachments = ({
 
   const handleExecute = async () => {
     try {
-      await operation.executeOperation(params.parameters, workingFiles);
+      await operation.executeOperation(params.parameters, selectedFiles);
       if (operation.files && onComplete) {
         onComplete(operation.files);
       }
@@ -63,7 +59,7 @@ const AddAttachments = ({
     }
   };
 
-  const hasFiles = workingFiles.length > 0;
+  const hasFiles = selectedFiles.length > 0;
   const hasResults =
     operation.files.length > 0 || operation.downloadUrl !== null;
 
@@ -101,7 +97,7 @@ const AddAttachments = ({
           parameters={params.parameters}
           onParameterChange={params.updateParameter}
           disabled={endpointLoading}
-          activeFile={workingFiles[0] || null}
+          activeFile={selectedFiles[0] || null}
           onFileUpdated={(updatedFile) => {
             void addFiles([updatedFile], { selectFiles: true });
             if (onComplete) {

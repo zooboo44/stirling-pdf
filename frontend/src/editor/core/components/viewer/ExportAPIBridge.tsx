@@ -7,20 +7,10 @@ type ExportApi = NonNullable<
   ReturnType<typeof useExportCapability>["provides"]
 >;
 
-/** Re-protects exports when protect is set, else serves the original bytes when given. */
 function exportBridgeApi(
   exportApi: ExportApi | null,
   originalFile: Blob | undefined,
-  protect: ((bytes: ArrayBuffer) => Promise<ArrayBuffer>) | undefined,
 ) {
-  if (protect && exportApi) {
-    return {
-      saveAsCopy: () => ({
-        toPromise: async () =>
-          protect(await exportApi.saveAsCopy().toPromise()),
-      }),
-    };
-  }
   if (originalFile) {
     return {
       saveAsCopy: () => ({
@@ -35,11 +25,9 @@ function exportBridgeApi(
 export function ExportAPIBridge({
   disabled = false,
   originalFile,
-  protect,
 }: {
   disabled?: boolean;
   originalFile?: Blob;
-  protect?: (bytes: ArrayBuffer) => Promise<ArrayBuffer>;
 }) {
   const { provides: exportApi } = useExportCapability();
   const { registerBridge } = useViewer();
@@ -49,21 +37,14 @@ export function ExportAPIBridge({
     if (documentReady && !disabled && (originalFile || exportApi)) {
       registerBridge("export", {
         state: { canExport: true },
-        api: exportBridgeApi(exportApi, originalFile, protect),
+        api: exportBridgeApi(exportApi, originalFile),
       });
     }
 
     return () => {
       registerBridge("export", null);
     };
-  }, [
-    exportApi,
-    documentReady,
-    registerBridge,
-    disabled,
-    originalFile,
-    protect,
-  ]);
+  }, [exportApi, documentReady, registerBridge, disabled, originalFile]);
 
   return null;
 }

@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import { turnPurviewOn } from "@editor/tests/utils/purviewSwitch";
 import { createContext } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
@@ -8,19 +7,14 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import AddAttachments from "@editor/tools/AddAttachments";
-import apiClient from "@editor/services/apiClient";
 import {
   clearPdfAccess,
   rememberPdfAccess,
 } from "@editor/services/pdfAccessService";
-import {
-  clearRightsManagedPdfs,
-  getOpenedRightsManagedPdf,
-  openRightsManagedPdf,
-} from "@editor/services/rightsManagedPdf";
 import {
   createNewStirlingFileStub,
   createStirlingFile,
@@ -137,49 +131,6 @@ function passwordProtectedPdf(name: string): StirlingFile {
   return file;
 }
 
-function purviewWrapper(name: string): StirlingFile {
-  const bytes = new TextEncoder().encode(
-    "%PDF-2.0\n<< /AF [<< /AFRelationship /EncryptedPayload /EP << /Subtype /MicrosoftIRMServices >> >>] >>",
-  );
-  const file = new File([bytes], name, { type: "application/pdf" });
-  Object.defineProperty(file, "arrayBuffer", {
-    configurable: true,
-    writable: true,
-    value: async () => bytes.buffer.slice(0),
-  });
-  return createStirlingFile(file);
-}
-
-async function openedPurviewPdf(
-  name: string,
-  edit = true,
-  exportRight = true,
-): Promise<StirlingFile> {
-  const original = pdf(name, "%PDF-1.7 wrapper");
-  const protection = JSON.stringify({
-    permissions: {
-      view: true,
-      print: true,
-      copy: true,
-      edit,
-      comment: true,
-      export: exportRight,
-      owner: false,
-    },
-  });
-  vi.mocked(apiClient.post).mockResolvedValueOnce({
-    data: new Blob(["%PDF-1.7 plaintext"]),
-    headers: {
-      "x-stirling-protection": btoa(protection)
-        .replace(/\+/g, "-")
-        .replace(/\//g, "_")
-        .replace(/=+$/, ""),
-    },
-  });
-  await openRightsManagedPdf(original, 7);
-  return original;
-}
-
 function openWorkspace(files: StirlingFile[], encrypted: StirlingFile[] = []) {
   workspace.files = files;
   workspace.fileStubs = files.map((file) => {
@@ -190,10 +141,6 @@ function openWorkspace(files: StirlingFile[], encrypted: StirlingFile[] = []) {
   });
 }
 
-function listedFileNames(): string[] {
-  return listAttachments.mock.calls.map(([file]) => (file as File).name);
-}
-
 function renderTool() {
   return render(
     <MantineProvider>
@@ -201,8 +148,6 @@ function renderTool() {
     </MantineProvider>,
   );
 }
-
-beforeEach(turnPurviewOn);
 
 beforeEach(() => {
   listAttachments.mockReset();
@@ -214,103 +159,40 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   clearPdfAccess();
-  clearRightsManagedPdfs();
 });
 
 describe("Manage Attachments file eligibility", () => {
-  test("offers a password-protected PDF, since its edits keep the password", async () => {
+  test("lists a password-protected PDF as unavailable until its password is removed", async () => {
     const locked = passwordProtectedPdf("locked.pdf");
     const plain = createTestStirlingFile("plain.pdf");
     openWorkspace([locked, plain], [locked]);
 
     renderTool();
 
-    expect(await screen.findByText(/2 files/)).toBeInTheDocument();
-  });
-
-  test("never offers a Microsoft Purview protected PDF", async () => {
-    const wrapper = purviewWrapper("purview.pdf");
-    const plain = createTestStirlingFile("plain.pdf");
-    openWorkspace([wrapper, plain]);
-
-    renderTool();
-
-    await waitFor(() => expect(listedFileNames()).toEqual(["plain.pdf"]));
-    expect(screen.queryByText("purview.pdf")).not.toBeInTheDocument();
-  });
-
-  test("offers an opened Purview protected PDF and lists its decrypted document", async () => {
-    const opened = await openedPurviewPdf("opened.pdf");
-    openWorkspace([opened]);
-
-    renderTool();
-
-    await waitFor(() => expect(listedFileNames()).toEqual(["opened.pdf"]));
-    expect(listAttachments.mock.calls[0][0]).toBe(
-      getOpenedRightsManagedPdf(opened)?.plaintext,
-    );
-  });
-
-  test("never offers an opened Purview protected PDF the account can only view", async () => {
-    const viewOnly = await openedPurviewPdf("view-only.pdf", false);
-    const plain = createTestStirlingFile("plain.pdf");
-    openWorkspace([viewOnly, plain]);
-
-    renderTool();
-
-    await waitFor(() => expect(listedFileNames()).toEqual(["plain.pdf"]));
-    expect(screen.queryByText("view-only.pdf")).not.toBeInTheDocument();
+    const unavailable = await screen.findByRole("listitem");
+    expect(unavailable).toHaveTextContent("locked.pdf");
+    expect(
+      within(unavailable).getByRole("button", { name: /remove/i }),
+    ).toBeInTheDocument();
   });
 });
 
-describe("Manage Attachments downloads on Purview protected PDFs", () => {
-  test("extracts the attachments of the decrypted document when the export right is granted", async () => {
-    const opened = await openedPurviewPdf("exportable.pdf");
+describe("Manage Attachments downloads", () => {
+  test("extracts the document's attachments into one archive", async () => {
+    const file = pdf("report.pdf", "%PDF-1.7");
     listAttachments.mockResolvedValue([{ filename: "minutes.txt", size: 3 }]);
     extractAttachments.mockResolvedValue(new Blob(["zip"]));
-    openWorkspace([opened]);
+    openWorkspace([file]);
 
     renderTool();
 
-    const extractAll = await screen.findByRole("button", {
-      name: "Extract all",
-    });
-    expect(extractAll).toBeEnabled();
-    expect(
-      screen.getByRole("button", { name: "Download attachment" }),
-    ).toBeEnabled();
-    fireEvent.click(extractAll);
+    fireEvent.click(await screen.findByRole("button", { name: "Extract all" }));
 
     await waitFor(() =>
       expect(downloadFileWithPolicy).toHaveBeenCalledWith(
-        expect.objectContaining({ filename: "exportable_attachments.zip" }),
+        expect.objectContaining({ filename: "report_attachments.zip" }),
       ),
     );
-    expect(extractAttachments.mock.calls[0][0]).toBe(
-      getOpenedRightsManagedPdf(opened)?.plaintext,
-    );
-  });
-
-  test("disables downloads and says why without the export right", async () => {
-    const opened = await openedPurviewPdf("no-export.pdf", true, false);
-    listAttachments.mockResolvedValue([{ filename: "minutes.txt", size: 3 }]);
-    openWorkspace([opened]);
-
-    renderTool();
-
-    const extractAll = await screen.findByRole("button", {
-      name: "Extract all",
-    });
-    const download = screen.getByRole("button", {
-      name: "Download attachment",
-    });
-    expect(extractAll).toBeDisabled();
-    expect(download).toBeDisabled();
-    expect(download).toHaveAccessibleDescription(
-      "Your Microsoft Purview permissions do not allow saving copies of this PDF's attachments.",
-    );
-    fireEvent.click(extractAll);
-    expect(extractAttachments).not.toHaveBeenCalled();
-    expect(screen.queryByText(/doesn't make PDFs/)).not.toBeInTheDocument();
+    expect(extractAttachments.mock.calls[0][0]).toBe(file);
   });
 });

@@ -42,15 +42,11 @@ import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useAuth } from "@editor/auth/UseSession";
 import { useFileThumbnail } from "@editor/hooks/useFileThumbnail";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
-import { useRightsManagedPdf } from "@editor/hooks/useRightsManagedPdf";
 import { Tooltip as StirlingTooltip } from "@editor/components/shared/Tooltip";
 import DocumentThumbnail from "@editor/components/shared/filePreview/DocumentThumbnail";
 import { LARGE_PDF_PARSE_LIMIT } from "@editor/utils/thumbnailUtils";
-import { FileEditorStatusDot } from "@editor/components/fileEditor/FileEditorStatusDot";
 import FileEditorFileName from "@editor/components/fileEditor/FileEditorFileName";
 import { renameStoredFile } from "@editor/services/renameStoredFile";
-import type { SaveTarget } from "@editor/services/saveTargets";
-import { SAVES_TO_DISK } from "@editor/services/downloadService";
 import { useToolEligibleFileIds } from "@editor/contexts/ToolFileEligibilityContext";
 import { useDamagedFileRepair } from "@editor/contexts/DamagedFileRepairContext";
 
@@ -68,10 +64,8 @@ interface FileEditorThumbnailProps {
   onDownloadFile: (fileId: FileId) => void;
   /** Saves where the toolbar's Save would; false when nothing was saved. */
   onSaveFile: (fileId: FileId) => Promise<boolean>;
-  /** Unsaved against where Save sends the file. */
+  /** Edited since it was last written to its disk path. */
   unsaved?: boolean;
-  /** Set when Save sends this file somewhere other than disk or a download. */
-  saveTarget?: SaveTarget;
   onUnzipFile?: (fileId: FileId) => void;
   toolMode?: boolean;
   isSupported?: boolean;
@@ -116,7 +110,6 @@ const FileEditorThumbnail = ({
   onDownloadFile,
   onSaveFile,
   unsaved = false,
-  saveTarget,
   onUnzipFile,
   isSupported = true,
   policies = [],
@@ -150,11 +143,6 @@ const FileEditorThumbnail = ({
     [activeFiles, file.id],
   );
   const isPinned = actualFile ? isFilePinned(actualFile) : false;
-  const rightsManaged = useRightsManagedPdf(actualFile, {
-    openWithOnlyAccount: true,
-  });
-  const isRightsManaged =
-    rightsManaged.status === "locked" || rightsManaged.status === "opened";
 
   const isZipFile = zipFileService.isZipFileStub(file);
 
@@ -208,10 +196,8 @@ const FileEditorThumbnail = ({
 
   const pageLabel = useMemo(
     () =>
-      pageCount > 0 && !isRightsManaged
-        ? `${pageCount} ${pageCount === 1 ? "Page" : "Pages"}`
-        : "",
-    [pageCount, isRightsManaged],
+      pageCount > 0 ? `${pageCount} ${pageCount === 1 ? "Page" : "Pages"}` : "",
+    [pageCount],
   );
 
   const dateLabel = useMemo(() => {
@@ -376,12 +362,7 @@ const FileEditorThumbnail = ({
   const backgroundPolicy = policies.find((p) => p.background && !p.enforcing);
 
   const hoverActions = useMemo<HoverAction[]>(() => {
-    const targetLabel = saveTarget?.saveLabel(file);
-    // A plain "Save" beside the save to another home would read as that save.
-    const downloadLabel =
-      saveTarget && SAVES_TO_DISK
-        ? t("saveFile.menu.saveCopy", "Save a copy...")
-        : terminology.download;
+    const downloadLabel = terminology.download;
     const uploadLabel = isUploaded
       ? t("fileManager.updateOnServer", "Update on Server")
       : t("fileManager.uploadToServer", "Upload to Server");
@@ -460,23 +441,6 @@ const FileEditorThumbnail = ({
           }
         },
       },
-      ...(saveTarget && targetLabel
-        ? [
-            {
-              id: "saveToTarget",
-              icon: <Icon name={saveTarget.icon} size={20} />,
-              label: targetLabel,
-              disabled: policyEnforcing || saveTarget.saving === file.id,
-              tooltip: policyEnforcing
-                ? enforcingTooltip(targetLabel)
-                : undefined,
-              onClick: (e: React.MouseEvent) => {
-                e.stopPropagation();
-                void onSaveFile(file.id);
-              },
-            },
-          ]
-        : []),
       {
         id: "download",
         icon: <Icon name={icons.download} size={20} />,
@@ -561,8 +525,6 @@ const FileEditorThumbnail = ({
     terminology,
     onViewFile,
     onDownloadFile,
-    onSaveFile,
-    saveTarget,
     file,
     onUnzipFile,
     handleCloseWithConfirmation,
@@ -785,15 +747,6 @@ const FileEditorThumbnail = ({
                   </Tooltip>
                 )}
               </div>
-
-              <FileEditorStatusDot
-                file={file}
-                target={
-                  saveTarget
-                    ? { unsaved, label: saveTarget.statusLabel(unsaved) }
-                    : undefined
-                }
-              />
             </div>
           </div>
           {/* end thumbUnit */}
@@ -823,33 +776,18 @@ const FileEditorThumbnail = ({
             onRename={renameFile}
             commitOnBlur={!hidden}
           />
-          {isRightsManaged ? (
+          {pdfAccess?.encrypted && (
             <FileNameBadge
-              icon="shield"
+              icon="lock-open"
               tooltip={t(
-                "rightsManagedPdf.title",
-                "Protected by Microsoft Purview",
+                "encryptedPdfUnlock.sessionSuccessBody",
+                "Unlocked for this session. Password protection is retained.",
               )}
               label={t(
-                "rightsManagedPdf.title",
-                "Protected by Microsoft Purview",
+                "encryptedPdfUnlock.sessionSuccessTitle",
+                "PDF unlocked",
               )}
-              testId="rights-managed-badge"
             />
-          ) : (
-            pdfAccess?.encrypted && (
-              <FileNameBadge
-                icon="lock-open"
-                tooltip={t(
-                  "encryptedPdfUnlock.sessionSuccessBody",
-                  "Unlocked for this session. Password protection is retained.",
-                )}
-                label={t(
-                  "encryptedPdfUnlock.sessionSuccessTitle",
-                  "PDF unlocked",
-                )}
-              />
-            )
           )}
           <PolicyBadges policies={policies} className={styles.fileNameBadges} />
         </p>

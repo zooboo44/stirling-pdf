@@ -1,13 +1,4 @@
-import { vi } from "vitest";
-import apiClient from "@editor/services/apiClient";
-import { subscribePurview } from "@editor/services/purview";
 import { rememberPdfAccess } from "@editor/services/pdfAccessService";
-import {
-  getOpenedRightsManagedPdf,
-  openRightsManagedPdf,
-  type OpenedRightsManagedPdf,
-  type RightsManagedProtection,
-} from "@editor/services/rightsManagedPdf";
 
 export interface FakePdf {
   text: string;
@@ -15,29 +6,6 @@ export interface FakePdf {
   page?: { width: number; height: number };
   info?: Record<string, unknown>;
 }
-
-const FULL_RIGHTS: RightsManagedProtection = {
-  label: null,
-  rights: [],
-  owner: null,
-  issuedTo: null,
-  issuedToOwner: false,
-  contentId: null,
-  custom: false,
-  templateId: null,
-  templateName: null,
-  allowOfflineAccess: false,
-  validUntilEpochSeconds: null,
-  permissions: {
-    view: true,
-    print: true,
-    copy: true,
-    edit: true,
-    comment: true,
-    export: true,
-    owner: false,
-  },
-};
 
 function encode(text: string): Uint8Array<ArrayBuffer> {
   return new Uint8Array(new TextEncoder().encode(text));
@@ -75,27 +43,6 @@ export function rememberSessionPassword(file: File, password: string): void {
     permissions: -4,
     pageCount: 1,
   });
-}
-
-export async function openInViewer(
-  original: File,
-  plaintextText: string,
-): Promise<OpenedRightsManagedPdf> {
-  if (!vi.isMockFunction(apiClient.post))
-    throw new Error("Mock @editor/services/apiClient to open a Purview PDF");
-  vi.mocked(apiClient.post).mockResolvedValueOnce({
-    data: new Blob([plaintextText]),
-    headers: { "x-stirling-protection": btoa(JSON.stringify(FULL_RIGHTS)) },
-  });
-  const stopGivingBytes = subscribePurview(() => {
-    const opened = getOpenedRightsManagedPdf(original);
-    if (opened) withBytes(opened.plaintext, encode(plaintextText));
-  });
-  try {
-    return await openRightsManagedPdf(original, 7);
-  } finally {
-    stopGivingBytes();
-  }
 }
 
 async function openFake(pdf: FakePdf | undefined, password?: string) {

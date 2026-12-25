@@ -92,39 +92,29 @@ describe("pasting an image", () => {
   });
 });
 
-describe("copying out of a document whose rights forbid it", () => {
-  function press(key: string): Event {
-    const event = new KeyboardEvent("keydown", {
-      key,
-      ctrlKey: true,
-      bubbles: true,
-      cancelable: true,
-    });
-    document.body.dispatchEvent(event);
-    return event;
-  }
-
-  test.each([
-    ["c", false],
-    ["x", false],
-    ["c", true],
-  ])("Ctrl+%s with copying allowed %s", (key, allowed) => {
-    const getSelectedText = vi.fn(() => "secret");
+describe("copying the selection", () => {
+  test("Ctrl+C takes the selected text and leaves the copy to the browser", () => {
+    const getSelectedText = vi.fn(() => "selected");
     const deleteSelection = vi.fn();
     const hook = renderHook(() =>
       useEditorClipboard({
         enabled: true,
         hasSelection: () => true,
         getSelectedText,
-        canCopy: () => allowed,
         deleteSelection,
         insertPastedText: vi.fn(),
         insertPastedImage: vi.fn(),
       }),
     );
-    const event = press(key);
-    expect(event.defaultPrevented).toBe(!allowed);
-    expect(getSelectedText).toHaveBeenCalledTimes(allowed ? 1 : 0);
+    const event = new KeyboardEvent("keydown", {
+      key: "c",
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.body.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(getSelectedText).toHaveBeenCalledTimes(1);
     expect(deleteSelection).not.toHaveBeenCalled();
     hook.unmount();
   });

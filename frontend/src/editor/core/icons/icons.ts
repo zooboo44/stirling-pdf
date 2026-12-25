@@ -425,7 +425,6 @@ import N8n from "@editor/icons/svg/third-party/n8n.svg?react";
 import Nextcloud from "@editor/icons/svg/third-party/nextcloud.svg?react";
 import Onedrive from "@editor/icons/svg/third-party/onedrive.svg?react";
 import Presidio from "@editor/icons/svg/third-party/presidio.svg?react";
-import Purview from "@editor/icons/svg/third-party/purview.svg?react";
 import S3 from "@editor/icons/svg/third-party/s3.svg?react";
 import Sendgrid from "@editor/icons/svg/third-party/sendgrid.svg?react";
 import Sharepoint from "@editor/icons/svg/third-party/sharepoint.svg?react";
@@ -874,7 +873,6 @@ export const ICONS = {
   nextcloud: { Component: Nextcloud, kind: "brand" },
   onedrive: { Component: Onedrive, kind: "brand" },
   presidio: { Component: Presidio, kind: "brand" },
-  purview: { Component: Purview, kind: "brand" },
   s3: { Component: S3, kind: "brand" },
   sendgrid: { Component: Sendgrid, kind: "brand" },
   sharepoint: { Component: Sharepoint, kind: "brand" },

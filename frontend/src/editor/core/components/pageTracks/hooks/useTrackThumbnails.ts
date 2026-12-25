@@ -1,4 +1,3 @@
-import { purview } from "@editor/services/purview";
 import {
   useCallback,
   useEffect,
@@ -83,7 +82,7 @@ export function useTrackThumbnails(): TrackThumbnailStore {
 
       const stored = selectors.getFile(page.sourceFileId);
       if (!stored) continue;
-      const file = purview()?.workingCopyOf(stored) ?? stored;
+      const file = stored;
 
       inFlightRef.current.add(key);
       const rendering = isPageImage(file)

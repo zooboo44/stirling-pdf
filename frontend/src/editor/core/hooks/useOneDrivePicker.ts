@@ -2,10 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import {
-  ensureConnectedAccount,
-  useConnectedAccounts,
-} from "@editor/hooks/useConnectedAccounts";
-import {
   acceptToExtensions,
   classifyOneDriveFailure,
   getOneDriveConfig,
@@ -13,7 +9,6 @@ import {
   isUserCancelled,
 } from "@editor/services/oneDrivePickerService";
 import {
-  oneDriveConnectFailedMessage,
   oneDriveFailureMessage,
   oneDrivePickerLabels,
 } from "@editor/services/oneDriveMessages";
@@ -27,7 +22,6 @@ interface UseOneDrivePickerReturn {
   isEnabled: boolean;
   isLoading: boolean;
   error: string | null;
-  reconnectNeeded: boolean;
   clearError: () => void;
   openPicker: (options?: UseOneDrivePickerOptions) => Promise<File[]>;
 }
@@ -35,14 +29,9 @@ interface UseOneDrivePickerReturn {
 export function useOneDrivePicker(): UseOneDrivePickerReturn {
   const { t, i18n } = useTranslation();
   const { config } = useAppConfig();
-  const connected = useConnectedAccounts();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [reconnectNeeded, setReconnectNeeded] = useState(false);
-  const clearError = useCallback(() => {
-    setError(null);
-    setReconnectNeeded(false);
-  }, []);
+  const clearError = useCallback(() => setError(null), []);
 
   const oneDriveConfig = useMemo(
     () => getOneDriveConfig(config),
@@ -54,7 +43,6 @@ export function useOneDrivePicker(): UseOneDrivePickerReturn {
     ],
   );
   const isEnabled = oneDriveConfig !== null;
-  const useAccounts = connected.available("microsoft");
 
   useEffect(() => {
     if (oneDriveConfig) {
@@ -78,40 +66,21 @@ export function useOneDrivePicker(): UseOneDrivePickerReturn {
       try {
         setIsLoading(true);
         setError(null);
-        setReconnectNeeded(false);
-        let account;
-        if (useAccounts) {
-          const connection = await ensureConnectedAccount(
-            "microsoft",
-            connected.connect,
-          );
-          if (!connection.account) {
-            if (connection.outcome === "error") {
-              setError(oneDriveConnectFailedMessage(t));
-            }
-            return [];
-          }
-          account = connection.account;
-        }
         const service = getOneDrivePickerService();
         await service.initialize(oneDriveConfig);
-        return await service.pick(
-          {
-            multiple: options.multiple ?? true,
-            extensions: acceptToExtensions(options.accept),
-            locale: i18n?.language,
-            labels: oneDrivePickerLabels(
-              t,
-              t("provider.onedrive.pickerTitle", "Choose files from OneDrive"),
-            ),
-          },
-          account && !account.personal ? { accountId: account.id } : undefined,
-        );
+        return await service.pick({
+          multiple: options.multiple ?? true,
+          extensions: acceptToExtensions(options.accept),
+          locale: i18n?.language,
+          labels: oneDrivePickerLabels(
+            t,
+            t("provider.onedrive.pickerTitle", "Choose files from OneDrive"),
+          ),
+        });
       } catch (err) {
         if (isUserCancelled(err)) return [];
         console.error("OneDrive picker error:", err);
         const failure = classifyOneDriveFailure(err);
-        setReconnectNeeded(failure === "reconnect");
         if (failure) {
           setError(oneDriveFailureMessage(t, failure));
         } else {
@@ -129,7 +98,7 @@ export function useOneDrivePicker(): UseOneDrivePickerReturn {
         setIsLoading(false);
       }
     },
-    [oneDriveConfig, useAccounts, connected.connect, i18n?.language, t],
+    [oneDriveConfig, i18n?.language, t],
   );
 
   return useMemo(
@@ -137,10 +106,9 @@ export function useOneDrivePicker(): UseOneDrivePickerReturn {
       isEnabled,
       isLoading,
       error,
-      reconnectNeeded,
       clearError,
       openPicker,
     }),
-    [isEnabled, isLoading, error, reconnectNeeded, clearError, openPicker],
+    [isEnabled, isLoading, error, clearError, openPicker],
   );
 }

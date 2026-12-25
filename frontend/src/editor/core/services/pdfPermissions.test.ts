@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { PdfPermissionFlag } from "@embedpdf/models";
 import type { PdfAccess } from "@editor/services/pdfAccessService";
 import { pdfEditingLocked } from "@editor/services/pdfPermissions";
 
@@ -19,18 +18,5 @@ describe("pdfEditingLocked", () => {
     expect(pdfEditingLocked(undefined)).toBe(true);
     expect(pdfEditingLocked(base)).toBe(true);
     expect(pdfEditingLocked({ ...base, encrypted: false })).toBe(false);
-  });
-
-  it("follows the edit right on a Microsoft Purview protected file", () => {
-    const purview = { ...base, rightsManaged: true };
-    expect(
-      pdfEditingLocked({
-        ...purview,
-        permissions: PdfPermissionFlag.ModifyContents,
-      }),
-    ).toBe(false);
-    expect(
-      pdfEditingLocked({ ...purview, permissions: PdfPermissionFlag.Print }),
-    ).toBe(true);
   });
 });

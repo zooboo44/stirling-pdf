@@ -2,11 +2,6 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import {
-  ensureConnectedAccount,
-  useConnectedAccounts,
-} from "@editor/hooks/useConnectedAccounts";
-import { fetchAccessToken } from "@editor/services/connectedAccountsService";
-import {
   getGoogleDrivePickerService,
   isGoogleDriveConfigured,
   getGoogleDriveConfig,
@@ -34,8 +29,6 @@ export function useGoogleDrivePicker(): UseGoogleDrivePickerReturn {
   const [error, setError] = useState<string | null>(null);
   const clearError = useCallback(() => setError(null), []);
   const [isInitialized, setIsInitialized] = useState(false);
-  const connected = useConnectedAccounts();
-  const useAccounts = connected.available("google");
 
   // Unrelated app settings must not invalidate Drive's config or picker callbacks.
   const googleDriveBackendConfig = useMemo(
@@ -90,26 +83,6 @@ export function useGoogleDrivePicker(): UseGoogleDrivePickerReturn {
         setIsLoading(true);
         setError(null);
 
-        let account;
-        if (useAccounts) {
-          const connection = await ensureConnectedAccount(
-            "google",
-            connected.connect,
-          );
-          if (!connection.account) {
-            if (connection.outcome === "error") {
-              setError(
-                t(
-                  "provider.googledrive.errors.connectFailed",
-                  "Couldn't connect your Google account. Try again from Settings > Connected accounts.",
-                ),
-              );
-            }
-            return [];
-          }
-          account = connection.account;
-        }
-
         await initializeService();
 
         const service = getGoogleDrivePickerService();
@@ -117,10 +90,6 @@ export function useGoogleDrivePicker(): UseGoogleDrivePickerReturn {
           multiple: options.multiple ?? true,
           mimeTypes: options.mimeTypes,
         };
-        if (account) {
-          const token = await fetchAccessToken(account.id, "drive");
-          return await service.openPickerWithToken(token, pickerOptions);
-        }
         return await service.openPicker(pickerOptions);
       } catch (err) {
         const errorMessage =
@@ -137,7 +106,7 @@ export function useGoogleDrivePicker(): UseGoogleDrivePickerReturn {
         setIsLoading(false);
       }
     },
-    [isEnabled, initializeService, useAccounts, connected.connect, t],
+    [isEnabled, initializeService, t],
   );
 
   return {

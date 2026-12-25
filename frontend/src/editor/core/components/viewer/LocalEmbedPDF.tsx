@@ -167,8 +167,6 @@ import { accountService } from "@editor/services/accountService";
 interface LocalEmbedPDFProps {
   file?: File | Blob;
   url?: string | null;
-  exportOriginal?: File;
-  exportProtect?: (bytes: ArrayBuffer) => Promise<ArrayBuffer>;
   fileName?: string;
   enableAnnotations?: boolean;
   enableRedaction?: boolean;
@@ -1098,8 +1096,6 @@ export function LocalEmbedPDF({
   onPasswordRequired,
   onRepair,
   repairingFileId,
-  exportOriginal,
-  exportProtect,
   restorePending = false,
   restoreRequest = null,
   onRestoreEvent,
@@ -1315,7 +1311,6 @@ export function LocalEmbedPDF({
       // The live document already shows this save; swapping the bytes would
       // reopen it and lose the scroll position for no visual gain.
       openedContentKeyRef.current = sourceKey;
-      setProtectedShownKey((shown) => (shown === null ? null : sourceKey));
       return;
     }
     let cancelled = false;
@@ -1443,32 +1438,14 @@ export function LocalEmbedPDF({
     };
   }, []);
 
-  // The document on screen outlives its file until a replacement lands, so a protected one
-  // blocks export while the file already differs: its plaintext would leave unprotected.
-  const [protectedShownKey, setProtectedShownKey] = useState<string | null>(
-    null,
-  );
-  const protectedKeysRef = useRef(new Set<string>());
-  if (exportProtect && fileStableKey)
-    protectedKeysRef.current.add(fileStableKey);
-  const noteShown = useCallback((fileKey: string) => {
-    setProtectedShownKey(
-      protectedKeysRef.current.has(fileKey) ? fileKey : null,
-    );
-  }, []);
-  const protectedOutgoing =
-    protectedShownKey !== null &&
-    (protectedShownKey !== fileStableKey || !exportProtect);
-
   const [swapAnnouncement, setSwapAnnouncement] = useState<string | null>(null);
   const handleDocumentReady = useCallback(
     (fileKey: string) => {
       // Loaded documents cannot be retried, so EmbedPDF never reads the bytes again.
       initialBytesRef.current = null;
-      noteShown(fileKey);
       onDocumentReady?.(fileKey);
     },
-    [onDocumentReady, noteShown],
+    [onDocumentReady],
   );
   const handleDocumentLoadFailed = useCallback(
     (fileKey: string, error: unknown) => {
@@ -1480,7 +1457,6 @@ export function LocalEmbedPDF({
   const handleDocumentSwapped = useCallback(
     (documentId: string, fileKey: string) => {
       settleUrlSource(fileKey, true);
-      noteShown(fileKey);
       onDocumentReady?.(fileKey);
       onDocumentSwapped?.(documentId);
       setPendingDocument((pending) =>
@@ -1489,7 +1465,7 @@ export function LocalEmbedPDF({
       setSwapAnnouncement(t("viewer.documentUpdated", "Document updated"));
       setTimeout(() => setSwapAnnouncement(null), 3000);
     },
-    [noteShown, onDocumentReady, onDocumentSwapped, settleUrlSource, t],
+    [onDocumentReady, onDocumentSwapped, settleUrlSource, t],
   );
   const handleDocumentSwapFailed = useCallback(
     (fileKey: string, error: unknown) => {
@@ -1960,16 +1936,12 @@ export function LocalEmbedPDF({
             onPasswordRequired={onPasswordRequired}
           />
           <ExportAPIBridge
-            originalFile={
-              exportOriginal ?? exportOriginalFile(pdfAccess, file, urlSource)
-            }
+            originalFile={exportOriginalFile(pdfAccess, file, urlSource)}
             disabled={
               pendingDocument !== null ||
-              protectedOutgoing ||
               (pdfAccess?.encrypted && !file) ||
               (signedPdfEditsBlocked(pdfAccess) && !file && !urlSource)
             }
-            protect={exportProtect}
           />
           <BookmarkAPIBridge />
           <AttachmentAPIBridge />

@@ -13,7 +13,6 @@ import {
   rememberPdfAccess,
 } from "@editor/services/pdfAccessService";
 import { assertPdfSessionEditable } from "@editor/services/pdfSessionUnlock";
-import { loadPurview, purviewEnabled } from "@editor/services/purview";
 import { readPdfiumAccess } from "@editor/utils/pdfiumAccess";
 
 const EAGER_PAGE_LIMIT = 5;
@@ -55,12 +54,7 @@ export async function loadDocument(
   });
   try {
     await yieldToBrowser();
-    const rightsManaged = purviewEnabled()
-      ? await (await loadPurview())?.openedRightsManagedInput(file)
-      : null;
-    if (rightsManaged) assertPdfSessionEditable(getPdfAccess(file));
-    const source = rightsManaged?.plaintext ?? file;
-    const bytes = new Uint8Array(await source.arrayBuffer());
+    const bytes = new Uint8Array(await file.arrayBuffer());
     if (!store.isCurrentLoad(token)) return false;
     store.setProgress({
       stage: "Parsing PDF",
@@ -74,12 +68,10 @@ export async function loadDocument(
         doc.dispose();
         return false;
       }
-      const access = rightsManaged
-        ? getPdfAccess(file)
-        : rememberPdfAccess(
-            file,
-            readPdfiumAccess(doc.module, doc.docPtr, documentPassword ?? ""),
-          );
+      const access = rememberPdfAccess(
+        file,
+        readPdfiumAccess(doc.module, doc.docPtr, documentPassword ?? ""),
+      );
       assertPdfSessionEditable(access);
     } catch (error) {
       doc.dispose();
@@ -95,8 +87,6 @@ export async function loadDocument(
       }
       return false;
     }
-    store.contentCopyAllowed =
-      rightsManaged?.protection.permissions.copy !== false;
     await store.setDocument(doc);
     installed = doc;
 

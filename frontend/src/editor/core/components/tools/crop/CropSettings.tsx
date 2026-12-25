@@ -20,8 +20,6 @@ import {
 } from "@editor/utils/cropCoordinates";
 import { pdfWorkerManager } from "@editor/services/pdfWorkerManager";
 import DocumentThumbnail from "@editor/components/shared/filePreview/DocumentThumbnail";
-import { useReadablePdf } from "@editor/hooks/useReadablePdf";
-import { useRightsManagedThumbnail } from "@editor/hooks/useRightsManagedPdf";
 
 interface CropSettingsProps {
   parameters: CropParametersHook;
@@ -36,8 +34,6 @@ const CropSettings = ({ parameters, disabled = false }: CropSettingsProps) => {
   // follow the viewer when the user switches files with the tool open.
   const [selectedStub = null] = useViewScopedFileStubs();
   const [selectedFile = null] = useViewScopedFiles();
-  const readable = useReadablePdf(selectedFile);
-  const decryptedThumbnail = useRightsManagedThumbnail(selectedStub?.id);
 
   const [pdfBounds, setPdfBounds] = useState<PDFBounds | null>(null);
 
@@ -48,20 +44,15 @@ const CropSettings = ({ parameters, disabled = false }: CropSettingsProps) => {
         setPdfBounds(null);
         return;
       }
-      if (!readable) {
-        setPdfBounds(null);
-        return;
-      }
 
       try {
-        const arrayBuffer = await readable.file.arrayBuffer();
+        const arrayBuffer = await selectedFile.arrayBuffer();
 
         // Load PDF to get actual dimensions
         const pdf = await pdfWorkerManager.createDocument(arrayBuffer, {
           disableAutoFetch: true,
           disableStream: true,
           stopAtErrors: false,
-          password: readable.password,
         });
 
         const firstPage = await pdf.getPage(1);
@@ -110,7 +101,7 @@ const CropSettings = ({ parameters, disabled = false }: CropSettingsProps) => {
     return () => {
       cancelled = true;
     };
-  }, [selectedStub, selectedFile, readable, parameters]);
+  }, [selectedStub, selectedFile, parameters]);
 
   // Listen for tour events to set crop area
   useEffect(() => {
@@ -225,9 +216,7 @@ const CropSettings = ({ parameters, disabled = false }: CropSettingsProps) => {
               >
                 <DocumentThumbnail
                   file={selectedStub}
-                  thumbnail={
-                    decryptedThumbnail ?? selectedStub?.thumbnailUrl ?? null
-                  }
+                  thumbnail={selectedStub?.thumbnailUrl ?? null}
                   style={{
                     width: pdfBounds.thumbnailWidth,
                     height: pdfBounds.thumbnailHeight,

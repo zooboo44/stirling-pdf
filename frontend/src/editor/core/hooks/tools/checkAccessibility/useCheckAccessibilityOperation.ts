@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
 import apiClient from "@editor/services/apiClient";
-import { prepareReadOnlyInput } from "@editor/services/pdfSessionUnlock";
 import { handleHttpError } from "@editor/services/httpErrorHandler";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
 import type { StirlingFile } from "@editor/types/fileContext";
@@ -91,9 +90,8 @@ export const useCheckAccessibilityOperation =
             );
 
             try {
-              const input = await prepareReadOnlyInput(file, ENDPOINT);
               const formData = new FormData();
-              formData.append("fileInput", input.file);
+              formData.append("fileInput", file);
               formData.append("profile", params.profile);
               const { data } = await apiClient.post<AccessibilityReport>(
                 ENDPOINT,

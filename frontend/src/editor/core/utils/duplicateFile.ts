@@ -2,7 +2,6 @@ import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { fileStorage } from "@editor/services/fileStorage";
 import { splitFileName } from "@editor/utils/fileUtils";
-import { purview } from "@editor/services/purview";
 
 /** The subset of `useFileHandler().addFiles` a duplicate needs. */
 type AddFilesFn = (
@@ -63,9 +62,6 @@ export async function duplicateStoredFile(
     },
   );
   if (!copy) return null;
-  const module = purview();
-  if (module?.isKnownRightsManagedPdf(stub.id))
-    void module.isMicrosoftProtectedPdf(copy);
 
   const inherited: Parameters<typeof fileStorage.updateFileMetadata>[1] = {};
   if (stub.classificationLabels) {

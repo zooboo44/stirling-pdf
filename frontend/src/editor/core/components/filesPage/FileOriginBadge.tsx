@@ -3,12 +3,10 @@ import { useTranslation } from "react-i18next";
 import { Tooltip } from "@mantine/core";
 import { Icon } from "@editor/ui/Icon";
 import { FileOrigin } from "@editor/components/filesPage/fileOrigin";
-import { OneDriveOriginTooltip } from "@editor/components/shared/OneDriveOriginTooltip";
 
 interface FileOriginBadgeProps {
   origin: FileOrigin;
   onDisk?: boolean;
-  fromOneDrive?: boolean;
   /** Compact (icon-only) vs full (icon + text). */
   compact?: boolean;
   tooltip?: string;
@@ -40,7 +38,6 @@ const styles = {
 export function FileOriginBadge({
   origin,
   onDisk = false,
-  fromOneDrive = false,
   compact = false,
   tooltip,
 }: FileOriginBadgeProps) {
@@ -60,18 +57,6 @@ export function FileOriginBadge({
         };
       case "local":
       default:
-        if (fromOneDrive) {
-          return {
-            label: t("filesPage.origin.oneDrive", "OneDrive"),
-            icon: <Icon name="onedrive" size={"0.85rem"} />,
-            style: styles.local,
-            tooltip: (
-              <OneDriveOriginTooltip
-                label={t("oneDriveSave.fromOneDrive", "From OneDrive")}
-              />
-            ),
-          };
-        }
         return {
           label: t("filesPage.origin.local", "Local"),
           icon: (

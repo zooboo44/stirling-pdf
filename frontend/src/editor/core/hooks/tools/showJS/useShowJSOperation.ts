@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
-import { prepareReadOnlyInput } from "@editor/services/pdfSessionUnlock";
 import type { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
 import type { StirlingFile } from "@editor/types/fileContext";
 import { resolveToolErrorMessage } from "@editor/utils/toolErrorHandler";
@@ -66,12 +65,8 @@ export const useShowJSOperation = (): ShowJSOperationHook => {
 
       try {
         const file = selectedFiles[0];
-        const input = await prepareReadOnlyInput(
-          file,
-          "/api/v1/misc/show-javascript",
-        );
         const formData = new FormData();
-        formData.append("fileInput", input.file);
+        formData.append("fileInput", file);
 
         const response = await apiClient.post(
           "/api/v1/misc/show-javascript",

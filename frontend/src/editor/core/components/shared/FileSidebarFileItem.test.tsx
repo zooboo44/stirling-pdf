@@ -35,78 +35,21 @@ function openMenu() {
   fireEvent.click(screen.getByLabelText("fileSidebar.fileItem.moreActions"));
 }
 
-it("names the OneDrive file an update will replace and links to it", async () => {
-  const onSaveToOneDrive = vi.fn();
-  const onOpenInOneDrive = vi.fn();
-  renderItem({
-    hasOneDriveOrigin: true,
-    oneDriveName: "Q3 Board Pack (draft).pdf",
-    onSaveToOneDrive,
-    onSaveToOneDriveFolder: vi.fn(),
-    onOpenInOneDrive,
-  });
-  openMenu();
-
-  const update = await screen.findByTestId("file-save-onedrive");
-  expect(update.textContent).toContain("oneDriveSave.updateOriginal");
-  expect(screen.getByTestId("file-save-onedrive-target").textContent).toBe(
-    "oneDriveSave.replaces",
-  );
-  expect(screen.getByTestId("file-save-onedrive-folder").textContent).toContain(
-    "oneDriveSave.uploadToOneDrive",
-  );
-
-  fireEvent.click(screen.getByTestId("file-open-onedrive"));
-  expect(onOpenInOneDrive).toHaveBeenCalledWith(fileId);
-  expect(onSaveToOneDrive).not.toHaveBeenCalled();
-});
-
-it("leaves out the replaced name when it matches the file's own", async () => {
-  renderItem({
-    hasOneDriveOrigin: true,
-    oneDriveName: "Q3 Board Pack.pdf",
-    onSaveToOneDrive: vi.fn(),
-  });
-  openMenu();
-
-  expect(await screen.findByTestId("file-save-onedrive")).toBeTruthy();
-  expect(screen.queryByTestId("file-save-onedrive-target")).toBeNull();
-});
-
-it("marks a file that came from OneDrive", () => {
-  renderItem({ hasOneDriveOrigin: true });
-  expect(screen.getByTestId("file-onedrive-badge")).toBeTruthy();
-});
-
-it("offers only an upload to OneDrive for a local file", async () => {
-  renderItem({
-    onSaveToOneDrive: vi.fn(),
-    onSaveToOneDriveFolder: vi.fn(),
-    onOpenInOneDrive: vi.fn(),
-  });
-  expect(screen.queryByTestId("file-onedrive-badge")).toBeNull();
-  openMenu();
-
-  const upload = await screen.findByTestId("file-save-onedrive-folder");
-  expect(upload.textContent).toContain("oneDriveSave.uploadToOneDrive");
-  expect(screen.queryByTestId("file-save-onedrive")).toBeNull();
-  expect(screen.queryByTestId("file-open-onedrive")).toBeNull();
-});
-
 // The menu is portaled, but React still bubbles its keys up to the item.
 it("selects on Enter only when the item itself has focus", async () => {
   const onClick = vi.fn();
   renderItem({
     onClick,
-    hasOneDriveOrigin: true,
-    onOpenInOneDrive: vi.fn(),
+    hasVersionHistory: true,
+    onVersionHistory: vi.fn(),
   });
   openMenu();
   onClick.mockClear();
 
-  fireEvent.keyDown(await screen.findByTestId("file-open-onedrive"), {
-    key: "Enter",
-  });
+  fireEvent.keyDown(
+    await screen.findByText("fileSidebar.fileItem.versionHistory"),
+    { key: "Enter" },
+  );
   expect(onClick).not.toHaveBeenCalled();
 
   fireEvent.keyDown(document.querySelector(".file-sidebar-file-item")!, {

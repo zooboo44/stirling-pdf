@@ -31,7 +31,6 @@ interface AttachmentSidebarProps {
   /** Set for an Adobe PDF Portfolio: renders the richer collection experience
    * (type icons, open-in-place) from the portfolio rather than the open document. */
   portfolio?: PortfolioView | null;
-  contentLocked?: boolean;
 }
 
 export interface PortfolioView {
@@ -160,7 +159,6 @@ export const AttachmentSidebar = ({
   documentCacheKey,
   preloadCacheKeys = [],
   portfolio = null,
-  contentLocked = false,
 }: AttachmentSidebarProps) => {
   const isPortfolio = portfolio !== null;
   const { t } = useTranslation();
@@ -387,7 +385,6 @@ export const AttachmentSidebar = ({
     event: React.SyntheticEvent,
   ) => {
     event.stopPropagation();
-    if (contentLocked) return;
     if (portfolio) {
       void saveMember(attachment);
       return;
@@ -610,7 +607,6 @@ export const AttachmentSidebar = ({
   const renderAttachments = (attachments: PdfAttachmentObject[]) => {
     return attachments.map((attachment, index) => {
       const rowClick = (event: React.SyntheticEvent) => {
-        if (contentLocked) return;
         if (isPortfolio) {
           event.stopPropagation();
           void previewMember(attachment);
@@ -648,14 +644,9 @@ export const AttachmentSidebar = ({
             <div
               className="attachment-item__content"
               role="button"
-              tabIndex={contentLocked ? -1 : 0}
-              aria-disabled={contentLocked || undefined}
+              tabIndex={0}
               aria-current={isCurrent ? "true" : undefined}
-              title={
-                contentLocked
-                  ? undefined
-                  : attachmentRowTitle(t, attachment, isPortfolio)
-              }
+              title={attachmentRowTitle(t, attachment, isPortfolio)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
@@ -681,47 +672,43 @@ export const AttachmentSidebar = ({
                 </Text>
               )}
             </div>
-            {!contentLocked &&
-              (isOpening ? (
-                <Loader size="xs" />
-              ) : (
-                <>
-                  {isPortfolio && canPreviewMember(attachment) && (
-                    <ActionIcon
-                      variant="tertiary"
-                      size="sm"
-                      className="attachment-item__download-icon"
-                      aria-label={t(
-                        "viewer.portfolio.import",
-                        "Import into Stirling",
-                      )}
-                      title={t(
-                        "viewer.portfolio.import",
-                        "Import into Stirling",
-                      )}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        void importMember(attachment);
-                      }}
-                    >
-                      <Icon name="import" size={"1.2rem"} />
-                    </ActionIcon>
-                  )}
+            {isOpening ? (
+              <Loader size="xs" />
+            ) : (
+              <>
+                {isPortfolio && canPreviewMember(attachment) && (
                   <ActionIcon
                     variant="tertiary"
                     size="sm"
                     className="attachment-item__download-icon"
                     aria-label={t(
-                      "viewer.attachments.download",
-                      "Download attachment",
+                      "viewer.portfolio.import",
+                      "Import into Stirling",
                     )}
-                    title={t("viewer.attachments.download", "Download")}
-                    onClick={(event) => handleDownload(attachment, event)}
+                    title={t("viewer.portfolio.import", "Import into Stirling")}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      void importMember(attachment);
+                    }}
                   >
-                    <Icon name="download" size={"1.2rem"} />
+                    <Icon name="import" size={"1.2rem"} />
                   </ActionIcon>
-                </>
-              ))}
+                )}
+                <ActionIcon
+                  variant="tertiary"
+                  size="sm"
+                  className="attachment-item__download-icon"
+                  aria-label={t(
+                    "viewer.attachments.download",
+                    "Download attachment",
+                  )}
+                  title={t("viewer.attachments.download", "Download")}
+                  onClick={(event) => handleDownload(attachment, event)}
+                >
+                  <Icon name="download" size={"1.2rem"} />
+                </ActionIcon>
+              </>
+            )}
           </div>
         </div>
       );
@@ -862,16 +849,14 @@ export const AttachmentSidebar = ({
           <Text size="sm" c="dimmed" ta="center">
             {t("viewer.attachments.empty", "No attachments in this document")}
           </Text>
-          {!contentLocked && (
-            <Button
-              variant="tertiary"
-              size="sm"
-              onClick={handleAddAttachment}
-              leftSection={<Icon name="plus" size="1rem" />}
-            >
-              {t("viewer.attachments.addAttachment", "Add attachment")}
-            </Button>
-          )}
+          <Button
+            variant="tertiary"
+            size="sm"
+            onClick={handleAddAttachment}
+            leftSection={<Icon name="plus" size="1rem" />}
+          >
+            {t("viewer.attachments.addAttachment", "Add attachment")}
+          </Button>
         </Stack>
       )}
 
@@ -886,28 +871,19 @@ export const AttachmentSidebar = ({
               })}
             </Text>
           )}
-          {contentLocked ? (
-            <Text size="xs" c="dimmed" mb="xs">
-              {t(
-                "viewer.attachments.protectedContent",
-                "Attachments of a Microsoft Purview protected PDF can't be saved or changed.",
-              )}
-            </Text>
-          ) : (
-            <Button
-              variant="tertiary"
-              size="sm"
-              fullWidth
-              justify="start"
-              onClick={handleAddAttachment}
-              leftSection={<Icon name="plus" size="0.9rem" />}
-              style={{ marginBottom: "var(--space-xs)" }}
-            >
-              {isPortfolio
-                ? t("viewer.portfolio.addFile", "Add file")
-                : t("viewer.attachments.addAttachment", "Add attachment")}
-            </Button>
-          )}
+          <Button
+            variant="tertiary"
+            size="sm"
+            fullWidth
+            justify="start"
+            onClick={handleAddAttachment}
+            leftSection={<Icon name="plus" size="0.9rem" />}
+            style={{ marginBottom: "var(--space-xs)" }}
+          >
+            {isPortfolio
+              ? t("viewer.portfolio.addFile", "Add file")
+              : t("viewer.attachments.addAttachment", "Add attachment")}
+          </Button>
           <div className="attachment-list">
             {renderAttachments(filteredAttachments)}
           </div>

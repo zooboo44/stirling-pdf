@@ -88,10 +88,6 @@ import { ScaleCalibrationDialog } from "@editor/components/viewer/ScaleCalibrati
 import { usePolicyFileBadges } from "@editor/hooks/usePolicyFileBadges";
 import { alert } from "@editor/components/toast";
 import { useDamagedFileRepair } from "@editor/contexts/DamagedFileRepairContext";
-import {
-  useRightsManagedExport,
-  useRightsManagedPdf,
-} from "@editor/hooks/useRightsManagedPdf";
 import { useViewerPageTool } from "@editor/contexts/viewer/ViewerPageTool";
 import {
   PAGES_PAST_INSET_ATTR,
@@ -170,27 +166,20 @@ function viewerFileName(
   return undefined;
 }
 
-const RightsManagedPdfPanel = React.lazy(() =>
-  import("@editor/components/viewer/RightsManagedPdfPanel").then((module) => ({
-    default: module.RightsManagedPdfPanel,
-  })),
-);
-const RightsManagedPdfBanner = React.lazy(() =>
-  import("@editor/components/viewer/RightsManagedPdfBanner").then((module) => ({
-    default: module.RightsManagedPdfBanner,
-  })),
-);
+/** The next version of `source`, keeping what is known about its access. */
+function versionFile(source: File, contents: Blob): File {
+  const file = new File([contents], source.name || "document.pdf", {
+    type: "application/pdf",
+  });
+  rememberPlainPdfExport(source, file);
+  return file;
+}
 
-/** The missing-file error wins over the Purview panel, which wins over the lock prompt. */
 function ViewerUnavailable({
   hasFile,
-  rightsLockedFile,
-  onCloseRightsLocked,
   onUnlock,
 }: {
   hasFile: boolean;
-  rightsLockedFile: File | null;
-  onCloseRightsLocked?: () => void;
   onUnlock: () => void;
 }) {
   const { t } = useTranslation();
@@ -204,16 +193,6 @@ function ViewerUnavailable({
           )}
         </Text>
       </Center>
-    );
-  }
-  if (rightsLockedFile) {
-    return (
-      <React.Suspense fallback={null}>
-        <RightsManagedPdfPanel
-          file={rightsLockedFile}
-          onClose={onCloseRightsLocked}
-        />
-      </React.Suspense>
     );
   }
   return (
@@ -816,27 +795,6 @@ const EmbedPdfViewerContent = ({
     setActiveFileId,
   ]);
   const fileWithUrl = useFileWithUrl(currentFile, currentFileId);
-  const viewedFile = previewFile ?? currentFile;
-  const rightsManaged = useRightsManagedPdf(viewedFile);
-  const rightsLockedFile =
-    rightsManaged.status === "locked" ? viewedFile : null;
-  const rightsManagedOpened =
-    rightsManaged.status === "opened" ? rightsManaged.opened : null;
-  const rightsManagedExport = useRightsManagedExport(rightsManagedOpened);
-  const versionFile = useCallback(
-    async (source: File, contents: Blob) => {
-      const plain = new File([contents], source.name || "document.pdf", {
-        type: "application/pdf",
-      });
-      const file = rightsManagedExport
-        ? await rightsManagedExport.protectFile(plain)
-        : plain;
-      rememberPlainPdfExport(source, file);
-      return file;
-    },
-    [rightsManagedExport],
-  );
-
   // Lineage root of the open document: saves and tool outputs add a child record,
   // so mounting on the root keeps the engine alive across reloads.
   const currentFileRootId = React.useMemo(() => {
@@ -885,9 +843,6 @@ const EmbedPdfViewerContent = ({
 
   // Determine the effective file to display
   const effectiveFile = React.useMemo(() => {
-    if (rightsManagedOpened) {
-      return { file: rightsManagedOpened.plaintext, url: null };
-    }
     if (previewFile) {
       // In preview mode, show the preview file
       if (previewFile.size === 0) {
@@ -897,7 +852,7 @@ const EmbedPdfViewerContent = ({
     } else {
       return fileWithUrl;
     }
-  }, [rightsManagedOpened, previewFile, fileWithUrl]);
+  }, [previewFile, fileWithUrl]);
 
   // Check if the current file is encrypted (gate the viewer to prevent PDFium crash)
   const isStoredFileEncrypted = useFileSelector((s) =>
@@ -905,7 +860,7 @@ const EmbedPdfViewerContent = ({
       ? s.files.byId[currentFile.fileId]?.processedFile?.isEncrypted === true
       : false,
   );
-  const pdfAccess = usePdfAccess(rightsManagedOpened?.plaintext ?? viewedFile);
+  const pdfAccess = usePdfAccess(previewFile ?? currentFile);
   const isCurrentFileEncrypted =
     isStoredFileEncrypted || Boolean(pdfAccess?.encrypted);
   const isCurrentFileLocked = isCurrentFileEncrypted && !pdfAccess;
@@ -1438,7 +1393,7 @@ const EmbedPdfViewerContent = ({
           "[Viewer] Applying form fill changes - reloading filled PDF",
         );
 
-        const file = await versionFile(currentFile, filledBlob);
+        const file = versionFile(currentFile, filledBlob);
 
         // Get current file info for creating the updated version
         const currentFileId = currentFileStableId;
@@ -1467,9 +1422,8 @@ const EmbedPdfViewerContent = ({
             .then(() => {
               // Selecting an unpersisted ID falls back to another open PDF and remounts the viewer.
               setActiveFileId(newFileId);
-              // The saved file may be protected; its fields are in the readable copy.
               return fetchFormFields(
-                rightsManagedExport ? filledBlob : stirlingFiles[0],
+                stirlingFiles[0],
                 getFormFillFileId(stirlingFiles[0]) ?? undefined,
               );
             }),
@@ -1486,7 +1440,6 @@ const EmbedPdfViewerContent = ({
       }
     },
     [
-      versionFile,
       currentFile,
       currentFileStableId,
       selectedTool,
@@ -1522,7 +1475,7 @@ const EmbedPdfViewerContent = ({
       layerApplyInProgressRef.current = true;
       try {
         await assertSignedPdfsEditable([currentFile], undefined, true);
-        const file = await versionFile(currentFile, modifiedBlob);
+        const file = versionFile(currentFile, modifiedBlob);
 
         const currentFileId = currentFileStableId;
         if (!currentFileId) throw new Error("Current file ID not found");
@@ -1542,33 +1495,17 @@ const EmbedPdfViewerContent = ({
         await actions.consumeFiles([currentFileId], stirlingFiles, stubs);
       } catch (error) {
         console.error("[Viewer] Apply layer changes failed:", error);
-        if (!rightsManagedExport) return;
-        alert({
-          title: t("viewer.saveChangesErrorTitle", "Could not save changes"),
-          body:
-            error instanceof Error && error.message
-              ? error.message
-              : t(
-                  "viewer.saveChangesErrorBody",
-                  "The document could not be saved. Try again.",
-                ),
-          alertType: "error",
-        });
-        throw error;
       } finally {
         layerApplyInProgressRef.current = false;
       }
     },
     [
-      versionFile,
       currentFile,
       activeFiles,
       actions,
       selectors,
       activeFileIds.length,
       rotationState.rotation,
-      rightsManagedExport,
-      t,
     ],
   );
 
@@ -2055,8 +1992,6 @@ const EmbedPdfViewerContent = ({
   // In formFill tool mode, this uses PDFBox (backend).
   const formFillFileIdRef = useRef<string | null>(null);
   const formFillProviderRef = useRef(isFormFillToolActive);
-  const formFillOpenedRef = useRef<Blob | null>(null);
-  const openedPlaintext = rightsManagedOpened?.plaintext ?? null;
 
   // Generate a unique identifier for the current file to detect file changes
   useEffect(() => {
@@ -2064,9 +1999,6 @@ const EmbedPdfViewerContent = ({
     const providerChanged =
       formFillProviderRef.current !== isFormFillToolActive;
     formFillProviderRef.current = isFormFillToolActive;
-    // Opening a Purview file keeps its id but makes its fields readable.
-    const openedChanged = formFillOpenedRef.current !== openedPlaintext;
-    formFillOpenedRef.current = openedPlaintext;
 
     if (fileChanged) {
       console.log(
@@ -2084,15 +2016,12 @@ const EmbedPdfViewerContent = ({
 
     if (
       currentFile &&
-      (openedPlaintext || !isCurrentFileEncrypted) &&
+      !isCurrentFileEncrypted &&
       !formApplyInProgressRef.current &&
-      (fileChanged || providerChanged || openedChanged)
+      (fileChanged || providerChanged)
     ) {
       console.log("[FormFill] Fetching form fields for:", currentFileId);
-      fetchFormFields(
-        openedPlaintext ?? currentFile,
-        currentFileId ?? undefined,
-      );
+      fetchFormFields(currentFile, currentFileId ?? undefined);
     }
   }, [
     isFormFillToolActive,
@@ -2100,7 +2029,6 @@ const EmbedPdfViewerContent = ({
     currentFileId,
     fetchFormFields,
     isCurrentFileEncrypted,
-    openedPlaintext,
   ]);
 
   const hasPages = !!effectiveFile;
@@ -2196,11 +2124,9 @@ const EmbedPdfViewerContent = ({
         </ActionIcon>
       )}
 
-      {!effectiveFile || rightsLockedFile || isCurrentFileLocked ? (
+      {!effectiveFile || isCurrentFileLocked ? (
         <ViewerUnavailable
           hasFile={Boolean(effectiveFile)}
-          rightsLockedFile={rightsLockedFile}
-          onCloseRightsLocked={previewFile ? onClose : undefined}
           onUnlock={() => {
             if (currentFile && isStirlingFile(currentFile)) {
               actions.openEncryptedUnlockPrompt(currentFile.fileId);
@@ -2211,14 +2137,6 @@ const EmbedPdfViewerContent = ({
         <>
           {currentFile && isStirlingFile(currentFile) && (
             <PdfProtectionStatus key={currentFile.fileId} file={currentFile} />
-          )}
-          {rightsManagedOpened && (
-            <React.Suspense fallback={null}>
-              <RightsManagedPdfBanner
-                protection={rightsManagedOpened.protection}
-                fileName={rightsManagedOpened.original.name}
-              />
-            </React.Suspense>
           )}
           {pageTool && <pageTool.Toolbar />}
           {/* EmbedPDF Viewer */}
@@ -2256,8 +2174,6 @@ const EmbedPdfViewerContent = ({
               pdfRenderMode={pdfRenderMode}
               file={effectiveFile.file}
               url={effectiveFile.url}
-              exportOriginal={rightsManagedOpened?.original}
-              exportProtect={rightsManagedExport?.protectBytes}
               fileName={viewerFileName(previewFile, currentFile, effectiveFile)}
               enableAnnotations={
                 shouldEnableAnnotations && !pdfEditingLocked(pdfAccess)
@@ -2343,42 +2259,40 @@ const EmbedPdfViewerContent = ({
       )}
 
       {/* Bottom Toolbar Overlay */}
-      {effectiveFile &&
-        rightsManaged.status !== "locked" &&
-        !pageTool?.BottomBar && (
+      {effectiveFile && !pageTool?.BottomBar && (
+        <div
+          className="pdf-viewer-toolbar-dock"
+          style={{
+            position: "fixed",
+            // Gutter matching the workbench rails, so the bar reads as a
+            // floating card rather than one welded to the viewport edge.
+            bottom: "0.5rem",
+            left: 0,
+            // Centres on the pages: clear of the side panels (always on the
+            // right) and the scrollbar (on the inline end, so left in RTL). As
+            // the toolbar's size container, a narrow dock drops controls
+            // rather than overlapping a panel.
+            right: `${totalRightMargin}rem`,
+            paddingInlineEnd: `${scrollbarWidth}px`,
+            transition: "right 0.3s ease",
+            zIndex: 50,
+            display: "flex",
+            justifyContent: "center",
+            pointerEvents: "none",
+            background: "transparent",
+          }}
+        >
           <div
-            className="pdf-viewer-toolbar-dock"
-            style={{
-              position: "fixed",
-              // Gutter matching the workbench rails, so the bar reads as a
-              // floating card rather than one welded to the viewport edge.
-              bottom: "0.5rem",
-              left: 0,
-              // Centres on the pages: clear of the side panels (always on the
-              // right) and the scrollbar (on the inline end, so left in RTL). As
-              // the toolbar's size container, a narrow dock drops controls
-              // rather than overlapping a panel.
-              right: `${totalRightMargin}rem`,
-              paddingInlineEnd: `${scrollbarWidth}px`,
-              transition: "right 0.3s ease",
-              zIndex: 50,
-              display: "flex",
-              justifyContent: "center",
-              pointerEvents: "none",
-              background: "transparent",
-            }}
+            ref={registerFeedbackTagObstacle}
+            style={{ pointerEvents: "auto" }}
           >
-            <div
-              ref={registerFeedbackTagObstacle}
-              style={{ pointerEvents: "auto" }}
-            >
-              <PdfViewerToolbar
-                currentPage={scrollState.currentPage}
-                totalPages={scrollState.totalPages}
-              />
-            </div>
+            <PdfViewerToolbar
+              currentPage={scrollState.currentPage}
+              totalPages={scrollState.totalPages}
+            />
           </div>
-        )}
+        </div>
+      )}
 
       {/* Thumbnail Sidebar */}
       <ThumbnailSidebar
@@ -2397,15 +2311,12 @@ const EmbedPdfViewerContent = ({
           visible={isAttachmentSidebarVisible}
           documentCacheKey={bookmarkCacheKey}
           preloadCacheKeys={allBookmarkCacheKeys}
-          contentLocked={rightsManagedOpened !== null}
         />
       )}
       <LayerSidebar
         visible={isLayerSidebarVisible}
         file={effectiveFile?.file ?? null}
-        documentCacheKey={
-          rightsManagedOpened ? `${bookmarkCacheKey}:opened` : bookmarkCacheKey
-        }
+        documentCacheKey={bookmarkCacheKey}
         onApplyLayers={handleLayerApply}
         onLayersDetected={setHasLayers}
         readOnly={pdfEditingLocked(pdfAccess)}

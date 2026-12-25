@@ -5,14 +5,7 @@ import type {
 import { absoluteWithBasePath } from "@editor/constants/app";
 import { Z_INDEX_OVER_FILE_MANAGER_MODAL } from "@editor/styles/zIndex";
 import { generateId } from "@editor/utils/generateId";
-import { isAxiosError } from "axios";
-import {
-  fetchAccessToken,
-  isPopupBlocked,
-} from "@editor/services/connectedAccountsService";
 import type { AppConfig } from "@editor/types/appConfig";
-import { rememberCloudOrigin } from "@editor/services/cloudOrigin";
-import { loadPurview, purviewEnabled } from "@editor/services/purview";
 
 export interface OneDriveConfig {
   clientId: string;
@@ -31,7 +24,6 @@ export interface OneDrivePickOptions {
   extensions?: string[];
   locale?: string;
   labels?: { title: string; close: string; loading: string };
-  folders?: boolean;
 }
 
 interface PickerCommand {
@@ -47,17 +39,7 @@ interface PickedItem {
   parentReference: { driveId: string };
 }
 
-export interface PickedFolder {
-  driveId: string;
-  folderId: string;
-  name: string;
-}
-
 interface DriveItemDownload {
-  id: string;
-  eTag?: string;
-  webUrl?: string;
-  parentReference?: { driveId?: string; id?: string };
   name: string;
   file?: { mimeType?: string };
   lastModifiedDateTime?: string;
@@ -112,18 +94,13 @@ class OneDrivePickerService {
     this.appKey = key;
   }
 
-  async pick(
-    options: OneDrivePickOptions = {},
-    connected?: { accountId: number },
-  ): Promise<File[]> {
+  async pick(options: OneDrivePickOptions = {}): Promise<File[]> {
     if (this.open) {
       return [];
     }
     this.open = true;
     try {
-      const tokens = connected
-        ? this.accountTokens(connected.accountId)
-        : await this.msalTokens();
+      const tokens = await this.msalTokens();
       const baseUrl = tokens.personal
         ? PERSONAL_PICKER_URL
         : await this.businessPickerBaseUrl(tokens);
@@ -133,59 +110,8 @@ class OneDrivePickerService {
       }
       const graphToken = await tokens.graph();
       return await Promise.all(
-        items.map(async (item) => {
-          const { file, details } = await this.download(item, graphToken);
-          if (connected) {
-            rememberCloudOrigin(file, {
-              provider: "onedrive",
-              accountId: connected.accountId,
-              driveId:
-                details.parentReference?.driveId ??
-                item.parentReference.driveId,
-              itemId: details.id ?? item.id,
-              parentId: details.parentReference?.id ?? null,
-              name: details.name,
-              eTag: details.eTag ?? null,
-              webUrl: details.webUrl ?? null,
-              ...(purviewEnabled() && {
-                protected: await (
-                  await loadPurview()
-                )?.isMicrosoftProtectedPdf(file),
-              }),
-            });
-          }
-          return file;
-        }),
+        items.map((item) => this.download(item, graphToken)),
       );
-    } finally {
-      this.open = false;
-    }
-  }
-
-  async pickFolder(
-    options: OneDrivePickOptions,
-    connected: { accountId: number },
-  ): Promise<PickedFolder | null> {
-    if (this.open) {
-      return null;
-    }
-    this.open = true;
-    try {
-      const tokens = this.accountTokens(connected.accountId);
-      const baseUrl = await this.businessPickerBaseUrl(tokens);
-      const [folder] = await this.showPicker(tokens, baseUrl, {
-        ...options,
-        multiple: false,
-        folders: true,
-      });
-      if (!folder) {
-        return null;
-      }
-      return {
-        driveId: folder.parentReference.driveId,
-        folderId: folder.id,
-        name: folder.name ?? "",
-      };
     } finally {
       this.open = false;
     }
@@ -196,15 +122,6 @@ class OneDrivePickerService {
     if (this.app && account) {
       void this.app.clearCache({ account });
     }
-  }
-
-  private accountTokens(accountId: number): PickerTokens {
-    return {
-      personal: false,
-      graph: () => fetchAccessToken(accountId, "graph"),
-      forResource: (resource) =>
-        fetchAccessToken(accountId, resourceOrigin(resource)),
-    };
   }
 
   private async msalTokens(): Promise<PickerTokens> {
@@ -303,10 +220,8 @@ class OneDrivePickerService {
         document.documentElement.dataset.theme === "dark" ? "dark" : "default",
       accessibility: { enableFocusTrap: true },
       typesAndSources: {
-        mode: options.folders ? "folders" : "files",
-        ...(!options.folders &&
-        options.extensions &&
-        options.extensions.length > 0
+        mode: "files",
+        ...(options.extensions && options.extensions.length > 0
           ? { filters: options.extensions }
           : {}),
         pivots: { oneDrive: true, recent: true, sharedLibraries: !personal },
@@ -438,14 +353,11 @@ class OneDrivePickerService {
     });
   }
 
-  private async download(
-    item: PickedItem,
-    graphToken: string,
-  ): Promise<{ file: File; details: DriveItemDownload }> {
+  private async download(item: PickedItem, graphToken: string): Promise<File> {
     const driveId = encodeURIComponent(item.parentReference.driveId);
     const itemId = encodeURIComponent(item.id);
     const metadata = await fetch(
-      `${this.graphUrl}/drives/${driveId}/items/${itemId}?$select=id,name,eTag,webUrl,parentReference,file,lastModifiedDateTime,content.downloadUrl`,
+      `${this.graphUrl}/drives/${driveId}/items/${itemId}?$select=name,file,lastModifiedDateTime,content.downloadUrl`,
       { headers: { Authorization: `Bearer ${graphToken}` } },
     );
     if (!metadata.ok) {
@@ -465,13 +377,12 @@ class OneDrivePickerService {
       );
     }
     const bytes = await content.arrayBuffer();
-    const file = new File([bytes], details.name, {
+    return new File([bytes], details.name, {
       type: details.file?.mimeType ?? content.headers.get("content-type") ?? "",
       lastModified: details.lastModifiedDateTime
         ? Date.parse(details.lastModifiedDateTime)
         : Date.now(),
     });
-    return { file, details };
   }
 }
 
@@ -655,22 +566,17 @@ export function acceptToExtensions(accept?: string): string[] {
     .filter((part) => part.startsWith("."));
 }
 
-export type OneDriveFailure =
-  | "popupBlocked"
-  | "reconnect"
-  | "network"
-  | "server";
+export type OneDriveFailure = "popupBlocked" | "network";
+
+function isPopupBlocked(error: unknown): boolean {
+  const code = (error as { errorCode?: string } | null)?.errorCode;
+  return code === "popup_blocked" || code === "popup_window_error";
+}
 
 export function classifyOneDriveFailure(
   error: unknown,
 ): OneDriveFailure | null {
   if (isPopupBlocked(error)) return "popupBlocked";
-  if (isAxiosError(error)) {
-    const status = error.response?.status;
-    if (status === undefined) return "network";
-    if (status === 401 || status === 403 || status === 409) return "reconnect";
-    return "server";
-  }
   if (error instanceof TypeError) return "network";
   return null;
 }

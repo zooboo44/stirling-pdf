@@ -4,26 +4,17 @@ import { render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import WorkbenchBarDesktopActions from "@editor/components/shared/workbenchBar/WorkbenchBarDesktopActions";
 
-const renderActions = (downloadDisabledReason?: string) =>
+const renderActions = (actionsDisabled = false) =>
   render(
     <MantineProvider>
       <WorkbenchBarDesktopActions
         currentView="viewer"
         showsFileActions
-        actionsDisabled={false}
+        actionsDisabled={actionsDisabled}
         policyEnforcing={false}
         downloadLabel="Download"
         downloadIconName="download"
-        saveMenu={[
-          {
-            key: "local",
-            label: "Save a copy...",
-            icon: "laptop",
-            onClick: vi.fn(),
-          },
-        ]}
         onPrint={vi.fn()}
-        downloadDisabledReason={downloadDisabledReason}
         onExport={vi.fn()}
         onClose={vi.fn()}
       />
@@ -31,22 +22,14 @@ const renderActions = (downloadDisabledReason?: string) =>
   );
 
 describe("WorkbenchBarDesktopActions", () => {
-  test("disables saving when the document's rights forbid a copy", () => {
-    renderActions(
-      "Your Microsoft Purview permissions do not allow saving a copy of this PDF.",
-    );
+  test("disables saving and printing while file actions are off", () => {
+    renderActions(true);
     expect(screen.getByRole("button", { name: "Download" })).toBeDisabled();
-    expect(
-      screen.getByRole("button", { name: "saveFile.menu.more" }),
-    ).toBeDisabled();
-    expect(screen.getByRole("button", { name: /print/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /print/i })).toBeDisabled();
   });
 
   test("keeps saving available otherwise", () => {
     renderActions();
     expect(screen.getByRole("button", { name: "Download" })).toBeEnabled();
-    expect(
-      screen.getByRole("button", { name: "saveFile.menu.more" }),
-    ).toBeEnabled();
   });
 });

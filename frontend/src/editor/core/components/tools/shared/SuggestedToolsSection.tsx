@@ -4,13 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useSuggestedTools } from "@editor/hooks/useSuggestedTools";
 import { ToolIcon } from "@editor/components/shared/ToolIcon";
 
-export function SuggestedToolsSection({
-  rightsManaged = false,
-}: {
-  rightsManaged?: boolean;
-}): React.ReactElement {
+export function SuggestedToolsSection(): React.ReactElement {
   const { t } = useTranslation();
-  const suggestedTools = useSuggestedTools({ rightsManaged });
+  const suggestedTools = useSuggestedTools();
 
   return (
     <Stack gap="md">

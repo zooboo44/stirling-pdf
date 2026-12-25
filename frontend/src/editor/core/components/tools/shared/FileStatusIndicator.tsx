@@ -11,7 +11,6 @@ export interface FileStatusIndicatorProps {
   selectedFiles?: StirlingFile[];
   minFiles?: number;
   unavailableFiles?: readonly StirlingFileStub[];
-  purviewReasons?: ReadonlyMap<string, string>;
 }
 
 export function needsMoreFiles(selectedCount: number, minFiles = 1): boolean {
@@ -61,7 +60,6 @@ const FileStatusIndicator = ({
   selectedFiles = [],
   minFiles = 1,
   unavailableFiles = [],
-  purviewReasons,
 }: FileStatusIndicatorProps) => {
   const { t } = useTranslation();
   const needsFiles = needsMoreFiles(selectedFiles.length, minFiles);
@@ -88,10 +86,7 @@ const FileStatusIndicator = ({
           })}
         </Text>
       )}
-      <ProtectedPdfToolNotice
-        files={unavailableFiles}
-        purviewReasons={purviewReasons}
-      />
+      <ProtectedPdfToolNotice files={unavailableFiles} />
       {needsFiles && <FileSourceTiles />}
     </Stack>
   );

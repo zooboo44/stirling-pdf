@@ -400,7 +400,6 @@ class FileStorageService {
       remoteStorageUpdatedAt: stub.remoteStorageUpdatedAt,
       remoteOwnerUsername: stub.remoteOwnerUsername,
       remoteOwnedByCurrentUser: stub.remoteOwnedByCurrentUser,
-      cloudOrigin: stub.cloudOrigin,
 
       // History data from stub
       versionNumber: stub.versionNumber ?? 1,
@@ -819,7 +818,6 @@ class FileStorageService {
           isDirty: record.isDirty,
           isLeaf: record.isLeaf,
           remoteStorageId: record.remoteStorageId,
-          cloudOrigin: record.cloudOrigin,
           remoteStorageUpdatedAt: record.remoteStorageUpdatedAt,
           remoteOwnerUsername: record.remoteOwnerUsername,
           remoteOwnedByCurrentUser: record.remoteOwnedByCurrentUser,
@@ -901,7 +899,6 @@ class FileStorageService {
               isDirty: record.isDirty,
               isLeaf: record.isLeaf,
               remoteStorageId: record.remoteStorageId,
-              cloudOrigin: record.cloudOrigin,
               remoteStorageUpdatedAt: record.remoteStorageUpdatedAt,
               remoteOwnerUsername: record.remoteOwnerUsername,
               remoteOwnedByCurrentUser: record.remoteOwnedByCurrentUser,
@@ -1015,7 +1012,6 @@ class FileStorageService {
               isDirty: record.isDirty,
               isLeaf: record.isLeaf,
               remoteStorageId: record.remoteStorageId,
-              cloudOrigin: record.cloudOrigin,
               remoteStorageUpdatedAt: record.remoteStorageUpdatedAt,
               remoteOwnerUsername: record.remoteOwnerUsername,
               remoteOwnedByCurrentUser: record.remoteOwnedByCurrentUser,

@@ -7,9 +7,6 @@ import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
 import i18n from "@editor/i18n";
 import { useViewScopedFileStubs } from "@editor/hooks/tools/shared/useViewScopedFiles";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
-import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
-import { purview } from "@editor/services/purview";
-import { usePurviewRevision } from "@editor/hooks/useRightsManagedPdf";
 import {
   getPdfAccess,
   signedPdfEditsBlocked,
@@ -31,55 +28,7 @@ function unavailablePasswordOrSigned(file: StirlingFileStub): boolean {
   );
 }
 
-/** Adds the reasons a Purview file is left out; mounted only once Purview has loaded. */
-function PurviewFilesStepContent({
-  selectedFiles,
-  minFiles,
-  showUnavailableFiles = true,
-}: FilesToolStepProps) {
-  usePdfAccess(undefined);
-  const files = useViewScopedFileStubs();
-  const { selectedTool } = useToolWorkflow();
-  const endpoint = selectedTool?.operationConfig?.endpoint;
-  const reasons = new Map<string, string>();
-  const unavailableFiles = showUnavailableFiles
-    ? files.filter((file) => {
-        if (selectedFiles.some((selected) => selected.fileId === file.id))
-          return false;
-        const reason =
-          typeof endpoint === "string"
-            ? purview()?.rightsManagedToolBlockReason(endpoint, file.id)
-            : undefined;
-        if (reason) {
-          reasons.set(file.id, reason);
-          return true;
-        }
-        const access = getPdfAccess(file.id);
-        return access?.rightsManaged
-          ? signedPdfEditsBlocked(access)
-          : unavailablePasswordOrSigned(file);
-      })
-    : [];
-  return (
-    <FileStatusIndicator
-      selectedFiles={selectedFiles}
-      minFiles={minFiles}
-      unavailableFiles={unavailableFiles}
-      purviewReasons={reasons}
-    />
-  );
-}
-
-function FilesStepContent(props: FilesToolStepProps) {
-  usePurviewRevision();
-  return purview() ? (
-    <PurviewFilesStepContent {...props} />
-  ) : (
-    <StandardFilesStepContent {...props} />
-  );
-}
-
-function StandardFilesStepContent({
+function FilesStepContent({
   selectedFiles,
   minFiles,
   showUnavailableFiles = true,

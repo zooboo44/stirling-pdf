@@ -18,7 +18,6 @@ export interface CloudFilePicker {
   testId: string;
   isLoading: boolean;
   error: string | null;
-  reconnectNeeded: boolean;
   clearError: () => void;
   openPicker: (options?: CloudPickOptions) => Promise<File[]>;
 }
@@ -49,7 +48,6 @@ export function useCloudFilePickers(): CloudFilePicker[] {
         testId: "google-drive-button",
         isLoading: googleLoading,
         error: googleError,
-        reconnectNeeded: false,
         clearError: clearGoogleError,
         openPicker: (options = {}) =>
           openGooglePicker({
@@ -68,7 +66,6 @@ export function useCloudFilePickers(): CloudFilePicker[] {
         testId: "onedrive-button",
         isLoading: oneDrive.isLoading,
         error: oneDrive.error,
-        reconnectNeeded: oneDrive.reconnectNeeded,
         clearError: oneDrive.clearError,
         openPicker: oneDrive.openPicker,
       });

@@ -14,18 +14,13 @@ import {
   CreatePdfMenuItems,
   RichMenuItem,
 } from "@editor/components/createPdf/CreatePdfMenuItems";
-import { useNavigate } from "react-router-dom";
 import { useStableCallback } from "@editor/hooks/useStableCallback";
 import { ActionIcon } from "@editor/ui/ActionIcon";
 import { NavSurface } from "@editor/ui/NavSurface";
 import { Button } from "@editor/ui/Button";
 import { Icon, type IconName } from "@editor/ui/Icon";
 import { useTranslation } from "react-i18next";
-import {
-  useFileState,
-  useFileActions,
-  useFileSelectors,
-} from "@editor/contexts/file/fileHooks";
+import { useFileState, useFileActions } from "@editor/contexts/file/fileHooks";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import {
   useCloudFilePickers,
@@ -64,7 +59,6 @@ import { ClearRecentsDialog } from "@editor/components/shared/ClearRecentsDialog
 import { useFileSources } from "@editor/components/shared/useFileSources";
 import { RenameFileDialog } from "@editor/components/shared/RenameFileDialog";
 import { duplicateStoredFile } from "@editor/utils/duplicateFile";
-import { isPdfFile } from "@editor/utils/fileUtils";
 import {
   deleteServerFile,
   type DeleteScope,
@@ -88,13 +82,6 @@ import { useToolEligibleFileIds } from "@editor/contexts/ToolFileEligibilityCont
 import { useWorkbenchFileDrop } from "@editor/components/layout/useWorkbenchFileDrop";
 import { useDamagedFileRepair } from "@editor/contexts/DamagedFileRepairContext";
 import "@editor/components/shared/FileSidebar.css";
-import {
-  CONNECTED_ACCOUNTS_SETTINGS_PATH,
-  useOneDriveSave,
-} from "@editor/hooks/useOneDriveSave";
-import { loadPurview, purview, purviewEnabled } from "@editor/services/purview";
-import { usePurviewRevision } from "@editor/hooks/useRightsManagedPdf";
-import { hasUnsavedCloudChanges } from "@editor/services/oneDriveSave";
 
 // Shared with the processor sidebar via tokens, so the two cannot drift.
 const SIDEBAR_WIDTH = "var(--sidebar-w)";
@@ -587,8 +574,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
   ) {
     const { t } = useTranslation();
     const labelName = useLabelName();
-    usePurviewRevision();
-    const purviewOn = purviewEnabled();
     // Classification off (non-SaaS / AI-off) → never show the per-row label chip,
     // even if a stub carries labels from an imported PDF; keeps the row plain.
     const classificationEnabled = useClassificationEnabled();
@@ -600,20 +585,8 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
 
     const { config } = useAppConfig();
     const cloudPickers = useCloudFilePickers();
-    const navigate = useNavigate();
     const { state } = useFileState();
     const { actions: fileActions } = useFileActions();
-    const fileSelectors = useFileSelectors();
-    useEffect(() => {
-      if (!purviewOn) return;
-      loadPurview()
-        .then((module) => {
-          for (const file of fileSelectors.getFiles(state.files.ids)) {
-            if (isPdfFile(file)) void module?.isMicrosoftProtectedPdf(file);
-          }
-        })
-        .catch(() => undefined);
-    }, [purviewOn, fileSelectors, state.files.ids]);
     const damagedRepair = useDamagedFileRepair();
     const { actions: navActions } = useNavigationActions();
     const { workbench: currentWorkbench } = useNavigationState();
@@ -828,21 +801,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       }
     });
 
-    const oneDriveSave = useOneDriveSave();
-    const oneDriveHandlers = useMemo(() => {
-      const forStub =
-        (act: (stub: StirlingFileStub) => unknown) => (fileId: FileId) => {
-          const stub = allFileStubs.find((s) => s.id === fileId);
-          if (stub) void act(stub);
-        };
-      return {
-        save: forStub(oneDriveSave.save),
-        saveCopy: forStub(oneDriveSave.saveCopy),
-        saveToFolder: forStub(oneDriveSave.saveToFolder),
-        open: forStub(oneDriveSave.openInOneDrive),
-      };
-    }, [allFileStubs, oneDriveSave]);
-
     const handleDuplicate = useStableCallback(async (fileId: FileId) => {
       const stub = allFileStubs.find((s) => s.id === fileId);
       if (!stub) return;
@@ -1024,15 +982,9 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
         body: failedPicker.error,
         expandable: false,
         durationMs: 8000,
-        ...(failedPicker.reconnectNeeded
-          ? {
-              buttonText: t("oneDriveSave.reconnect", "Reconnect"),
-              buttonCallback: () => navigate(CONNECTED_ACCOUNTS_SETTINGS_PATH),
-            }
-          : {}),
       });
       failedPicker.clearError();
-    }, [failedPicker, navigate, t]);
+    }, [failedPicker, t]);
 
     const handleFileClick = useStableCallback(async (fileId: FileId) => {
       const stub = allFileStubs.find((s) => s.id === fileId);
@@ -1202,11 +1154,9 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       const isActive = isViewedInViewer;
       const isEncryptedFile = stub.processedFile?.isEncrypted === true;
       const thumbnailUrl =
-        purview()?.getRightsManagedThumbnail(stub.id) ||
         (workbenchFileId
           ? state.files.byId[workbenchFileId]?.thumbnailUrl
-          : undefined) ||
-        stub.thumbnailUrl;
+          : undefined) || stub.thumbnailUrl;
       const fileOrigin = getFileOrigin(stub);
       const dataUnavailable =
         stub.dataUnavailable === true || lostFileIds.has(stub.id);
@@ -1237,7 +1187,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           isViewedInViewer={isViewedInViewer}
           thumbnailUrl={thumbnailUrl}
           isEncrypted={isEncryptedFile}
-          isRightsManaged={purview()?.isKnownRightsManagedPdf(stub.id)}
           onClick={handleFileClick}
           onEyeClick={handleEyeClick}
           dataUnavailable={dataUnavailable}
@@ -1255,26 +1204,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           onSaveToCloud={handleSaveToCloud}
           canSaveToCloud={storageEnabled}
           isUploadedToCloud={fileOrigin === "cloud"}
-          hasOneDriveOrigin={Boolean(stub.cloudOrigin)}
-          oneDriveUnsaved={
-            oneDriveSave.available && hasUnsavedCloudChanges(stub)
-          }
-          oneDriveName={stub.cloudOrigin?.name}
-          onOpenInOneDrive={
-            stub.cloudOrigin?.webUrl ? oneDriveHandlers.open : undefined
-          }
-          savingToOneDrive={oneDriveSave.saving === stub.id}
-          onSaveToOneDrive={
-            oneDriveSave.available ? oneDriveHandlers.save : undefined
-          }
-          onSaveCopyToOneDrive={
-            oneDriveSave.available ? oneDriveHandlers.saveCopy : undefined
-          }
-          onSaveToOneDriveFolder={
-            oneDriveSave.canSaveToFolder
-              ? oneDriveHandlers.saveToFolder
-              : undefined
-          }
           onVersionHistory={handleVersionHistory}
           hasVersionHistory={(stub.versionNumber ?? 1) > 1}
           primaryLabel={

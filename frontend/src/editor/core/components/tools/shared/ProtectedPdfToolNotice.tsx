@@ -39,11 +39,8 @@ function RemovePasswordAction() {
 /** Protected inputs remain visible in the Files list even when this tool cannot process them. */
 export function ProtectedPdfToolNotice({
   files,
-  purviewReasons,
 }: {
   files: readonly StirlingFileStub[];
-  /** By file id, for Purview files: those have no password to remove. */
-  purviewReasons?: ReadonlyMap<string, string>;
 }) {
   const { t } = useTranslation();
   if (!files.length) return null;
@@ -53,13 +50,12 @@ export function ProtectedPdfToolNotice({
         <Group key={file.id} gap={6} wrap="nowrap" role="listitem">
           <Tooltip
             content={
-              purviewReasons?.get(file.id) ??
-              (getPdfAccess(file.id)?.encrypted
+              getPdfAccess(file.id)?.encrypted
                 ? t(
                     "encryptedPdfUnlock.toolUnavailable",
                     "This tool doesn't support encrypted PDFs. Remove the password first.",
                   )
-                : signedPdfEditsBlockedMessage())
+                : signedPdfEditsBlockedMessage()
             }
             position="top"
             maxWidth={260}
@@ -90,8 +86,7 @@ export function ProtectedPdfToolNotice({
           >
             <PrivateContent>{file.name}</PrivateContent>
           </Text>
-          {!purviewReasons?.has(file.id) &&
-            getPdfAccess(file.id)?.encrypted && <RemovePasswordAction />}
+          {getPdfAccess(file.id)?.encrypted && <RemovePasswordAction />}
         </Group>
       ))}
     </Stack>

@@ -249,15 +249,13 @@ const FileEditor = ({
       const record = stubsRef.current.find((r) => r.id === fileId);
       const file = record ? selectors.getFile(record.id) : null;
       if (!record || !file) return;
-      // Beside a save to another home this is a one-off copy, not a new disk link.
-      const linksToDisk = !saver.targetFor(record);
       const result = await downloadFile({
         data: file,
         filename: record.name,
-        localPath: linksToDisk ? record.localFilePath : undefined,
+        localPath: record.localFilePath,
         fileId,
       });
-      if (linksToDisk && result.savedPath) {
+      if (result.savedPath) {
         fileActions.updateStirlingFileStub(fileId, {
           localFilePath: record.localFilePath ?? result.savedPath,
           isDirty: false,
@@ -564,7 +562,6 @@ const FileEditor = ({
                 onDownloadFile={handleDownloadFile}
                 onSaveFile={handleSaveFile}
                 unsaved={saver.isUnsaved(record)}
-                saveTarget={saver.targetFor(record)}
                 onUnzipFile={handleUnzipFile}
                 toolMode={toolMode}
                 isSupported={isFileSupported(record.name)}

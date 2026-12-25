@@ -1,8 +1,6 @@
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
 import { pdfAllows } from "@editor/services/pdfPermissions";
 
-import { purview } from "@editor/services/purview";
-import { usePurviewRevision } from "@editor/hooks/useRightsManagedPdf";
 import { PdfPermissionFlag } from "@embedpdf/models";
 import React, {
   useCallback,
@@ -56,7 +54,6 @@ import { useIsMobile, useIsPhone } from "@editor/hooks/useIsMobile";
 import "@editor/components/shared/WorkbenchBar.css";
 import { NotificationBell } from "@editor/components/notifications/NotificationBell";
 import { useWorkbenchSave } from "@editor/hooks/useWorkbenchSave";
-import { useSaveButton } from "@editor/components/shared/workbenchBar/useSaveButton";
 import { useCloseViewerDocument } from "@editor/components/viewer/useCloseViewerDocument";
 import { useIsFullscreenExpanded } from "@editor/components/tools/FullscreenToolPanel";
 
@@ -222,43 +219,21 @@ export default function WorkbenchBar({
     }).filter((entry) => entry.buttons.length > 0);
   }, [buttons]);
 
-  const saveButton = useSaveButton({
-    saver: workbenchSave.saver,
-    targets: workbenchSave.targetStubs,
-    singleFile: currentView === "viewer",
-    onSaveLocalCopy: () => void workbenchSave.saveCopy(),
-    fileFor: workbenchSave.viewerFileFor,
-  });
-
-  usePurviewRevision();
   const printAccess = usePdfAccess(activeFileId);
   const canPrint =
     pdfAllows(printAccess, PdfPermissionFlag.Print) &&
     pdfAllows(printAccess, PdfPermissionFlag.PrintHighQuality);
   const printDisabledReason =
     printAccess?.encrypted && !canPrint
-      ? purview()?.getOpenedRightsManagedPdf(activeFileId)
+      ? pdfAllows(printAccess, PdfPermissionFlag.Print)
         ? t(
-            "rightsManagedPdf.printNotAllowed",
-            "Your Microsoft Purview permissions do not allow printing this PDF.",
+            "encryptedPdfUnlock.lowQualityPrintUnsupported",
+            "This PDF allows low-quality printing only, which this viewer does not support.",
           )
-        : pdfAllows(printAccess, PdfPermissionFlag.Print)
-          ? t(
-              "encryptedPdfUnlock.lowQualityPrintUnsupported",
-              "This PDF allows low-quality printing only, which this viewer does not support.",
-            )
-          : t(
-              "encryptedPdfUnlock.printRestricted",
-              "Printing is restricted. Verify permissions in Manage protection.",
-            )
-      : undefined;
-  const downloadDisabledReason =
-    currentView === "viewer" &&
-    purview()?.rightsManagedSaveBlocked(activeFileId)
-      ? t(
-          "rightsManagedPdf.saveNotAllowed",
-          "Your Microsoft Purview permissions do not allow saving a copy of this PDF.",
-        )
+        : t(
+            "encryptedPdfUnlock.printRestricted",
+            "Printing is restricted. Verify permissions in Manage protection.",
+          )
       : undefined;
   const handlePrint = useCallback(() => {
     viewerContext?.printActions?.print?.();
@@ -293,13 +268,13 @@ export default function WorkbenchBar({
     showsFileActions: !isCustomView && currentView !== "myFiles",
     actionsDisabled,
     policyEnforcing,
-    downloadLabel: saveButton.label ?? downloadTooltip,
-    downloadIconName: saveButton.icon ?? icons.download,
-    downloadUnsaved: saveButton.unsaved,
-    saveMenu: saveButton.menu,
+    downloadLabel: downloadTooltip,
+    downloadIconName: icons.download,
+    downloadUnsaved: workbenchSave.targetStubs.some(
+      workbenchSave.saver.isUnsaved,
+    ),
     onPrint: canPrint ? handlePrint : undefined,
     printDisabledReason,
-    downloadDisabledReason,
     onExport: () => void workbenchSave.save(),
     onClose: handleClose,
   };

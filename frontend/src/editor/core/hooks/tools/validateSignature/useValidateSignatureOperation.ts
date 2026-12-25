@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
-import { prepareReadOnlyInput } from "@editor/services/pdfSessionUnlock";
 import { useFileContext } from "@editor/contexts/file/fileHooks";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
 import type { StirlingFile } from "@editor/types/fileContext";
@@ -94,12 +93,8 @@ export const useValidateSignatureOperation =
             }
 
             try {
-              const input = await prepareReadOnlyInput(
-                file,
-                "/api/v1/security/validate-signature",
-              );
               const formData = new FormData();
-              formData.append("fileInput", input.file);
+              formData.append("fileInput", file);
               if (params.certFile) {
                 formData.append("certFile", params.certFile);
               }

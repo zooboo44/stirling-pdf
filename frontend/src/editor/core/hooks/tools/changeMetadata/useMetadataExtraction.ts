@@ -2,26 +2,17 @@ import { useState, useEffect, useRef } from "react";
 import { extractPDFMetadata } from "@editor/services/pdfMetadataService";
 import { useViewScopedFiles } from "@editor/hooks/tools/shared/useViewScopedFiles";
 import type { FileId } from "@editor/types/fileContext";
-import { purviewEnabled } from "@editor/services/purview";
-import { usePurviewRevision } from "@editor/hooks/useRightsManagedPdf";
-import {
-  useProtectedMetadataExtraction,
-  type MetadataExtractionParams,
-} from "@editor/hooks/tools/changeMetadata/useProtectedMetadataExtraction";
+import type { ChangeMetadataParameters } from "@editor/hooks/tools/changeMetadata/useChangeMetadataParameters";
+
+interface MetadataExtractionParams {
+  updateParameter: <K extends keyof ChangeMetadataParameters>(
+    key: K,
+    value: ChangeMetadataParameters[K],
+  ) => void;
+}
 
 /** Prefills the metadata fields from the first selected file. */
 export const useMetadataExtraction = (params: MetadataExtractionParams) => {
-  usePurviewRevision();
-  const protectedAware = purviewEnabled();
-  const standard = useStoredMetadataExtraction(params, !protectedAware);
-  const withPurview = useProtectedMetadataExtraction(params, protectedAware);
-  return protectedAware ? withPurview : standard;
-};
-
-const useStoredMetadataExtraction = (
-  params: MetadataExtractionParams,
-  active: boolean,
-) => {
   const selectedFiles = useViewScopedFiles();
   const [isExtractingMetadata, setIsExtractingMetadata] = useState(false);
   const [hasExtractedMetadata, setHasExtractedMetadata] = useState(false);
@@ -45,7 +36,7 @@ const useStoredMetadataExtraction = (
   // Extract metadata from first file when files change
   useEffect(() => {
     const extractMetadata = async () => {
-      if (!active || selectedFiles.length === 0) {
+      if (selectedFiles.length === 0) {
         return;
       }
       const firstFile = selectedFiles[0];
@@ -94,7 +85,7 @@ const useStoredMetadataExtraction = (
     };
 
     extractMetadata();
-  }, [active, selectedFiles, hasExtractedMetadata, params]);
+  }, [selectedFiles, hasExtractedMetadata, params]);
 
   return {
     isExtractingMetadata,

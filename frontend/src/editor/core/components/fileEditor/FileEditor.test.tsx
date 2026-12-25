@@ -119,7 +119,6 @@ vi.mock("@editor/hooks/useSaveStoredFile", () => ({
   useSaveStoredFile: () => ({
     saveStoredFile: vi.fn(),
     isUnsaved: () => false,
-    targetFor: () => null,
   }),
 }));
 

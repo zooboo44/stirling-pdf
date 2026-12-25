@@ -26,12 +26,6 @@ const msal = vi.hoisted(() => {
   };
   return { InteractionRequiredAuthError, app, account };
 });
-const serverTokens = vi.hoisted(() => ({
-  fetchAccessToken: vi.fn(
-    async (_id: number, resource: string) => `server:${resource}`,
-  ),
-}));
-vi.mock("@editor/services/connectedAccountsService", () => serverTokens);
 vi.mock("@azure/msal-browser", () => ({
   InteractionRequiredAuthError: msal.InteractionRequiredAuthError,
   createStandardPublicClientApplication: vi.fn(async () => msal.app),
@@ -232,36 +226,6 @@ describe("picker protocol", () => {
 
     expect(await picked).toEqual([]);
     expect(document.querySelector("[data-testid=onedrive-picker]")).toBeNull();
-  });
-
-  it("uses a connected account's server-issued tokens without signing in here", async () => {
-    msal.app.loginPopup.mockClear();
-    msal.app.acquireTokenSilent.mockClear();
-    fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
-      if (url.endsWith("/me/drive?$select=webUrl")) {
-        expect(init?.headers).toEqual({ Authorization: "Bearer server:graph" });
-        return Response.json({
-          webUrl: "https://contoso-my.sharepoint.com/personal/pat/Documents",
-        });
-      }
-      throw new Error(`unexpected fetch ${url}`);
-    });
-    const service = await initializedService();
-    const picked = service.pick({}, { accountId: 3 });
-
-    const picker = await connectPicker();
-    await picker.activated();
-    picker.send("1", {
-      command: "authenticate",
-      resource: "https://contoso-my.sharepoint.com/personal/pat",
-    });
-    await picker.tokenReply("1", "server:https://contoso-my.sharepoint.com");
-    picker.send("2", { command: "close" });
-
-    expect(await picked).toEqual([]);
-    expect(msal.app.loginPopup).not.toHaveBeenCalled();
-    expect(msal.app.acquireTokenSilent).not.toHaveBeenCalled();
-    expect(serverTokens.fetchAccessToken).toHaveBeenCalledWith(3, "graph");
   });
 
   it("ignores a channel offered by a page from another origin", async () => {
