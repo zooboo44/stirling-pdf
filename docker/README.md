@@ -27,6 +27,8 @@ Back up `/configs` and `/storage` together: one refers to the other.
 - `backend/`: the API alone
 - `frontend/`: the web app alone, behind nginx; set `VITE_API_BASE_URL` to the address of the API
 - `base/`: the image with Ghostscript, QPDF and the other programs that the others start from
+  (they download the copy that the Stirling PDF project publishes; to build your own, pass
+  `--build-arg BASE_IMAGE=<your image>`)
 - `embedded/compose/`: setups that the tests use
 
 Any setting can be given as an environment variable named after its path, for example

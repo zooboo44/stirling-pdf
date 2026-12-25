@@ -18,7 +18,6 @@ import io.swagger.v3.oas.models.media.StringSchema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
-import io.swagger.v3.oas.models.tags.Tag;
 
 import lombok.RequiredArgsConstructor;
 
@@ -30,6 +29,7 @@ public class OpenApiConfig {
 
     private final ApplicationProperties applicationProperties;
 
+    private static final String REPOSITORY = "https://github.com/zooboo44/stirling-pdf";
     private static final String DEFAULT_TITLE = "Stirling PDF API";
     private static final String DEFAULT_DESCRIPTION =
             "API documentation for all Server-Side processing.\n"
@@ -46,29 +46,11 @@ public class OpenApiConfig {
                 new Info()
                         .title(DEFAULT_TITLE)
                         .version(version)
-                        .license(
-                                new License()
-                                        .name("Open-Core - MIT Licensed")
-                                        .url(
-                                                "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/refs/heads/main/LICENSE"))
-                        .termsOfService("https://www.stirling.com/terms-conditions")
-                        .contact(
-                                new Contact()
-                                        .name("Stirling Software")
-                                        .url("https://www.stirlingpdf.com")
-                                        .email("contact@stirlingpdf.com"))
+                        .license(new License().name("MIT").url(REPOSITORY + "/blob/main/LICENSE"))
+                        .contact(new Contact().url(REPOSITORY))
                         .description(DEFAULT_DESCRIPTION);
 
         OpenAPI openAPI = new OpenAPI().info(info).openapi("3.0.3");
-
-        // Register a single global "AI" tag so every AI endpoint groups under it in the docs.
-        // The AI controllers are currently @Hidden, so they don't emit this tag themselves yet;
-        // defining it here keeps the grouping ready for when those endpoints are unhidden.
-        openAPI.addTagsItem(
-                new Tag()
-                        .name("AI")
-                        .description(
-                                "AI-powered document creation, editing, and assistant endpoints."));
 
         // Add server configuration from environment variable
         String swaggerServerUrl = System.getenv("SWAGGER_SERVER_URL");

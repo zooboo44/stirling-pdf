@@ -1,7 +1,7 @@
 package stirling.software.accounts.sso;
 
 import java.net.URI;
-import java.net.URISyntaxException;
+import java.util.regex.Pattern;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -24,6 +24,9 @@ import stirling.software.common.model.ApplicationProperties;
 @ConditionalOnLogin
 class PublicAddress {
 
+    // Paths are appended to it, so it cannot carry a query or fragment, nor a user name.
+    private static final Pattern WEB_ADDRESS = Pattern.compile("(?i)https?://[^/?#@]+(/[^?#]*)?");
+
     private static final String CALLBACK = "/login/oauth2/code/{registrationId}";
 
     /** Without a trailing slash, or null. */
@@ -40,15 +43,12 @@ class PublicAddress {
     }
 
     static boolean isWebAddress(String text) {
+        if (!WEB_ADDRESS.matcher(text).matches()) {
+            return false;
+        }
         try {
-            URI uri = new URI(text);
-            return ("https".equalsIgnoreCase(uri.getScheme())
-                            || "http".equalsIgnoreCase(uri.getScheme()))
-                    && uri.getHost() != null
-                    && uri.getRawUserInfo() == null
-                    && uri.getRawQuery() == null
-                    && uri.getRawFragment() == null;
-        } catch (URISyntaxException e) {
+            return URI.create(text).getHost() != null;
+        } catch (IllegalArgumentException e) {
             return false;
         }
     }

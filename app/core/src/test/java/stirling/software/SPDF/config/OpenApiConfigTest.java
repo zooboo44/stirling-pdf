@@ -45,27 +45,15 @@ class OpenApiConfigTest {
         }
 
         @Test
-        @DisplayName("sets license, contact and terms of service")
+        @DisplayName("sets license and contact")
         void setsLicenseAndContact() {
             OpenAPI openAPI = config.customOpenAPI();
 
             assertThat(openAPI.getInfo().getLicense()).isNotNull();
             assertThat(openAPI.getInfo().getLicense().getName()).contains("MIT");
-            assertThat(openAPI.getInfo().getTermsOfService())
-                    .isEqualTo("https://www.stirling.com/terms-conditions");
+            assertThat(openAPI.getInfo().getLicense().getUrl()).endsWith("/LICENSE");
             assertThat(openAPI.getInfo().getContact()).isNotNull();
-            assertThat(openAPI.getInfo().getContact().getEmail())
-                    .isEqualTo("contact@stirlingpdf.com");
-        }
-
-        @Test
-        @DisplayName("registers the global AI tag")
-        void registersAiTag() {
-            OpenAPI openAPI = config.customOpenAPI();
-
-            assertThat(openAPI.getTags()).isNotNull();
-            assertThat(openAPI.getTags())
-                    .anySatisfy(tag -> assertThat(tag.getName()).isEqualTo("AI"));
+            assertThat(openAPI.getInfo().getContact().getUrl()).startsWith("https://github.com/");
         }
 
         @Test

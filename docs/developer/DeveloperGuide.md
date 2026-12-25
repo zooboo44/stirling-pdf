@@ -57,8 +57,8 @@ These are not required to run the app but enable specific features. The app dete
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Stirling-Tools/Stirling-PDF.git
-   cd Stirling-PDF
+   git clone https://github.com/zooboo44/stirling-pdf.git
+   cd stirling-pdf
    ```
 
 2. Install Docker and JDK 25 if not already installed.

@@ -1,69 +1,81 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/stirling.png" width="80" alt="Stirling PDF logo">
-</p>
+# Self-hosted PDF tools
 
-<h1 align="center">Stirling PDF - The Open-Source PDF Platform</h1>
+A web app and server for working with PDFs, with accounts for as many people as you like. It is
+free, open source and MIT licensed: no licence keys, user limits, usage limits or paid tier.
 
-Stirling PDF is a powerful, open-source PDF editing platform. Run it as a personal desktop app, in the browser, or deploy it on your own servers with a private API. Edit, sign, redact, convert, and automate PDFs without sending documents to external services.
+This is an independent fork of the MIT-licensed part of
+[Stirling PDF](https://github.com/Stirling-Tools/Stirling-PDF). The accounts, single sign-on, audit
+log and shared spaces were written for this fork; none of Stirling PDF's separately licensed code
+is included. It is not affiliated with or endorsed by Stirling PDF Inc.
 
-<p align="center">
-  <a href="https://hub.docker.com/r/stirlingtools/stirling-pdf">
-    <img src="https://img.shields.io/docker/pulls/frooodle/s-pdf" alt="Docker Pulls">
-  </a>
-  <a href="https://discord.gg/HYmhKj45pU">
-    <img src="https://img.shields.io/discord/1068636748814483718?label=Discord" alt="Discord">
-  </a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/Stirling-Tools/Stirling-PDF">
-    <img src="https://api.scorecard.dev/projects/github.com/Stirling-Tools/Stirling-PDF/badge" alt="OpenSSF Scorecard">
-  </a>
-  <a href="https://github.com/Stirling-Tools/stirling-pdf">
-    <img src="https://img.shields.io/github/stars/stirling-tools/stirling-pdf?style=social" alt="GitHub Repo stars">
-  </a>
-</p>
+![The home screen](docs/images/home-light.png)
 
-![Stirling PDF - Dashboard](docs/images/home-light.png)
+## What it does
 
-## Key Capabilities
+- **PDF tools**: merge, split, rotate, compress, convert, OCR, redact, sign, watermark, edit text
+  and more. Documents are processed in the browser or on your own server.
+- **Accounts**: administrators and members, with no limit on either
+- **Single sign-on**: Google, GitHub, Keycloak or another OpenID Connect provider
+- **API**: nearly every tool, with a personal API key for each script
+- **Audit log**: sign-ins, account changes and tool use, searchable and exportable as CSV
+- **Shared spaces**: folders that a group shares, with viewer, editor and owner roles
+- **Automation**: chains of tools saved as one step
 
-- **Everywhere you work** - Desktop client, browser UI, and self-hosted server with a private API.
-- **50+ PDF tools** - Edit, merge, split, sign, redact, convert, OCR, compress, and more.
-- **Automation & workflows** - No-code pipelines direct in UI with APIs to process millions of PDFs.
-- **Enterprise‑grade** - SSO, auditing, and flexible on‑prem deployments.
-- **Developer platform** - REST APIs available for nearly all tools to integrate into your existing systems.
-- **Global UI** - Interface available in 40+ languages.
+## Run it
 
-For a full feature list, see the docs: **https://docs.stirlingpdf.com**
+There are no ready-made downloads or images yet, so both ways build from source.
 
-## Quick Start
+### Docker
 
 ```bash
-docker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf
+git clone https://github.com/zooboo44/stirling-pdf.git
+cd stirling-pdf
+docker compose -f docker/compose/docker-compose.yml up --build -d
+docker logs stirling-pdf
 ```
 
-Then open: http://localhost:8080
+The image includes the programs that OCR and Office conversion need. [More about Docker](docker/README.md).
 
-For full installation options (including desktop and Kubernetes), see our [Documentation Guide](https://docs.stirlingpdf.com/#documentation-guide).
+### Java
 
-## Resources
+This needs JDK 25 and Node.js 24.
 
-- [**Documentation**](https://docs.stirlingpdf.com)
-- [**Homepage**](https://stirling.com)
-- [**API Docs**](https://registry.scalar.com/@stirlingpdf/apis/stirling-pdf-processing-api/)
-- [**Server Plan & Enterprise**](https://docs.stirlingpdf.com/Paid-Offerings)
+```bash
+./gradlew :stirling-pdf:bootJar -PbuildWithFrontend=true
+java -jar app/core/build/libs/stirling-pdf-*.jar
+```
 
-## Support
+Tools that rely on another program, such as Tesseract, are switched off until it is installed.
 
-- **Community**: [Discord](https://discord.gg/HYmhKj45pU)
-- **Bug Reports**: [GitHub Issues](https://github.com/Stirling-Tools/Stirling-PDF/issues)
+### First start
+
+Open http://localhost:8080. The page asks for a setup code, which the server has written to its log,
+and then creates the first administrator. Add everyone else under Settings, People.
+
+To run it without accounts, set `SECURITY_ENABLELOGIN=false`. Anyone who can reach the server can
+then use it.
+
+## Documentation
+
+- [Accounts, single sign-on, audit log and spaces](docs/developer/ACCOUNTS.md)
+- [Docker](docker/README.md)
+- [OCR](docs/developer/HowToUseOCR.md)
+- [Developer guide](docs/developer/DeveloperGuide.md)
+- [Adding a language](docs/developer/HowToAddNewLanguage.md)
+
+A running server describes its API at `/swagger-ui/index.html`.
+
+## What it does not have
+
+SAML, SCIM, email invitations, AI tools, automatic form-field detection, PDF/UA tagging and a
+desktop app.
 
 ## Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](.github/CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Report security problems as described in
+[SECURITY.md](.github/SECURITY.md).
 
-This project uses [Task](https://taskfile.dev/) as a unified command runner for all build, dev, and test commands. Run `task dev` to get started running the editor, run `task` to see the most common commands, or see the [Developer Guide](docs/developer/DeveloperGuide.md) for full details.
+## Licence
 
-For adding translations, see the [Translation Guide](docs/developer/HowToAddNewLanguage.md).
-
-## License
-
-Stirling PDF is open-core. See [LICENSE](LICENSE) for details.
+[MIT](LICENSE). Stirling PDF's original copyright notice is kept there. The licences of the
+libraries it uses are listed in the app.

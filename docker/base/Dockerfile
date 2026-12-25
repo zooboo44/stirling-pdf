@@ -301,10 +301,6 @@ RUN set -eux; \
 # Metadata labels - base image
 LABEL org.opencontainers.image.title="Stirling-PDF Base" \
       org.opencontainers.image.description="Pre-built base image with Ghostscript, QPDF, OCRmyPDF and dependencies" \
-      org.opencontainers.image.source="https://github.com/Stirling-Tools/Stirling-PDF" \
+      org.opencontainers.image.source="https://github.com/zooboo44/stirling-pdf" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Stirling-Tools" \
-      org.opencontainers.image.url="https://www.stirlingpdf.com" \
-      org.opencontainers.image.documentation="https://docs.stirlingpdf.com" \
-      maintainer="Stirling-Tools" \
-      org.opencontainers.image.authors="Stirling-Tools"
+      org.opencontainers.image.url="https://github.com/zooboo44/stirling-pdf"
