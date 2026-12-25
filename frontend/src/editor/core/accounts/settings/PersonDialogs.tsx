@@ -253,7 +253,7 @@ export function ResetPasswordDialog({
         label={t("accounts.people.temporaryPassword", "Temporary password")}
         helperText={`${passwordHint(t)} ${t(
           "accounts.people.resetHelp",
-          "Pass it on yourself. They replace it at their next sign-in.",
+          "Pass it on yourself. They replace it at their next sign-in. Their API keys stop working.",
         )}`}
         error={checked ? problem : null}
       >

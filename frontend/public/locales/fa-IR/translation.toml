@@ -2220,7 +2220,6 @@ description = "این cookies برای عملکرد درست وب‌سایت ض�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "صفحهٔ خالی"
@@ -6129,7 +6128,6 @@ title = "نوع امضا"
 apply_one = "اعمال {{count}} امضا"
 apply_other = "اعمال {{count}} امضا"
 applyEmpty = "اعمال امضاها"
-count = "{{count}} از {{max}}"
 default = "پیش‌فرض"
 loading = "در حال بارگذاری امضاهای شما..."
 new = "امضای جدید"
@@ -6753,9 +6751,6 @@ failed = "هنگام باز کردن قفل فرم‌های PDF خطایی رخ 
 
 [unlockPDFForms.results]
 title = "نتایج فرم‌های بازشده"
-
-[upgradeBanner]
-title = "ارتقا به پلن Team"
 
 [URLToPDF]
 tags = "ذخیره صفحه وب،تبدیل وب به سند،آرشیو"

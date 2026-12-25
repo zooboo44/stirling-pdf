@@ -2220,7 +2220,6 @@ description = "ये cookies website के ठीक से काम कर�
 
 [cookieBanner.services]
 posthog = "PostHog एनालिटिक्स"
-scarf = "Scarf पिक्सेल"
 
 [createPdf]
 blank = "रिक्त पृष्ठ"
@@ -6129,7 +6128,6 @@ title = "हस्ताक्षर प्रकार"
 apply_one = "{{count}} हस्ताक्षर लागू करें"
 apply_other = "{{count}} हस्ताक्षर लागू करें"
 applyEmpty = "हस्ताक्षर लागू करें"
-count = "{{max}} में से {{count}}"
 default = "डिफ़ॉल्ट"
 loading = "आपके हस्ताक्षर लोड हो रहे हैं..."
 new = "नया हस्ताक्षर"
@@ -6753,9 +6751,6 @@ failed = "PDF फॉर्म अनलॉक करते समय एक त�
 
 [unlockPDFForms.results]
 title = "अनलॉक किए गए फॉर्म के परिणाम"
-
-[upgradeBanner]
-title = "Team प्लान में अपग्रेड करें"
 
 [URLToPDF]
 tags = "वेब-कैप्चर,पेज-सहेजें,वेब-से-दस्तावेज़,संग्रह"

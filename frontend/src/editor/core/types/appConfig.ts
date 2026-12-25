@@ -10,10 +10,8 @@ export interface AppConfig {
   honorOwnerPasswords?: boolean;
   blockSignedPdfEdits?: boolean;
   isAdmin?: boolean;
-  enableAlphaFunctionality?: boolean;
   enableAnalytics?: boolean | null;
   enablePosthog?: boolean | null;
-  enableScarf?: boolean | null;
   /** False strips the hidden novelty features - see useSecretClicks. */
   enableEasterEggs?: boolean;
   enableFeedback?: boolean;
@@ -45,8 +43,6 @@ export interface AppConfig {
   /** As `defaultHideUnavailableTools`, for the Convert tool's options. */
   defaultHideUnavailableConversions?: boolean;
   storageEnabled?: boolean;
-  hideDisabledToolsGoogleDrive?: boolean;
-  hideDisabledToolsMobileQRScanner?: boolean;
   googleDriveEnabled?: boolean;
   googleDriveClientId?: string;
   googleDriveApiKey?: string;

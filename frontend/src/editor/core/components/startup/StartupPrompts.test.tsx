@@ -58,9 +58,6 @@ vi.mock("@editor/services/apiClient", () => ({
 vi.mock("@editor/hooks/useCookieConsentInitialization", () => ({
   useCookieConsentInitialization: () => h.tracking(),
 }));
-vi.mock("@editor/hooks/useScarfTracking", () => ({
-  useScarfTracking: () => {},
-}));
 vi.mock("@editor/hooks/usePosthogTracking", () => ({
   usePosthogTracking: () => {},
 }));

@@ -2220,7 +2220,6 @@ description = "Ces cookies sont essentiels au bon fonctionnement du site Web. Il
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Page blanche"
@@ -6129,7 +6128,6 @@ title = "Type de signature"
 apply_one = "Appliquer {{count}} signature"
 apply_other = "Appliquer {{count}} signatures"
 applyEmpty = "Appliquer les signatures"
-count = "{{count}} sur {{max}}"
 default = "Par défaut"
 loading = "Chargement de vos signatures..."
 new = "Nouvelle signature"
@@ -6753,9 +6751,6 @@ failed = "Une erreur est survenue lors du déverrouillage des formulaires PDF."
 
 [unlockPDFForms.results]
 title = "Résultats des formulaires déverrouillés"
-
-[upgradeBanner]
-title = "Passer au forfait Team"
 
 [URLToPDF]
 tags = "pdf,contenu Web,save-page,web-to-doc,archive"

@@ -2220,7 +2220,6 @@ description = "Tieto cookies sú nevyhnutné na správne fungovanie webovej str�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Prázdna strana"
@@ -6129,7 +6128,6 @@ title = "Typ podpisu"
 apply_one = "Použiť {{count}} podpis"
 apply_other = "Použiť {{count}} podpisov"
 applyEmpty = "Použiť podpisy"
-count = "{{count}} z {{max}}"
 default = "Predvolené"
 loading = "Načítavajú sa vaše podpisy..."
 new = "Nový podpis"
@@ -6753,9 +6751,6 @@ failed = "Pri odomykaní PDF formulárov došlo k chybe."
 
 [unlockPDFForms.results]
 title = "Výsledky odomknutia formulárov"
-
-[upgradeBanner]
-title = "Prejsť na plán Team"
 
 [URLToPDF]
 tags = "webová snímka, uložiť stránku, web do dokumentu, archív"

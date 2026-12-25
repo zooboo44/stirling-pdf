@@ -2220,7 +2220,6 @@ description = "Aceste cookie-uri sunt esențiale pentru funcționarea corectă a
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Pagină goală"
@@ -6129,7 +6128,6 @@ title = "Tip de semnătură"
 apply_one = "Aplică {{count}} semnătură"
 apply_other = "Aplică {{count}} semnături"
 applyEmpty = "Aplică semnături"
-count = "{{count}} din {{max}}"
 default = "Implicită"
 loading = "Se încarcă semnăturile tale..."
 new = "Semnătură nouă"
@@ -6753,9 +6751,6 @@ failed = "A apărut o eroare la deblocarea formularelor PDF."
 
 [unlockPDFForms.results]
 title = "Rezultatele deblocării formularelor"
-
-[upgradeBanner]
-title = "Fă upgrade la planul Team"
 
 [URLToPDF]
 tags = "captură-web,salvează-pagina,web-în-document,arhivează"

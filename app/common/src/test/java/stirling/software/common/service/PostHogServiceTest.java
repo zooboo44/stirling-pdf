@@ -361,12 +361,11 @@ class PostHogServiceTest {
         }
 
         @Test
-        @DisplayName("system analytics/posthog/scarf booleans are reported")
+        @DisplayName("system analytics/posthog booleans are reported")
         void systemAnalyticsBooleans() {
             ApplicationProperties appProps = new ApplicationProperties();
             appProps.getSystem().setEnableAnalytics(true);
             appProps.getSystem().setEnablePosthog(true);
-            appProps.getSystem().setEnableScarf(false);
             appProps.getSystem().setDefaultLocale("en-US");
             PostHogService service = newService(appProps, userService, false, env());
             // Constructor will capture once because analytics is enabled; that's fine.
@@ -377,22 +376,18 @@ class PostHogServiceTest {
             assertEquals("en-US", p.get("system_defaultLocale"));
             assertEquals(true, p.get("system_enableAnalytics"));
             assertEquals(true, p.get("system_enablePosthog"));
-            // isScarfEnabled() is false because enableScarf is false.
-            assertEquals(false, p.get("system_enableScarf"));
         }
 
         @Test
-        @DisplayName("metrics_enabled and autoPipeline output folder included appropriately")
-        void metricsAndAutoPipeline() {
+        @DisplayName("metrics_enabled included")
+        void metricsEnabled() {
             ApplicationProperties appProps = new ApplicationProperties();
             appProps.getMetrics().setEnabled(true);
-            appProps.getAutoPipeline().setOutputFolder("/tmp/out");
             PostHogService service = serviceWith(appProps);
 
             Map<String, Object> p = service.captureApplicationProperties();
 
             assertEquals(true, p.get("metrics_enabled"));
-            assertEquals("/tmp/out", p.get("autoPipeline_outputFolder"));
         }
 
         @Test

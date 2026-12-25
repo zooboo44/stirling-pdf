@@ -2220,7 +2220,6 @@ description = "Những cookies này rất cần thiết để website hoạt đ�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Trang trống"
@@ -6129,7 +6128,6 @@ title = "Loại chữ ký"
 apply_one = "Áp dụng {{count}} chữ ký"
 apply_other = "Áp dụng {{count}} chữ ký"
 applyEmpty = "Áp dụng chữ ký"
-count = "{{count}} trên {{max}}"
 default = "Mặc định"
 loading = "Đang tải chữ ký của bạn..."
 new = "Chữ ký mới"
@@ -6753,9 +6751,6 @@ failed = "Đã xảy ra lỗi khi mở khóa biểu mẫu PDF."
 
 [unlockPDFForms.results]
 title = "Kết quả mở khóa biểu mẫu"
-
-[upgradeBanner]
-title = "Nâng cấp lên gói Team"
 
 [URLToPDF]
 tags = "chụp web,lưu trang,web sang tài liệu,lưu trữ"

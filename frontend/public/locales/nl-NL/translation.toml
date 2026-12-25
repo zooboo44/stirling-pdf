@@ -2220,7 +2220,6 @@ description = "Deze cookies zijn essentieel om de website goed te laten function
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Lege pagina"
@@ -6129,7 +6128,6 @@ title = "Type handtekening"
 apply_one = "{{count}} handtekening toepassen"
 apply_other = "{{count}} handtekeningen toepassen"
 applyEmpty = "Handtekeningen toepassen"
-count = "{{count}} van {{max}}"
 default = "Standaard"
 loading = "Je handtekeningen laden..."
 new = "Nieuwe handtekening"
@@ -6753,9 +6751,6 @@ failed = "Er is een fout opgetreden bij het ontgrendelen van PDF-formulieren."
 
 [unlockPDFForms.results]
 title = "Resultaten ontgrendelde formulieren"
-
-[upgradeBanner]
-title = "Upgrade naar het Team-abonnement"
 
 [URLToPDF]
 tags = "web-capture,pagina opslaan,web-naar-doc,archief"

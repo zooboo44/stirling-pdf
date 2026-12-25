@@ -2018,7 +2018,6 @@ description = "These cookies are essential for the website to function properly.
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Cover page title"
@@ -5321,7 +5320,6 @@ title = "Signature Type"
 apply_one = "Apply {{count}} signature"
 apply_other = "Apply {{count}} signatures"
 applyEmpty = "Apply signatures"
-count = "{{count}} of {{max}}"
 default = "Default"
 loading = "Loading your signatures..."
 new = "New signature"
@@ -5908,9 +5906,6 @@ failed = "An error occurred whilst unlocking PDF forms."
 
 [unlockPDFForms.results]
 title = "Unlocked Forms Results"
-
-[upgradeBanner]
-title = "Upgrade to the Team plan"
 
 [URLToPDF]
 tags = "web-capture,save-page,web-to-doc,archive"

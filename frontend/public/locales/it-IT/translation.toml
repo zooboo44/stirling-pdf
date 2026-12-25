@@ -2220,7 +2220,6 @@ description = "Questi cookie sono essenziali per il corretto funzionamento del s
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Pagina vuota"
@@ -6129,7 +6128,6 @@ title = "Tipo di firma"
 apply_one = "Applica {{count}} firma"
 apply_other = "Applica {{count}} firme"
 applyEmpty = "Applica firme"
-count = "{{count}} di {{max}}"
 default = "Predefinita"
 loading = "Caricamento delle tue firme..."
 new = "Nuova firma"
@@ -6753,9 +6751,6 @@ failed = "Si è verificato un errore durante lo sblocco dei moduli PDF."
 
 [unlockPDFForms.results]
 title = "Risultati moduli sbloccati"
-
-[upgradeBanner]
-title = "Passa al piano Team"
 
 [URLToPDF]
 tags = "acquisizione web,salvataggio pagina,web-to-doc,archivio"

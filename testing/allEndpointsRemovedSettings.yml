@@ -116,9 +116,6 @@ legal:
 system:
   defaultLocale: "" # force a default language for new users (e.g. 'en-US', 'de-DE'). Empty string auto-detects from the browser, falling back to en-US
   googlevisibility: false # 'true' serves an allow-all /robots.txt; 'false' serves a disallow-all /robots.txt to keep the instance out of search engines
-  enableAlphaFunctionality: false # set to enable functionality which might need more testing before it fully goes live (this feature might make no changes)
-  showSettingsWhenNoLogin: true # set to 'false' to hide settings button when login is disabled (enableLogin: false). Only applies when login is disabled.
-  customHTMLFiles: false # enable to have files placed in /customFiles/templates override the existing template HTML files
   tessdataDir: /usr/share/tessdata # path to the directory containing the Tessdata files. This setting is relevant for Windows systems. For Windows users, this path should be adjusted to point to the appropriate directory where the Tessdata files are stored.
   enableAnalytics: false # Master toggle for analytics: set to 'true' to enable all analytics, 'false' to disable all analytics, or leave as 'null' to prompt admin on first launch
   setupCompleted: false # 'true' once an admin has finished or skipped the first-run setup wizard. An existing settings file without this key is marked 'true' on upgrade, so the wizard only appears on new servers
@@ -126,7 +123,6 @@ system:
   enableFeedback: false # Set to 'false' to disable ability to send feedback to Stirling from the app
   logFormat: text # 'text' for readable logs, or 'json' for one JSON object per line (Elastic Common Schema) on the console and in logs/info.log. Takes effect on restart
   enablePosthog: false # Enable PostHog analytics (open-source product analytics): set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
-  enableScarf: false # Enable Scarf tracking pixel: set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
   enableUrlToPDF: false # Set to 'true' to enable URL to PDF, INTERNAL ONLY, known security issues, should not be used externally
   disableSanitize: false # set to true to disable Sanitize HTML; (can lead to injections in HTML)
   maxDPI: 500 # Maximum allowed DPI for PDF to image conversion
@@ -176,7 +172,6 @@ storage:
     basePath: './storage' # base directory for stored files
 
 autoPipeline:
-  outputFolder: "" # Output folder for processed pipeline files (leave empty for default)
   fileReadiness:
     enabled: true # Set to 'false' to skip all readiness checks and process files immediately (legacy behaviour)
     settleTimeMillis: 5000 # How long (ms) a file must be unmodified before it is considered fully written and stable. Default: 5000 (5 seconds)
@@ -190,9 +185,6 @@ ui:
   defaultStartupView: tools # Default user preference: first view on launch. Options: 'tools', 'read', or 'automate'
   defaultHideUnavailableTools: false # Set to 'true' to hide disabled tools for every user instead of greying them out. Overrides each user's own setting
   defaultHideUnavailableConversions: false # Set to 'true' to hide disabled conversion options for every user instead of greying them out. Overrides each user's own setting
-  hideDisabledTools:
-    googleDrive: false # Hide Google Drive button when not enabled
-    mobileQRScanner: false # Hide mobile QR scanner button when not enabled
 
 endpoints:
   toRemove: [ebook-to-pdf, crop, merge-pdfs, multi-page-layout, overlay-pdfs, pdf-to-single-page, rearrange-pages, remove-image-pdf, remove-pages, rotate-pdf, scale-pages, split-by-size-or-count, split-pages, split-pdf-by-chapters, split-pdf-by-sections, add-password, add-watermark, auto-redact, cert-sign, get-info-on-pdf, redact, remove-cert-sign, remove-password, sanitize-pdf, validate-signature, file-to-pdf, html-to-pdf, img-to-pdf, markdown-to-pdf, pdf-to-csv, pdf-to-html, pdf-to-img, pdf-to-markdown, pdf-to-pdfa, pdf-to-presentation, pdf-to-text, pdf-to-word, pdf-to-xml, url-to-pdf, add-image, add-page-numbers, add-stamp, auto-rename, auto-split-pdf, compress-pdf, decompress-pdf, extract-image-scans, extract-images, flatten, ocr-pdf, remove-blanks, repair, replace-invert-pdf, show-javascript, update-metadata, filter-contains-image, filter-contains-text, filter-file-size, filter-page-count, filter-page-rotation, filter-page-size, add-attachments] # list endpoints to disable (e.g. ['img-to-pdf', 'remove-pages'])

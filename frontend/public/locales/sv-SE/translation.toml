@@ -2220,7 +2220,6 @@ description = "De här cookies är nödvändiga för att webbplatsen ska fungera
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Tom sida"
@@ -6129,7 +6128,6 @@ title = "Signaturtyp"
 apply_one = "Använd {{count}} signatur"
 apply_other = "Använd {{count}} signaturer"
 applyEmpty = "Använd signaturer"
-count = "{{count}} av {{max}}"
 default = "Standard"
 loading = "Läser in dina signaturer..."
 new = "Ny signatur"
@@ -6753,9 +6751,6 @@ failed = "Ett fel inträffade när PDF-formulär låstes upp."
 
 [unlockPDFForms.results]
 title = "Resultat för upplåsta formulär"
-
-[upgradeBanner]
-title = "Uppgradera till Team-planen"
 
 [URLToPDF]
 tags = "webbfångst,spara-sida,webb-till-dokument,arkivera"

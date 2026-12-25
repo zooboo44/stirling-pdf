@@ -2220,7 +2220,6 @@ description = "Disse cookies er nødvendige for, at webstedet fungerer korrekt. 
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Tom side"
@@ -6129,7 +6128,6 @@ title = "Underskriftstype"
 apply_one = "Anvend {{count}} underskrift"
 apply_other = "Anvend {{count}} underskrifter"
 applyEmpty = "Anvend underskrifter"
-count = "{{count}} af {{max}}"
 default = "Standard"
 loading = "Indlæser dine underskrifter..."
 new = "Ny underskrift"
@@ -6753,9 +6751,6 @@ failed = "Der opstod en fejl under oplåsning af PDF-formularer."
 
 [unlockPDFForms.results]
 title = "Resultater for oplåste formularer"
-
-[upgradeBanner]
-title = "Opgrader til Team-abonnementet"
 
 [URLToPDF]
 tags = "web-fangst,gem-side,web-til-dok,arkivér"

@@ -2220,7 +2220,6 @@ description = "Cookies འདི་དག་དྲ་ཚིགས་ཡང་ད
 
 [cookieBanner.services]
 posthog = "རྗེས་ཀྱི་ཧོག་དབྱེ་ཞིབ།"
-scarf = "སི་ཀར་ཕི་པིག་སེལ།"
 
 [createPdf]
 blank = "ཤོག་ངོས་སྟོང་པ"
@@ -6129,7 +6128,6 @@ title = "མཚན་རྟགས་རིགས།"
 apply_one = "མིང་རྟགས {{count}} སྤྱོད"
 apply_other = "མིང་རྟགས {{count}} སྤྱོད"
 applyEmpty = "མིང་རྟགས་སྤྱོད"
-count = "{{count}} ནས {{max}}"
 default = "སྔོན་སྒྲིག"
 loading = "ཁྱེད་ཀྱི་མིང་རྟགས་འགེལ་བཞིན་པ..."
 new = "མིང་རྟགས་གསར་པ"
@@ -6753,9 +6751,6 @@ failed = "PDF ཡིག་ཆ་ཕྱེ་སྐབས་ནོར་འཁྲ
 
 [unlockPDFForms.results]
 title = "སྒོ་ཕྱེ་བའི་རྣམ་གཞག་གྲུབ་འབྲས།"
-
-[upgradeBanner]
-title = "Team plan ལ་རིམ་སྤར"
 
 [URLToPDF]
 tags = "དྲ་རྒྱའི་པར་རིས། གསོག་འཇོག་ཤོག་ངོས། དྲ་བའི་བར། ཡིག་ཚགས་ཁང་།"

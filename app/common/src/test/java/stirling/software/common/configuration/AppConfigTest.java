@@ -115,13 +115,6 @@ class AppConfigTest {
         }
 
         @Test
-        @DisplayName("enableAlphaFunctionality reflects system flag")
-        void alphaFunctionality() {
-            applicationProperties.getSystem().setEnableAlphaFunctionality(true);
-            assertThat(appConfig.enableAlphaFunctionality()).isTrue();
-        }
-
-        @Test
         @DisplayName("legal text beans return configured values")
         void legalBeans() {
             var legal = applicationProperties.getLegal();
@@ -156,12 +149,10 @@ class AppConfigTest {
         }
 
         @Test
-        @DisplayName("scarf and posthog beans reflect derived flags")
-        void scarfAndPosthog() {
+        @DisplayName("posthog bean reflects derived flags")
+        void posthog() {
             applicationProperties.getSystem().setEnableAnalytics(Boolean.TRUE);
-            applicationProperties.getSystem().setEnableScarf(Boolean.TRUE);
             applicationProperties.getSystem().setEnablePosthog(Boolean.TRUE);
-            assertThat(appConfig.scarfEnabled()).isTrue();
             assertThat(appConfig.posthogEnabled()).isTrue();
         }
 

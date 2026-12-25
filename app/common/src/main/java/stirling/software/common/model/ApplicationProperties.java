@@ -148,7 +148,6 @@ public class ApplicationProperties {
 
     @Data
     public static class AutoPipeline {
-        private String outputFolder;
         private FileReadiness fileReadiness = new FileReadiness();
 
         /**
@@ -725,15 +724,11 @@ public class ApplicationProperties {
     public static class System {
         private String defaultLocale;
         private boolean googlevisibility;
-        private boolean showSettingsWhenNoLogin = true;
-        private boolean customHTMLFiles;
         private String tessdataDir;
-        private boolean enableAlphaFunctionality;
         private Boolean enableAnalytics;
         // True when absent: older and read-only settings files belong to servers already set up.
         private boolean setupCompleted = true;
         private Boolean enablePosthog;
-        private Boolean enableScarf;
         private boolean enableEasterEggs = true;
         private boolean enableFeedback = true;
         private String logFormat = "text";
@@ -785,11 +780,6 @@ public class ApplicationProperties {
         public boolean isPosthogEnabled() {
             // Treat null as enabled when analytics is enabled
             return this.isAnalyticsEnabled() && (this.enablePosthog == null || this.enablePosthog);
-        }
-
-        public boolean isScarfEnabled() {
-            // Treat null as enabled when analytics is enabled
-            return this.isAnalyticsEnabled() && (this.enableScarf == null || this.enableScarf);
         }
     }
 
@@ -909,7 +899,6 @@ public class ApplicationProperties {
         private String defaultStartupView = "tools";
         private boolean defaultHideUnavailableTools = false;
         private boolean defaultHideUnavailableConversions = false;
-        private HideDisabledTools hideDisabledTools = new HideDisabledTools();
 
         public String getAppNameNavbar() {
             return appNameNavbar != null && !appNameNavbar.trim().isEmpty() ? appNameNavbar : null;
@@ -930,12 +919,6 @@ public class ApplicationProperties {
                 return "automate";
             }
             return "tools";
-        }
-
-        @Data
-        public static class HideDisabledTools {
-            private boolean googleDrive = false;
-            private boolean mobileQRScanner = false;
         }
     }
 

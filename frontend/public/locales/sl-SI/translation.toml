@@ -2220,7 +2220,6 @@ description = "Ti piškotki so nujni za pravilno delovanje spletnega mesta. Omog
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Prazna stran"
@@ -6129,7 +6128,6 @@ title = "Vrsta podpisa"
 apply_one = "Uporabi {{count}} podpis"
 apply_other = "Uporabi {{count}} podpisov"
 applyEmpty = "Uporabi podpise"
-count = "{{count}} od {{max}}"
 default = "Privzeto"
 loading = "Nalaganje vaših podpisov..."
 new = "Nov podpis"
@@ -6753,9 +6751,6 @@ failed = "Pri odklepanju obrazcev PDF je prišlo do napake."
 
 [unlockPDFForms.results]
 title = "Rezultati odklepanja obrazcev"
-
-[upgradeBanner]
-title = "Nadgradite na paket Team"
 
 [URLToPDF]
 tags = "zajem-spleta,shrani-stran,splet-v-dokument,arhiv"

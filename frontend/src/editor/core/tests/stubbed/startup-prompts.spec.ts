@@ -14,7 +14,6 @@ for (const path of ["/files", "/settings/general"]) {
           enableLogin: false,
           enableAnalytics: true,
           enablePosthog: false,
-          enableScarf: false,
           languages: ["en-US"],
           defaultLocale: "en-US",
         },

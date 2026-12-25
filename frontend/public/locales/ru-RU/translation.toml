@@ -2220,7 +2220,6 @@ description = "Эти cookies необходимы для корректной �
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Пустая страница"
@@ -6129,7 +6128,6 @@ title = "Тип подписи"
 apply_one = "Применить {{count}} подпись"
 apply_other = "Применить подписи: {{count}}"
 applyEmpty = "Применить подписи"
-count = "{{count}} из {{max}}"
 default = "По умолчанию"
 loading = "Загрузка ваших подписей..."
 new = "Новая подпись"
@@ -6753,9 +6751,6 @@ failed = "Произошла ошибка при разблокировке PDF-
 
 [unlockPDFForms.results]
 title = "Результаты разблокировки форм"
-
-[upgradeBanner]
-title = "Перейти на план Team"
 
 [URLToPDF]
 tags = "веб-захват,сохранение страницы,веб в док,архивация"

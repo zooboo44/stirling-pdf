@@ -2220,7 +2220,6 @@ description = "Bu cookies vebsaytın düzgün işləməsi üçün vacibdir. Məx
 
 [cookieBanner.services]
 posthog = "PostHog Analitika"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Boş səhifə"
@@ -6129,7 +6128,6 @@ title = "İmza növü"
 apply_one = "{{count}} imzanı tətbiq et"
 apply_other = "{{count}} imzanı tətbiq et"
 applyEmpty = "İmzaları tətbiq et"
-count = "{{max}}-dən {{count}}"
 default = "Defolt"
 loading = "İmzalarınız yüklənir..."
 new = "Yeni imza"
@@ -6753,9 +6751,6 @@ failed = "PDF formalarının kilidini açarkən xəta baş verdi."
 
 [unlockPDFForms.results]
 title = "Açılmış formalar nəticələri"
-
-[upgradeBanner]
-title = "Team planına yüksəldin"
 
 [URLToPDF]
 tags = "veb,səhifəni-saxla,webdən-sənədə,arxiv"

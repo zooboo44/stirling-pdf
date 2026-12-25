@@ -2220,7 +2220,6 @@ description = "Estas cookies son esenciales para que el sitio web funcione corre
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Página en blanco"
@@ -6129,7 +6128,6 @@ title = "Tipo de Firma"
 apply_one = "Aplicar {{count}} firma"
 apply_other = "Aplicar {{count}} firmas"
 applyEmpty = "Aplicar firmas"
-count = "{{count}} de {{max}}"
 default = "Predeterminada"
 loading = "Cargando tus firmas..."
 new = "Nueva firma"
@@ -6753,9 +6751,6 @@ failed = "Se produjo un error al desbloquear los formularios PDF."
 
 [unlockPDFForms.results]
 title = "Resultados de Formularios Desbloqueados"
-
-[upgradeBanner]
-title = "Actualiza al plan Team"
 
 [URLToPDF]
 tags = "captura web,guardar página,web a documento,archivo"

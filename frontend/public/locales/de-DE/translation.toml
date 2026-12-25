@@ -2220,7 +2220,6 @@ description = "Diese Cookies sind für die ordnungsgemäße Funktion der Website
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Leere Seite"
@@ -6129,7 +6128,6 @@ title = "Signaturtyp"
 apply_one = "{{count}} Signatur anwenden"
 apply_other = "{{count}} Signaturen anwenden"
 applyEmpty = "Signaturen anwenden"
-count = "{{count}} von {{max}}"
 default = "Standard"
 loading = "Ihre Signaturen werden geladen..."
 new = "Neue Signatur"
@@ -6753,9 +6751,6 @@ failed = "Ein Fehler ist beim Entsperren der PDF-Formulare aufgetreten."
 
 [unlockPDFForms.results]
 title = "Entsperrte Formulare - Ergebnisse"
-
-[upgradeBanner]
-title = "Auf den Team-Plan upgraden"
 
 [URLToPDF]
 tags = "webaufnahme,seite speichern,web-zu-dokument,archiv"

@@ -28,7 +28,6 @@ test.describe("login-disabled startup", () => {
               enableLogin: false,
               enableAnalytics,
               enablePosthog: false,
-              enableScarf: false,
               languages: ["en-US"],
               defaultLocale: "en-US",
             },

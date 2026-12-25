@@ -244,7 +244,7 @@ noMatchTitle = "Nobody matches"
 person = "Person"
 reset = "Reset password"
 resetDone = "Temporary password set"
-resetHelp = "Pass it on yourself. They replace it at their next sign-in."
+resetHelp = "Pass it on yourself. They replace it at their next sign-in. Their API keys stop working."
 resetSubmit = "Set password"
 resetTitle = "Reset password for {{name}}"
 roleHelp = "Administrators manage people and can read the audit log."
@@ -2445,7 +2445,6 @@ description = "These cookies are essential for the website to function properly.
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Blank page"
@@ -6369,7 +6368,6 @@ title = "Signature Type"
 apply_one = "Apply {{count}} signature"
 apply_other = "Apply {{count}} signatures"
 applyEmpty = "Apply signatures"
-count = "{{count}} of {{max}}"
 default = "Default"
 loading = "Loading your signatures..."
 new = "New signature"
@@ -6993,9 +6991,6 @@ failed = "An error occurred while unlocking PDF forms."
 
 [unlockPDFForms.results]
 title = "Unlocked Forms Results"
-
-[upgradeBanner]
-title = "Upgrade to the Team plan"
 
 [URLToPDF]
 tags = "web-capture,save-page,web-to-doc,archive"

@@ -2220,7 +2220,6 @@ description = "Aquestes cookies són essencials perquè el lloc web funcioni cor
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Pàgina en blanc"
@@ -6129,7 +6128,6 @@ title = "Tipus de signatura"
 apply_one = "Aplica {{count}} signatura"
 apply_other = "Aplica {{count}} signatures"
 applyEmpty = "Aplica signatures"
-count = "{{count}} de {{max}}"
 default = "Predeterminada"
 loading = "S'estan carregant les teves signatures..."
 new = "Nova signatura"
@@ -6753,9 +6751,6 @@ failed = "S'ha produït un error en desbloquejar els formularis PDF."
 
 [unlockPDFForms.results]
 title = "Resultats de formularis desbloquejats"
-
-[upgradeBanner]
-title = "Actualitza al pla Team"
 
 [URLToPDF]
 tags = "captura web,desa pàgina,web a document,arxiu"

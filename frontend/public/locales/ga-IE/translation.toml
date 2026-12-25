@@ -2220,7 +2220,6 @@ description = "Tá na cookies seo riachtanach chun go bhfeidhmeoidh an suíomh g
 
 [cookieBanner.services]
 posthog = "Anailísíocht PostHog"
-scarf = "Scairf Picteilín"
 
 [createPdf]
 blank = "Leathanach bán"
@@ -6129,7 +6128,6 @@ title = "Cineál Sínithe"
 apply_one = "Cuir {{count}} síniú i bhfeidhm"
 apply_other = "Cuir {{count}} síniú i bhfeidhm"
 applyEmpty = "Cuir sínithe i bhfeidhm"
-count = "{{count}} as {{max}}"
 default = "Réamhshocrú"
 loading = "Do shínithe á lódáil..."
 new = "Síniú nua"
@@ -6753,9 +6751,6 @@ failed = "Tharla earráid agus foirmeacha PDF á ndíghlasáil."
 
 [unlockPDFForms.results]
 title = "Torthaí Díghlasála Foirmeacha"
-
-[upgradeBanner]
-title = "Uasghrádaigh go dtí an plean Team"
 
 [URLToPDF]
 tags = "gréasán a ghabháil, a shábháil-leathanach, gréasán-go-doc, cartlann"

@@ -2220,7 +2220,6 @@ description = "Te cookies są niezbędne do prawidłowego działania witryny. W�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Pusta strona"
@@ -6129,7 +6128,6 @@ title = "Typ podpisu"
 apply_one = "Zastosuj {{count}} podpis"
 apply_other = "Zastosuj {{count}} podpisy"
 applyEmpty = "Zastosuj podpisy"
-count = "{{count}} z {{max}}"
 default = "Domyślny"
 loading = "Ładowanie Twoich podpisów..."
 new = "Nowy podpis"
@@ -6753,9 +6751,6 @@ failed = "Wystąpił błąd podczas odblokowywania formularzy PDF."
 
 [unlockPDFForms.results]
 title = "Wyniki odblokowania formularzy"
-
-[upgradeBanner]
-title = "Przejdź na plan Team"
 
 [URLToPDF]
 tags = "przechwytywanie stron internetowych, zapisywanie strony, strona internetowa do dokumentu, archiwizacja"

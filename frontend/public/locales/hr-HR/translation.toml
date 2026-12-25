@@ -2220,7 +2220,6 @@ description = "Ovi kolačići nužni su za pravilno funkcioniranje web-mjesta. O
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Prazna stranica"
@@ -6129,7 +6128,6 @@ title = "Vrsta potpisa"
 apply_one = "Primijeni {{count}} potpis"
 apply_other = "Primijeni {{count}} potpisa"
 applyEmpty = "Primijeni potpise"
-count = "{{count}} od {{max}}"
 default = "Zadano"
 loading = "Učitavanje vaših potpisa..."
 new = "Novi potpis"
@@ -6753,9 +6751,6 @@ failed = "Došlo je do pogreške prilikom otključavanja PDF obrazaca."
 
 [unlockPDFForms.results]
 title = "Rezultati otključavanja obrazaca"
-
-[upgradeBanner]
-title = "Nadogradite na Team plan"
 
 [URLToPDF]
 tags = "uhvati-web,sačuvaj-stranicu,web-u-doc,arhiva"

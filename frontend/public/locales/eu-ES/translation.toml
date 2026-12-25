@@ -2220,7 +2220,6 @@ description = "Cookie hauek ezinbestekoak dira webguneak behar bezala funtzionat
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Orrialde hutsa"
@@ -6129,7 +6128,6 @@ title = "Sinadura mota"
 apply_one = "Aplikatu {{count}} sinadura"
 apply_other = "Aplikatu {{count}} sinadura"
 applyEmpty = "Aplikatu sinadurak"
-count = "{{count}} / {{max}}"
 default = "Lehenetsia"
 loading = "Zure sinadurak kargatzen..."
 new = "Sinadura berria"
@@ -6753,9 +6751,6 @@ failed = "Errore bat gertatu da PDF inprimakiak desblokeatzean."
 
 [unlockPDFForms.results]
 title = "Desblokeatutako inprimakien emaitzak"
-
-[upgradeBanner]
-title = "Eguneratu Team planera"
 
 [URLToPDF]
 tags = "web-harrapaketa,orria-gorde,webetik-dokumentura,artxibatu"

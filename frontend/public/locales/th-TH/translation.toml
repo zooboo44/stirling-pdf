@@ -2220,7 +2220,6 @@ description = "cookies เหล่านี้จำเป็นต่อกา
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "หน้าว่าง"
@@ -6129,7 +6128,6 @@ title = "ประเภทลายเซ็น"
 apply_one = "ใช้ {{count}} ลายเซ็น"
 apply_other = "ใช้ {{count}} ลายเซ็น"
 applyEmpty = "ใช้ลายเซ็น"
-count = "{{count}} จาก {{max}}"
 default = "ค่าเริ่มต้น"
 loading = "กำลังโหลดลายเซ็นของคุณ..."
 new = "ลายเซ็นใหม่"
@@ -6753,9 +6751,6 @@ failed = "เกิดข้อผิดพลาดระหว่างกา�
 
 [unlockPDFForms.results]
 title = "ผลการปลดล็อกฟอร์ม"
-
-[upgradeBanner]
-title = "อัปเกรดเป็น Team plan"
 
 [URLToPDF]
 tags = "จับเว็บ, บันทึกหน้า, เว็บเป็นเอกสาร, จัดเก็บ"

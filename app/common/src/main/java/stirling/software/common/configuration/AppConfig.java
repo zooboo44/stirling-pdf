@@ -105,11 +105,6 @@ public class AppConfig {
         return (navBar != null) ? navBar : "Stirling PDF";
     }
 
-    @Bean(name = "enableAlphaFunctionality")
-    public boolean enableAlphaFunctionality() {
-        return applicationProperties.getSystem().isEnableAlphaFunctionality();
-    }
-
     @Bean(name = "rateLimit")
     public boolean rateLimit() {
         String rateLimit = System.getProperty("rateLimit");
@@ -222,11 +217,6 @@ public class AppConfig {
     @Bean
     public ApplicationProperties.Datasource datasource() {
         return applicationProperties.getSystem().getDatasource();
-    }
-
-    @Bean(name = "scarfEnabled")
-    public boolean scarfEnabled() {
-        return applicationProperties.getSystem().isScarfEnabled();
     }
 
     @Bean(name = "posthogEnabled")

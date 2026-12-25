@@ -2220,7 +2220,6 @@ description = "Bu çerezler web sitesinin düzgün çalışması için gereklidi
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Boş sayfa"
@@ -6129,7 +6128,6 @@ title = "İmza Türü"
 apply_one = "{{count}} imza uygula"
 apply_other = "{{count}} imza uygula"
 applyEmpty = "İmzaları uygula"
-count = "{{count}} / {{max}}"
 default = "Varsayılan"
 loading = "İmzalarınız yükleniyor..."
 new = "Yeni imza"
@@ -6753,9 +6751,6 @@ failed = "PDF formları kilidi açılırken bir hata oluştu."
 
 [unlockPDFForms.results]
 title = "Kilit Açılmış Formlar Sonuçları"
-
-[upgradeBanner]
-title = "Team planına yükselt"
 
 [URLToPDF]
 tags = "web-yakala,sayfa-kaydet,webten-dökümana,arşivle"

@@ -2220,7 +2220,6 @@ description = "Ці cookies необхідні для належної робо�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Порожня сторінка"
@@ -6129,7 +6128,6 @@ title = "Тип підпису"
 apply_one = "Застосувати {{count}} підпис"
 apply_other = "Застосувати {{count}} підписів"
 applyEmpty = "Застосувати підписи"
-count = "{{count}} з {{max}}"
 default = "За замовчуванням"
 loading = "Завантаження ваших підписів..."
 new = "Новий підпис"
@@ -6753,9 +6751,6 @@ failed = "Під час розблокування форм PDF сталася �
 
 [unlockPDFForms.results]
 title = "Результати розблокування форм"
-
-[upgradeBanner]
-title = "Перейдіть на план Team"
 
 [URLToPDF]
 tags = "веб-захоплення,збереження сторінки,веб-документ,архів"

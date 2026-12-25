@@ -2220,7 +2220,6 @@ description = "Estas cookies son esenciais para que o sitio web funcione correct
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Páxina en branco"
@@ -6129,7 +6128,6 @@ title = "Tipo de sinatura"
 apply_one = "Aplicar {{count}} sinatura"
 apply_other = "Aplicar {{count}} sinaturas"
 applyEmpty = "Aplicar sinaturas"
-count = "{{count}} de {{max}}"
 default = "Predeterminada"
 loading = "Cargando as túas sinaturas..."
 new = "Nova sinatura"
@@ -6753,9 +6751,6 @@ failed = "Produciuse un erro ao desbloquear os formularios PDF."
 
 [unlockPDFForms.results]
 title = "Resultados dos formularios desbloqueados"
-
-[upgradeBanner]
-title = "Mellora ao plan Team"
 
 [URLToPDF]
 tags = "captura-web,gardar-páxina,web-a-documento,arquivo"

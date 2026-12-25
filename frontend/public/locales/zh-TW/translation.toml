@@ -2220,7 +2220,6 @@ description = "這些 cookies 對網站正常運作至關重要。它們啟用�
 
 [cookieBanner.services]
 posthog = "PostHog 分析"
-scarf = "Scarf 像素"
 
 [createPdf]
 blank = "空白頁"
@@ -6129,7 +6128,6 @@ title = "簽名類型"
 apply_one = "套用 {{count}} 個簽名"
 apply_other = "套用 {{count}} 個簽名"
 applyEmpty = "套用簽名"
-count = "{{count}} / {{max}}"
 default = "預設"
 loading = "正在載入你的簽名..."
 new = "新簽名"
@@ -6753,9 +6751,6 @@ failed = "解除 PDF 表單鎖定時發生錯誤。"
 
 [unlockPDFForms.results]
 title = "表單解鎖結果"
-
-[upgradeBanner]
-title = "升級至 Team 方案"
 
 [URLToPDF]
 tags = "網頁擷取,儲存頁面,網頁轉文件,存檔"

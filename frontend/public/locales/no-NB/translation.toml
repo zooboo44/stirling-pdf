@@ -2220,7 +2220,6 @@ description = "Disse cookies er nødvendige for at nettstedet skal fungere rikti
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Tom side"
@@ -6129,7 +6128,6 @@ title = "Signaturtype"
 apply_one = "Bruk {{count}} signatur"
 apply_other = "Bruk {{count}} signaturer"
 applyEmpty = "Bruk signaturer"
-count = "{{count}} av {{max}}"
 default = "Standard"
 loading = "Laster signaturene dine..."
 new = "Ny signatur"
@@ -6753,9 +6751,6 @@ failed = "Det oppstod en feil under opplåsing av PDF-skjemaer."
 
 [unlockPDFForms.results]
 title = "Resultater for opplåste skjemaer"
-
-[upgradeBanner]
-title = "Oppgrader til Team-planen"
 
 [URLToPDF]
 tags = "web-fangst,lagre side,web-til-dokument,arkiv"

@@ -174,14 +174,6 @@ public class ConfigController {
                     "defaultHideUnavailableConversions",
                     applicationProperties.getUi().isDefaultHideUnavailableConversions());
 
-            // Hide disabled tools settings
-            configData.put(
-                    "hideDisabledToolsGoogleDrive",
-                    applicationProperties.getUi().getHideDisabledTools().isGoogleDrive());
-            configData.put(
-                    "hideDisabledToolsMobileQRScanner",
-                    applicationProperties.getUi().getHideDisabledTools().isMobileQRScanner());
-
             // Google Drive backend settings (only if enabled)
             ApplicationProperties.Premium.ProFeatures.GoogleDrive googleDrive =
                     applicationProperties.getPremium().getProFeatures().getGoogleDrive();
@@ -218,9 +210,6 @@ public class ConfigController {
             configData.put(
                     "blockSignedPdfEdits",
                     applicationProperties.getSecurity().isBlockSignedPdfEdits());
-            configData.put(
-                    "showSettingsWhenNoLogin",
-                    applicationProperties.getSystem().isShowSettingsWhenNoLogin());
 
             // Check if user is admin using UserServiceInterface
             boolean isAdmin = false;
@@ -252,12 +241,8 @@ public class ConfigController {
 
             // System settings
             configData.put(
-                    "enableAlphaFunctionality",
-                    applicationProperties.getSystem().isEnableAlphaFunctionality());
-            configData.put(
                     "enableAnalytics", applicationProperties.getSystem().getEnableAnalytics());
             configData.put("enablePosthog", applicationProperties.getSystem().getEnablePosthog());
-            configData.put("enableScarf", applicationProperties.getSystem().getEnableScarf());
             configData.put(
                     "enableEasterEggs", applicationProperties.getSystem().isEnableEasterEggs());
             configData.put("enableFeedback", applicationProperties.getSystem().isEnableFeedback());

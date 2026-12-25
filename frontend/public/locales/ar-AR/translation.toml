@@ -2220,7 +2220,6 @@ description = "ملفات تعريف الارتباط هذه ضرورية لكي
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "صفحة فارغة"
@@ -6129,7 +6128,6 @@ title = "نوع التوقيع"
 apply_one = "تطبيق {{count}} توقيع"
 apply_other = "تطبيق {{count}} توقيعات"
 applyEmpty = "تطبيق التوقيعات"
-count = "{{count}} من {{max}}"
 default = "افتراضي"
 loading = "جارٍ تحميل توقيعاتك..."
 new = "توقيع جديد"
@@ -6753,9 +6751,6 @@ failed = "حدث خطأ أثناء إلغاء قفل نماذج PDF."
 
 [unlockPDFForms.results]
 title = "نتائج قفل النماذج"
-
-[upgradeBanner]
-title = "الترقية إلى خطة Team"
 
 [URLToPDF]
 tags = "التقاط الويب,حفظ الصفحة,تحويل الويب إلى مستند,أرشفة"

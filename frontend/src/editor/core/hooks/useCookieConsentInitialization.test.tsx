@@ -7,7 +7,7 @@ import { useCookieConsent } from "@editor/hooks/useCookieConsent";
 import { TOUR_STATE_EVENT } from "@editor/constants/events";
 
 const h = vi.hoisted(() => ({
-  config: { enableAnalytics: false, enablePosthog: true, enableScarf: true },
+  config: { enableAnalytics: false, enablePosthog: true },
   translate: (key: string) => key,
 }));
 vi.mock("@editor/contexts/AppConfigContext", () => ({

@@ -2220,7 +2220,6 @@ description = "这些 cookies 对网站正常运行至关重要。它们启用�
 
 [cookieBanner.services]
 posthog = "PostHog 分析"
-scarf = "Scarf 像素"
 
 [createPdf]
 blank = "空白页"
@@ -6129,7 +6128,6 @@ title = "签名类型"
 apply_one = "应用 {{count}} 个签名"
 apply_other = "应用 {{count}} 个签名"
 applyEmpty = "应用签名"
-count = "{{count}} / {{max}}"
 default = "默认"
 loading = "正在加载您的签名..."
 new = "新建签名"
@@ -6753,9 +6751,6 @@ failed = "解锁 PDF 表单时发生错误。"
 
 [unlockPDFForms.results]
 title = "表单解锁结果"
-
-[upgradeBanner]
-title = "升级到 Team 方案"
 
 [URLToPDF]
 tags = "དྲ་ངོས་ལེན་པ།,ཤོག་ངོས་ཉར་ཚགས།,དྲ་ཚིགས་ཡིག་ཆ།,ཡིག་མཛོད།"

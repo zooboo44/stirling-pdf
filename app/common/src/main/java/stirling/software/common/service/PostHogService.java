@@ -356,16 +356,8 @@ public class PostHogService {
                 applicationProperties.getSystem().isGooglevisibility());
         addIfNotEmpty(
                 properties,
-                "system_customHTMLFiles",
-                applicationProperties.getSystem().isCustomHTMLFiles());
-        addIfNotEmpty(
-                properties,
                 "system_tessdataDir",
                 applicationProperties.getSystem().getTessdataDir());
-        addIfNotEmpty(
-                properties,
-                "system_enableAlphaFunctionality",
-                applicationProperties.getSystem().isEnableAlphaFunctionality());
         addIfNotEmpty(
                 properties,
                 "system_enableAnalytics",
@@ -374,10 +366,6 @@ public class PostHogService {
                 properties,
                 "system_enablePosthog",
                 applicationProperties.getSystem().isPosthogEnabled());
-        addIfNotEmpty(
-                properties,
-                "system_enableScarf",
-                applicationProperties.getSystem().isScarfEnabled());
 
         // Capture UI properties
         addIfNotEmpty(
@@ -386,12 +374,6 @@ public class PostHogService {
         // Capture Metrics properties
         addIfNotEmpty(
                 properties, "metrics_enabled", applicationProperties.getMetrics().isEnabled());
-
-        // Capture AutoPipeline properties
-        addIfNotEmpty(
-                properties,
-                "autoPipeline_outputFolder",
-                applicationProperties.getAutoPipeline().getOutputFolder());
 
         return properties;
     }

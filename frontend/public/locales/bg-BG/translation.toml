@@ -2220,7 +2220,6 @@ description = "Тези cookies са от съществено значение 
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Празна страница"
@@ -6129,7 +6128,6 @@ title = "Тип подпис"
 apply_one = "Приложи {{count}} подпис"
 apply_other = "Приложи {{count}} подписа"
 applyEmpty = "Приложи подписи"
-count = "{{count}} от {{max}}"
 default = "По подразбиране"
 loading = "Зареждане на вашите подписи..."
 new = "Нов подпис"
@@ -6753,9 +6751,6 @@ failed = "Възникна грешка при отключването на PDF
 
 [unlockPDFForms.results]
 title = "Резултати от отключени формуляри"
-
-[upgradeBanner]
-title = "Надстройте до Team плана"
 
 [URLToPDF]
 tags = "уеб-заснемане,запазване на страница,уеб към документ,архив"

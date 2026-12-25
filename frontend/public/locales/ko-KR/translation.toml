@@ -2220,7 +2220,6 @@ description = "이 쿠키는 웹사이트가 제대로 작동하는 데 필수�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "빈 페이지"
@@ -6129,7 +6128,6 @@ title = "서명 유형"
 apply_one = "{{count}}개 서명 적용"
 apply_other = "{{count}}개 서명 적용"
 applyEmpty = "서명 적용"
-count = "{{count}} / {{max}}"
 default = "기본"
 loading = "서명을 불러오는 중..."
 new = "새 서명"
@@ -6753,9 +6751,6 @@ failed = "PDF 양식 잠금 해제 중 오류가 발생했습니다."
 
 [unlockPDFForms.results]
 title = "잠금 해제 결과"
-
-[upgradeBanner]
-title = "Team 요금제로 업그레이드"
 
 [URLToPDF]
 tags = "웹-캡처,페이지-저장,웹-문서,아카이브"

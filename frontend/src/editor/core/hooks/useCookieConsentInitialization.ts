@@ -94,11 +94,6 @@ function createCookieConsentConfig(
               label: t("cookieBanner.services.posthog", "PostHog Analytics"),
             },
           }),
-          ...(config?.enableScarf !== false && {
-            scarf: {
-              label: t("cookieBanner.services.scarf", "Scarf Pixel"),
-            },
-          }),
         },
       },
     },
@@ -242,7 +237,7 @@ export function useCookieConsentInitialization() {
     return () => {
       active = false;
     };
-  }, [analyticsEnabled, config?.enablePosthog, config?.enableScarf, t]);
+  }, [analyticsEnabled, config?.enablePosthog, t]);
 
   useEffect(() => {
     const onTourState = (event: Event) => {

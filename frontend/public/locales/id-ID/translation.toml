@@ -2220,7 +2220,6 @@ description = "Cookies ini penting agar website berfungsi dengan benar. Cookies 
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Halaman kosong"
@@ -6129,7 +6128,6 @@ title = "Jenis Tanda Tangan"
 apply_one = "Terapkan {{count}} tanda tangan"
 apply_other = "Terapkan {{count}} tanda tangan"
 applyEmpty = "Terapkan tanda tangan"
-count = "{{count}} dari {{max}}"
 default = "Default"
 loading = "Memuat tanda tangan Anda..."
 new = "Tanda tangan baru"
@@ -6753,9 +6751,6 @@ failed = "Terjadi kesalahan saat membuka kunci formulir PDF."
 
 [unlockPDFForms.results]
 title = "Hasil Formulir yang Dibuka"
-
-[upgradeBanner]
-title = "Upgrade ke paket Team"
 
 [URLToPDF]
 tags = "tangkap web, simpan halaman, web-ke-dok, arsip"

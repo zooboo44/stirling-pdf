@@ -2220,7 +2220,6 @@ description = "これらの Cookie は Web サイトが正しく機能するた�
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "空白ページ"
@@ -6129,7 +6128,6 @@ title = "署名タイプ"
 apply_one = "{{count}}個の署名を適用"
 apply_other = "{{count}}個の署名を適用"
 applyEmpty = "署名を適用"
-count = "{{count}} / {{max}}"
 default = "デフォルト"
 loading = "署名を読み込み中..."
 new = "新しい署名"
@@ -6753,9 +6751,6 @@ failed = "PDF フォームのロック解除中にエラーが発生しました
 
 [unlockPDFForms.results]
 title = "フォームのロック解除結果"
-
-[upgradeBanner]
-title = "Team プランにアップグレード"
 
 [URLToPDF]
 tags = "ウェブキャプチャ,ページ保存,Web→ドキュメント,アーカイブ"

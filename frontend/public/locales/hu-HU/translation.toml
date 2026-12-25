@@ -2220,7 +2220,6 @@ description = "Ezek a cookie-k elengedhetetlenek a webhely megfelelő működés
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Üres oldal"
@@ -6129,7 +6128,6 @@ title = "Aláírás típusa"
 apply_one = "{{count}} aláírás alkalmazása"
 apply_other = "{{count}} aláírás alkalmazása"
 applyEmpty = "Aláírások alkalmazása"
-count = "{{count}} / {{max}}"
 default = "Alapértelmezett"
 loading = "Aláírásai betöltése..."
 new = "Új aláírás"
@@ -6753,9 +6751,6 @@ failed = "Hiba történt a PDF-űrlapok feloldása közben."
 
 [unlockPDFForms.results]
 title = "Feloldott űrlapok eredménye"
-
-[upgradeBanner]
-title = "Frissítés Team csomagra"
 
 [URLToPDF]
 tags = "webmentés,oldal mentése,web-dokumentum,archiválás"

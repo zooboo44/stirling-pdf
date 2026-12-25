@@ -2220,7 +2220,6 @@ description = "These cookies are essential for the website to function properly.
 
 [cookieBanner.services]
 posthog = "PostHog analitika"
-scarf = "Scarf piksel"
 
 [createPdf]
 blank = "Prazna stranica"
@@ -6129,7 +6128,6 @@ title = "Tip potpisa"
 apply_one = "Primeni {{count}} potpis"
 apply_other = "Primeni {{count}} potpisa"
 applyEmpty = "Primeni potpise"
-count = "{{count}} od {{max}}"
 default = "Podrazumevano"
 loading = "Učitavanje vaših potpisa..."
 new = "Novi potpis"
@@ -6753,9 +6751,6 @@ failed = "Došlo je do greške pri otključavanju PDF formulara."
 
 [unlockPDFForms.results]
 title = "Rezultati otključavanja formulara"
-
-[upgradeBanner]
-title = "Nadogradite na Server plan"
 
 [URLToPDF]
 tags = "uhvati-web,sačuvaj-stranicu,web-u-doc,arhiva"

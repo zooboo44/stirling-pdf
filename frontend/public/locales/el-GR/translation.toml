@@ -2220,7 +2220,6 @@ description = "Αυτά τα cookies είναι απαραίτητα για τη
 
 [cookieBanner.services]
 posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPdf]
 blank = "Κενή σελίδα"
@@ -6129,7 +6128,6 @@ title = "Τύπος υπογραφής"
 apply_one = "Εφαρμογή {{count}} υπογραφής"
 apply_other = "Εφαρμογή {{count}} υπογραφών"
 applyEmpty = "Εφαρμογή υπογραφών"
-count = "{{count}} από {{max}}"
 default = "Προεπιλογή"
 loading = "Φόρτωση των υπογραφών σας..."
 new = "Νέα υπογραφή"
@@ -6753,9 +6751,6 @@ failed = "Παρουσιάστηκε σφάλμα κατά το ξεκλείδω
 
 [unlockPDFForms.results]
 title = "Αποτελέσματα ξεκλειδωμένων φορμών"
-
-[upgradeBanner]
-title = "Αναβάθμιση στο πλάνο Team"
 
 [URLToPDF]
 tags = "λήψη-ιστοσελίδας,αποθήκευση-σελίδας,web-σε-έγγραφο,αρχειοθέτηση"
