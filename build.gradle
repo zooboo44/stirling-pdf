@@ -36,7 +36,7 @@ ext {
     gsonVersion = "2.15.0"
     guavaVersion = "33.7.2-jre"
     jinjavaVersion = "2.8.5"
-    jsoupVersion = "1.23.2"
+    jsoupVersion = "1.24.1"
     jackson2Version = "2.22.4"
     bucket4jVersion = "8.20.0"
     archunitVersion = "1.5.1"
